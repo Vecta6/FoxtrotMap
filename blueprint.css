@@ -155,3 +155,6 @@ svg.blueprint{display:block;width:100%;height:auto;transform-origin:0 0}
 .room-group.dimmed{opacity:.2}
 .core-group{cursor:pointer}
 .core-group:hover rect.core-box{stroke:#fff;stroke-width:2.5}
+.door-group{cursor:pointer}
+.door-group:hover rect.door-badge{filter:brightness(1.25);stroke:#fff;stroke-width:1.6}
+.door-group.selected rect.door-badge{filter:brightness(1.3)}

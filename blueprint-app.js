@@ -13,6 +13,63 @@ const PALETTE = {
   hook:   {fill:'#341a47', stroke:'#c084fc', text:'#f3e8ff', dashed:true},
 };
 
+const DOOR_TYPES = {
+  CHK: {
+    code: 'CHK',
+    label: 'Checkpoint & Sas de Contrôle',
+    short: 'CHK',
+    color: '#38bdf8',
+    bg: '#0c2d48',
+    dim: 'Passage 10×10 st · Sas complet 18–24 st',
+    spec: 'Sas à double porte contrôlé par guichet vitré pare-balles, lecteur de badge des 2 côtés, bouton de verrouillage garde et portiques scanners.'
+  },
+  GATE: {
+    code: 'GATE',
+    label: 'Portail Blindé / Barrière Routière',
+    short: 'PORT',
+    color: '#f59e0b',
+    bg: '#451a03',
+    dim: 'Chaussée 20–26 st large · Haut. 14–18 st',
+    spec: 'Portail routier blindé coulissant (ou barrière levante / double herse) permettant le passage contrôlé des convois blindés et bus CD.'
+  },
+  AIRLOCK: {
+    code: 'AIRLOCK',
+    label: 'Sas Double Porte (Airlock)',
+    short: 'SAS',
+    color: '#a855f7',
+    bg: '#2e1065',
+    dim: '8–10 × 10 st (×2 portes asservies)',
+    spec: 'Sas pressurisé à deux portes blindées asservies : l’une reste obligatoirement verrouillée pendant l’ouverture de l’autre.'
+  },
+  BLAST: {
+    code: 'BLAST',
+    label: 'Porte Anti-Souffle (Blast Door)',
+    short: 'BLAST',
+    color: '#ef4444',
+    bg: '#450a0a',
+    dim: '10–14 × 10–12 st · Blindage 3–4 st',
+    spec: 'Lourde porte anti-souffle hydraulique à verrouillage centralisé (Lockdown / double clé L4–L5) pour brèches Keter et bunkers.'
+  },
+  FRET: {
+    code: 'FRET',
+    label: 'Porte Fret / Rideau Industriel',
+    short: 'FRET',
+    color: '#a3e635',
+    bg: '#1a2e05',
+    dim: '14–18 × 12 st (largeur palettes/cages)',
+    spec: 'Grande porte sectionnelle ou rideau métallique motorisé à badge Logistique/Sécurité pour chariots, caisses et cages SCP.'
+  },
+  KEYCARD: {
+    code: 'KEYCARD',
+    label: 'Porte Blindée à Badge',
+    short: 'BADGE',
+    color: '#60a5fa',
+    bg: '#172554',
+    dim: '8–10 × 10 st · Cadre acier',
+    spec: 'Porte coulissante simple ou double à lecteur de badge dédié (Sécurité, Ingénierie, Médical ou Confinement), avec bouton de sortie.'
+  }
+};
+
 // Exact same coordinates across ALL 4 levels (1560x960)
 const CORES_DATA = [
   {
@@ -73,7 +130,7 @@ const SCENARIOS = {
         {d:'M 890 820 H 800 V 703', color:'#f59e0b'},
         {d:'M 980 900 V 925 H 800 V 703', color:'#facc15', dash:true}
       ],
-      '0': [{d:'M 772 675 H 495 M 330 745 H 205', color:'#facc15', dash:true}],
+      '0': [{d:'M 772 675 H 640 V 745 H 495 M 330 745 H 205', color:'#facc15', dash:true}],
       '-3': [{d:'M 772 675 H 490 V 745 H 265', color:'#facc15', dash:true}]
     }
   },
@@ -130,8 +187,8 @@ const SCENARIOS = {
     paths: {
       '0': [
         {d:'M 120 695 V 520', color:'#c084fc'},
-        {d:'M 205 745 H 330 M 495 745 H 772', color:'#c084fc', dash:true},
-        {d:'M 1345 160 H 1275 V 335', color:'#e879f9', dash:true}
+        {d:'M 205 745 H 330 M 495 745 H 640 V 675 H 772', color:'#c084fc', dash:true},
+        {d:'M 1345 160 H 1330 V 218 H 1277', color:'#e879f9', dash:true}
       ],
       '-3': [
         {d:'M 265 815 H 490 M 490 745 V 550 H 635', color:'#c084fc', dash:true},
@@ -152,29 +209,33 @@ const FLOORS = [
     title: 'NIVEAU 0 · SURFACE FORTIFIÉE COMPLÈTE (50 JOUEURS · ALIGNÉE SUR LES SOUS-SOLS)',
     subtitle: '1560 × 960 studs · Double barrage, 4 miradors, Garnison+Armurerie+Médical Surface, Double Héliport & Hooks extérieurs',
     perimeter: {x:240, y:120, w:1080, h:720},
-    yard: {x:510, y:335, w:580, h:290, label:'COUR TACTIQUE CENTRALE · CONVOIS, BUNKER & COUVERTURES'},
+    yard: {x:510, y:335, w:540, h:290, label:'COUR TACTIQUE CENTRALE · CONVOIS, BUNKER & COUVERTURES'},
     corridors: [
-      // Route principale Ouest -> Noyau A -> Noyau B -> Route Est
-      {d:'M 15 460 H 432', w:30, kind:'road'},
-      {d:'M 1168 460 H 1545', w:30, kind:'road'},
-      {d:'M 488 460 H 1112', w:26},
+      // Route principale Ouest (jusqu'à Gate A) -> Douane/Noyau A -> Cour -> Noyau B -> Route Est
+      {d:'M 15 460 H 295', w:30, kind:'road'},
+      {d:'M 1205 460 H 1545', w:30, kind:'road'},
+      {d:'M 295 460 H 308 M 395 460 H 432', w:24},
+      {d:'M 488 460 H 1112 M 1168 460 H 1205', w:26},
       // Axe Nord-Sud Noyau C <-> Noyau D
       {d:'M 800 313 V 647', w:26},
-      // Chemin de ronde périmètre intérieur
-      {d:'M 282 190 V 772 M 1277 190 V 772 M 310 162 H 1250 M 310 772 H 1250', w:14},
-      // Desserte Pôle Ouest (Gate A / Parking / Accueil / Bureau VIP)
-      {d:'M 365 375 V 530 M 245 400 V 310 H 265', w:16},
-      {d:'M 122 230 V 405', w:16},
+      // Chemin de ronde périmètre (sans traverser les bâtiments)
+      {d:'M 282 190 V 245 M 282 520 V 770 M 1277 190 V 245 M 1277 740 V 770', w:14},
+      {d:'M 310 162 H 560 M 695 162 H 705 M 895 162 H 905 M 1040 162 H 1250', w:14},
+      {d:'M 310 772 H 330 M 495 772 H 695 M 905 772 H 920 M 1045 772 H 1250', w:14},
+      // Desserte Pôle Ouest (Gate A / Parking / Accueil / Bureau VIP / Radar)
+      {d:'M 365 375 V 410 M 365 510 V 530 M 245 400 V 310 H 265', w:16},
+      {d:'M 450 355 H 510 M 282 580 H 305 M 430 580 H 510', w:16},
+      {d:'M 80 230 V 405', w:16},
       // Desserte Pôle Nord (Garnison / Armurerie / Médical Surface)
       {d:'M 800 235 V 257 M 627 250 V 335 M 972 250 V 335', w:18},
       // Desserte Pôle Est (Dépôt / Hangar / Double Héliport)
-      {d:'M 1255 375 V 555 M 1140 488 V 645 H 1075', w:18},
+      {d:'M 1050 355 H 1155 M 1255 375 V 395 M 1255 525 V 555 M 1140 488 V 555', w:18},
       // Desserte Pôle Sud (Escalier Secours EVAC)
       {d:'M 800 703 V 720', w:18}
     ],
     vents: [
-      {d:'M 205 745 H 330 M 495 745 H 772', label:'Collecteur égouts DRAIN → Noyau D (vers EAUX-3)'},
-      {d:'M 1345 160 H 1275 V 335', label:'Sentier boisé Nord-Est (futur MS)'}
+      {d:'M 205 745 H 330 M 495 745 H 640 V 675 H 772', label:'Collecteur égouts DRAIN → Noyau D (vers EAUX-3)'},
+      {d:'M 1345 160 H 1330 V 218 H 1277', label:'Sentier boisé Nord-Est (futur MS)'}
     ],
     cameras: [
       {x:182,y:405,deg:160,label:'CAM-01 (Gate A)'},
@@ -191,13 +252,13 @@ const FLOORS = [
       {x:585,y:448,w:26,h:26,round:true},{x:990,y:448,w:26,h:26,round:true}
     ],
     doors: [
-      {x:144,y:460,v:true,badge:'BAR',clr:'L1',pos:'top'},
-      {x:192,y:460,v:true,badge:'GA',clr:'L1',pos:'bottom'},
-      {x:414,y:460,v:true,badge:'CHK',clr:'L1',pos:'top'},
-      {x:1425,y:460,v:true,badge:'GB',clr:'L2',pos:'top'},
-      {x:1187,y:460,v:true,badge:'FRET',clr:'L2',pos:'top'},
-      {x:800,y:246,v:false,badge:'SEC',clr:'L2',pos:'right'},
-      {x:800,y:712,v:false,badge:'EVAC',clr:'L3',pos:'right'}
+      {x:144,y:460,v:true,badge:'BAR',clr:'L1',pos:'top', type:'GATE', name:'Barrière Routière Ouest (BAR-0)', note:'Barrière levante + herse routière amovible devant le poste avancé BAR-0.'},
+      {x:192,y:460,v:true,badge:'GA',clr:'L1',pos:'bottom', type:'GATE', name:'Portail Blindé Gate A', note:'Portail coulissant blindé véhicules/bus CD avec passerelle de tir supérieure.'},
+      {x:414,y:460,v:true,badge:'CHK',clr:'L1',pos:'top', type:'CHK', name:'Checkpoint Douane Surface (ACC-0)', note:'Portiques détecteurs de métaux + sas tourniquet/badge L1 avant le Noyau A.'},
+      {x:1425,y:460,v:true,badge:'GB',clr:'L2',pos:'top', type:'GATE', name:'Portail Lourd Gate B', note:'Double portail blindé lourd pour convois MTF et camions logistiques venant du FOB.'},
+      {x:1187,y:460,v:true,badge:'FRET',clr:'L2',pos:'top', type:'FRET', name:'Porte Sectionnelle Quai Fret (GAR-0)', note:'Grand rideau blindé motorisé reliant le Hangar Blindés au Monte-charge Noyau B.'},
+      {x:800,y:246,v:false,badge:'SEC',clr:'L2',pos:'right', type:'KEYCARD', name:'Porte Sécurité Garnison Surface', note:'Porte blindée coulissante L2 contrôlant l’accès entre Garnison CMD-0 et Noyau C.'},
+      {x:800,y:712,v:false,badge:'EVAC',clr:'L3',pos:'right', type:'BLAST', name:'Porte Anti-Souffle Bunker Évacuation', note:'Lourde porte blast anti-retour protégeant les 50 joueurs dans le Bunker EVAC.'}
     ],
     rooms: [
       // HORS ENCEINTE & APPROCHES
@@ -272,10 +333,10 @@ const FLOORS = [
       {d:'M 800 155 V 257 M 800 313 V 316 M 800 615 V 647 M 678 675 H 772 M 828 675 H 920 M 800 703 V 820 H 890', w:20},
       // Pôle Social & Scientifique : entrées Nord/Sud propres
       {d:'M 632 316 V 342 M 837 316 V 342 M 1015 316 V 342 M 607 580 V 615 M 797 580 V 615 M 1000 580 V 615', w:16},
-      // Admin & Direction (Nord-Ouest)
-      {d:'M 112 165 V 175 M 337 165 V 175 M 112 270 V 295 M 112 170 H 337 M 112 282 H 425 V 316 M 202 170 V 615', w:16},
-      {d:'M 410 222 H 440 M 425 222 V 282', w:16},
-      {d:'M 250 108 H 265 M 257 108 V 170 M 180 222 H 265 M 190 345 H 215 M 360 345 H 460 M 190 455 H 215 M 190 555 H 202', w:12},
+      // Admin & Direction (Nord-Ouest) — accès ADM-DIR isolé sur branche Nord après DIR
+      {d:'M 337 165 V 175 M 112 270 V 295 M 202 170 H 257 M 112 282 H 425 V 316 M 202 170 V 615', w:16},
+      {d:'M 410 108 H 425 V 282 M 410 222 H 440', w:16},
+      {d:'M 250 108 H 257 V 170 M 180 222 H 265 M 190 345 H 215 M 360 345 H 460 M 190 455 H 215 M 190 555 H 202', w:12},
       // Nord Sécurité (SD + MTF) & Médical autour de Noyau C (800, 285)
       {d:'M 512 165 H 1272 M 548 150 V 165 M 752 155 V 165 M 932 155 V 165 M 1102 155 V 165', w:16},
       {d:'M 512 165 V 175 M 677 165 V 175 M 932 165 V 175 M 1102 165 V 175 M 1272 165 V 175', w:16},
@@ -315,16 +376,16 @@ const FLOORS = [
       {x:695,y:455,w:24,h:10},{x:890,y:455,w:24,h:10}
     ],
     doors: [
-      {x:413,y:460,v:true,badge:'ALPHA',clr:'L1',pos:'top'},
-      {x:506,y:460,v:true,badge:'P1',clr:'L2',pos:'top'},
-      {x:202,y:222,v:false,badge:'DIR',clr:'L4',pos:'top'},
-      {x:800,y:324,v:false,badge:'SEC',clr:'L2',pos:'right'},
-      {x:480,y:628,v:false,badge:'ING',clr:'ING',pos:'right'},
-      {x:980,y:624,v:false,badge:'CDC',clr:'L2',pos:'left'},
-      {x:980,y:732,v:false,badge:'SAS-D',clr:'L2',pos:'right'},
-      {x:845,y:820,v:true,badge:'MNT-D',clr:'ING',pos:'bottom'},
-      {x:1187,y:460,v:true,badge:'LOG',clr:'L2',pos:'top'},
-      {x:932,y:303,v:false,badge:'MED',clr:'MED',pos:'right'}
+      {x:413,y:460,v:true,badge:'ALPHA',clr:'L1',pos:'top', type:'CHK', name:'Checkpoint Contrôle Alpha', note:'Portiques scanners + guichet sécurité reliant le Grand Hall Accueil (ACC-1) au Noyau A.'},
+      {x:506,y:460,v:true,badge:'P1',clr:'L2',pos:'top', type:'CHK', name:'Checkpoint Principal P1', note:'Checkpoint double porte avec vitre pare-balles séparant Noyau A de l’Atrium et des Labos.'},
+      {x:202,y:196,v:false,badge:'DIR',clr:'L4',pos:'right', type:'AIRLOCK', name:'Sas Blindé Aile Direction (L4)', note:'Sas biométrique double porte haute sécurité isolant l’accès privé vers ADM-DIR (Directeur & visite O5).'},
+      {x:800,y:324,v:false,badge:'SEC',clr:'L2',pos:'right', type:'CHK', name:'Checkpoint Sécurité Noyau C (−1)', note:'Poste de contrôle tactique L2 à la sortie du Noyau C vers l’anneau central.'},
+      {x:480,y:628,v:false,badge:'ING',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Technique Ingénierie & Serveurs', note:'Porte renforcée à badge ING/L3 protégeant l’accès aux baies serveurs et contrôle HVAC.'},
+      {x:980,y:624,v:false,badge:'CDC',clr:'L2',pos:'left', type:'CHK', name:'Checkpoint Anti-Émeute CDC', note:'Poste de garde blindé avec vitre d’observation filtrant l’entrée Nord du Sas CDC.'},
+      {x:980,y:732,v:false,badge:'SAS-D',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Blindé Transfert Classe-D', note:'Sas double porte asservi (verrouillage alterné) empêchant une ruée CD directe vers l’Atrium.'},
+      {x:845,y:820,v:true,badge:'MNT-D',clr:'ING',pos:'bottom', type:'KEYCARD', name:'Porte Maintenance Atelier CD', note:'Porte lourde à badge ING/L2 (forçable en émeute CD depuis l’Atelier vers le Noyau D).'},
+      {x:1187,y:460,v:true,badge:'LOG',clr:'L2',pos:'top', type:'FRET', name:'Porte Fret Grand Entrepôt (−1)', note:'Large porte coulissante industrielle entre le Monte-charge Noyau B et LOG-ENT.'},
+      {x:932,y:303,v:false,badge:'MED',clr:'MED',pos:'right', type:'KEYCARD', name:'Porte Double Médicale Automatique', note:'Porte coulissante vitrée à badge MED/L2 isolant le pôle Infirmerie & Bloc Opératoire.'}
     ],
     rooms: [
       // ADMIN & DIRECTION (NORD-OUEST)
@@ -472,12 +533,12 @@ const FLOORS = [
       {x:235,y:400,w:10,h:26},{x:1320,y:400,w:10,h:26}
     ],
     doors: [
-      {x:506,y:460,v:true,badge:'SAS-A',clr:'L2',pos:'top'},
-      {x:1093,y:460,v:true,badge:'SAS-B',clr:'L2',pos:'top'},
-      {x:800,y:325,v:false,badge:'GAR',clr:'L2',pos:'right'},
-      {x:800,y:712,v:false,badge:'ESC-CD',clr:'L2',pos:'right'},
-      {x:240,y:265,v:false,badge:'LÉGER',clr:'L2',pos:'right'},
-      {x:1325,y:265,v:false,badge:'MOYEN',clr:'L3',pos:'left'}
+      {x:506,y:460,v:true,badge:'SAS-A',clr:'L2',pos:'top', type:'AIRLOCK', name:'Sas Scientifique Ouest (SAS-A2)', note:'Sas double porte L2 entre Noyau A et le couloir des Salles de Tests TST-2A/2B.'},
+      {x:1093,y:460,v:true,badge:'SAS-B',clr:'L2',pos:'top', type:'FRET', name:'Sas Fret & Matériel Est (SAS-B2)', note:'Sas logistique large entre Monte-charge Noyau B et l’aile Euclide.'},
+      {x:800,y:325,v:false,badge:'GAR',clr:'L2',pos:'right', type:'CHK', name:'Checkpoint Garde Noyau C (−2)', note:'Checkpoint sécurité L2 sous le Poste de Garde GAR-2 contrôlant le couloir central −2.'},
+      {x:800,y:712,v:false,badge:'ESC-CD',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Réception Classe-D (−2)', note:'Sas double porte asservi à la sortie du Noyau D pour fouiller et trier les Classe-D avant tests.'},
+      {x:240,y:265,v:false,badge:'LÉGER',clr:'L2',pos:'right', type:'KEYCARD', name:'Porte Secteur Confinement Léger', note:'Porte blindée L2 isolant l’aile Ouest (L-01..L-06 dont SCP-914) en cas d’alerte.'},
+      {x:1325,y:265,v:false,badge:'MOYEN',clr:'L3',pos:'left', type:'BLAST', name:'Porte Blindée Secteur Euclide', note:'Porte blindée renforcée L3 isolant l’aile Est (M-01..M-06 dont SCP-173 et SCP-035).'}
     ],
     rooms: [
       // NORD-CENTRE : GARDE + MÉDICAL + DÉCON
@@ -583,13 +644,13 @@ const FLOORS = [
       {x:235,y:400,w:10,h:26},{x:1320,y:400,w:10,h:26}
     ],
     doors: [
-      {x:522,y:460,v:true,badge:'SAS-A3',clr:'L3',pos:'top'},
-      {x:1078,y:460,v:true,badge:'SAS-B3',clr:'L3',pos:'top'},
-      {x:800,y:320,v:false,badge:'TAC-3',clr:'L4',pos:'right'},
-      {x:240,y:265,v:false,badge:'BL-O',clr:'L4',pos:'right'},
-      {x:1325,y:265,v:false,badge:'BL-E',clr:'L4',pos:'left'},
-      {x:377,y:732,v:false,badge:'EAUX',clr:'ING',pos:'right'},
-      {x:1212,y:732,v:false,badge:'OGIVE',clr:'L5',pos:'right'}
+      {x:522,y:460,v:true,badge:'SAS-A3',clr:'L3',pos:'top', type:'AIRLOCK', name:'Sas Blindé Lourd Ouest (HCZ)', note:'Sas pressurisé épais L3 protégeant l’accès entre Noyau A, Contrôle Réacteur et HCZ.'},
+      {x:1078,y:460,v:true,badge:'SAS-B3',clr:'L3',pos:'top', type:'AIRLOCK', name:'Sas Fret Blindé Lourd Est (HCZ)', note:'Double porte blindée large L3 entre Monte-charge Noyau B et les Générateurs −3.'},
+      {x:800,y:320,v:false,badge:'TAC-3',clr:'L4',pos:'right', type:'CHK', name:'Checkpoint Tactique Bastion MTF (−3)', note:'Checkpoint blindé lourd L4 entre Noyau C / Bastion TAC-3 et l’Arène Cross-Test TST-3.'},
+      {x:240,y:265,v:false,badge:'BL-O',clr:'L4',pos:'right', type:'BLAST', name:'Porte Anti-Souffle Keter Ouest', note:'Massive porte blast hydraulique (commandée depuis LOCK-3) isolant H-01..H-05 (096, 049, 106).'},
+      {x:1325,y:265,v:false,badge:'BL-E',clr:'L4',pos:'left', type:'BLAST', name:'Porte Anti-Souffle Keter Est', note:'Massive porte blast hydraulique (commandée depuis LOCK-3) isolant H-06..H-10 (079, 682, 939).'},
+      {x:377,y:732,v:false,badge:'EAUX',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Étanche Égouts Profonds', note:'Cloison étanche à badge ING/L3 fermant le passage entre couloir Sud −3 et EAUX-3.'},
+      {x:1212,y:732,v:false,badge:'OGIVE',clr:'L5',pos:'right', type:'BLAST', name:'Porte Sas Bunker Ogive Alpha (L5)', note:'Porte blindée ultime L5 à double validation (Directeur + Chef Sécu) devant l’Ogive Alpha.'}
     ],
     rooms: [
       // NORD-CENTRE : MÉDICAL LOURD + BASTION MTF + LOCKDOWN
@@ -689,10 +750,10 @@ const MTF_FLOOR =   {
       {x:470,y:485,w:10,h:24},{x:970,y:410,w:10,h:24}
     ],
     doors: [
-      {x:192,y:460,v:true,badge:'FOB-1',clr:'L3',pos:'top'},
-      {x:327,y:460,v:true,badge:'CHK-M',clr:'L3',pos:'bottom'},
-      {x:1004,y:460,v:true,badge:'O5-L5',clr:'L5',pos:'top'},
-      {x:1335,y:572,v:false,badge:'VIP-A1',clr:'L5',pos:'right'}
+      {x:192,y:460,v:true,badge:'FOB-1',clr:'L3',pos:'top', type:'GATE', name:'Portail Blindé & Herse FOB', note:'Double herse + portail blindé lourd contrôlant la route entre Gate B et le camp MTF.'},
+      {x:327,y:460,v:true,badge:'CHK-M',clr:'L3',pos:'bottom', type:'CHK', name:'Checkpoint Militaire Entrée FOB', note:'Poste de contrôle gardé (L3) devant CHK-FOB filtrant piétons et véhicules entrant dans le camp.'},
+      {x:1004,y:460,v:true,badge:'O5-L5',clr:'L5',pos:'top', type:'BLAST', name:'Sas Blindé Biométrique O5 (L5)', note:'Lourde porte blast biométrique L5 isolant complètement l’aile Conseil O5 & Alpha-1 du camp MTF.'},
+      {x:1335,y:572,v:false,badge:'VIP-A1',clr:'L5',pos:'right', type:'KEYCARD', name:'Porte Blindée Escorte VIP O5', note:'Porte blindée L5 réservée aux O5 et Alpha-1 entre leurs quartiers et l’Héliport Privé.'}
     ],
     rooms: [
       // CONNEXION SITE FOXTROT & PÉRIMÈTRE OUEST
@@ -940,22 +1001,52 @@ function renderSVG(floor){
 
   if(layers.security){
     out += `<g class="layer-security">`;
-    for(const d of floor.doors){
+    floor.doors.forEach((d, idx)=>{
+      const dt = DOOR_TYPES[d.type || 'KEYCARD'] || DOOR_TYPES.KEYCARD;
+      const doorId = `door:${floor.level}:${idx}`;
+      const isSel = selectedRoomId === doorId;
       const rot = d.v ? 'rotate(90)' : '';
       const pos = d.pos || 'top';
-      let bx = -17, by = -17;
-      if(pos === 'bottom'){ bx = -17; by = 6; }
-      else if(pos === 'left'){ bx = -44; by = -6; }
-      else if(pos === 'right'){ bx = 10; by = -6; }
-      out += `<g transform="translate(${d.x},${d.y})">
-        <g transform="${rot}">
-          <line x1="-10" y1="0" x2="10" y2="0" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
-          <line x1="-10" y1="0" x2="10" y2="0" stroke="#fecaca" stroke-width="1.2" stroke-dasharray="3 2"/>
-        </g>
-        <rect x="${bx}" y="${by}" width="34" height="12" rx="3" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
-        <text x="${bx+17}" y="${by+8.5}" text-anchor="middle" fill="#fecaca" font-size="7.5" font-weight="800">${d.badge}</text>
+      const bw = 42, bh = 17;
+      let bx = -21, by = -22;
+      if(pos === 'bottom'){ bx = -21; by = 6; }
+      else if(pos === 'left'){ bx = -52; by = -8.5; }
+      else if(pos === 'right'){ bx = 10; by = -8.5; }
+
+      let shape = '';
+      if(dt.code === 'CHK'){
+        shape = `<line x1="-9" y1="-2.6" x2="9" y2="-2.6" stroke="${dt.color}" stroke-width="2.2" stroke-linecap="round"/>
+                 <line x1="-9" y1="2.6" x2="9" y2="2.6" stroke="${dt.color}" stroke-width="2.2" stroke-linecap="round"/>
+                 <circle cx="0" cy="0" r="2.4" fill="${dt.color}" stroke="#090e14" stroke-width="0.8"/>`;
+      } else if(dt.code === 'GATE'){
+        shape = `<line x1="-11" y1="0" x2="11" y2="0" stroke="${dt.color}" stroke-width="4.5" stroke-linecap="butt"/>
+                 <line x1="-11" y1="0" x2="11" y2="0" stroke="#fef3c7" stroke-width="1.3" stroke-dasharray="3 3"/>
+                 <line x1="-11" y1="-4" x2="-11" y2="4" stroke="${dt.color}" stroke-width="1.6"/>
+                 <line x1="11" y1="-4" x2="11" y2="4" stroke="${dt.color}" stroke-width="1.6"/>`;
+      } else if(dt.code === 'AIRLOCK'){
+        shape = `<line x1="-9" y1="-3" x2="9" y2="-3" stroke="${dt.color}" stroke-width="2.2" stroke-linecap="round"/>
+                 <line x1="-9" y1="3" x2="9" y2="3" stroke="${dt.color}" stroke-width="2.2" stroke-linecap="round"/>
+                 <path d="M-10 -4 V4 M10 -4 V4" stroke="#e9d5ff" stroke-width="1.2" fill="none"/>`;
+      } else if(dt.code === 'BLAST'){
+        shape = `<line x1="-10" y1="0" x2="10" y2="0" stroke="${dt.color}" stroke-width="5.6" stroke-linecap="butt"/>
+                 <line x1="-10" y1="0" x2="10" y2="0" stroke="#090e14" stroke-width="1.4"/>
+                 <line x1="-10" y1="-4.5" x2="-10" y2="4.5" stroke="#fecaca" stroke-width="1.6"/>
+                 <line x1="10" y1="-4.5" x2="10" y2="4.5" stroke="#fecaca" stroke-width="1.6"/>`;
+      } else if(dt.code === 'FRET'){
+        shape = `<line x1="-12" y1="0" x2="12" y2="0" stroke="${dt.color}" stroke-width="4" stroke-linecap="butt"/>
+                 <line x1="-12" y1="0" x2="12" y2="0" stroke="#ecfccb" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>`;
+      } else {
+        shape = `<line x1="-9" y1="0" x2="9" y2="0" stroke="${dt.color}" stroke-width="3.2" stroke-linecap="round"/>
+                 <rect x="4" y="-4.5" width="3" height="3" rx="0.6" fill="#e0f2fe" stroke="#090e14" stroke-width="0.6"/>`;
+      }
+
+      out += `<g class="door-group ${isSel?'selected':''}" data-door="${doorId}" transform="translate(${d.x},${d.y})">
+        <g transform="${rot}">${shape}</g>
+        <rect class="door-badge" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${dt.bg}" stroke="${isSel?'#ffffff':dt.color}" stroke-width="${isSel?1.8:1}"/>
+        <text x="${bx+bw/2}" y="${by+6.3}" text-anchor="middle" fill="${dt.color}" font-size="5.3" font-weight="700">${dt.short} · ${d.clr}</text>
+        <text x="${bx+bw/2}" y="${by+14}" text-anchor="middle" fill="#f8fafc" font-size="7.3" font-weight="800">${d.badge}</text>
       </g>`;
-    }
+    });
     out += `</g>`;
   }
 
@@ -1049,6 +1140,18 @@ function renderVerticalGuide(){
         <li><strong>8–10 Logistique / Conciergerie / Ingé / Médical :</strong> Bases principales en −1 (loin des SCPs), Conciergerie rattachée Logistique/Entretien, soutiens avancés en −2 et Cœur Réacteur/Égouts en −3.</li>
       </ul>
     </div>
+  </div>
+
+  <div class="floor-card" style="margin-top:14px">
+    <div class="floor-head"><h2>Types de Portes &amp; Checkpoints (Standards Roblox Studio)</h2><span>Clique sur n’importe quelle porte sur un plan pour voir ses cotes et mécaniques</span></div>
+    <div class="guide-grid">
+      ${Object.values(DOOR_TYPES).map(dt=>`
+        <div class="metric-row" style="flex-direction:column;gap:3px;align-items:flex-start">
+          <div><span class="pill" style="background:${dt.bg};color:${dt.color};border-color:${dt.color};margin-right:6px">${dt.short}</span><strong>${dt.label}</strong></div>
+          <span style="font-size:12px;color:#cbd5e1">${dt.dim} — ${dt.spec}</span>
+        </div>
+      `).join('')}
+    </div>
   </div>`;
 }
 
@@ -1140,6 +1243,9 @@ function renderAll(){
   });
   area.querySelectorAll('.core-group').forEach(el=>{
     el.addEventListener('click', e=>{ e.stopPropagation(); selectItem(el.dataset.core, 'core'); });
+  });
+  area.querySelectorAll('.door-group').forEach(el=>{
+    el.addEventListener('click', e=>{ e.stopPropagation(); selectItem(el.dataset.door, 'door'); });
   });
   area.querySelectorAll('.zoom-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
@@ -1239,7 +1345,31 @@ function getRoomPurpose(r, floor){
 function selectItem(id, kind){
   selectedRoomId = id;
   const insp = document.getElementById('inspector');
-  if(kind === 'core'){
+  if(kind === 'door'){
+    const [, lvlStr, idxStr] = id.split(':');
+    const fl = ALL_FLOORS.find(f => String(f.level) === lvlStr);
+    const d = fl && fl.doors[Number(idxStr)];
+    if(d){
+      const dt = DOOR_TYPES[d.type || 'KEYCARD'] || DOOR_TYPES.KEYCARD;
+      insp.innerHTML = `
+        <h3>Porte / Checkpoint</h3>
+        <div class="room-title">${d.name || d.badge}</div>
+        <div class="room-meta">
+          <span class="pill pill-lvl">${fl.level === 'mtf' ? 'FOB Ext.' : 'Niv. ' + fl.level} · ${d.badge}</span>
+          <span class="pill" style="background:${dt.bg};color:${dt.color};border-color:${dt.color}">${dt.label}</span>
+          <span class="pill pill-clr">Badge : ${d.clr}</span>
+        </div>
+        <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(14,165,233,0.09);border:1px solid rgba(56,189,248,0.25)">
+          <h4 style="margin:0 0 4px;font-size:11.5px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.4px">Type de porte recommandé (Roblox Studio)</h4>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e2e8f0"><strong>${dt.label}</strong> (${dt.dim})</p>
+        </div>
+        <h4 style="margin:10px 0 4px;font-size:12px;color:#7dd3fc;text-transform:uppercase">Rôle à cet emplacement</h4>
+        <p style="margin:0 0 8px;font-size:12.5px;color:#cbd5e1">${d.note || 'Contrôle de passage sécurisé.'}</p>
+        <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Spécifications &amp; Mécaniques</h4>
+        <p style="margin:0;font-size:12.5px;color:#cbd5e1">${dt.spec}</p>
+      `;
+    }
+  } else if(kind === 'core'){
     const c = CORES_DATA.find(x=>x.id===id);
     insp.innerHTML = `
       <h3>Noyau Vertical Aligné</h3>
