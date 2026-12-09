@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complexe MTF & Commandement O5 — Site Foxtrot (FOB Extérieur)</title>
+<link rel="stylesheet" href="blueprint.css">
+</head>
+<body>
+
+<div class="site-bar">
+  <div class="site-bar-left">
+    <div class="brand-badge">SITE FOXTROT</div>
+    <span style="font-size:12px;color:#8da2b5;font-weight:600">Navigation des Complexes</span>
+  </div>
+  <nav class="site-nav" aria-label="Choix du complexe">
+    <a class="site-tab" href="plan-site-scp-foxtrot.html">Complexe Principal <span class="site-tab-sub">4 Niveaux · 109 zones</span></a>
+    <a class="site-tab active" href="complexe-mtf.html">Complexe MTF &amp; O5 <span class="site-tab-sub">FOB Est · 22 zones</span></a>
+  </nav>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge mtf-badge">FOB · MTF &amp; O5</div>
+    <div>
+      <h1>Complexe Externe MTF, Alpha-1 &amp; Commandement O5 (Secteur Est)</h1>
+      <p>Hors périmètre face à Gate B (150 studs) · Spawn MTF Lore-friendly · Aile L5 O5 &amp; Alpha-1 isolée</p>
+    </div>
+  </div>
+  <nav class="tabs" id="view-tabs">
+    <button class="tab-btn active" data-view="mtf">Plan Complexe MTF &amp; O5</button>
+    <button class="tab-btn" data-view="mtf-guide">Guide Rôles &amp; Déploiement</button>
+  </nav>
+</header>
+
+<section class="toolbar">
+  <div class="control-group" id="layer-toggles">
+    <span class="group-label">Calques :</span>
+    <label class="chip active" data-layer="rooms"><span class="dot" style="background:#38bdf8"></span>Salles &amp; Intérieurs</label>
+    <label class="chip active" data-layer="tactical"><span class="dot" style="background:#94a3b8"></span>Couvertures &amp; Caméras</label>
+    <label class="chip active" data-layer="vents"><span class="dot" style="background:#f59e0b"></span>Liaisons Techniques</label>
+    <label class="chip active" data-layer="security"><span class="dot" style="background:#ef4444"></span>Portes &amp; Checkpoints</label>
+    <label class="chip active" data-layer="hooks"><span class="dot" style="background:#a855f7"></span>Hooks &amp; Accès</label>
+  </div>
+  <div class="control-group">
+    <span class="group-label">Scénario :</span>
+    <select id="scenario-select" class="toolbar-select">
+      <option value="NONE">FOB Neutre (Veille &amp; Entraînement)</option>
+      <option value="BREACH">Scénario · Déploiement Code Rouge vers Gate B</option>
+      <option value="LOGI">Scénario · Convoi Logistique &amp; Ravitaillement</option>
+      <option value="RAID">Scénario · Escorte O5 / Défense Périmètre</option>
+    </select>
+    <span class="group-label" style="margin-left:6px">Faction :</span>
+    <select id="faction-filter" class="toolbar-select">
+      <option value="ALL">Toutes les factions</option>
+      <option value="SEC">MTF &amp; Alpha-1</option>
+      <option value="ADM">Conseil O5 / Direction</option>
+      <option value="LOG">Logistique / Ingé / Médical</option>
+      <option value="HOSTILE">Menaces Extérieures</option>
+    </select>
+  </div>
+</section>
+
+<div class="workspace">
+  <main class="canvas-area" id="canvas-area"></main>
+
+  <aside class="sidebar">
+    <div id="scenario-panel"></div>
+
+    <div class="card" id="inspector">
+      <h3>Inspecteur de Salle</h3>
+      <div style="color:var(--muted);font-size:13px">
+        Clique sur n'importe quelle <strong>salle du FOB MTF ou de l'aile O5</strong> pour consulter ses dimensions, son utilité RP/gameplay et ses accès.<br><br>
+        <em>Astuce :</em> Maintiens <strong>Ctrl + Molette</strong> pour zoomer, et clique-glisse pour te déplacer.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Légende Complexe MTF</h3>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="swatch" style="background:#1d3a5f"></span>MTF / Alpha-1 / Sas</div>
+        <div class="legend-item"><span class="swatch" style="background:#214433"></span>Conseil O5 / Détente</div>
+        <div class="legend-item"><span class="swatch" style="background:#364725"></span>Garage / Logistique</div>
+        <div class="legend-item"><span class="swatch" style="background:#144e56"></span>Médical FOB</div>
+        <div class="legend-item"><span class="swatch" style="background:#2b3744"></span>Générateur / Serveurs</div>
+        <div class="legend-item"><span class="swatch" style="background:#25343f"></span>Héliports / Route Gate B</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Séparation Lore &amp; Gameplay</h3>
+      <ul class="detail-list">
+        <li><strong>MTF dehors (FOB Est) :</strong> Spawn, entraînement CQB, garage et écrans Portcam reliés au Site Foxtrot ; déploiement en 15–20s via <code>Gate B</code>.</li>
+        <li><strong>O5 &amp; Alpha-1 isolés (L5) :</strong> Supervisent le site depuis l'aile Est derrière <code>SAS-O5</code> sans subir les émeutes Classe-D ; sorties VIP escortées vers le Complexe Principal.</li>
+        <li><strong>Directeur &amp; Admin :</strong> Restent à l'intérieur du <a href="plan-site-scp-foxtrot.html">Complexe Principal (−1)</a> pour gérer le RP quotidien du site.</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<script>window.SITE_PAGE = 'mtf';</script>
+<script src="blueprint-app.js"></script>
+</body>
+</html>
