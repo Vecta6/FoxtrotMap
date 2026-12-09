@@ -130,7 +130,7 @@ const SCENARIOS = {
         {d:'M 890 820 H 800 V 703', color:'#f59e0b'},
         {d:'M 980 900 V 925 H 800 V 703', color:'#facc15', dash:true}
       ],
-      '0': [{d:'M 772 675 H 640 V 745 H 495 M 330 745 H 205', color:'#facc15', dash:true}],
+      '0': [{d:'M 972 795 H 820 V 935 H 675 M 500 935 H 210', color:'#facc15', dash:true}],
       '-3': [{d:'M 772 675 H 490 V 745 H 265', color:'#facc15', dash:true}]
     }
   },
@@ -148,7 +148,7 @@ const SCENARIOS = {
         {d:'M 800 220 V 335 M 560 330 H 1035', color:'#60a5fa'},
         {d:'M 488 465 H 560 V 490 M 1112 465 H 1035 V 490', color:'#a3e635'}
       ],
-      '0': [{d:'M 800 703 V 720', color:'#fb923c', dash:true}],
+      '0': [{d:'M 1000 823 V 885', color:'#fb923c', dash:true}],
       'mtf': [
         {d:'M 722 536 H 475 V 460 H 15', color:'#60a5fa'},
         {d:'M 795 235 V 382 H 475', color:'#a3e635', dash:true},
@@ -166,12 +166,12 @@ const SCENARIOS = {
     ],
     paths: {
       '0': [
-        {d:'M 1415 460 H 1168', color:'#a3e635'},
-        {d:'M 1180 555 V 460 H 1168', color:'#a3e635', dash:true}
+        {d:'M 1810 580 H 1368', color:'#a3e635'},
+        {d:'M 1510 745 V 580 H 1368', color:'#a3e635', dash:true}
       ],
       '-1': [
         {d:'M 1168 460 H 1206 M 1140 432 V 316 H 800', color:'#a3e635'},
-        {d:'M 465 645 V 615 H 800 V 647', color:'#2dd4bf', dash:true}
+        {d:'M 480 710 V 615 H 800 V 647', color:'#2dd4bf', dash:true}
       ],
       '-3': [{d:'M 1112 465 H 1035 V 490 M 980 550 H 965', color:'#a3e635'}],
       'mtf': [{d:'M 795 235 V 382 H 975 V 548 M 975 460 H 1145', color:'#a3e635'}]
@@ -186,9 +186,9 @@ const SCENARIOS = {
     ],
     paths: {
       '0': [
-        {d:'M 120 695 V 520', color:'#c084fc'},
-        {d:'M 205 745 H 330 M 495 745 H 640 V 675 H 772', color:'#c084fc', dash:true},
-        {d:'M 1345 160 H 1330 V 218 H 1277', color:'#e879f9', dash:true}
+        {d:'M 115 850 V 640', color:'#c084fc'},
+        {d:'M 210 935 H 500 M 675 935 H 820 V 795 H 972', color:'#c084fc', dash:true},
+        {d:'M 1755 135 H 1720 V 165 H 1660', color:'#e879f9', dash:true}
       ],
       '-3': [
         {d:'M 265 815 H 490 M 490 745 V 550 H 635', color:'#c084fc', dash:true},
@@ -205,118 +205,125 @@ const SCENARIOS = {
 const FLOORS = [
   {
     level: 0,
-    w: 1560, h: 960,
+    w: 1960, h: 1200,
+    coreOffset: {x: 200, y: 120},
     title: 'NIVEAU 0 · SURFACE FORTIFIÉE COMPLÈTE (50 JOUEURS · ALIGNÉE SUR LES SOUS-SOLS)',
-    subtitle: '1560 × 960 studs · Double barrage, 4 miradors, Garnison+Armurerie+Médical Surface, Double Héliport & Hooks extérieurs',
-    perimeter: {x:240, y:120, w:1080, h:720},
-    yard: {x:510, y:335, w:540, h:290, label:'COUR TACTIQUE CENTRALE · CONVOIS, BUNKER & COUVERTURES'},
+    subtitle: '1960 × 1200 studs · Surface spacieuse centrée sur les 4 noyaux : convois Gate B → Cour Tactique, 4 miradors, Double Héliport & Hooks extérieurs',
+    perimeter: {x:250, y:70, w:1460, h:1060},
+    yard: {x:720, y:455, w:560, h:295, label:'COUR TACTIQUE CENTRALE · CONVOIS, BUNKER & COUVERTURES'},
     corridors: [
-      // Route principale Ouest (jusqu'à Gate A) -> Douane/Noyau A -> Cour -> Noyau B -> Route Est
-      {d:'M 15 460 H 295', w:30, kind:'road'},
-      {d:'M 1205 460 H 1545', w:30, kind:'road'},
-      {d:'M 295 460 H 308 M 395 460 H 432', w:24},
-      {d:'M 488 460 H 1112 M 1168 460 H 1205', w:26},
+      // Route véhicules principale : Gate B → Cour Tactique (contournement Noyaux B & A) → Parking → Gate A
+      {d:'M 10 580 H 210', w:30, kind:'road'},
+      {d:'M 1590 580 H 1945', w:30, kind:'road'},
+      {d:'M 1590 580 V 655 H 750 V 495 H 510 V 410', w:26, kind:'road'},
+      // Liaisons piétonnes & fret vers Noyaux A / B
+      {d:'M 300 580 H 420 M 535 580 H 632', w:24},
+      {d:'M 688 580 H 1312 M 1368 580 H 1590', w:24},
       // Axe Nord-Sud Noyau C <-> Noyau D
-      {d:'M 800 313 V 647', w:26},
-      // Chemin de ronde périmètre (sans traverser les bâtiments)
-      {d:'M 282 190 V 245 M 282 520 V 770 M 1277 190 V 245 M 1277 740 V 770', w:14},
-      {d:'M 310 162 H 560 M 695 162 H 705 M 895 162 H 905 M 1040 162 H 1250', w:14},
-      {d:'M 310 772 H 330 M 495 772 H 695 M 905 772 H 920 M 1045 772 H 1250', w:14},
+      {d:'M 1000 433 V 767', w:26},
+      // Chemin de ronde périmètre Ouest & Est (hors bâtiments)
+      {d:'M 300 150 V 520 M 300 640 V 1045 M 1660 150 V 520 M 1660 640 V 1045', w:14},
+      // Allée Nord devant ARM-0 / Noyau C / MED-0 (sans traverser les salles)
+      {d:'M 300 205 H 640 V 405 H 972 M 1028 405 H 1350 V 235 H 1410', w:16},
+      // Allée Sud le long du périmètre Sud (sans traverser DRAIN / EVAC / HT-0 ; EVAC reste isolé derrière sa porte blast Noyau D)
+      {d:'M 330 1075 H 1630', w:14},
+      {d:'M 587 995 V 1075 M 1217 995 V 1075', w:16},
       // Desserte Pôle Ouest (Gate A / Parking / Accueil / Bureau VIP / Radar)
-      {d:'M 365 375 V 410 M 365 510 V 530 M 245 400 V 310 H 265', w:16},
-      {d:'M 450 355 H 510 M 282 580 H 305 M 430 580 H 510', w:16},
-      {d:'M 80 230 V 405', w:16},
+      {d:'M 477 410 V 530 M 477 630 V 685 M 255 520 V 340 H 345 M 300 738 H 395', w:16},
+      {d:'M 80 225 V 525', w:16},
       // Desserte Pôle Nord (Garnison / Armurerie / Médical Surface)
-      {d:'M 800 235 V 257 M 627 250 V 335 M 972 250 V 335', w:18},
-      // Desserte Pôle Est (Dépôt / Hangar / Double Héliport)
-      {d:'M 1050 355 H 1155 M 1255 375 V 395 M 1255 525 V 555 M 1140 488 V 555', w:18},
+      {d:'M 1000 310 V 377 M 810 325 V 455 M 1190 325 V 455', w:18},
+      // Desserte Pôle Est (Dépôt / Hangar Blindés / Double Héliport / Aire Convois)
+      {d:'M 1580 235 H 1660 M 1492 300 V 350 M 1492 465 V 580 M 1510 655 V 745 M 1340 608 V 745 M 1142 655 V 675', w:18},
       // Desserte Pôle Sud (Escalier Secours EVAC)
-      {d:'M 800 703 V 720', w:18}
+      {d:'M 1000 823 V 885', w:18}
     ],
     vents: [
-      {d:'M 205 745 H 330 M 495 745 H 640 V 675 H 772', label:'Collecteur égouts DRAIN → Noyau D (vers EAUX-3)'},
-      {d:'M 1345 160 H 1330 V 218 H 1277', label:'Sentier boisé Nord-Est (futur MS)'}
+      {d:'M 210 935 H 500 M 675 935 H 820 V 795 H 972', label:'Collecteur égouts DRAIN → Noyau D (vers EAUX-3)'},
+      {d:'M 1755 135 H 1720 V 165 H 1660', label:'Sentier boisé Nord-Est (futur MS)'}
     ],
     cameras: [
-      {x:182,y:405,deg:160,label:'CAM-01 (Gate A)'},
-      {x:525,y:350,deg:45,label:'CAM-02 (Cour NO)'},
-      {x:1075,y:350,deg:135,label:'CAM-03 (Cour NE)'},
-      {x:1410,y:405,deg:20,label:'CAM-04 (Gate B)'},
-      {x:800,y:625,deg:270,label:'CAM-05 (Sud Évac)'},
-      {x:1045,y:550,deg:200,label:'CAM-06 (Héliport / Cour SE)'}
+      {x:185,y:520,deg:160,label:'CAM-01 (Gate A)'},
+      {x:735,y:470,deg:45,label:'CAM-02 (Cour NO)'},
+      {x:1265,y:470,deg:135,label:'CAM-03 (Cour NE)'},
+      {x:1780,y:520,deg:20,label:'CAM-04 (Gate B)'},
+      {x:1000,y:740,deg:270,label:'CAM-05 (Sud Évac)'},
+      {x:1365,y:735,deg:200,label:'CAM-06 (Héliport / Cour SE)'}
     ],
     covers: [
-      {x:615,y:395,w:46,h:12},{x:615,y:525,w:46,h:12},
-      {x:940,y:395,w:46,h:12},{x:940,y:525,w:46,h:12},
-      {x:715,y:420,w:14,h:38},{x:870,y:462,w:14,h:38},
-      {x:585,y:448,w:26,h:26,round:true},{x:990,y:448,w:26,h:26,round:true}
+      {x:820,y:515,w:46,h:12},{x:820,y:695,w:46,h:12},
+      {x:1145,y:515,w:46,h:12},{x:1145,y:615,w:46,h:12},
+      {x:915,y:540,w:14,h:38},{x:1070,y:582,w:14,h:38},
+      {x:790,y:568,w:26,h:26,round:true},{x:1190,y:568,w:26,h:26,round:true}
     ],
     doors: [
-      {x:144,y:460,v:true,badge:'BAR',clr:'L1',pos:'top', type:'GATE', name:'Barrière Routière Ouest (BAR-0)', note:'Barrière levante + herse routière amovible devant le poste avancé BAR-0.'},
-      {x:192,y:460,v:true,badge:'GA',clr:'L1',pos:'bottom', type:'GATE', name:'Portail Blindé Gate A', note:'Portail coulissant blindé véhicules/bus CD avec passerelle de tir supérieure.'},
-      {x:414,y:460,v:true,badge:'CHK',clr:'L1',pos:'top', type:'CHK', name:'Checkpoint Douane Surface (ACC-0)', note:'Portiques détecteurs de métaux + sas tourniquet/badge L1 avant le Noyau A.'},
-      {x:1425,y:460,v:true,badge:'GB',clr:'L2',pos:'top', type:'GATE', name:'Portail Lourd Gate B', note:'Double portail blindé lourd pour convois MTF et camions logistiques venant du FOB.'},
-      {x:1187,y:460,v:true,badge:'FRET',clr:'L2',pos:'top', type:'FRET', name:'Porte Sectionnelle Quai Fret (GAR-0)', note:'Grand rideau blindé motorisé reliant le Hangar Blindés au Monte-charge Noyau B.'},
-      {x:800,y:246,v:false,badge:'SEC',clr:'L2',pos:'right', type:'KEYCARD', name:'Porte Sécurité Garnison Surface', note:'Porte blindée coulissante L2 contrôlant l’accès entre Garnison CMD-0 et Noyau C.'},
-      {x:800,y:712,v:false,badge:'EVAC',clr:'L3',pos:'right', type:'BLAST', name:'Porte Anti-Souffle Bunker Évacuation', note:'Lourde porte blast anti-retour protégeant les 50 joueurs dans le Bunker EVAC.'}
+      {x:148,y:580,v:true,badge:'BAR',clr:'L1',pos:'top', type:'GATE', name:'Barrière Routière Ouest (BAR-0)', note:'Barrière levante + herse routière amovible devant le poste avancé BAR-0.'},
+      {x:188,y:580,v:true,badge:'GA',clr:'L1',pos:'bottom', type:'GATE', name:'Portail Blindé Gate A', note:'Portail coulissant blindé véhicules/bus CD avec passerelle de tir supérieure.'},
+      {x:585,y:580,v:true,badge:'CHK',clr:'L1',pos:'top', type:'CHK', name:'Checkpoint Douane Surface (ACC-0)', note:'Portiques détecteurs de métaux + sas tourniquet/badge L1 avant le Noyau A.'},
+      {x:1798,y:580,v:true,badge:'GB',clr:'L2',pos:'top', type:'GATE', name:'Portail Lourd Gate B', note:'Double portail blindé lourd pour convois MTF et camions logistiques venant du FOB.'},
+      {x:1415,y:580,v:true,badge:'FRET',clr:'L2',pos:'top', type:'FRET', name:'Porte Sectionnelle Quai Fret (GAR-0)', note:'Grand rideau blindé motorisé reliant le Hangar Blindés au Monte-charge Noyau B.'},
+      {x:1000,y:344,v:false,badge:'SEC',clr:'L2',pos:'right', type:'KEYCARD', name:'Porte Sécurité Garnison Surface', note:'Porte blindée coulissante L2 contrôlant l’accès entre Garnison CMD-0 et Noyau C.'},
+      {x:1000,y:854,v:false,badge:'EVAC',clr:'L3',pos:'right', type:'BLAST', name:'Porte Anti-Souffle Bunker Évacuation', note:'Lourde porte blast anti-retour protégeant les 50 joueurs dans le Bunker EVAC.'}
     ],
     rooms: [
       // HORS ENCEINTE & APPROCHES
-      {id:'SURF-CHECK', code:'BAR-0', name:'Barrage Routier\nAvancé Ouest', x:35, y:405, w:90, h:110, cat:'sec', clr:'L1', dim:'90 × 110 × 16',
+      {id:'SURF-CHECK', code:'BAR-0', name:'Barrage Routier\nAvancé Ouest', x:25, y:525, w:95, h:110, cat:'sec', clr:'L1', dim:'95 × 110 × 16',
        interior:'gate', factions:['SEC'], rp:['Premier poste de contrôle sur la route forestière avant Gate A.'], combat:['Ralentit les convois hostiles et donne l’alerte précoce.']},
-      {id:'SURF-RADAR', code:'RAD-0', name:'Station Radar\n& Météo Nord-Ouest', x:45, y:115, w:155, h:115, cat:'tech', clr:'L2', dim:'155 × 115 × 22',
+      {id:'SURF-RADAR', code:'RAD-0', name:'Station Radar\n& Météo Nord-Ouest', x:35, y:110, w:165, h:115, cat:'tech', clr:'L2', dim:'165 × 115 × 22',
        interior:'racks', factions:['LOG','SEC','HOSTILE'], rp:['Antennes radar de détection aérienne / périmètre extérieur.'], combat:['Excellent point d’observation ou d’embuscade hors murs.']},
-      {id:'SURF-POSTE', code:'POST-E', name:'Avant-Poste\nRoutier Est', x:1445, y:405, w:95, h:110, cat:'sec', clr:'L2', dim:'95 × 110 × 16',
+      {id:'SURF-POSTE', code:'POST-E', name:'Avant-Poste\nRoutier Est', x:1835, y:525, w:100, h:110, cat:'sec', clr:'L2', dim:'100 × 110 × 16',
        interior:'gate', factions:['SEC','LOG'], rp:['Contrôle des convois lourds arrivant par l’autoroute Est.'], combat:['Couvre l’approche devant Gate B.']},
 
       // PÔLE OUEST : GATE A, PARKING, DOUANE & VIP
-      {id:'SURF-GA', code:'GATE A', name:'Portail A\nSas Routier', x:210, y:400, w:85, h:120, cat:'sec', clr:'L1', dim:'85 × 120 × 20',
+      {id:'SURF-GA', code:'GATE A', name:'Portail A\nSas Routier', x:210, y:520, w:90, h:120, cat:'sec', clr:'L1', dim:'90 × 120 × 20',
        interior:'gate', factions:['SEC','ADM','LOG'], rp:['Sas double blindé contrôlant véhicules civils et bus CD.'], combat:['Passerelle de garde au-dessus de la chaussée.']},
-      {id:'SURF-PARC', code:'PARC', name:'Grand Parking\nPersonnel & Bus', x:265, y:245, w:185, h:130, cat:'surf', clr:'L1', dim:'185 × 130 × —',
+      {id:'SURF-PARC', code:'PARC', name:'Grand Parking\nPersonnel & Bus', x:345, y:270, w:215, h:140, cat:'surf', clr:'L1', dim:'215 × 140 × —',
        interior:'parking', factions:['ADM','SCI','LOG','SEC'], rp:['Véhicules de fonction, fourgons CD et zone de rassemblement.'], combat:['Couvertures multiples entre véhicules garés.']},
-      {id:'SURF-ACC', code:'ACC-0', name:'Douane, Scanners\n& Accueil Surface', x:308, y:410, w:87, h:100, cat:'admin', clr:'L1', dim:'87 × 100 × 16',
+      {id:'SURF-ACC', code:'ACC-0', name:'Douane, Scanners\n& Accueil Surface', x:420, y:530, w:115, h:100, cat:'admin', clr:'L1', dim:'115 × 100 × 16',
        interior:'desk', factions:['ADM','SEC'], rp:['Spawn initial nouveaux arrivants, portiques de sécurité et remise badges L1.'], combat:['Mène droit au Noyau A pour descendre en −1.']},
-      {id:'SURF-ADM', code:'VIP-0', name:'Bureau Douane &\nAttente VIP', x:305, y:530, w:125, h:100, cat:'admin', clr:'L2', dim:'125 × 100 × 15',
+      {id:'SURF-ADM', code:'VIP-0', name:'Bureau Douane &\nAttente VIP', x:395, y:685, w:140, h:105, cat:'admin', clr:'L2', dim:'140 × 105 × 15',
        interior:'offices', factions:['ADM','SCI'], rp:['Accueil des inspecteurs/O5 et salle d’attente administrative Surface.'], combat:['Position de repli protégée côté Ouest.']},
 
       // PÔLE NORD : GARNISON, ARMURERIE & MÉDICAL SURFACE + MIRADORS
-      {id:'SURF-T1', code:'MIR-NO', name:'Mirador\nNord-Ouest', x:255, y:135, w:55, h:55, cat:'sec', clr:'L2', dim:'55 × 55 × 30',
+      {id:'SURF-T1', code:'MIR-NO', name:'Mirador\nNord-Ouest', x:270, y:90, w:60, h:60, cat:'sec', clr:'L2', dim:'60 × 60 × 30',
        interior:'tower', factions:['SEC'], rp:['Tour de guet couvrant Gate A, Parking et Station Radar.'], combat:['Ligne de tir haute sur tout le flanc Nord-Ouest.']},
-      {id:'SURF-SEC', code:'ARM-0', name:'Armurerie &\nVestiaires Surface', x:560, y:155, w:135, h:95, cat:'sec', clr:'L2', dim:'135 × 95 × 15',
+      {id:'SURF-SEC', code:'ARM-0', name:'Armurerie &\nVestiaires Surface', x:735, y:225, w:150, h:100, cat:'sec', clr:'L2', dim:'150 × 100 × 15',
        interior:'armory', factions:['SEC'], rp:['Réserve munitions et gilets pour défendre la Surface sans redescendre en −1.'], combat:['Flanc Ouest du Noyau C.']},
-      {id:'SURF-CMD', code:'CMD-0', name:'Garnison & QG\nDéfense Surface', x:705, y:135, w:190, h:100, cat:'sec', clr:'L2', dim:'190 × 100 × 18',
+      {id:'SURF-CMD', code:'CMD-0', name:'Garnison & QG\nDéfense Surface', x:905, y:205, w:190, h:105, cat:'sec', clr:'L2', dim:'190 × 105 × 18',
        interior:'barracks', factions:['SEC','ADM'], rp:['Caserne Surface, briefing périmètre et écrans Portcam directement sur Noyau C.'], combat:['Pivot central des défenses extérieures.']},
-      {id:'SURF-MED', code:'MED-0', name:'Infirmerie\nCampagne Surface', x:905, y:155, w:135, h:95, cat:'med', clr:'MED', dim:'135 × 95 × 15',
+      {id:'SURF-MED', code:'MED-0', name:'Infirmerie\nCampagne Surface', x:1115, y:225, w:150, h:100, cat:'med', clr:'MED', dim:'150 × 100 × 15',
        interior:'medical', factions:['LOG','SEC'], rp:['Poste médical de terrain pour soigner les défenseurs et évacués en Surface.'], combat:['Flanc Est du Noyau C.']},
-      {id:'SURF-T2', code:'MIR-NE', name:'Mirador\nNord-Est', x:1250, y:135, w:55, h:55, cat:'sec', clr:'L2', dim:'55 × 55 × 30',
+      {id:'SURF-T2', code:'MIR-NE', name:'Mirador\nNord-Est', x:1630, y:90, w:60, h:60, cat:'sec', clr:'L2', dim:'60 × 60 × 30',
        interior:'tower', factions:['SEC'], rp:['Tour de guet surveillant Gate B, le dépôt et la forêt Nord-Est.'], combat:['Feu croisé avec MIR-NO.']},
 
-      // PÔLE EST : GATE B, HANGAR, DÉPÔT & DOUBLE HÉLIPORT
-      {id:'SURF-DEP', code:'DEP-0', name:'Dépôt Conteneurs\n& Munitions Surface', x:1155, y:245, w:150, h:130, cat:'log', clr:'LOG', dim:'150 × 130 × 18',
+      // PÔLE EST : GATE B, HANGAR, DÉPÔT, AIRE CONVOIS & DOUBLE HÉLIPORT
+      {id:'SURF-DEP', code:'DEP-0', name:'Dépôt Conteneurs\n& Munitions Surface', x:1410, y:170, w:170, h:130, cat:'log', clr:'LOG', dim:'170 × 130 × 18',
        interior:'crates', factions:['LOG','SEC'], rp:['Zone de stockage extérieur et conteneurs avant descente par Noyau B.'], combat:['Excellente arène de gunfight avec couvertures lourdes.']},
-      {id:'SURF-GAR', code:'GAR-0', name:'Hangar Blindés\n& Quai Fret', x:1205, y:395, w:100, h:130, cat:'log', clr:'L2', dim:'100 × 130 × 22',
-       interior:'crates', factions:['LOG','SEC'], rp:['Déchargement camions blindés directement sur le Monte-charge Noyau B.'], combat:['Tampon défensif entre Gate B et Cour.']},
-      {id:'SURF-GB', code:'GATE B', name:'Portail B\nBlindé Est', x:1315, y:400, w:90, h:120, cat:'sec', clr:'L3', dim:'90 × 120 × 24',
+      {id:'SURF-GAR', code:'GAR-0', name:'Hangar Blindés\n& Quai Fret', x:1410, y:350, w:165, h:115, cat:'log', clr:'L2', dim:'165 × 115 × 22',
+       interior:'crates', factions:['LOG','SEC'], rp:['En retrait au Nord de la chaussée Gate B pour décharger les camions vers Noyau B sans bloquer les convois.'], combat:['Tampon défensif entre Gate B et Cour.']},
+      {id:'SURF-CONV', code:'CONV-0', name:'Aire Convois &\nStationnement Blindés', x:1045, y:675, w:195, h:70, cat:'surf', clr:'L2', dim:'195 × 70 × —',
+       interior:'parking', factions:['SEC','LOG','ADM'], rp:['Zone de stationnement des convois MTF et camions arrivés par Gate B au cœur de la Cour Tactique.'], combat:['Couvertures véhicules au Sud-Est de la Cour.']},
+      {id:'SURF-GB', code:'GATE B', name:'Portail B\nBlindé Est', x:1665, y:520, w:95, h:120, cat:'sec', clr:'L3', dim:'95 × 120 × 24',
        interior:'gate', factions:['SEC','LOG'], rp:['Porte blindée lourde pour convois logistiques et renforts MTF.'], combat:['Goulot fortifié Est.']},
-      {id:'SURF-HEL', code:'HELI', name:'Héliport Double &\nTour de Contrôle', x:1060, y:555, w:245, h:185, cat:'surf', clr:'L2', dim:'245 × 185 × —',
+      {id:'SURF-HEL', code:'HELI', name:'Héliport Double &\nTour de Contrôle', x:1380, y:745, w:265, h:190, cat:'surf', clr:'L2', dim:'265 × 190 × —',
        interior:'helipad', factions:['SEC','ADM','LOG'], rp:['2 pistes hélico + hangar d’extraction VIP/MTF en cas d’alerte Code Noir.'], combat:['Tour de contrôle offrant une position haute au Sud-Est.']},
 
       // PÔLE SUD : MIRADORS, POMPAGE, ÉVACUATION & TRANSFORMATEURS
-      {id:'SURF-T3', code:'MIR-SO', name:'Mirador\nSud-Ouest', x:255, y:770, w:55, h:55, cat:'sec', clr:'L2', dim:'55 × 55 × 30',
+      {id:'SURF-T3', code:'MIR-SO', name:'Mirador\nSud-Ouest', x:270, y:1045, w:60, h:60, cat:'sec', clr:'L2', dim:'60 × 60 × 30',
        interior:'tower', factions:['SEC'], rp:['Surveille la station de pompage et les bois Sud-Ouest.'], combat:['Couvre le périmètre face aux approches IC.']},
-      {id:'SURF-DRAIN', code:'DRAIN', name:'Station Pompage &\nCollecteur Égouts', x:330, y:695, w:165, h:110, cat:'tech', clr:'L2', dim:'165 × 110 × 15',
+      {id:'SURF-DRAIN', code:'DRAIN', name:'Station Pompage &\nCollecteur Égouts', x:500, y:880, w:175, h:115, cat:'tech', clr:'L2', dim:'175 × 115 × 15',
        interior:'pipes', factions:['LOG','CD','HOSTILE'], rp:['Reliée par tunnel souterrain au Noyau D et aux Égouts Profonds (−3).'], combat:['Sortie furtive CD / infiltration souterraine.']},
-      {id:'SURF-EVAC', code:'EVAC', name:'Grand Bunker\nd’Évacuation', x:695, y:720, w:210, h:105, cat:'admin', clr:'L1', dim:'210 × 105 × 18',
+      {id:'SURF-EVAC', code:'EVAC', name:'Grand Bunker\nd’Évacuation', x:895, y:885, w:210, h:110, cat:'admin', clr:'L1', dim:'210 × 110 × 18',
        interior:'bunker', factions:['ADM','SCI','LOG','SEC'], rp:['Abri anti-brèche spacieux pour 50 joueurs relié à l’escalier de secours Noyau D.'], combat:['Porte blindée anti-retour.']},
-      {id:'SURF-ELEC', code:'HT-0', name:'Transformateurs\n& Générateur Surface', x:920, y:715, w:125, h:105, cat:'tech', clr:'L3', dim:'125 × 105 × 16',
+      {id:'SURF-ELEC', code:'HT-0', name:'Transformateurs\n& Générateur Surface', x:1145, y:880, w:145, h:115, cat:'tech', clr:'L3', dim:'145 × 115 × 16',
        interior:'racks', factions:['LOG','HOSTILE'], rp:['Alimentation projecteurs, miradors et portails automatiques Surface.'], combat:['Cible de sabotage prioritaire lors d’un raid nocturne.']},
-      {id:'SURF-T4', code:'MIR-SE', name:'Mirador\nSud-Est', x:1250, y:770, w:55, h:55, cat:'sec', clr:'L2', dim:'55 × 55 × 30',
+      {id:'SURF-T4', code:'MIR-SE', name:'Mirador\nSud-Est', x:1630, y:1045, w:60, h:60, cat:'sec', clr:'L2', dim:'60 × 60 × 30',
        interior:'tower', factions:['SEC'], rp:['Surveille l’Héliport et la lisière Sud-Est.'], combat:['Feu croisé avec MIR-SO.']},
 
       // HOOKS FUTURS
-      {id:'HOOK-IC', code:'EXT-IC', name:'[Futur IC]\nForêt & Avant-Poste', x:35, y:695, w:170, h:135, cat:'hook', clr:'FUTUR', dim:'Zone Forestière',
+      {id:'HOOK-IC', code:'EXT-IC', name:'[Futur IC]\nForêt & Avant-Poste', x:25, y:850, w:185, h:145, cat:'hook', clr:'FUTUR', dim:'Zone Forestière',
        interior:'none', factions:['HOSTILE'], rp:['Emplacement réservé Insurrection du Chaos (base camouflée Sud-Ouest).'], combat:['Accès prévu vers le Barrage / Gate A ou le Collecteur DRAIN.']},
-      {id:'HOOK-SH', code:'EXT-MS', name:'[Futur Main Serpent]\nZone Boisée / Faille', x:1345, y:65, w:180, h:130, cat:'hook', clr:'FUTUR', dim:'Zone Boisée',
+      {id:'HOOK-SH', code:'EXT-MS', name:'[Futur Main Serpent]\nZone Boisée / Faille', x:1755, y:65, w:180, h:135, cat:'hook', clr:'FUTUR', dim:'Zone Boisée',
        interior:'none', factions:['HOSTILE'], rp:['Emplacement réservé Main du Serpent hors périmètre Nord-Est.'], combat:['Approche boisée discrète vers le flanc Est.']}
     ]
   },
@@ -333,10 +340,10 @@ const FLOORS = [
       {d:'M 800 155 V 257 M 800 313 V 316 M 800 615 V 647 M 678 675 H 772 M 828 675 H 920 M 800 703 V 820 H 890', w:20},
       // Pôle Social & Scientifique : entrées Nord/Sud propres
       {d:'M 632 316 V 342 M 837 316 V 342 M 1015 316 V 342 M 607 580 V 615 M 797 580 V 615 M 1000 580 V 615', w:16},
-      // Admin & Direction (Nord-Ouest) — accès ADM-DIR isolé sur branche Nord après DIR
-      {d:'M 337 165 V 175 M 112 270 V 295 M 202 170 H 257 M 112 282 H 425 V 316 M 202 170 V 615', w:16},
-      {d:'M 410 108 H 425 V 282 M 410 222 H 440', w:16},
-      {d:'M 250 108 H 257 V 170 M 180 222 H 265 M 190 345 H 215 M 360 345 H 460 M 190 455 H 215 M 190 555 H 202', w:12},
+      // Admin & Direction (Nord-Ouest) — axe vertical 202 direct vers DIR/ADM-DIR + maillage propre
+      {d:'M 337 165 V 175 M 112 270 V 282 H 425 M 202 165 V 615', w:16},
+      {d:'M 410 108 H 425 V 345 M 410 222 H 440', w:16},
+      {d:'M 180 222 H 265 M 190 345 H 215 M 360 345 H 425 M 287 390 V 405 M 190 455 H 215 M 190 555 H 202', w:12},
       // Nord Sécurité (SD + MTF) & Médical autour de Noyau C (800, 285)
       {d:'M 512 165 H 1272 M 548 150 V 165 M 752 155 V 165 M 932 155 V 165 M 1102 155 V 165', w:16},
       {d:'M 512 165 V 175 M 677 165 V 175 M 932 165 V 175 M 1102 165 V 175 M 1272 165 V 175', w:16},
@@ -345,13 +352,13 @@ const FLOORS = [
       // Est Logistique autour de Noyau B (1140, 460)
       {d:'M 1272 302 V 315 M 1140 542 H 1206', w:16},
       {d:'M 1365 395 H 1375 M 1365 542 H 1375', w:12},
-      // Sud-Ouest Ingénierie & Serveurs (X:202..678, Y:615..842)
-      {d:'M 257 615 V 842 M 480 615 V 842 M 678 615 V 842', w:16},
-      {d:'M 250 710 H 265 M 250 842 H 265 M 465 710 H 495 M 465 842 H 495 M 660 708 H 678 M 660 842 H 678', w:12},
+      // Sud-Ouest Ingénierie & Serveurs (ING-1/VEST à l'Ouest ; ING-HVAC/PMP + SRV-1/CAM sécurisés derrière ING & Noyau D)
+      {d:'M 480 615 V 842 M 465 710 H 495 M 465 842 H 495 M 678 675 V 842 H 660 M 660 710 H 678', w:16},
+      {d:'M 257 615 V 842 H 250 M 250 710 H 257 M 147 775 V 785 M 365 775 V 785 M 577 770 V 785', w:12},
       // Sud-Est Grand CDC & Conciergerie
-      {d:'M 980 615 V 635 M 1125 615 V 635 M 1277 615 V 635 M 1445 615 V 635 M 1360 615 V 755 H 1385', w:16},
-      {d:'M 980 720 V 745 M 1040 712 H 1277 M 1125 700 V 725 M 1277 700 V 725', w:16},
-      {d:'M 1075 815 H 1090 M 1370 815 H 1385', w:12}
+      {d:'M 980 615 V 635 M 1125 615 V 635 M 1277 615 V 635 M 1445 615 V 635 M 1360 615 V 712', w:16},
+      {d:'M 980 720 V 745 M 1040 712 H 1360 M 1125 700 V 725 M 1277 700 V 725', w:16},
+      {d:'M 1360 712 H 1377 V 755 H 1385 M 1075 815 H 1090 M 1370 815 H 1385', w:12}
     ],
     vents: [
       {d:'M 980 900 V 925 H 800 V 703', label:'Conduit Évasion Atelier CD (SE) → Noyau D'},
@@ -376,15 +383,16 @@ const FLOORS = [
       {x:695,y:455,w:24,h:10},{x:890,y:455,w:24,h:10}
     ],
     doors: [
-      {x:413,y:460,v:true,badge:'ALPHA',clr:'L1',pos:'top', type:'CHK', name:'Checkpoint Contrôle Alpha', note:'Portiques scanners + guichet sécurité reliant le Grand Hall Accueil (ACC-1) au Noyau A.'},
-      {x:506,y:460,v:true,badge:'P1',clr:'L2',pos:'top', type:'CHK', name:'Checkpoint Principal P1', note:'Checkpoint double porte avec vitre pare-balles séparant Noyau A de l’Atrium et des Labos.'},
+      {x:413,y:460,v:true,badge:'ALPHA',clr:'L1',pos:'top', compact:true, type:'CHK', name:'Checkpoint Contrôle Alpha', note:'Portiques scanners + guichet sécurité reliant le Grand Hall Accueil (ACC-1) au Noyau A.'},
+      {x:506,y:460,v:true,badge:'P1',clr:'L2',pos:'top', compact:true, type:'CHK', name:'Checkpoint Principal P1', note:'Checkpoint double porte avec vitre pare-balles séparant Noyau A de l’Atrium et des Labos.'},
       {x:202,y:196,v:false,badge:'DIR',clr:'L4',pos:'right', type:'AIRLOCK', name:'Sas Blindé Aile Direction (L4)', note:'Sas biométrique double porte haute sécurité isolant l’accès privé vers ADM-DIR (Directeur & visite O5).'},
-      {x:800,y:324,v:false,badge:'SEC',clr:'L2',pos:'right', type:'CHK', name:'Checkpoint Sécurité Noyau C (−1)', note:'Poste de contrôle tactique L2 à la sortie du Noyau C vers l’anneau central.'},
-      {x:480,y:628,v:false,badge:'ING',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Technique Ingénierie & Serveurs', note:'Porte renforcée à badge ING/L3 protégeant l’accès aux baies serveurs et contrôle HVAC.'},
+      {x:800,y:232,v:false,badge:'SEC',clr:'L2',pos:'top', type:'CHK', name:'Checkpoint Sécurité Noyau C (−1)', note:'Poste de contrôle tactique L2 au Nord du Noyau C filtrant l’accès vers QG Sécurité et ailes Nord.'},
+      {x:480,y:628,v:false,badge:'ING',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Technique Ingénierie & Serveurs', note:'Porte renforcée à badge ING/L3 protégeant l’accès Nord aux baies serveurs et contrôle HVAC.'},
+      {x:725,y:675,v:true,badge:'SRV',clr:'L3',pos:'top', type:'KEYCARD', name:'Porte Sécurité Serveurs & Réseau (L3)', note:'Porte blindée L3 fermant l’accès Est depuis le Noyau D vers la Salle Serveurs (SRV-1), Hub Portcam et HVAC.'},
       {x:980,y:624,v:false,badge:'CDC',clr:'L2',pos:'left', type:'CHK', name:'Checkpoint Anti-Émeute CDC', note:'Poste de garde blindé avec vitre d’observation filtrant l’entrée Nord du Sas CDC.'},
       {x:980,y:732,v:false,badge:'SAS-D',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Blindé Transfert Classe-D', note:'Sas double porte asservi (verrouillage alterné) empêchant une ruée CD directe vers l’Atrium.'},
       {x:845,y:820,v:true,badge:'MNT-D',clr:'ING',pos:'bottom', type:'KEYCARD', name:'Porte Maintenance Atelier CD', note:'Porte lourde à badge ING/L2 (forçable en émeute CD depuis l’Atelier vers le Noyau D).'},
-      {x:1187,y:460,v:true,badge:'LOG',clr:'L2',pos:'top', type:'FRET', name:'Porte Fret Grand Entrepôt (−1)', note:'Large porte coulissante industrielle entre le Monte-charge Noyau B et LOG-ENT.'},
+      {x:1187,y:460,v:true,badge:'LOG',clr:'L2',pos:'top', compact:true, type:'FRET', name:'Porte Fret Grand Entrepôt (−1)', note:'Large porte coulissante industrielle entre le Monte-charge Noyau B et LOG-ENT.'},
       {x:932,y:303,v:false,badge:'MED',clr:'MED',pos:'right', type:'KEYCARD', name:'Porte Double Médicale Automatique', note:'Porte coulissante vitrée à badge MED/L2 isolant le pôle Infirmerie & Bloc Opératoire.'}
     ],
     rooms: [
@@ -533,8 +541,8 @@ const FLOORS = [
       {x:235,y:400,w:10,h:26},{x:1320,y:400,w:10,h:26}
     ],
     doors: [
-      {x:506,y:460,v:true,badge:'SAS-A',clr:'L2',pos:'top', type:'AIRLOCK', name:'Sas Scientifique Ouest (SAS-A2)', note:'Sas double porte L2 entre Noyau A et le couloir des Salles de Tests TST-2A/2B.'},
-      {x:1093,y:460,v:true,badge:'SAS-B',clr:'L2',pos:'top', type:'FRET', name:'Sas Fret & Matériel Est (SAS-B2)', note:'Sas logistique large entre Monte-charge Noyau B et l’aile Euclide.'},
+      {x:506,y:460,v:true,badge:'SAS-A',clr:'L2',pos:'top', compact:true, type:'AIRLOCK', name:'Sas Scientifique Ouest (SAS-A2)', note:'Sas double porte L2 entre Noyau A et le couloir des Salles de Tests TST-2A/2B.'},
+      {x:1093,y:460,v:true,badge:'SAS-B',clr:'L2',pos:'top', compact:true, type:'FRET', name:'Sas Fret & Matériel Est (SAS-B2)', note:'Sas logistique large entre Monte-charge Noyau B et l’aile Euclide.'},
       {x:800,y:325,v:false,badge:'GAR',clr:'L2',pos:'right', type:'CHK', name:'Checkpoint Garde Noyau C (−2)', note:'Checkpoint sécurité L2 sous le Poste de Garde GAR-2 contrôlant le couloir central −2.'},
       {x:800,y:712,v:false,badge:'ESC-CD',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Réception Classe-D (−2)', note:'Sas double porte asservi à la sortie du Noyau D pour fouiller et trier les Classe-D avant tests.'},
       {x:240,y:265,v:false,badge:'LÉGER',clr:'L2',pos:'right', type:'KEYCARD', name:'Porte Secteur Confinement Léger', note:'Porte blindée L2 isolant l’aile Ouest (L-01..L-06 dont SCP-914) en cas d’alerte.'},
@@ -867,8 +875,9 @@ function drawInterior(r){
     g += `<circle cx="${cx}" cy="${cy}" r="44" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="8 4"/>`;
     g += `<path d="M${cx-14} ${cy-18} V${cy+18} M${cx+14} ${cy-18} V${cy+18} M${cx-14} ${cy} H${cx+14}" stroke="#facc15" stroke-width="3"/>`;
   } else if(interior === 'crates'){
-    for(let i=0;i<3;i++) g += `<rect x="${x+14+i*36}" y="${y+24}" width="24" height="14" fill="rgba(0,0,0,0.35)" stroke="#a3e635" stroke-width="0.9"/>`;
-    for(let i=0;i<3;i++) g += `<rect x="${x+22+i*36}" y="${y+h-26}" width="22" height="14" fill="rgba(0,0,0,0.35)" stroke="#a3e635" stroke-width="0.9"/>`;
+    const cols = Math.max(1, Math.min(3, Math.floor((w - 24) / 34)));
+    for(let i=0;i<cols;i++) g += `<rect x="${x+12+i*34}" y="${y+24}" width="24" height="14" fill="rgba(0,0,0,0.35)" stroke="#a3e635" stroke-width="0.9"/>`;
+    for(let i=0;i<cols;i++) g += `<rect x="${x+16+i*34}" y="${y+h-24}" width="22" height="14" fill="rgba(0,0,0,0.35)" stroke="#a3e635" stroke-width="0.9"/>`;
   } else if(interior === 'racks'){
     const cols = Math.min(5, Math.floor((w-24)/26));
     for(let i=0;i<cols;i++) g += `<rect x="${x+14+i*26}" y="${y+24}" width="16" height="${h-36}" fill="rgba(0,0,0,0.35)" stroke="#94a3b8" stroke-width="0.9"/>`;
@@ -966,7 +975,7 @@ function renderSVG(floor){
       const isSel = selectedRoomId === r.id;
       const lines = r.name.split('\n');
       const cx = r.x + r.w/2, cy = r.y + r.h/2;
-      const fontSize = r.w < 84 ? 9 : 11;
+      const fontSize = r.w < 75 ? 8.2 : (r.w < 98 ? 9 : 11);
       const dimmedClass = matchesFaction ? '' : 'dimmed';
       const selClass = isSel ? 'selected' : '';
       const dashAttr = pal.dashed ? 'stroke-dasharray="6 4"' : '';
@@ -975,8 +984,8 @@ function renderSVG(floor){
         <rect class="room-box" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.8" ${dashAttr}/>
         ${drawInterior(r)}
         <rect x="${r.x+4}" y="${r.y+4}" width="${Math.min(50, r.w-8)}" height="14" rx="3" fill="rgba(0,0,0,0.55)"/>
-        <text x="${r.x+8}" y="${r.y+13.5}" fill="${pal.stroke}" font-size="8.2" font-weight="700">${r.code}</text>
-        <text x="${r.x+r.w-6}" y="${r.y+13.5}" text-anchor="end" fill="#e2e8f0" font-size="7.8" font-weight="700">${r.clr}</text>`;
+        <text x="${r.x+8}" y="${r.y+13.5}" fill="${pal.stroke}" font-size="${r.w<70?7.2:8.2}" font-weight="700">${r.code}</text>
+        ${r.w >= 70 ? `<text x="${r.x+r.w-6}" y="${r.y+13.5}" text-anchor="end" fill="#e2e8f0" font-size="7.8" font-weight="700">${r.clr}</text>` : `<text x="${cx}" y="${r.y+r.h-5}" text-anchor="middle" fill="#e2e8f0" font-size="7.2" font-weight="700">${r.clr}</text>`}`;
 
       const startY = cy - ((lines.length-1)*6.5) + 3;
       lines.forEach((ln, idx)=>{
@@ -1007,11 +1016,11 @@ function renderSVG(floor){
       const isSel = selectedRoomId === doorId;
       const rot = d.v ? 'rotate(90)' : '';
       const pos = d.pos || 'top';
-      const bw = 42, bh = 17;
-      let bx = -21, by = -22;
-      if(pos === 'bottom'){ bx = -21; by = 6; }
-      else if(pos === 'left'){ bx = -52; by = -8.5; }
-      else if(pos === 'right'){ bx = 10; by = -8.5; }
+      const bw = d.compact ? 34 : 40, bh = 15;
+      let bx = -bw/2, by = -20;
+      if(pos === 'bottom'){ bx = -bw/2; by = 6; }
+      else if(pos === 'left'){ bx = -(bw + 10); by = -bh/2; }
+      else if(pos === 'right'){ bx = 10; by = -bh/2; }
 
       let shape = '';
       if(dt.code === 'CHK'){
@@ -1043,16 +1052,18 @@ function renderSVG(floor){
       out += `<g class="door-group ${isSel?'selected':''}" data-door="${doorId}" transform="translate(${d.x},${d.y})">
         <g transform="${rot}">${shape}</g>
         <rect class="door-badge" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${dt.bg}" stroke="${isSel?'#ffffff':dt.color}" stroke-width="${isSel?1.8:1}"/>
-        <text x="${bx+bw/2}" y="${by+6.3}" text-anchor="middle" fill="${dt.color}" font-size="5.3" font-weight="700">${dt.short} · ${d.clr}</text>
-        <text x="${bx+bw/2}" y="${by+14}" text-anchor="middle" fill="#f8fafc" font-size="7.3" font-weight="800">${d.badge}</text>
+        <text x="${bx+bw/2}" y="${by+5.8}" text-anchor="middle" fill="${dt.color}" font-size="${d.compact?4.8:5.2}" font-weight="700">${dt.short} · ${d.clr}</text>
+        <text x="${bx+bw/2}" y="${by+12.6}" text-anchor="middle" fill="#f8fafc" font-size="${d.compact?6.6:7.1}" font-weight="800">${d.badge}</text>
       </g>`;
     });
     out += `</g>`;
   }
 
   if(layers.cores && !floor.hideCores){
+    const ox = floor.coreOffset ? floor.coreOffset.x : 0;
+    const oy = floor.coreOffset ? floor.coreOffset.y : 0;
     for(const c of CORES_DATA){
-      const cx = c.x, cy = c.y;
+      const cx = c.x + ox, cy = c.y + oy;
       const isSel = selectedRoomId === c.id;
       const stroke = isSel ? '#ffffff' : '#2dd4bf';
       out += `<g class="core-group" data-core="${c.id}" transform="translate(${cx-28},${cy-28})">
@@ -1080,15 +1091,15 @@ function renderVerticalGuide(){
   return `
   <div class="floor-card">
     <div class="floor-head">
-      <h2>COUPE VERTICALE · 4 NIVEAUX UNIFIÉS (1560×960) & ALIGNEMENT DES NOYAUX</h2>
-      <span>Mêmes coordonnées (X, Y) sur les 4 étages — Surface fortifiée + 3 sous-sols</span>
+      <h2>COUPE VERTICALE · SURFACE (1960×1200) + 3 SOUS-SOLS (1560×960) & ALIGNEMENT DES NOYAUX</h2>
+      <span>Mêmes écarts entre noyaux (A↔B 680 · C↔D 390) — Surface étendue centrée au-dessus des sous-sols</span>
     </div>
     <div class="svg-wrap">
       <svg class="blueprint" viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
         <rect width="1100" height="470" fill="#0b131d"/>
         <rect x="40" y="35" width="1020" height="78" rx="6" fill="#13202e" stroke="#38bdf8" stroke-width="1.5"/>
-        <text x="56" y="58" fill="#7dd3fc" font-size="12" font-weight="800">NIVEAU 0 · SURFACE FORTIFIÉE (1560×960 st · Y = 0)</text>
-        <text x="56" y="78" fill="#94a3b8" font-size="11">Barrage · Gate A/B · 4 Miradors · Garnison+Armurerie+Médical · Double Héliport · Bunker Évac · Hooks IC/MS</text>
+        <text x="56" y="58" fill="#7dd3fc" font-size="12" font-weight="800">NIVEAU 0 · SURFACE FORTIFIÉE (1960×1200 st · Y = 0 · Centrée sur les 4 Noyaux)</text>
+        <text x="56" y="78" fill="#94a3b8" font-size="11">Barrage · Gate A/B · 4 Miradors · Garnison+Armurerie+Médical · Aire Convois · Double Héliport · Bunker Évac · Hooks IC/MS</text>
 
         <rect x="40" y="138" width="1020" height="86" rx="6" fill="#15221d" stroke="#52b788" stroke-width="1.5"/>
         <text x="56" y="162" fill="#6ee7b7" font-size="12" font-weight="800">NIVEAU −1 · SECTEUR PERSONNEL, ADMIN, SUPPORT & CDC (1560×960 st · Y = −28)</text>
