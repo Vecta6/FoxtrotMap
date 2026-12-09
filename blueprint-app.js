@@ -106,8 +106,8 @@ const SCENARIOS = {
     ],
     paths: {
       '-1': [
-        {d:'M 1230 815 H 980 V 675 H 828', color:'#22d3ee'},
-        {d:'M 980 580 V 615 H 800 V 647', color:'#38bdf8', dash:true}
+        {d:'M 1365 915 H 1065 V 735 H 928', color:'#22d3ee'},
+        {d:'M 1098 640 V 675 H 900 V 707', color:'#38bdf8', dash:true}
       ],
       '-2': [
         {d:'M 800 703 V 720 H 615 V 460 H 635', color:'#22d3ee'},
@@ -126,9 +126,9 @@ const SCENARIOS = {
     ],
     paths: {
       '-1': [
-        {d:'M 1230 815 H 980 V 615 H 800', color:'#ef4444'},
-        {d:'M 890 820 H 800 V 703', color:'#f59e0b'},
-        {d:'M 980 900 V 925 H 800 V 703', color:'#facc15', dash:true}
+        {d:'M 1365 915 H 1065 V 675 H 900', color:'#ef4444'},
+        {d:'M 985 922 H 900 V 763', color:'#f59e0b'},
+        {d:'M 1082 1005 V 1035 H 900 V 763', color:'#facc15', dash:true}
       ],
       '0': [{d:'M 972 795 H 820 V 935 H 675 M 500 935 H 210', color:'#facc15', dash:true}],
       '-3': [{d:'M 772 675 H 490 V 745 H 265', color:'#facc15', dash:true}]
@@ -170,8 +170,8 @@ const SCENARIOS = {
         {d:'M 1510 745 V 580 H 1368', color:'#a3e635', dash:true}
       ],
       '-1': [
-        {d:'M 1168 460 H 1206 M 1140 432 V 316 H 800', color:'#a3e635'},
-        {d:'M 480 710 V 615 H 800 V 647', color:'#2dd4bf', dash:true}
+        {d:'M 1268 520 H 1315 M 1240 492 V 385 H 900', color:'#a3e635'},
+        {d:'M 522 777 V 675 H 900 V 707', color:'#2dd4bf', dash:true}
       ],
       '-3': [{d:'M 1112 465 H 1035 V 490 M 980 550 H 965', color:'#a3e635'}],
       'mtf': [{d:'M 795 235 V 382 H 975 V 548 M 975 460 H 1145', color:'#a3e635'}]
@@ -222,7 +222,7 @@ const FLOORS = [
       // Axe Nord-Sud Noyau C <-> Noyau D
       {d:'M 1000 433 V 767', w:26},
       // Chemin de ronde périmètre Ouest & Est (hors bâtiments)
-      {d:'M 300 150 V 520 M 300 640 V 1045 M 1660 150 V 520 M 1660 640 V 1045', w:14},
+      {d:'M 300 150 V 520 M 300 640 V 1045 M 1680 150 V 520 M 1680 640 V 1045', w:14},
       // Allée Nord devant ARM-0 / Noyau C / MED-0 (sans traverser les salles)
       {d:'M 300 205 H 640 V 405 H 972 M 1028 405 H 1350 V 235 H 1410', w:16},
       // Allée Sud le long du périmètre Sud (sans traverser DRAIN / EVAC / HT-0 ; EVAC reste isolé derrière sa porte blast Noyau D)
@@ -234,7 +234,7 @@ const FLOORS = [
       // Desserte Pôle Nord (Garnison / Armurerie / Médical Surface)
       {d:'M 1000 310 V 377 M 810 325 V 455 M 1190 325 V 455', w:18},
       // Desserte Pôle Est (Dépôt / Hangar Blindés / Double Héliport / Aire Convois)
-      {d:'M 1580 235 H 1660 M 1492 300 V 350 M 1492 465 V 580 M 1510 655 V 745 M 1340 608 V 745 M 1142 655 V 675', w:18},
+      {d:'M 1580 235 H 1680 M 1492 300 V 350 M 1492 465 V 580 M 1510 655 V 745 M 1340 608 V 655 M 1142 655 V 675', w:18},
       // Desserte Pôle Sud (Escalier Secours EVAC)
       {d:'M 1000 823 V 885', w:18}
     ],
@@ -329,168 +329,169 @@ const FLOORS = [
   },
   {
     level: -1,
-    w: 1560, h: 960,
+    w: 1760, h: 1080,
+    coreOffset: {x: 100, y: 60},
     title: 'NIVEAU −1 · SECTEUR PERSONNEL, ADMIN, SUPPORT & CARCÉRAL (0 SCP LIBRE)',
-    subtitle: '1560 × 960 studs · Zone 100 % humaine/RP : Admin NO, Sécurité N, Médical NE, Logistique E, Ingé SO, CDC SE & Pôle Social/Labo Centre',
+    subtitle: '1760 × 1080 studs (aéré pour 41 salles & 50 joueurs) · Admin NO, Sécurité N, Médical NE, Logistique E, Ingé SO, CDC SE & Pôle Social/Labo Centre',
     corridors: [
-      // Axe Principal Ouest ↔ Est aligné sur Noyau A (460) & Noyau B (1140) à Y:460
-      {d:'M 395 460 H 432 M 488 460 H 1112 M 1168 460 H 1206', w:20},
-      // Grand Anneau Central & artères principales uniformes (w:20)
-      {d:'M 425 316 H 1140 M 202 615 H 1445 M 460 316 V 432 M 460 488 V 615 M 1140 302 V 432 M 1140 488 V 615', w:20},
-      {d:'M 800 155 V 257 M 800 313 V 316 M 800 615 V 647 M 678 675 H 772 M 828 675 H 920 M 800 703 V 820 H 890', w:20},
+      // Axe Principal Ouest ↔ Est aligné sur Noyau A (560) & Noyau B (1240) à Y:520
+      {d:'M 480 520 H 532 M 588 520 H 1212 M 1268 520 H 1315', w:22},
+      // Grand Anneau Central (Y:385 / Y:675, X:1240 ; Noyau A ouvre uniquement via ALPHA Ouest & P1 Est)
+      {d:'M 597 385 H 1240 M 245 675 H 1607 M 1240 320 V 492 M 1240 548 V 675', w:20},
+      {d:'M 900 155 V 317 M 900 373 V 385 M 900 675 V 707 M 755 735 H 872 M 928 735 H 1000 M 900 763 V 922 H 985', w:20},
       // Pôle Social & Scientifique : entrées Nord/Sud propres
-      {d:'M 632 316 V 342 M 837 316 V 342 M 1015 316 V 342 M 607 580 V 615 M 797 580 V 615 M 1000 580 V 615', w:16},
-      // Admin & Direction (Nord-Ouest) — axe vertical 202 direct vers DIR/ADM-DIR + maillage propre
-      {d:'M 337 165 V 175 M 112 270 V 282 H 425 M 202 165 V 615', w:16},
-      {d:'M 410 108 H 425 V 345 M 410 222 H 440', w:16},
-      {d:'M 180 222 H 265 M 190 345 H 215 M 360 345 H 425 M 287 390 V 405 M 190 455 H 215 M 190 555 H 202', w:12},
-      // Nord Sécurité (SD + MTF) & Médical autour de Noyau C (800, 285)
-      {d:'M 512 165 H 1272 M 548 150 V 165 M 752 155 V 165 M 932 155 V 165 M 1102 155 V 165', w:16},
-      {d:'M 512 165 V 175 M 677 165 V 175 M 932 165 V 175 M 1102 165 V 175 M 1272 165 V 175', w:16},
-      {d:'M 512 290 V 316 M 677 290 V 316 M 932 290 V 316 M 1102 290 V 316 M 1272 290 V 302 H 1140', w:16},
-      {d:'M 755 285 H 772 M 828 285 H 850 M 1175 232 H 1190', w:12},
-      // Est Logistique autour de Noyau B (1140, 460)
-      {d:'M 1272 302 V 315 M 1140 542 H 1206', w:16},
-      {d:'M 1365 395 H 1375 M 1365 542 H 1375', w:12},
-      // Sud-Ouest Ingénierie & Serveurs (ING-1/VEST à l'Ouest ; ING-HVAC/PMP + SRV-1/CAM sécurisés derrière ING & Noyau D)
-      {d:'M 480 615 V 842 M 465 710 H 495 M 465 842 H 495 M 678 675 V 842 H 660 M 660 710 H 678', w:16},
-      {d:'M 257 615 V 842 H 250 M 250 710 H 257 M 147 775 V 785 M 365 775 V 785 M 577 770 V 785', w:12},
+      {d:'M 735 385 V 405 M 938 385 V 405 M 1115 385 V 405 M 710 640 V 675 M 898 640 V 675 M 1098 640 V 675', w:18},
+      // Admin & Direction (Nord-Ouest) — isolé derrière ALPHA (506,520) & ADM-S (410,675), sans contournement Est
+      {d:'M 392 160 V 205 M 122 305 V 325 H 245 M 245 160 V 675', w:18},
+      {d:'M 200 255 H 315 M 210 397 H 280 M 362 445 V 470 M 210 520 H 280 M 210 625 H 245', w:14},
+      // Nord Sécurité (SD + MTF) & Médical autour de Noyau C (900, 345)
+      {d:'M 597 180 H 1390 M 632 150 V 180 M 900 155 V 180 M 1087 155 V 180 M 1265 155 V 180', w:18},
+      {d:'M 597 180 V 205 M 767 180 V 205 M 1037 180 V 205 M 1215 180 V 205 M 1390 180 V 205', w:18},
+      {d:'M 597 320 V 385 M 767 320 V 385 M 1037 320 V 385 M 1390 320 V 345 H 1240', w:18},
+      {d:'M 1290 262 H 1310', w:14},
+      // Est Logistique autour de Noyau B (1240, 520)
+      {d:'M 1390 345 V 365 M 1240 615 H 1315 M 1607 675 V 710', w:18},
+      {d:'M 1490 452 H 1525 M 1490 615 H 1525', w:14},
+      // Sud-Ouest Ingénierie & Serveurs (ING-HVAC/PMP + SRV-1/CAM sécurisés derrière ING & SRV)
+      {d:'M 522 675 V 935 M 500 777 H 545 M 500 935 H 545 M 755 735 V 935 H 720 M 720 777 H 755', w:18},
+      {d:'M 275 675 V 935 H 255 M 255 777 H 275 M 150 845 V 875 M 397 845 V 875 M 632 845 V 875', w:14},
       // Sud-Est Grand CDC & Conciergerie
-      {d:'M 980 615 V 635 M 1125 615 V 635 M 1277 615 V 635 M 1445 615 V 635 M 1360 615 V 712', w:16},
-      {d:'M 980 720 V 745 M 1040 712 H 1360 M 1125 700 V 725 M 1277 700 V 725', w:16},
-      {d:'M 1360 712 H 1377 V 755 H 1385 M 1075 815 H 1090 M 1370 815 H 1385', w:12}
+      {d:'M 1065 675 V 710 M 1235 675 V 710 M 1415 675 V 710 M 1507 675 V 805', w:18},
+      {d:'M 1065 800 V 840 M 1065 805 H 1532 V 922 H 1550 M 1235 785 V 825 M 1415 785 V 825', w:18},
+      {d:'M 1180 922 H 1215 M 1515 922 H 1550', w:16}
     ],
     vents: [
-      {d:'M 980 900 V 925 H 800 V 703', label:'Conduit Évasion Atelier CD (SE) → Noyau D'},
-      {d:'M 800 703 V 925 H 365 V 900', label:'Gaine Technique Profonde Sud (Noyau D ↔ Pompes/HVAC)'},
-      {d:'M 1355 232 H 1535 V 542 H 1515', label:'Conduit HVAC Est (Médical ↔ Logistique)'},
-      {d:'M 605 342 V 298 H 512 V 290', label:'Gaine Ventilation Atrium ↔ Brig/Armurerie (Verrouillée)'}
+      {d:'M 1082 1005 V 1035 H 900 V 763', label:'Conduit Évasion Atelier CD (SE) → Noyau D'},
+      {d:'M 900 763 V 1035 H 397 V 995', label:'Gaine Technique Profonde Sud (Noyau D ↔ Pompes/HVAC)'},
+      {d:'M 1475 262 H 1720 V 615 H 1690', label:'Conduit HVAC Est (Médical ↔ Logistique)'},
+      {d:'M 710 405 V 355 H 597 V 320', label:'Gaine Ventilation Atrium ↔ Brig/Armurerie (Verrouillée)'}
     ],
     cameras: [
-      {x:460,y:316,deg:45,label:'CAM-11 (Carrefour P1 / Atrium)'},
-      {x:800,y:316,deg:0,label:'CAM-12 (Axe Sécurité / Centre)'},
-      {x:1140,y:316,deg:135,label:'CAM-13 (Médical / Logistique)'},
-      {x:460,y:615,deg:315,label:'CAM-14 (Tampon Ingé / Admin)'},
-      {x:980,y:615,deg:180,label:'CAM-15 (Sas Transfert CDC)'},
-      {x:1125,y:712,deg:0,label:'CAM-16 (Cour CDC Principale)'},
-      {x:800,y:615,deg:180,label:'CAM-17 (Noyau D)'},
-      {x:1140,y:615,deg:225,label:'CAM-18 (Accès Logistique / CDC)'}
+      {x:597,y:385,deg:45,label:'CAM-11 (Carrefour Sécurité / Atrium)'},
+      {x:900,y:385,deg:0,label:'CAM-12 (Axe Sécurité / Centre)'},
+      {x:1240,y:385,deg:135,label:'CAM-13 (Médical / Logistique)'},
+      {x:560,y:675,deg:315,label:'CAM-14 (Tampon Ingé / Admin)'},
+      {x:1065,y:675,deg:180,label:'CAM-15 (Sas Transfert CDC)'},
+      {x:1235,y:805,deg:0,label:'CAM-16 (Cour CDC Principale)'},
+      {x:900,y:675,deg:180,label:'CAM-17 (Noyau D)'},
+      {x:1240,y:675,deg:225,label:'CAM-18 (Accès Logistique / CDC)'}
     ],
     covers: [
-      {x:610,y:311,w:24,h:10},{x:940,y:311,w:24,h:10},
-      {x:610,y:610,w:24,h:10},{x:900,y:610,w:24,h:10},
-      {x:455,y:390,w:10,h:24},{x:1135,y:390,w:10,h:24},
-      {x:695,y:455,w:24,h:10},{x:890,y:455,w:24,h:10}
+      {x:710,y:380,w:24,h:10},{x:1040,y:380,w:24,h:10},
+      {x:710,y:670,w:24,h:10},{x:1000,y:670,w:24,h:10},
+      {x:645,y:670,w:24,h:10},{x:1235,y:450,w:10,h:24},
+      {x:795,y:515,w:24,h:10},{x:990,y:515,w:24,h:10}
     ],
     doors: [
-      {x:413,y:460,v:true,badge:'ALPHA',clr:'L1',pos:'top', compact:true, type:'CHK', name:'Checkpoint Contrôle Alpha', note:'Portiques scanners + guichet sécurité reliant le Grand Hall Accueil (ACC-1) au Noyau A.'},
-      {x:506,y:460,v:true,badge:'P1',clr:'L2',pos:'top', compact:true, type:'CHK', name:'Checkpoint Principal P1', note:'Checkpoint double porte avec vitre pare-balles séparant Noyau A de l’Atrium et des Labos.'},
-      {x:202,y:196,v:false,badge:'DIR',clr:'L4',pos:'right', type:'AIRLOCK', name:'Sas Blindé Aile Direction (L4)', note:'Sas biométrique double porte haute sécurité isolant l’accès privé vers ADM-DIR (Directeur & visite O5).'},
-      {x:800,y:232,v:false,badge:'SEC',clr:'L2',pos:'top', type:'CHK', name:'Checkpoint Sécurité Noyau C (−1)', note:'Poste de contrôle tactique L2 au Nord du Noyau C filtrant l’accès vers QG Sécurité et ailes Nord.'},
-      {x:480,y:628,v:false,badge:'ING',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Technique Ingénierie & Serveurs', note:'Porte renforcée à badge ING/L3 protégeant l’accès Nord aux baies serveurs et contrôle HVAC.'},
-      {x:725,y:675,v:true,badge:'SRV',clr:'L3',pos:'top', type:'KEYCARD', name:'Porte Sécurité Serveurs & Réseau (L3)', note:'Porte blindée L3 fermant l’accès Est depuis le Noyau D vers la Salle Serveurs (SRV-1), Hub Portcam et HVAC.'},
-      {x:980,y:624,v:false,badge:'CDC',clr:'L2',pos:'left', type:'CHK', name:'Checkpoint Anti-Émeute CDC', note:'Poste de garde blindé avec vitre d’observation filtrant l’entrée Nord du Sas CDC.'},
-      {x:980,y:732,v:false,badge:'SAS-D',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Blindé Transfert Classe-D', note:'Sas double porte asservi (verrouillage alterné) empêchant une ruée CD directe vers l’Atrium.'},
-      {x:845,y:820,v:true,badge:'MNT-D',clr:'ING',pos:'bottom', type:'KEYCARD', name:'Porte Maintenance Atelier CD', note:'Porte lourde à badge ING/L2 (forçable en émeute CD depuis l’Atelier vers le Noyau D).'},
-      {x:1187,y:460,v:true,badge:'LOG',clr:'L2',pos:'top', compact:true, type:'FRET', name:'Porte Fret Grand Entrepôt (−1)', note:'Large porte coulissante industrielle entre le Monte-charge Noyau B et LOG-ENT.'},
-      {x:932,y:303,v:false,badge:'MED',clr:'MED',pos:'right', type:'KEYCARD', name:'Porte Double Médicale Automatique', note:'Porte coulissante vitrée à badge MED/L2 isolant le pôle Infirmerie & Bloc Opératoire.'}
+      {x:506,y:520,v:true,badge:'ALPHA',clr:'L1',pos:'top', compact:true, type:'CHK', name:'Checkpoint Contrôle Alpha', note:'Portiques scanners + guichet sécurité reliant le Grand Hall Accueil (ACC-1) au Noyau A.'},
+      {x:410,y:675,v:true,badge:'ADM-S',clr:'L1',pos:'top', type:'CHK', name:'Checkpoint Sud Admin & Ouest (L1)', note:'Checkpoint L1 sur le couloir Sud (y=675) empêchant de contourner ALPHA entre la zone centrale et le secteur Admin/Ateliers ING.'},
+      {x:606,y:520,v:true,badge:'P1',clr:'L2',pos:'top', compact:true, type:'CHK', name:'Checkpoint Principal P1', note:'Checkpoint double porte avec vitre pare-balles séparant Noyau A de l’Atrium et des Labos.'},
+      {x:245,y:185,v:false,badge:'DIR',clr:'L4',pos:'right', type:'AIRLOCK', name:'Sas Blindé Aile Direction (L4)', note:'Sas biométrique double porte haute sécurité isolant l’accès privé vers ADM-DIR (Directeur & visite O5).'},
+      {x:900,y:262,v:false,badge:'SEC',clr:'L2',pos:'right', type:'CHK', name:'Checkpoint Sécurité Noyau C (−1)', note:'Poste de contrôle tactique L2 au Nord du Noyau C filtrant l’accès vers QG Sécurité et ailes Nord.'},
+      {x:522,y:692,v:false,badge:'ING',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Technique Ingénierie & Serveurs', note:'Porte renforcée à badge ING/L3 protégeant l’accès Nord aux baies serveurs et contrôle HVAC.'},
+      {x:815,y:735,v:true,badge:'SRV',clr:'L3',pos:'top', type:'KEYCARD', name:'Porte Sécurité Serveurs & Réseau (L3)', note:'Porte blindée L3 fermant l’accès Est depuis le Noyau D vers la Salle Serveurs (SRV-1), Hub Portcam et HVAC.'},
+      {x:1065,y:692,v:false,badge:'CDC',clr:'L2',pos:'left', type:'CHK', name:'Checkpoint Anti-Émeute CDC', note:'Poste de garde blindé avec vitre d’observation filtrant l’entrée Nord du Sas CDC.'},
+      {x:1065,y:820,v:false,badge:'SAS-D',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Blindé Transfert Classe-D', note:'Sas double porte asservi (verrouillage alterné) empêchant une ruée CD directe vers l’Atrium.'},
+      {x:942,y:922,v:true,badge:'MNT-D',clr:'ING',pos:'bottom', type:'KEYCARD', name:'Porte Maintenance Atelier CD', note:'Porte lourde à badge ING/L2 (forçable en émeute CD depuis l’Atelier vers le Noyau D).'},
+      {x:1291,y:520,v:true,badge:'LOG',clr:'L2',pos:'top', compact:true, type:'FRET', name:'Porte Fret Grand Entrepôt (−1)', note:'Large porte coulissante industrielle entre le Monte-charge Noyau B et LOG-ENT.'},
+      {x:1037,y:352,v:false,badge:'MED',clr:'MED',pos:'right', type:'KEYCARD', name:'Porte Double Médicale Automatique', note:'Porte coulissante vitrée à badge MED/L2 isolant le pôle Infirmerie & Bloc Opératoire.'}
     ],
     rooms: [
       // ADMIN & DIRECTION (NORD-OUEST)
-      {id:'ADM-DIR', code:'ADM-DIR', name:'Aile Direction\n& Bureau Visite O5', x:45, y:50, w:205, h:115, cat:'admin', clr:'L4-L5', dim:'205 × 115 × 16',
+      {id:'ADM-DIR', code:'ADM-DIR', name:'Aile Direction\n& Bureau Visite O5', x:45, y:45, w:215, h:115, cat:'admin', clr:'L4-L5', dim:'215 × 115 × 16',
        interior:'offices', factions:['ADM'], rp:['Coin Nord-Ouest ultra-sécurisé : Bureau du Directeur de Site, bureau d’accueil O5 en visite et terminal Lockdown.'],
-       combat:['À plus de 1100 studs du CDC ; le QG principal O5 se trouve au Complexe Externe MTF.']},
-      {id:'ADM-SAL', code:'ADM-VIP', name:'Salle Conseil\n& Conférences', x:45, y:175, w:135, h:95, cat:'admin', clr:'L4', dim:'135 × 95 × 15',
+       combat:['À plus de 1200 studs du CDC ; le QG principal O5 se trouve au Complexe Externe MTF.']},
+      {id:'ADM-SAL', code:'ADM-VIP', name:'Salle Conseil\n& Conférences', x:45, y:205, w:155, h:100, cat:'admin', clr:'L4', dim:'155 × 100 × 15',
        interior:'meeting', factions:['ADM','SCI'], rp:['Réunions haut commandement, réceptions officielles VIP.'], combat:['Double issue sur le couloir Admin.']},
-      {id:'ADM-ETH', code:'ADM-ETH', name:'Comité d’Éthique\n& Tribunal', x:265, y:50, w:145, h:115, cat:'admin', clr:'L3', dim:'145 × 115 × 15',
+      {id:'ADM-ETH', code:'ADM-ETH', name:'Comité d’Éthique\n& Tribunal', x:315, y:45, w:155, h:115, cat:'admin', clr:'L3', dim:'155 × 115 × 15',
        interior:'meeting', factions:['ADM','SEC'], rp:['Tribunal disciplinaire et bureau Éthique pour juger les protocoles.'], combat:['Relié directement aux interrogatoires.']},
-      {id:'ADM-INT', code:'ADM-INT', name:'Salles\nd’Interrogatoires', x:265, y:175, w:145, h:95, cat:'admin', clr:'L3', dim:'145 × 95 × 14',
+      {id:'ADM-INT', code:'ADM-INT', name:'Salles\nd’Interrogatoires', x:315, y:205, w:155, h:100, cat:'admin', clr:'L3', dim:'155 × 100 × 14',
        interior:'interrog', factions:['ADM','SEC','CD'], rp:['2 boxes d’interrogatoire avec vitre sans tain collés à la Brig Sécurité.'], combat:['Transfert sécurisé depuis SEC-BRIG.']},
-      {id:'ADM-RH', code:'ADM-RH', name:'Bureaux Admin\n& Accréditations', x:45, y:295, w:145, h:100, cat:'admin', clr:'L2', dim:'145 × 100 × 14',
+      {id:'ADM-RH', code:'ADM-RH', name:'Bureaux Admin\n& Accréditations', x:45, y:345, w:165, h:105, cat:'admin', clr:'L2', dim:'165 × 105 × 14',
        interior:'offices', factions:['ADM'], rp:['Gestion des grades, badges L1–L4 et dossiers du personnel.'], combat:['Hors des couloirs de transit principaux.']},
-      {id:'ADM-BRF', code:'ADM-BRF', name:'Briefing &\nSalle de Crise', x:45, y:405, w:145, h:100, cat:'admin', clr:'L3', dim:'145 × 100 × 15',
+      {id:'ADM-BRF', code:'ADM-BRF', name:'Briefing &\nSalle de Crise', x:45, y:470, w:165, h:100, cat:'admin', clr:'L3', dim:'165 × 100 × 15',
        interior:'meeting', factions:['ADM','SCI','SEC'], rp:['Table tactique centrale et monitoring des alertes du site.'], combat:['Proche du Grand Hall Accueil.']},
-      {id:'ADM-ARCH', code:'ADM-ARC', name:'Archives &\nCoffre L3', x:45, y:515, w:145, h:80, cat:'admin', clr:'L3', dim:'145 × 80 × 14',
+      {id:'ADM-ARCH', code:'ADM-ARC', name:'Archives &\nCoffre L3', x:45, y:585, w:165, h:80, cat:'admin', clr:'L3', dim:'165 × 80 × 14',
        interior:'racks', factions:['ADM','SCI'], rp:['Archives papier et données classifiées du Site Foxtrot.'], combat:['Tampon Nord face à l’Ingénierie.']},
-      {id:'ADM-DORM', code:'DORM-1', name:'Dortoirs &\nQuartiers Staff', x:215, y:295, w:145, h:95, cat:'admin', clr:'L1', dim:'145 × 95 × 14',
+      {id:'ADM-DORM', code:'DORM-1', name:'Dortoirs &\nQuartiers Staff', x:280, y:345, w:165, h:100, cat:'admin', clr:'L1', dim:'165 × 100 × 14',
        interior:'barracks', factions:['ADM','SCI','LOG','SEC'], rp:['Lits, casiers et salle de repos pour le RP quotidien à 50 joueurs.'], combat:['Relié au Hall et à l’Atrium.']},
-      {id:'ADM-ACC', code:'ACC-1', name:'Grand Hall Accueil\n& Contrôle Alpha', x:215, y:405, w:180, h:110, cat:'admin', clr:'L1', dim:'180 × 110 × 18',
+      {id:'ADM-ACC', code:'ACC-1', name:'Grand Hall Accueil\n& Contrôle Alpha', x:280, y:470, w:200, h:105, cat:'admin', clr:'L1', dim:'200 × 105 × 18',
        interior:'desk', factions:['ADM','SCI','LOG','SEC'], rp:['Vaste hall d’arrivée depuis Noyau A pour fluidifier 50 joueurs sans bouchon.'], combat:['Portiques scanners + Checkpoint P1 à l’Est.']},
 
       // INGÉNIERIE & RÉSEAU (SUD-OUEST)
-      {id:'ING-ATEL', code:'ING-1', name:'Grand Atelier\nIngénierie', x:45, y:645, w:205, h:130, cat:'log', clr:'ING', dim:'205 × 130 × 16',
+      {id:'ING-ATEL', code:'ING-1', name:'Grand Atelier\nIngénierie', x:45, y:710, w:210, h:135, cat:'log', clr:'ING', dim:'210 × 135 × 16',
        interior:'crates', factions:['LOG'], rp:['Établis, pièces blindées, kits de réparation Portcam et portes.'], combat:['Couverture industrielle complète.']},
-      {id:'ING-HVAC', code:'ING-HVAC', name:'Sous-Station Élec\n& Contrôle HVAC', x:265, y:645, w:200, h:130, cat:'tech', clr:'ING-L3', dim:'200 × 130 × 16',
+      {id:'ING-HVAC', code:'ING-HVAC', name:'Sous-Station Élec\n& Contrôle HVAC', x:295, y:710, w:205, h:135, cat:'tech', clr:'ING-L3', dim:'205 × 135 × 16',
        interior:'racks', factions:['LOG','HOSTILE'], rp:['Contrôle central de verrouillage de tous les conduits d’aération !'], combat:['Objectif clé pour bloquer ou ouvrir les vents.']},
-      {id:'ING-DORM', code:'ING-VEST', name:'Vestiaires &\nBriefing Ingé', x:45, y:785, w:205, h:115, cat:'log', clr:'ING', dim:'205 × 115 × 14',
+      {id:'ING-DORM', code:'ING-VEST', name:'Vestiaires &\nBriefing Ingé', x:45, y:875, w:210, h:120, cat:'log', clr:'ING', dim:'210 × 120 × 14',
        interior:'barracks', factions:['LOG'], rp:['Spawn/vestiaires dédiés aux grades Ingénieurs avec outils par grade.'], combat:['Repli sûr en Sud-Ouest.']},
-      {id:'ING-POMP', code:'ING-PMP', name:'Relais Pompes\n& Ventilation', x:265, y:785, w:200, h:115, cat:'tech', clr:'ING', dim:'200 × 115 × 15',
+      {id:'ING-POMP', code:'ING-PMP', name:'Relais Pompes\n& Ventilation', x:295, y:875, w:205, h:120, cat:'tech', clr:'ING', dim:'205 × 120 × 15',
        interior:'pipes', factions:['LOG','HOSTILE'], rp:['Gaine de descente technique vers le Niv. −3 (Pompes & Géothermie).'], combat:['Connecté au réseau de conduits Sud.']},
-      {id:'INF-SRV', code:'SRV-1', name:'Salle Serveurs &\nCybersécurité', x:495, y:645, w:165, h:125, cat:'tech', clr:'L3', dim:'165 × 125 × 15',
+      {id:'INF-SRV', code:'SRV-1', name:'Salle Serveurs &\nCybersécurité', x:545, y:710, w:175, h:135, cat:'tech', clr:'L3', dim:'175 × 135 × 15',
        interior:'racks', factions:['LOG','ADM','HOSTILE'], rp:['Baies serveurs gérant badges, Portcam et logs du site.'], combat:['Cible majeure piratage/défense près du Noyau D.']},
-      {id:'INF-CAM', code:'SRV-CAM', name:'Hub Câblage &\nRelais Portcam', x:495, y:785, w:165, h:115, cat:'tech', clr:'ING-L3', dim:'165 × 115 × 14',
+      {id:'INF-CAM', code:'SRV-CAM', name:'Hub Câblage &\nRelais Portcam', x:545, y:875, w:175, h:120, cat:'tech', clr:'ING-L3', dim:'175 × 120 × 14',
        interior:'racks', factions:['LOG','SEC'], rp:['Contrôle alimentation des caméras secteur par secteur.'], combat:['Proche du Noyau D.']},
 
       // SÉCURITÉ (SD + MTF SÉPARÉS)
-      {id:'SEC-TIR', code:'SEC-TIR', name:'Stand de Tir &\nParcours Tactique', x:440, y:45, w:215, h:105, cat:'sec', clr:'L2', dim:'215 × 105 × 16',
+      {id:'SEC-TIR', code:'SEC-TIR', name:'Stand de Tir &\nParcours Tactique', x:525, y:45, w:215, h:105, cat:'sec', clr:'L2', dim:'215 × 105 × 16',
        interior:'range', factions:['SEC'], rp:['Couloirs de tir + salle CQB d’entraînement pour recrues SD/MTF.'], combat:['Hors axes principaux.']},
-      {id:'SEC-QG', code:'SEC-QG', name:'QG Sécurité &\nDispatch CCTV', x:670, y:45, w:165, h:110, cat:'sec', clr:'L2', dim:'165 × 110 × 16',
+      {id:'SEC-QG', code:'SEC-QG', name:'QG Sécurité &\nDispatch CCTV', x:817, y:45, w:165, h:110, cat:'sec', clr:'L2', dim:'165 × 110 × 16',
        interior:'control', factions:['SEC','ADM'], rp:['Mur géant d’écrans Portcam, dispatch radio et alarme générale au-dessus du Noyau C.'], combat:['Poste de commandement Sécurité.']},
-      {id:'SEC-MTF', code:'SD-ELITE', name:'Relais Tactique MTF\n& Élite Sécurité', x:850, y:45, w:165, h:110, cat:'sec', clr:'L3', dim:'165 × 110 × 16',
+      {id:'SEC-MTF', code:'SD-ELITE', name:'Relais Tactique MTF\n& Élite Sécurité', x:1005, y:45, w:165, h:110, cat:'sec', clr:'L3', dim:'165 × 110 × 16',
        interior:'armory', factions:['SEC'], rp:['Armurerie d’intervention rapide et relais souterrain quand les MTF arrivent de leur Complexe Externe.'], combat:['Accès rapide au Noyau C vers −2 et −3.']},
-      {id:'SEC-BRF', code:'SEC-CMD', name:'Salle Crise &\nBriefing Tactique', x:1030, y:45, w:145, h:110, cat:'sec', clr:'L3', dim:'145 × 110 × 15',
+      {id:'SEC-BRF', code:'SEC-CMD', name:'Salle Crise &\nBriefing Tactique', x:1190, y:45, w:150, h:110, cat:'sec', clr:'L3', dim:'150 × 110 × 15',
        interior:'meeting', factions:['SEC'], rp:['Coordination sur place entre Chefs SD et officiers MTF lors des brèches et raids.'], combat:['Juste au-dessus du Médical.']},
-      {id:'SEC-BRIG', code:'SEC-BRIG', name:'Cellules Brig\n& Salle Fouille', x:440, y:175, w:145, h:115, cat:'sec', clr:'L2', dim:'145 × 115 × 14',
+      {id:'SEC-BRIG', code:'SEC-BRIG', name:'Cellules Brig\n& Salle Fouille', x:525, y:205, w:145, h:115, cat:'sec', clr:'L2', dim:'145 × 115 × 14',
        interior:'brig', factions:['SEC','CD','ADM'], rp:['Cellules disciplinaires juste en face des Interrogatoires (ADM-INT).'], combat:['Surveille l’entrée Ouest Sécurité.']},
-      {id:'SEC-SD', code:'SD-ARM', name:'Armurerie & Spawn\nSécurité (SD)', x:600, y:175, w:155, h:115, cat:'sec', clr:'L2', dim:'155 × 115 × 15',
+      {id:'SEC-SD', code:'SD-ARM', name:'Armurerie & Spawn\nSécurité (SD)', x:690, y:205, w:155, h:115, cat:'sec', clr:'L2', dim:'155 × 115 × 15',
        interior:'armory', factions:['SEC'], rp:['Spawn & casiers Sécurité Standard (Cadet → Officier) juste à l’Ouest du Noyau C.'], combat:['Déploiement immédiat vers CDC ou LCZ.']},
 
       // MÉDICAL (3 SALLES COMPLÈTES)
-      {id:'MED-TRI', code:'MED-1', name:'Infirmerie :\nTriage & Soins', x:850, y:175, w:165, h:115, cat:'med', clr:'MED', dim:'165 × 115 × 15',
+      {id:'MED-TRI', code:'MED-1', name:'Infirmerie :\nTriage & Soins', x:955, y:205, w:165, h:115, cat:'med', clr:'MED', dim:'165 × 115 × 15',
        interior:'medical', factions:['LOG','SEC','SCI','ADM'], rp:['6 lits de soins, accueil blessés et examen médical des CD.'], combat:['Au carrefour Sécurité / LCZ / Logistique.']},
-      {id:'MED-CHIR', code:'MED-OP', name:'Bloc Opératoire\n& Labo Bio-Médical', x:1030, y:175, w:145, h:115, cat:'med', clr:'MED-L3', dim:'145 × 115 × 15',
+      {id:'MED-CHIR', code:'MED-OP', name:'Bloc Opératoire\n& Labo Bio-Médical', x:1140, y:205, w:150, h:115, cat:'med', clr:'MED-L3', dim:'150 × 115 × 15',
        interior:'medical', factions:['LOG','SCI'], rp:['Chirurgie avancée + création de sérums/antidotes avec les Scientifiques.'], combat:['Soutien médical avancé.']},
-      {id:'MED-QUAR', code:'MED-BIO', name:'Quarantaine &\nPharmacie L3', x:1190, y:175, w:165, h:115, cat:'med', clr:'MED-L3', dim:'165 × 115 × 15',
+      {id:'MED-QUAR', code:'MED-BIO', name:'Quarantaine &\nPharmacie L3', x:1310, y:205, w:165, h:115, cat:'med', clr:'MED-L3', dim:'165 × 115 × 15',
        interior:'chamber', factions:['LOG','SCI'], rp:['Sas d’isolement pathogène + réserve pharmaceutique par grade.'], combat:['Relié au conduit HVAC Est.']},
 
       // CENTRE : GRAND PÔLE SOCIAL & SCIENTIFIQUE (ZÉRO SCP SUR −1 !)
-      {id:'ADM-VIE', code:'VIE-1', name:'Grand Atrium &\nCafétéria Centrale', x:524, y:342, w:221, h:108, cat:'admin', clr:'L1', dim:'221 × 108 × 18',
+      {id:'ADM-VIE', code:'VIE-1', name:'Grand Atrium &\nCafétéria Centrale', x:625, y:405, w:221, h:105, cat:'admin', clr:'L1', dim:'221 × 105 × 18',
        interior:'cafe', factions:['ADM','SCI','LOG','SEC'], rp:['Immense cantine & place centrale pour les 50 joueurs, totalement à l’abri des SCPs !'], combat:['Piliers de cover au carrefour principal.']},
-      {id:'ADM-LOUNGE', code:'VIE-2', name:'Salon Détente &\nSalle Conférence Staff', x:755, y:342, w:165, h:108, cat:'admin', clr:'L1', dim:'165 × 108 × 15',
+      {id:'ADM-LOUNGE', code:'VIE-2', name:'Salon Détente &\nSalle Conférence Staff', x:856, y:405, w:165, h:105, cat:'admin', clr:'L1', dim:'165 × 105 × 15',
        interior:'meeting', factions:['ADM','SCI','LOG','SEC'], rp:['Espace détente RP, tableaux d’affichage des missions et réunions d’équipes.'], combat:['Double sortie Nord/Sud.']},
-      {id:'SCI-DIR', code:'SCI-HQ', name:'Direction Scientifique\n& Briefing Recherche', x:930, y:342, w:170, h:108, cat:'lab', clr:'L3', dim:'170 × 108 × 15',
+      {id:'SCI-DIR', code:'SCI-HQ', name:'Direction Scientifique\n& Briefing Recherche', x:1031, y:405, w:170, h:105, cat:'lab', clr:'L3', dim:'170 × 105 × 15',
        interior:'meeting', factions:['SCI','ADM'], rp:['Bureaux des Chefs de Recherche, validation des protocoles avant descente en −2 / −3.'], combat:['Proche du Noyau B et de l’aile Médicale.']},
-      {id:'SCI-CHIM', code:'SCI-PREP', name:'Préparation &\nAnalyse Échantillons', x:524, y:470, w:171, h:110, cat:'lab', clr:'L2', dim:'171 × 110 × 15',
+      {id:'SCI-CHIM', code:'SCI-PREP', name:'Préparation &\nAnalyse Échantillons', x:625, y:530, w:171, h:110, cat:'lab', clr:'L2', dim:'171 × 110 × 15',
        interior:'lab', factions:['SCI','MED'], rp:['Analyses non-anormales, microscopie et préparation d’expériences avant descente en −2.'], combat:['Aucun spécimen vivant stocké ici.']},
-      {id:'SCI-BUR', code:'SCI-DOC', name:'Bureaux Chercheurs\n& Archives Tests', x:705, y:470, w:185, h:110, cat:'lab', clr:'L1', dim:'185 × 110 × 15',
+      {id:'SCI-BUR', code:'SCI-DOC', name:'Bureaux Chercheurs\n& Archives Tests', x:806, y:530, w:185, h:110, cat:'lab', clr:'L1', dim:'185 × 110 × 15',
        interior:'meeting', factions:['SCI','ADM'], rp:['Rédaction des rapports, attribution des Classe-D et gestion des grades Scientifiques.'], combat:['Couloir central du personnel.']},
-      {id:'SCI-SURE', code:'SCI-ARM', name:'Équipement Terrain\n& Briefing Escorte', x:900, y:470, w:200, h:110, cat:'lab', clr:'L2', dim:'200 × 110 × 15',
+      {id:'SCI-SURE', code:'SCI-ARM', name:'Équipement Terrain\n& Briefing Escorte', x:1001, y:530, w:195, h:110, cat:'lab', clr:'L2', dim:'195 × 110 × 15',
        interior:'lockers', factions:['SCI','SEC'], rp:['Combinaisons, dosimètres et jonction Scientifiques + Escorte avant descente vers −2 / −3.'], combat:['Accès rapide vers le Noyau B et la zone CDC.']},
 
       // LOGISTIQUE (EST)
-      {id:'LOG-ENT', code:'LOG-ENT', name:'Grand Entrepôt\n& Quai Fret', x:1206, y:315, w:159, h:165, cat:'log', clr:'LOG', dim:'159 × 165 × 22',
+      {id:'LOG-ENT', code:'LOG-ENT', name:'Grand Entrepôt\n& Quai Fret', x:1315, y:365, w:175, h:175, cat:'log', clr:'LOG', dim:'175 × 175 × 22',
        interior:'crates', factions:['LOG','SEC'], rp:['Collé au Monte-charge Noyau B : palettes, caisses munitions et ravitaillement.'], combat:['Superbe arène de combat avec passerelle haute.']},
-      {id:'LOG-ARM', code:'LOG-MUN', name:'Stockage Munitions\n& Matériel Lourd', x:1375, y:315, w:140, h:165, cat:'log', clr:'LOG-L3', dim:'140 × 165 × 18',
+      {id:'LOG-ARM', code:'LOG-MUN', name:'Stockage Munitions\n& Matériel Lourd', x:1525, y:365, w:165, h:175, cat:'log', clr:'LOG-L3', dim:'165 × 175 × 18',
        interior:'racks', factions:['LOG','SEC'], rp:['Réserve blindée de caisses pour approvisionner Armureries SD/MTF.'], combat:['Couverture lourde.']},
-      {id:'LOG-INT', code:'LOG-INT', name:'Intendance &\nDistribution', x:1206, y:490, w:159, h:105, cat:'log', clr:'LOG', dim:'159 × 105 × 14',
+      {id:'LOG-INT', code:'LOG-INT', name:'Intendance &\nDistribution', x:1315, y:565, w:175, h:100, cat:'log', clr:'LOG', dim:'175 × 100 × 14',
        interior:'desk', factions:['LOG','SCI','SEC'], rp:['Guichet d’équipement par grade et ravitaillement cantines.'], combat:['Tampon au-dessus du CDC.']},
-      {id:'LOG-BUR', code:'LOG-BUR', name:'Logistique Bureau\n& Vestiaires', x:1375, y:490, w:140, h:105, cat:'log', clr:'LOG', dim:'140 × 105 × 14',
+      {id:'LOG-BUR', code:'LOG-BUR', name:'Logistique Bureau\n& Vestiaires', x:1525, y:565, w:165, h:100, cat:'log', clr:'LOG', dim:'165 × 100 × 14',
        interior:'barracks', factions:['LOG'], rp:['Spawn & bureaux des différents grades Logistique.'], combat:['Bout d’aile Est.']},
-      {id:'LOG-CONC', code:'CONC-1', name:'Conciergerie &\nEntretien Site', x:1375, y:635, w:140, h:75, cat:'log', clr:'LOG-L2', dim:'140 × 75 × 14',
+      {id:'LOG-CONC', code:'CONC-1', name:'Conciergerie &\nEntretien Site', x:1525, y:710, w:165, h:85, cat:'log', clr:'LOG-L2', dim:'165 × 85 × 14',
        interior:'lockers', factions:['LOG'], rp:['Local des Agents d’Entretien / Concierges (rattaché au pôle Logistique & Maintenance) : chariots, produits, balais et clés L1–L2.'], combat:['Accès discret vers les couloirs CDC, Médical et Maintenance.']},
 
       // ZONE CARCÉRALE COMPLÈTE (SUD-EST — POUR 15-20 CLASSE-D)
-      {id:'CDC-SAS', code:'SAS-D', name:'Sas Transfert\nEscorte CD', x:920, y:635, w:120, h:85, cat:'sec', clr:'L2', dim:'120 × 85 × 15',
+      {id:'CDC-SAS', code:'SAS-D', name:'Sas Transfert\nEscorte CD', x:1000, y:710, w:130, h:90, cat:'sec', clr:'L2', dim:'130 × 90 × 15',
        interior:'airlock', factions:['SEC','SCI','CD'], rp:['Sas double porte faisant face directement aux Salles de Tests (TST-1A/B).'], combat:['Axe frontal des révoltes.']},
-      {id:'CDC-CTRL', code:'CDC-PC', name:'Passerelle &\nContrôle CDC', x:1055, y:635, w:140, h:65, cat:'sec', clr:'L2', dim:'140 × 65 × 12',
+      {id:'CDC-CTRL', code:'CDC-PC', name:'Passerelle &\nContrôle CDC', x:1160, y:710, w:150, h:75, cat:'sec', clr:'L2', dim:'150 × 75 × 12',
        interior:'control', factions:['SEC'], rp:['Poste surélevé blindé commandant portes cellules, alarme émeute et interphone.'], combat:['Vue dominante sur le bloc cellulaire.']},
-      {id:'CDC-GARDE', code:'CDC-GD', name:'Poste Garde &\nAnti-Émeute CDC', x:1210, y:635, w:135, h:65, cat:'sec', clr:'L2', dim:'135 × 65 × 14',
+      {id:'CDC-GARDE', code:'CDC-GD', name:'Poste Garde &\nAnti-Émeute CDC', x:1340, y:710, w:150, h:75, cat:'sec', clr:'L2', dim:'150 × 75 × 14',
        interior:'armory', factions:['SEC'], rp:['Réserve matraques, boucliers et tazers pour les gardes affectés à la CDC.'], combat:['Permet une réaction rapide sans quitter le secteur.']},
-      {id:'CDC-ATEL', code:'CDC-AT', name:'Réfectoire, Douches\n& Atelier CD', x:890, y:745, w:185, h:155, cat:'cdc', clr:'CD', dim:'185 × 155 × 16',
+      {id:'CDC-ATEL', code:'CDC-AT', name:'Réfectoire, Douches\n& Atelier CD', x:985, y:840, w:195, h:165, cat:'cdc', clr:'CD', dim:'195 × 165 × 16',
        interior:'cafe', factions:['CD','LOG'], rp:['Grande cantine CD + blanchisserie/atelier pour trouver outils et objets de contrebande.'], combat:['Porte Maintenance Ouest (MNT-D) + trappe conduit caché Sud vers Noyau D !']},
-      {id:'CDC-BLOC', code:'CDC-1', name:'Zone Carcérale\n(Grand Bloc Cellules)', x:1090, y:725, w:280, h:175, cat:'cdc', clr:'CD', dim:'280 × 175 × 22',
+      {id:'CDC-BLOC', code:'CDC-1', name:'Zone Carcérale\n(Grand Bloc Cellules)', x:1215, y:825, w:300, h:180, cat:'cdc', clr:'CD', dim:'300 × 180 × 22',
        interior:'cells', factions:['CD','SEC'], rp:['[Votre build Studio] Spacieux pour 15–20 CD : 2 niveaux de cellules, cour centrale, ligne jaune, tables.'], combat:['Espace ample pour émeutes sans blocage de porte.']},
-      {id:'CDC-ISO', code:'CDC-ISO', name:'Mitard / Isolement\n& Cour Discipline', x:1385, y:725, w:130, h:175, cat:'cdc', clr:'CD-L2', dim:'130 × 175 × 15',
+      {id:'CDC-ISO', code:'CDC-ISO', name:'Mitard / Isolement\n& Cour Discipline', x:1550, y:825, w:140, h:180, cat:'cdc', clr:'CD-L2', dim:'140 × 180 × 15',
        interior:'brig', factions:['CD','SEC'], rp:['Cellules d’isolement pour CD récidivistes et fouilles poussées.'], combat:['Cul-de-sac carcéral Est.']}
     ]
   },
@@ -1091,8 +1092,8 @@ function renderVerticalGuide(){
   return `
   <div class="floor-card">
     <div class="floor-head">
-      <h2>COUPE VERTICALE · SURFACE (1960×1200) + 3 SOUS-SOLS (1560×960) & ALIGNEMENT DES NOYAUX</h2>
-      <span>Mêmes écarts entre noyaux (A↔B 680 · C↔D 390) — Surface étendue centrée au-dessus des sous-sols</span>
+      <h2>COUPE VERTICALE · SURFACE (1960×1200) · NIV. −1 (1760×1080) · NIV. −2/−3 (1560×960) & ALIGNEMENT NOYAUX</h2>
+      <span>Mêmes écarts entre noyaux (A↔B 680 · C↔D 390) sur les 4 étages</span>
     </div>
     <div class="svg-wrap">
       <svg class="blueprint" viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
@@ -1102,7 +1103,7 @@ function renderVerticalGuide(){
         <text x="56" y="78" fill="#94a3b8" font-size="11">Barrage · Gate A/B · 4 Miradors · Garnison+Armurerie+Médical · Aire Convois · Double Héliport · Bunker Évac · Hooks IC/MS</text>
 
         <rect x="40" y="138" width="1020" height="86" rx="6" fill="#15221d" stroke="#52b788" stroke-width="1.5"/>
-        <text x="56" y="162" fill="#6ee7b7" font-size="12" font-weight="800">NIVEAU −1 · SECTEUR PERSONNEL, ADMIN, SUPPORT & CDC (1560×960 st · Y = −28)</text>
+        <text x="56" y="162" fill="#6ee7b7" font-size="12" font-weight="800">NIVEAU −1 · SECTEUR PERSONNEL, ADMIN, SUPPORT & CDC (1760×1080 st · Y = −28)</text>
         <text x="56" y="182" fill="#94a3b8" font-size="11">0 SCP libre ! Admin & O5 · Sécurité SD+MTF · Médical 3 salles · Grand Atrium & Labos · Logistique · Ingé · Grand CDC</text>
 
         <rect x="40" y="246" width="1020" height="86" rx="6" fill="#423315" stroke="#fb923c" stroke-width="1.5"/>
