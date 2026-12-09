@@ -147,13 +147,14 @@ svg.blueprint{display:block;width:100%;height:auto;transform-origin:0 0}
   <div class="brand">
     <div class="brand-badge">SITE FOXTROT</div>
     <div>
-      <h1>Blueprint Architecte & Game Design — Complexe SCP RP (50 Joueurs)</h1>
-      <p>4 Niveaux (1560×960) · Surface · −1 Personnel/Admin/CDC · −2 Confinement Léger & Moyen · −3 Confinement Lourd & Réacteur</p>
+      <h1>Blueprint Architecte & Game Design — Site Foxtrot & Complexe MTF (50 Joueurs)</h1>
+      <p>4 Niveaux Site (1560×960) + Complexe MTF & O5 Extérieur · Surface · −1 Personnel · −2 Léger/Moyen · −3 Lourd & Réacteur</p>
     </div>
   </div>
   <nav class="tabs" id="view-tabs">
-    <button class="tab-btn active" data-view="all">Vue Complète (4 Niveaux)</button>
+    <button class="tab-btn active" data-view="all">Vue Complète (5 Plans)</button>
     <button class="tab-btn" data-view="0">Surface (Niv. 0)</button>
+    <button class="tab-btn" data-view="mtf">Complexe MTF &amp; O5 (Ext.)</button>
     <button class="tab-btn" data-view="-1">Personnel & CDC (Niv. −1)</button>
     <button class="tab-btn" data-view="-2">Léger & Moyen (Niv. −2)</button>
     <button class="tab-btn" data-view="-3">Lourd & Réacteur (Niv. −3)</button>
@@ -332,7 +333,12 @@ const SCENARIOS = {
         {d:'M 800 220 V 335 M 560 330 H 1035', color:'#60a5fa'},
         {d:'M 488 465 H 560 V 490 M 1112 465 H 1035 V 490', color:'#a3e635'}
       ],
-      '0': [{d:'M 800 703 V 720', color:'#fb923c', dash:true}]
+      '0': [{d:'M 800 703 V 720', color:'#fb923c', dash:true}],
+      'mtf': [
+        {d:'M 722 536 H 475 V 460 H 15', color:'#60a5fa'},
+        {d:'M 795 235 V 382 H 475', color:'#a3e635', dash:true},
+        {d:'M 1145 460 H 975 V 382', color:'#52b788', dash:true}
+      ]
     }
   },
   LOGI: {
@@ -559,9 +565,9 @@ const FLOORS = [
     ],
     rooms: [
       // ADMIN & DIRECTION (NORD-OUEST)
-      {id:'ADM-DIR', code:'ADM-DIR', name:'Aile Direction\n& Bureau O5', x:45, y:50, w:205, h:115, cat:'admin', clr:'L4-L5', dim:'205 × 115 × 16',
-       interior:'offices', factions:['ADM'], rp:['Coin Nord-Ouest ultra-sécurisé : Bureau Directeur, Conseil O5, terminal Lockdown & Code Noir.'],
-       combat:['À plus de 1100 studs du CDC, protégé par toute l’infrastructure du site.']},
+      {id:'ADM-DIR', code:'ADM-DIR', name:'Aile Direction\n& Bureau Visite O5', x:45, y:50, w:205, h:115, cat:'admin', clr:'L4-L5', dim:'205 × 115 × 16',
+       interior:'offices', factions:['ADM'], rp:['Coin Nord-Ouest ultra-sécurisé : Bureau du Directeur de Site, bureau d’accueil O5 en visite et terminal Lockdown.'],
+       combat:['À plus de 1100 studs du CDC ; le QG principal O5 se trouve au Complexe Externe MTF.']},
       {id:'ADM-SAL', code:'ADM-VIP', name:'Salle Conseil\n& Conférences', x:45, y:175, w:135, h:95, cat:'admin', clr:'L4', dim:'135 × 95 × 15',
        interior:'meeting', factions:['ADM','SCI'], rp:['Réunions haut commandement, réceptions officielles VIP.'], combat:['Double issue sur le couloir Admin.']},
       {id:'ADM-ETH', code:'ADM-ETH', name:'Comité d’Éthique\n& Tribunal', x:265, y:50, w:145, h:115, cat:'admin', clr:'L3', dim:'145 × 115 × 15',
@@ -598,10 +604,10 @@ const FLOORS = [
        interior:'range', factions:['SEC'], rp:['Couloirs de tir + salle CQB d’entraînement pour recrues SD/MTF.'], combat:['Hors axes principaux.']},
       {id:'SEC-QG', code:'SEC-QG', name:'QG Sécurité &\nDispatch CCTV', x:670, y:45, w:165, h:110, cat:'sec', clr:'L2', dim:'165 × 110 × 16',
        interior:'control', factions:['SEC','ADM'], rp:['Mur géant d’écrans Portcam, dispatch radio et alarme générale au-dessus du Noyau C.'], combat:['Poste de commandement Sécurité.']},
-      {id:'SEC-MTF', code:'MTF-ARM', name:'Base & Armurerie\nTactique MTF', x:850, y:45, w:165, h:110, cat:'sec', clr:'L3', dim:'165 × 110 × 16',
-       interior:'armory', factions:['SEC'], rp:['Zone dédiée MTF / Grades supérieurs : équipement lourd, boucliers, spawn élite.'], combat:['Accès rapide au Noyau C vers −2 et −3.']},
-      {id:'SEC-BRF', code:'MTF-BRF', name:'Salle Opérations\n& Briefing MTF', x:1030, y:45, w:145, h:110, cat:'sec', clr:'L3', dim:'145 × 110 × 15',
-       interior:'meeting', factions:['SEC'], rp:['Préparation des interventions brèches et raids extérieurs.'], combat:['Juste au-dessus du Médical.']},
+      {id:'SEC-MTF', code:'SD-ELITE', name:'Relais Tactique MTF\n& Élite Sécurité', x:850, y:45, w:165, h:110, cat:'sec', clr:'L3', dim:'165 × 110 × 16',
+       interior:'armory', factions:['SEC'], rp:['Armurerie d’intervention rapide et relais souterrain quand les MTF arrivent de leur Complexe Externe.'], combat:['Accès rapide au Noyau C vers −2 et −3.']},
+      {id:'SEC-BRF', code:'SEC-CMD', name:'Salle Crise &\nBriefing Tactique', x:1030, y:45, w:145, h:110, cat:'sec', clr:'L3', dim:'145 × 110 × 15',
+       interior:'meeting', factions:['SEC'], rp:['Coordination sur place entre Chefs SD et officiers MTF lors des brèches et raids.'], combat:['Juste au-dessus du Médical.']},
       {id:'SEC-BRIG', code:'SEC-BRIG', name:'Cellules Brig\n& Salle Fouille', x:440, y:175, w:145, h:115, cat:'sec', clr:'L2', dim:'145 × 115 × 14',
        interior:'brig', factions:['SEC','CD','ADM'], rp:['Cellules disciplinaires juste en face des Interrogatoires (ADM-INT).'], combat:['Surveille l’entrée Ouest Sécurité.']},
       {id:'SEC-SD', code:'SD-ARM', name:'Armurerie & Spawn\nSécurité (SD)', x:600, y:175, w:155, h:115, cat:'sec', clr:'L2', dim:'155 × 115 × 15',
@@ -875,6 +881,109 @@ const FLOORS = [
       {id:'TEC-OGIV', code:'OGIVE', name:'Bunker Commandement\n& Ogive Alpha (L5)', x:1105, y:745, w:215, h:145, cat:'sec', clr:'L5', dim:'215 × 145 × 18',
        interior:'bunker', factions:['ADM','SEC'], rp:['Salle ultime du complexe : déclenchement protocole Ogive Alpha / Lockdown total.'], combat:['Double validation Directeur + Chef Sécu derrière un sas ultra-blindé.']}
     ]
+  },
+  {
+    level: 'mtf',
+    w: 1560, h: 960,
+    hideCores: true,
+    title: 'COMPLEXE EXTERNE · BASE MTF (FOB) & COMMANDEMENT O5 / ALPHA-1',
+    subtitle: '1560 × 960 studs · Situé hors périmètre à l’Est de Gate B : Spawn MTF, CQB/Garage/Héliport & Aile L5 O5 + Alpha-1 isolée',
+    perimeter: {x:235, y:90, w:1275, h:785},
+    corridors: [
+      // Route Blindée depuis Site Foxtrot (Gate B Est → Portail FOB → Boucle Centrale)
+      {d:'M 15 460 H 475', w:26, kind:'road'},
+      {d:'M 102 430 V 460', w:18},
+      // Boucle Centrale FOB MTF (X:475..975, Y:382..678) + Traversant Y:536 + X:722 + Allées alignées
+      {d:'M 475 382 H 975 V 678 H 407 V 700 M 475 678 V 382', w:20},
+      {d:'M 475 536 H 975 M 722 382 V 678 M 475 250 V 382', w:20},
+      // Allée Nord (Stand CQB, Garage, Infirmerie, Centre Radio)
+      {d:'M 437 250 H 795 M 795 235 V 382 M 490 235 V 250 M 437 250 V 265 M 660 250 V 265', w:18},
+      // Connexion Miradors Ouest
+      {d:'M 244 163 V 400 M 244 520 V 785', w:16},
+      // Sud FOB (Héliport, Mess)
+      {d:'M 640 678 V 700 M 887 678 V 700', w:18},
+      // Secteur Est O5 & Alpha-1 (isolé derrière Sas L5 O5-SAS à Y:460)
+      {d:'M 975 460 H 1145 M 1320 460 H 1355 M 975 678 H 1145', w:20},
+      {d:'M 1335 292 V 590 M 1320 292 H 1355', w:18}
+    ],
+    vents: [
+      {d:'M 244 700 H 335', label:'Câblage blindé & tunnel technique Générateur ↔ Mirador SO'},
+      {d:'M 930 175 H 1230 V 215', label:'Conduit sécurisé liaison Garage FOB ↔ Poste Alpha-1 (Verrouillé L5)'}
+    ],
+    cameras: [
+      {x:185,y:460,deg:180,label:'CAM-M1 (Route Gate B ←→ FOB)'},
+      {x:475,y:382,deg:0,label:'CAM-M2 (Allée Nord CQB/Garage)'},
+      {x:475,y:678,deg:0,label:'CAM-M3 (Héliport Tactique MTF)'},
+      {x:975,y:460,deg:0,label:'CAM-M4 (Sas L5 Secteur O5)'},
+      {x:1335,y:292,deg:90,label:'CAM-M5 (Couloir Quartiers O5 / A1)'},
+      {x:975,y:678,deg:0,label:'CAM-M6 (Aire VIP / Blindés O5)'}
+    ],
+    covers: [
+      {x:580,y:377,w:26,h:10},{x:820,y:377,w:26,h:10},
+      {x:580,y:673,w:26,h:10},{x:820,y:673,w:26,h:10},
+      {x:470,y:485,w:10,h:24},{x:970,y:410,w:10,h:24}
+    ],
+    doors: [
+      {x:192,y:460,v:true,badge:'FOB-1',clr:'L3',pos:'top'},
+      {x:327,y:460,v:true,badge:'CHK-M',clr:'L3',pos:'bottom'},
+      {x:1004,y:460,v:true,badge:'O5-L5',clr:'L5',pos:'top'},
+      {x:1335,y:572,v:false,badge:'VIP-A1',clr:'L5',pos:'right'}
+    ],
+    rooms: [
+      // CONNEXION SITE FOXTROT & PÉRIMÈTRE OUEST
+      {id:'MTF-LINK', code:'VERS GATE B', name:'Autoroute Est\n← Site Foxtrot (150 st)', x:30, y:345, w:145, h:85, cat:'surf', clr:'L2', dim:'Liaison 150 st',
+       interior:'none', factions:['SEC','ADM','LOG'], rp:['Axe routier reliant directement Gate B de Site Foxtrot à l’Avant-Poste MTF (15–20s en blindé).'], combat:['Zone de transit convois & renforts Code Rouge.']},
+      {id:'MTF-T1', code:'MIR-F1', name:'Mirador\nN-O FOB', x:215, y:105, w:58, h:58, cat:'sec', clr:'L3', dim:'58 × 58 × 28',
+       interior:'tower', factions:['SEC'], rp:['Tour de guet surveillant l’approche depuis Gate B et le périmètre Nord.'], combat:['Couvre le portail principal contre les raids.']},
+      {id:'MTF-T2', code:'MIR-F2', name:'Mirador\nS-O FOB', x:215, y:785, w:58, h:58, cat:'sec', clr:'L3', dim:'58 × 58 × 28',
+       interior:'tower', factions:['SEC'], rp:['Tour de guet Sud couvrant la route et le Générateur FOB.'], combat:['Feu croisé avec MIR-F1.']},
+      {id:'MTF-PORT', code:'PORT-FOB', name:'Portail FOB\n& Sas Blindé', x:220, y:400, w:90, h:120, cat:'sec', clr:'L3', dim:'90 × 120 × 20',
+       interior:'gate', factions:['SEC','ADM'], rp:['Double herse blindée contrôlant l’accès routier au Complexe MTF externe.'], combat:['Premier verrou anti-intrusion extérieur.']},
+      {id:'MTF-CHK', code:'CHK-FOB', name:'Poste Contrôle &\nBadges MTF', x:345, y:410, w:100, h:100, cat:'sec', clr:'L3', dim:'100 × 100 × 15',
+       interior:'desk', factions:['SEC','ADM'], rp:['Vérification des identités avant d’entrer dans le camp MTF ou l’aile O5.'], combat:['Sas piéton et briefing d’entrée.']},
+
+      // NORD FOB : ENTRAÎNEMENT, GARAGE, MÉDICAL & RADIO
+      {id:'MTF-CQB', code:'MTF-CQB', name:'Stand de Tir &\nParcours CQB MTF', x:345, y:105, w:290, h:130, cat:'sec', clr:'L2', dim:'290 × 130 × 16',
+       interior:'range', factions:['SEC'], rp:['Cibles mouvantes et parcours CQB pour occuper et entraîner les MTF hors alerte !'], combat:['Armes d’exercice & couverture tactique.']},
+      {id:'MTF-GAR', code:'MTF-GAR', name:'Garage Blindés &\nConvois d’Intervention', x:660, y:105, w:270, h:130, cat:'log', clr:'L3', dim:'270 × 130 × 20',
+       interior:'parking', factions:['SEC','LOG'], rp:['Véhicules blindés légers et fourgons tactiques prêts à partir vers Gate B en 15 secondes.'], combat:['Couvertures véhicules pour défendre la cour Nord.']},
+      {id:'MTF-MED', code:'MTF-MED', name:'Infirmerie Campagne\n& Soins MTF', x:345, y:265, w:185, h:95, cat:'med', clr:'MED', dim:'185 × 95 × 14',
+       interior:'medical', factions:['LOG','SEC'], rp:['Soins rapides pour les opérateurs revenant d’une brèche en Surface ou du −3.'], combat:['Proche du portail d’entrée.']},
+      {id:'MTF-RAD', code:'MTF-RAD', name:'Centre Radio, Drones\n& Supervision CCTV Site', x:555, y:265, w:210, h:95, cat:'sec', clr:'L3', dim:'210 × 95 × 15',
+       interior:'control', factions:['SEC','ADM'], rp:['Écrans Portcam reliés en direct à Site Foxtrot pour suivre émeutes et brèches depuis l’extérieur !'], combat:['Déclenche le déploiement MTF vers Gate B.']},
+
+      // CENTRE FOB : CASERNE, ARMURERIE, BRIEFING & LOGISTIQUE
+      {id:'MTF-CAS', code:'MTF-CAS', name:'Caserne, Vestiaires &\nSpawn Principal MTF', x:505, y:402, w:205, h:123, cat:'sec', clr:'L3', dim:'205 × 123 × 16',
+       interior:'barracks', factions:['SEC'], rp:['Spawn principal MTF (Nu-7, E-11…) à l’extérieur du complexe, fidèle au Lore SCP !'], combat:['Accès direct vers l’Armurerie et le Garage.']},
+      {id:'MTF-ARM', code:'MTF-ARM2', name:'Armurerie Lourde MTF\n& Boucliers / Kits', x:735, y:402, w:195, h:123, cat:'sec', clr:'L3-L4', dim:'195 × 123 × 16',
+       interior:'armory', factions:['SEC'], rp:['Fusils d’assaut, boucliers balistiques, kits SCRAMBLE (096) et grenades de reconfinement.'], combat:['Cœur matériel du FOB MTF.']},
+      {id:'MTF-BRF', code:'MTF-CMD', name:'Salle Opérations &\nBriefing Tactique MTF', x:505, y:548, w:205, h:110, cat:'sec', clr:'L3', dim:'205 × 110 × 15',
+       interior:'meeting', factions:['SEC','ADM'], rp:['Table holo/carte du Site Foxtrot pour planifier les assauts ou reconfinements avant départ.'], combat:['Face au Héliport tactique.']},
+      {id:'MTF-STO', code:'MTF-LOG', name:'Dépôt Munitions &\nRavitaillement FOB', x:735, y:548, w:195, h:110, cat:'log', clr:'LOG-L3', dim:'195 × 110 × 16',
+       interior:'crates', factions:['LOG','SEC'], rp:['Réserve munitions et ravitaillement autonome du complexe MTF externe.'], combat:['Point de livraison des convois logistiques.']},
+
+      // SUD FOB : GÉNÉRATEUR, HÉLIPORT & MESS
+      {id:'MTF-GEN', code:'FOB-GEN', name:'Générateur Autonome\n& Antennes Sécurisées', x:335, y:700, w:145, h:150, cat:'tech', clr:'ING-L3', dim:'145 × 150 × 16',
+       interior:'racks', factions:['LOG','HOSTILE'], rp:['Alimentation électrique indépendante de Site Foxtrot (reste allumée même si REAC-3 tombe !).'], combat:['Cible secondaire en cas de raid externe.']},
+      {id:'MTF-HELI', code:'HELI-MTF', name:'Double Héliport Tactique\nDéploiement MTF', x:505, y:700, w:270, h:150, cat:'surf', clr:'L3', dim:'270 × 150 × —',
+       interior:'helipad', factions:['SEC','ADM'], rp:['Déploiement héliporté rapide vers l’Héliport principal de Site Foxtrot en cas d’urgence absolue.'], combat:['Aire dégagée Sud du camp.']},
+      {id:'MTF-DORM', code:'MTF-VIE', name:'Mess & Détente\nOpérateurs MTF', x:800, y:700, w:175, h:150, cat:'admin', clr:'L2', dim:'175 × 150 × 14',
+       interior:'cafe', factions:['SEC'], rp:['Cantine et zone repos des opérateurs entre deux interventions.'], combat:['Proche du Sas VIP O5.']},
+
+      // EST : AILE COMMANDEMENT O5 & ESCORTE ALPHA-1 (NIVEAU L5)
+      {id:'O5-SAS', code:'SAS-O5', name:'Sas L5\nSecteur O5', x:1030, y:418, w:85, h:84, cat:'sec', clr:'L5', dim:'85 × 84 × 16',
+       interior:'airlock', factions:['ADM','SEC'], rp:['Verrou blindé L5 isolant totalement l’aile O5 & Alpha-1 du reste du camp MTF.'], combat:['Seuls les O5 et leur garde Alpha-1 passent librement.']},
+      {id:'O5-A1', code:'A1-POST', name:'Base & Armurerie\nAlpha-1 « Red Right Hand »', x:1145, y:215, w:175, h:155, cat:'sec', clr:'L5', dim:'175 × 155 × 16',
+       interior:'armory', factions:['SEC','ADM'], rp:['Spawn & équipement d’élite de l’escorte personnelle du Conseil O5 (Alpha-1).'], combat:['Protège l’accès aux bureaux O5 et organise les escortes VIP vers Site Foxtrot.']},
+      {id:'O5-BRF', code:'O5-SAL', name:'Salle du Conseil O5\n& Visio Directeur Site', x:1145, y:402, w:175, h:155, cat:'admin', clr:'L5', dim:'175 × 155 × 16',
+       interior:'meeting', factions:['ADM'], rp:['Table du Conseil O5 pour voter décisions critiques, cross-tests Keter et codes d’urgence à distance.'], combat:['Centre politique de la Fondation hors danger CD.']},
+      {id:'O5-BUR', code:'O5-QG', name:'Quartiers Privés O5\n& Coffre L5', x:1355, y:215, w:135, h:155, cat:'admin', clr:'L5', dim:'135 × 155 × 15',
+       interior:'offices', factions:['ADM'], rp:['Spawn O5 sécurisé à l’extérieur + dossiers classifiés niveau Thaumiel/O5.'], combat:['Zone retranchée extrême Est.']},
+      {id:'O5-SYS', code:'O5-SYS', name:'Supervision Globale\nCCTV & Protocole Ogive', x:1355, y:402, w:135, h:155, cat:'tech', clr:'L5', dim:'135 × 155 × 15',
+       interior:'control', factions:['ADM','SEC'], rp:['Monitoring global de Site Foxtrot + autorisation à distance Code Noir / évacuation.'], combat:['Doublon exécutif ultra-sécurisé de ADM-DIR (−1).']},
+      {id:'O5-HELI', code:'HELI-VIP', name:'Héliport Privé & Convoi\nBlindé O5 / Alpha-1', x:1145, y:590, w:345, h:175, cat:'surf', clr:'L5', dim:'345 × 175 × —',
+       interior:'helipad', factions:['ADM','SEC'], rp:['Héliport & garage blindé privé pour lancer des visites d’inspection officielles vers Gate B / ACC-0.'], combat:['Extraction immédiate des O5 si le FOB était attaqué.']}
+    ]
   }
 ];
 
@@ -883,7 +992,7 @@ let activeView = 'all';
 let selectedRoomId = null;
 let factionFilter = 'ALL';
 let activeScenario = 'NONE';
-const zoomState = {0:{s:1,x:0,y:0}, '-1':{s:1,x:0,y:0}, '-2':{s:1,x:0,y:0}, '-3':{s:1,x:0,y:0}};
+const zoomState = {0:{s:1,x:0,y:0}, '-1':{s:1,x:0,y:0}, '-2':{s:1,x:0,y:0}, '-3':{s:1,x:0,y:0}, 'mtf':{s:1,x:0,y:0}};
 
 function drawInterior(r){
   const {x, y, w, h, interior} = r;
@@ -1085,7 +1194,7 @@ function renderSVG(floor){
     out += `</g>`;
   }
 
-  if(layers.cores){
+  if(layers.cores && !floor.hideCores){
     for(const c of CORES_DATA){
       const cx = c.x, cy = c.y;
       const isSel = selectedRoomId === c.id;
@@ -1167,11 +1276,11 @@ function renderVerticalGuide(){
     </div>
 
     <div class="floor-card">
-      <div class="floor-head"><h2>Capacité 50 Joueurs (Répartition idéale)</h2><span>109 zones réparties sur 4 niveaux logiques</span></div>
+      <div class="floor-head"><h2>Capacité 50 Joueurs (Répartition idéale)</h2><span>131 zones (4 Niveaux Site + Complexe MTF/O5 Extérieur)</span></div>
       <ul class="detail-list">
         <li><strong>15–20 Classe-D (−1) :</strong> Grand CDC (<code>280×175</code>) + Atelier + Mitard + descente dédiée via Noyau D vers −2.</li>
         <li><strong>8–10 Scientifiques (−1 / −2 / −3) :</strong> Labos sûrs (−1), 2 Salles Tests + 12 chambres Sûr/Euclide (−2), 10 Keters + Arène (−3).</li>
-        <li><strong>10–12 Sécurité / MTF :</strong> Garnison Surface, Armureries SD & MTF (−1), Poste Garde (−2), Bastion Tactique (−3).</li>
+        <li><strong>10–12 Sécurité / MTF / Alpha-1 :</strong> Sécurité SD à l’intérieur (0 / −1 / −2) + Base dédiée MTF & Commandement O5 à l’extérieur (FOB Est) + Bastion avancé <code>TAC-3</code> (−3).</li>
         <li><strong>8–10 Logistique / Conciergerie / Ingé / Médical :</strong> Bases principales en −1 (loin des SCPs), Conciergerie rattachée Logistique/Entretien, soutiens avancés en −2 et Cœur Réacteur/Égouts en −3.</li>
       </ul>
     </div>
@@ -1296,12 +1405,26 @@ const ROOM_PURPOSES = {
   'TEC-EAUX': 'Égouts profonds reliés à Surface DRAIN : sert à la maintenance des pompes et constituera l’axe d’infiltration souterrain de l’Insurrection du Chaos.',
   'TEC-OGIV': 'Salle finale Code Noir : sert au Directeur et Chef Sécu (double clé L5) pour déclencher l’Ogive Alpha en cas de brèche incontrôlable.',
   'SURF-DRAIN': 'Station de pompage reliée aux égouts du −3 : sert d’objectif technique en Surface et de future sortie/entrée secrète pour les Classe-D et IC.',
-  'SURF-EVAC': 'Bunker de repli relié au Noyau D : sert à mettre à l’abri les 50 joueurs non-combattants lors d’une alerte Ogive ou brèche totale.'
+  'SURF-EVAC': 'Bunker de repli relié au Noyau D : sert à mettre à l’abri les 50 joueurs non-combattants lors d’une alerte Ogive ou brèche totale.',
+  'MTF-LINK': 'Connexion routière directe vers Gate B (Site Foxtrot) : permet aux blindés MTF et convois VIP O5 de rejoindre l’enceinte principale en 15–20 secondes.',
+  'MTF-CAS': 'Spawn principal des opérateurs MTF à l’extérieur du site (fidèle au Lore) : s’y équipent puis prennent blindé ou hélico uniquement quand la situation l’exige.',
+  'MTF-ARM': 'Armurerie lourde du camp externe MTF : sert à s’armer (boucliers, lunettes SCRAMBLE anti-096, fusils lourds) avant de franchir Gate B.',
+  'MTF-CQB': 'Zone d’entraînement tactique : sert à occuper les joueurs MTF quand aucune alerte n’est active dans Site Foxtrot.',
+  'MTF-GAR': 'Garage des véhicules d’intervention : sert à lancer les convois rapides vers Gate B ou patrouiller la route périmétrique.',
+  'MTF-RAD': 'Centre de veille externe : sert aux MTF à surveiller les caméras de Site Foxtrot et déclencher un déploiement au bon moment.',
+  'MTF-HELI': 'Double hélipad militaire : sert aux déploiements aéroportés vers l’Héliport principal de Site Foxtrot.',
+  'MTF-GEN': 'Générateur autonome du FOB : garantit que la base MTF et les écrans externes restent allumés même pendant un Blackout de REAC-3.',
+  'O5-SAS': 'Sas blindé niveau L5 : isole complètement le secteur Conseil O5 & Alpha-1 du camp militaire MTF.',
+  'O5-A1': 'Quartier général de la garde personnelle Alpha-1 (« Red Right Hand ») : sert au spawn d’élite chargé de protéger et d’escorter les membres O5.',
+  'O5-BRF': 'Salle du Conseil O5 : sert à voter les directives, autoriser les Cross-Tests Keter et coordonner le Directeur de Site à distance sans risque de révolte CD.',
+  'O5-BUR': 'Bureaux & spawn privé des O5 à l’extérieur : fidèle au Lore SCP (les O5 supervisent à distance et ne vivent pas au cœur des cellules).',
+  'O5-SYS': 'Terminal exécutif L5 : sert à superviser l’ensemble du site sur Portcam et autoriser Code Noir / Ogive Alpha à distance.',
+  'O5-HELI': 'Aire VIP sécurisée O5 : sert à lancer une inspection officielle escortée par Alpha-1 vers Site Foxtrot (Gate A/B → ACC-0 → ADM-DIR).'
 };
 
 function getRoomPurpose(r, floor){
   if(ROOM_PURPOSES[r.id]) return ROOM_PURPOSES[r.id];
-  const lvl = `Niveau ${floor.level}`;
+  const lvl = floor.level === 'mtf' ? 'Complexe MTF Ext.' : `Niveau ${floor.level}`;
   const byCat = {
     light: `Chambre de confinement Léger/Sûr (${lvl}) : sert à héberger cette anomalie pacifique/utilitaire pour des tests accessibles aux chercheurs débutants et Classe-D.`,
     medium: `Chambre de confinement Moyen/Euclide (${lvl}) : sert à contenir une anomalie active nécessitant escorte armée, sas double et transfert vers TST-2B pour les expériences.`,
