@@ -5,7 +5,7 @@ Plan architectural interactif du **Site Foxtrot** et du **Complexe Externe MTF /
 ## Contenu du dépôt
 - **`plan-site-scp-foxtrot.html`** : **Complexe Principal** — 4 niveaux interactifs (`Niveau 0` Surface, `−1` Personnel / Admin / Support / CDC, `−2` Confinement Léger & Moyen, `−3` Confinement Lourd / Réacteur / Égouts — 110 zones).
 - **`complexe-mtf.html`** : **Complexe Externe MTF & O5** — Avant-poste tactique (FOB) hors périmètre face à Gate B, avec Caserne, CQB, Garage, Héliport et aile L5 isolée Conseil O5 + Alpha-1 (22 zones).
-- **`blueprint.css` & `engine.js`** : moteur graphique SVG interactif partagé (zoom `Ctrl + Molette`, filtres par faction, scénarios RP et inspecteur de salle).
+- **`blueprint.css` & `engine.js`** : moteur graphique SVG interactif partagé (zoom `Ctrl + Molette` sous le curseur, pincement et glisser au doigt sur mobile, double-clic pour revenir à 100 %, filtres par faction, scénarios RP et inspecteur de salle).
 - **`data/`** : les données du plan, séparées du moteur — `common.js` (palette, portes, noyaux, scénarios), `principal.js` (Niv. 0 à −3), `mtf.js` (FOB), `purposes.js` (descriptions des salles).
 - **`tools/validate.js`** : vérifie les données (IDs, chevauchements, limites, types de portes, comptes de zones). Lancer `node tools/validate.js` ; exécuté automatiquement par GitHub Actions à chaque push.
 - **`index.html`** : redirection automatique vers `plan-site-scp-foxtrot.html` pour l’hébergement via **GitHub Pages**.

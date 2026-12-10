@@ -253,7 +253,7 @@ function renderSVG(floor){
       const cx = c.x + ox, cy = c.y + oy;
       const isSel = selectedRoomId === c.id;
       const stroke = isSel ? '#ffffff' : '#2dd4bf';
-      out += `<g class="core-group" data-core="${c.id}" transform="translate(${cx-28},${cy-28})">
+      out += `<g class="core-group ${isSel?'selected':''}" data-core="${c.id}" transform="translate(${cx-28},${cy-28})">
         <rect class="core-box" width="56" height="56" rx="6" fill="#0f3d38" stroke="${stroke}" stroke-width="${isSel?3:2}"/>
         <path d="M7 28 H22 M7 33 H22 M7 38 H22 M7 43 H22 M7 48 H22" stroke="#5eead4" stroke-width="1.5"/>
         ${c.code!=='D'
@@ -442,7 +442,37 @@ function applyZoom(lvl){
   const svg = document.getElementById(`svg-${lvl}`);
   const st = zoomState[lvl];
   if(!svg || !st) return;
+  clampPan(lvl);
   svg.style.transform = `translate(${st.x}px, ${st.y}px) scale(${st.s})`;
+  svg.closest('.svg-wrap')?.classList.toggle('zoomed', st.s > 1);
+}
+
+const ZOOM_MIN = 1, ZOOM_MAX = 3.5;
+
+function getWrap(lvl){ return document.querySelector(`.svg-wrap[data-wrap="${lvl}"]`); }
+
+// Empêche le plan de sortir du cadre : le contenu couvre toujours la zone visible.
+function clampPan(lvl){
+  const st = zoomState[lvl], wrap = getWrap(lvl);
+  if(!wrap) return;
+  const W = wrap.clientWidth, H = wrap.clientHeight;
+  st.x = Math.min(0, Math.max(W - W * st.s, st.x));
+  st.y = Math.min(0, Math.max(H - H * st.s, st.y));
+}
+
+// Zoome en gardant fixe le point (px, py), en pixels dans le cadre du plan.
+function zoomAt(lvl, newScale, px, py){
+  const st = zoomState[lvl];
+  const s = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, newScale));
+  st.x = px - (px - st.x) * (s / st.s);
+  st.y = py - (py - st.y) * (s / st.s);
+  st.s = s;
+  applyZoom(lvl);
+}
+
+function zoomAtCenter(lvl, newScale){
+  const wrap = getWrap(lvl);
+  if(wrap) zoomAt(lvl, newScale, wrap.clientWidth / 2, wrap.clientHeight / 2);
 }
 
 function renderScenarioPanel(){
@@ -458,15 +488,142 @@ function renderScenarioPanel(){
     </div>`;
 }
 
-let activeDrag = null;
-window.addEventListener('mousemove', e=>{
-  if(!activeDrag) return;
-  const st = zoomState[activeDrag.lvl];
-  st.x = e.clientX - activeDrag.sx;
-  st.y = e.clientY - activeDrag.sy;
-  applyZoom(activeDrag.lvl);
-});
-window.addEventListener('mouseup', ()=>{ activeDrag = null; });
+// Pointer Events : souris, stylet et tactile avec le même code
+// (déplacement à 1 doigt / clic-glisser, pincement à 2 doigts).
+const pointers = new Map();
+let gesture = null;
+let suppressClick = false;
+
+function wrapPoint(wrap, clientX, clientY){
+  const r = wrap.getBoundingClientRect();
+  return {x: clientX - r.left, y: clientY - r.top};
+}
+
+function startGesture(wrap, e){
+  const lvl = wrap.dataset.wrap, st = zoomState[lvl];
+  pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if(pointers.size === 1){
+    suppressClick = false;
+    gesture = {lvl, wrap, moved: false, startX: e.clientX, startY: e.clientY, origX: st.x, origY: st.y};
+  } else if(pointers.size === 2 && gesture){
+    const [a, b] = [...pointers.values()];
+    gesture.pinchDist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    gesture.pinchScale = st.s;
+    gesture.moved = true;
+  }
+}
+
+function moveGesture(e){
+  if(!gesture || !pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  const {lvl, wrap} = gesture, st = zoomState[lvl];
+  if(pointers.size >= 2 && gesture.pinchDist){
+    const [a, b] = [...pointers.values()];
+    const mid = wrapPoint(wrap, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    zoomAt(lvl, gesture.pinchScale * Math.hypot(a.x - b.x, a.y - b.y) / gesture.pinchDist, mid.x, mid.y);
+    return;
+  }
+  const dx = e.clientX - gesture.startX, dy = e.clientY - gesture.startY;
+  if(!gesture.moved && Math.hypot(dx, dy) < 5) return;   // un simple clic ne déplace pas le plan
+  gesture.moved = true;
+  if(st.s <= 1) return;
+  st.x = gesture.origX + dx;
+  st.y = gesture.origY + dy;
+  applyZoom(lvl);
+}
+
+function endGesture(e){
+  if(!pointers.delete(e.pointerId)) return;
+  if(gesture?.moved){
+    // Un glisser ne doit pas sélectionner la salle dessous : on ignore le clic qui suit
+    // immédiatement le relâchement, puis on réarme (sinon le prochain vrai clic serait avalé).
+    suppressClick = true;
+    setTimeout(()=>{ suppressClick = false; }, 0);
+  }
+  if(pointers.size === 0){ gesture = null; return; }
+  // Il reste un doigt après un pincement : on repart en déplacement depuis sa position.
+  const [p] = [...pointers.values()], st = zoomState[gesture.lvl];
+  Object.assign(gesture, {startX: p.x, startY: p.y, origX: st.x, origY: st.y, pinchDist: null});
+}
+
+window.addEventListener('pointermove', moveGesture);
+window.addEventListener('pointerup', endGesture);
+window.addEventListener('pointercancel', endGesture);
+
+// Tous les événements du plan passent par un seul écouteur sur #canvas-area,
+// branché une fois : plus besoin de rebrancher des dizaines d'écouteurs à chaque rendu.
+function bindCanvasEvents(area){
+  area.addEventListener('click', e=>{
+    if(suppressClick){ suppressClick = false; return; }
+    const t = e.target;
+    const zoomBtn = t.closest('.zoom-btn[data-zoom]');
+    if(zoomBtn){
+      const lvl = zoomBtn.dataset.lvl, act = zoomBtn.dataset.zoom, st = zoomState[lvl];
+      if(act === 'in') zoomAtCenter(lvl, st.s + 0.35);
+      else if(act === 'out') zoomAtCenter(lvl, st.s - 0.35);
+      else { st.s = 1; st.x = 0; st.y = 0; applyZoom(lvl); }
+      return;
+    }
+    const fsBtn = t.closest('.fs-btn');
+    if(fsBtn) return toggleFullscreen(fsBtn.dataset.fs);
+    const fsFloorBtn = t.closest('.fs-floor-btn');
+    if(fsFloorBtn) return switchFullscreenFloor(fsFloorBtn.dataset.fsLvl);
+    if(t.closest('#fs-insp-close')){
+      fsInspectorOpen = false;
+      document.querySelector('.fs-inspector')?.remove();
+      return;
+    }
+    const room = t.closest('.room-group');
+    if(room) return selectItem(room.dataset.room, 'room');
+    const core = t.closest('.core-group');
+    if(core) return selectItem(core.dataset.core, 'core');
+    const door = t.closest('.door-group');
+    if(door) return selectItem(door.dataset.door, 'door');
+  });
+
+  area.addEventListener('pointerdown', e=>{
+    const wrap = e.target.closest('.svg-wrap');
+    if(!wrap || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    startGesture(wrap, e);
+  });
+
+  // Ctrl/Cmd + molette (ou pincement du pavé tactile) : zoom centré sous le curseur.
+  area.addEventListener('wheel', e=>{
+    const wrap = e.target.closest('.svg-wrap');
+    if(!wrap || (!e.ctrlKey && !e.metaKey)) return;
+    e.preventDefault();
+    const lvl = wrap.dataset.wrap, p = wrapPoint(wrap, e.clientX, e.clientY);
+    zoomAt(lvl, zoomState[lvl].s * Math.exp(-e.deltaY * 0.0025), p.x, p.y);
+  }, {passive:false});
+
+  // Double-clic / double-tap sur le plan : retour à 100 %.
+  area.addEventListener('dblclick', e=>{
+    const wrap = e.target.closest('.svg-wrap');
+    if(!wrap) return;
+    const st = zoomState[wrap.dataset.wrap];
+    st.s = 1; st.x = 0; st.y = 0;
+    applyZoom(wrap.dataset.wrap);
+  });
+}
+
+// Met à jour la sélection sans reconstruire les plans.
+function refreshSelection(){
+  const area = document.getElementById('canvas-area');
+  area.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+  if(selectedRoomId){
+    const esc = CSS.escape(selectedRoomId);
+    area.querySelectorAll(`[data-room="${esc}"],[data-core="${esc}"],[data-door="${esc}"]`)
+      .forEach(el => el.classList.add('selected'));
+  }
+  const card = area.querySelector('.floor-card.is-fullscreen');
+  if(!card) return;
+  card.querySelector('.fs-inspector')?.remove();
+  const inspEl = document.getElementById('inspector');
+  if(fsInspectorOpen && inspEl){
+    card.insertAdjacentHTML('beforeend',
+      `<div class="fs-inspector"><button class="fs-insp-close" id="fs-insp-close" title="Fermer">✕</button>${inspEl.innerHTML}</div>`);
+  }
+}
 
 function toggleFullscreen(lvl){
   const key = String(lvl);
@@ -554,56 +711,8 @@ function renderAll(){
     </section>`;
   }).join('');
 
-  area.querySelectorAll('.room-group').forEach(el=>{
-    el.addEventListener('click', e=>{ e.stopPropagation(); selectItem(el.dataset.room, 'room'); });
-  });
-  area.querySelectorAll('.core-group').forEach(el=>{
-    el.addEventListener('click', e=>{ e.stopPropagation(); selectItem(el.dataset.core, 'core'); });
-  });
-  area.querySelectorAll('.door-group').forEach(el=>{
-    el.addEventListener('click', e=>{ e.stopPropagation(); selectItem(el.dataset.door, 'door'); });
-  });
-  area.querySelectorAll('.zoom-btn[data-zoom]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const lvl = btn.dataset.lvl, act = btn.dataset.zoom, st = zoomState[lvl];
-      if(act==='in') st.s = Math.min(3.5, +(st.s + 0.35).toFixed(2));
-      else if(act==='out') st.s = Math.max(1, +(st.s - 0.35).toFixed(2));
-      else { st.s = 1; st.x = 0; st.y = 0; }
-      if(st.s === 1){ st.x = 0; st.y = 0; }
-      applyZoom(lvl);
-    });
-  });
-  area.querySelectorAll('.fs-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=> toggleFullscreen(btn.dataset.fs));
-  });
-  area.querySelectorAll('.fs-floor-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=> switchFullscreenFloor(btn.dataset.fsLvl));
-  });
-  document.getElementById('fs-insp-close')?.addEventListener('click', ()=>{
-    fsInspectorOpen = false;
-    renderAll();
-  });
-
-  area.querySelectorAll('.svg-wrap').forEach(wrap=>{
-    const lvl = wrap.dataset.wrap;
-    applyZoom(lvl);
-    wrap.addEventListener('wheel', e=>{
-      if(!e.ctrlKey && !e.metaKey) return;
-      e.preventDefault();
-      const st = zoomState[lvl];
-      const delta = e.deltaY < 0 ? 0.2 : -0.2;
-      st.s = Math.max(1, Math.min(3.5, +(st.s + delta).toFixed(2)));
-      if(st.s === 1){ st.x = 0; st.y = 0; }
-      applyZoom(lvl);
-    }, {passive:false});
-
-    wrap.addEventListener('mousedown', e=>{
-      if(zoomState[lvl].s <= 1) return;
-      activeDrag = {lvl, sx: e.clientX - zoomState[lvl].x, sy: e.clientY - zoomState[lvl].y};
-    });
-  });
+  area.querySelectorAll('.svg-wrap').forEach(wrap=> applyZoom(wrap.dataset.wrap));
 }
-
 
 function getRoomPurpose(r, floor){
   if(ROOM_PURPOSES[r.id]) return ROOM_PURPOSES[r.id];
@@ -692,7 +801,7 @@ function selectItem(id, kind){
       `;
     }
   }
-  renderAll();
+  refreshSelection();
 }
 
 document.querySelectorAll('#view-tabs .tab-btn').forEach(btn=>{
@@ -725,6 +834,8 @@ document.getElementById('scenario-select')?.addEventListener('change', e=>{
   renderAll();
 });
 
+const canvasArea = document.getElementById('canvas-area');
+if(canvasArea) bindCanvasEvents(canvasArea);
 renderAll();
 
 // Comptes de zones calculés depuis les données (évite les chiffres écrits à la main)

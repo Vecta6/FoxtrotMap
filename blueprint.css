@@ -190,3 +190,9 @@ body.has-fullscreen{overflow:hidden}
   border:1px solid var(--border);border-radius:5px;padding:2px 7px;font-size:12px;font-weight:700;cursor:pointer;
 }
 .fs-insp-close:hover{border-color:#ef4444;color:#fecaca}
+/* Sélection des noyaux (classe au lieu d'un rendu complet) */
+.core-group.selected rect.core-box{stroke:#ffffff;stroke-width:3}
+/* Tactile : le plan défile la page tant qu'il n'est pas zoomé, puis capte déplacement et pincement */
+.svg-wrap{touch-action:pan-x pan-y}
+.svg-wrap.zoomed{touch-action:none}
+.svg-wrap:not(.zoomed){cursor:default}
