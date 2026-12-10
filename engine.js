@@ -845,6 +845,10 @@ function selectItem(id, kind){
       </div>
       <p style="margin:8px 0;font-size:13px;color:#cbd5e1">${c.desc}</p>
       <ul class="detail-list"><li><strong>Intérêt Game Design :</strong> ${c.rp}</li></ul>
+      <div class="brief-box">
+        <div class="brief-head"><h4>Fiche de construction (gros œuvre)</h4><button type="button" class="brief-copy">Copier</button></div>
+        <pre class="brief-text">${escapeHtml(buildCoreBrief(c, FLOORS, parseCorridorSegments))}</pre>
+      </div>
     `;
   } else {
     let found = null, fl = null;

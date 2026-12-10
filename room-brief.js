@@ -91,4 +91,71 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   return L.join('\n');
 }
 
-if(typeof module !== 'undefined') module.exports = {buildRoomBrief, INTERIOR_ZONES, briefHeight};
+// ── Noyaux verticaux (escaliers / ascenseurs alignés sur tous les niveaux) ──
+const CORE_SIZE = 56;
+const CORE_LAYOUT = {
+  A: 'Double escalier large (deux volées de 10 studs côte à côte) sur la moitié sud de la cage, deux gaines d’ascenseur de 10 × 10 studs côte à côte au nord, palier commun de 12 studs de profondeur devant les ouvertures.',
+  B: 'Escalier large (volée de 10 studs) sur un côté, grande gaine de monte-charge de 20 × 20 studs de l’autre côté pour palettes et matériel lourd, palier renforcé devant le monte-charge.',
+  C: 'Escalier tactique (volée de 8 studs, paliers dégagés pour une escouade) et une gaine d’ascenseur prioritaire de 10 × 10 studs, palier de 12 studs avec vue directe sur la porte de contrôle.',
+  D: 'Escalier d’évacuation (volée de 8 studs) et gaine technique verticale de 8 × 8 studs (conduits, câbles, ventilation) accessible par une trappe à chaque niveau ; pas d’ascenseur.',
+};
+const LEVEL_HEIGHT = {0: 18, '-1': 16, '-2': 18, '-3': 24};
+
+// Ouvertures d'un noyau sur un étage : couloirs qui arrivent sur ses faces + contrôles posés dessus
+function coreOpenings(floor, core, segs){
+  const ox = floor.coreOffset ? floor.coreOffset.x : 0, oy = floor.coreOffset ? floor.coreOffset.y : 0;
+  const x0 = core.x + ox - CORE_SIZE / 2, y0 = core.y + oy - CORE_SIZE / 2, x1 = x0 + CORE_SIZE, y1 = y0 + CORE_SIZE;
+  const out = [];
+  const faces = [['nord', x0, y0 - 4, x1, y0 + 2], ['sud', x0, y1 - 2, x1, y1 + 4], ['ouest', x0 - 4, y0, x0 + 2, y1], ['est', x1 - 2, y0, x1 + 4, y1]];
+  for(const s of segs){
+    const h = s.w / 2, bx0 = Math.min(s.x1, s.x2) - h, bx1 = Math.max(s.x1, s.x2) + h, by0 = Math.min(s.y1, s.y2) - h, by1 = Math.max(s.y1, s.y2) + h;
+    for(const [side, fx0, fy0, fx1, fy1] of faces){
+      if(bx1 < fx0 || bx0 > fx1 || by1 < fy0 || by0 > fy1) continue;
+      const along = side === 'nord' || side === 'sud' ? [Math.max(bx0, x0), Math.min(bx1, x1), x0] : [Math.max(by0, y0), Math.min(by1, y1), y0];
+      const w = Math.round(along[1] - along[0]);
+      if(w < 8) continue;
+      const at = Math.round((along[0] + along[1]) / 2 - along[2]);
+      if(!out.some(o => o.side === side && Math.abs(o.at - at) < 6)) out.push({side, at, w});
+    }
+  }
+  const cps = (floor.doors || []).filter(d => d.x >= x0 - 14 && d.x <= x1 + 14 && d.y >= y0 - 14 && d.y <= y1 + 14);
+  return {x0, y0, out, cps};
+}
+
+function buildCoreBrief(core, floors, parseSegs){
+  const L = [];
+  L.push(`NOYAU ${core.code} — ${core.label.replace(/^Noyau \w+ · /, '')}`);
+  L.push('Cage verticale alignée sur tous les niveaux (Surface, −1, −2, −3) : même position et même emprise à chaque étage.');
+  L.push('');
+  L.push('RÔLE');
+  L.push(core.desc + ' ' + core.rp);
+  L.push('');
+  L.push('CE QU’ON Y TROUVE (structure, sans mobilier)');
+  L.push(CORE_LAYOUT[core.code] || 'Escalier et gaine verticale.');
+  L.push('');
+  L.push('DIMENSIONS (intérieures, en studs)');
+  L.push(`- Emprise : ${CORE_SIZE} × ${CORE_SIZE} à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface`);
+  L.push(`- Hauteur d’étage : Surface ${LEVEL_HEIGHT[0]}, −1 ${LEVEL_HEIGHT['-1']}, −2 ${LEVEL_HEIGHT['-2']}, −3 ${LEVEL_HEIGHT['-3']} (plus 2 studs de dalle entre deux niveaux)`);
+  L.push('- Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur');
+  L.push('');
+  L.push('OUVERTURES PAR NIVEAU');
+  for(const fl of floors){
+    if(fl.hideCores) continue;
+    const {x0, y0, out, cps} = coreOpenings(fl, core, parseSegs(fl));
+    const lvl = fl.level === 0 ? 'Surface' : 'Niveau ' + fl.level;
+    L.push(`${lvl} — coin nord-ouest de la cage en (${x0}, ${y0}) sur le plan de l’étage :`);
+    if(!out.length) L.push('  - aucune ouverture (cage fermée à ce niveau, escalier de passage uniquement)');
+    for(const o of out){
+      const ref = o.side === 'nord' || o.side === 'sud' ? 'du coin ouest' : 'du coin nord';
+      const S = CORE_SIZE, face = {nord: [x0 + o.at, y0], sud: [x0 + o.at, y0 + S], ouest: [x0, y0 + o.at], est: [x0 + S, y0 + o.at]}[o.side];
+      const cp = cps.find(d => Math.hypot(d.x - face[0], d.y - face[1]) < 16);
+      L.push(`  - face ${o.side}, centrée à ${o.at} studs ${ref}, largeur ${Math.min(o.w, 12)} studs${cp ? ` — contrôle « ${cp.name || cp.badge} » (badge ${cp.clr}, ${cp.type})` : ' — passage libre'}`);
+    }
+  }
+  L.push('');
+  L.push('CONSIGNE');
+  L.push('Construire uniquement le gros œuvre : cage, dalles de palier, trémies, gaines et ouvertures aux bonnes positions. Ne placer ni rampe décorative, ni mobilier, ni décor.');
+  return L.join('\n');
+}
+
+if(typeof module !== 'undefined') module.exports = {buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight};

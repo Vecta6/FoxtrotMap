@@ -3111,3 +3111,132 @@ OUVERTURES
 CONSIGNE
 Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
 ```
+
+## Noyaux verticaux
+
+```text
+NOYAU A — Principal
+Cage verticale alignée sur tous les niveaux (Surface, −1, −2, −3) : même position et même emprise à chaque étage.
+
+RÔLE
+Colonne vertébrale Personnel & Administration. Double escalier large + 2 ascenseurs rapides (0 ↔ −1 ↔ −2 ↔ −3). Relie Douane Surface, Grand Hall Admin (−1), Sas Blindé Ouest (−2) et Contrôle Réacteur (−3).
+
+CE QU’ON Y TROUVE (structure, sans mobilier)
+Double escalier large (deux volées de 10 studs côte à côte) sur la moitié sud de la cage, deux gaines d’ascenseur de 10 × 10 studs côte à côte au nord, palier commun de 12 studs de profondeur devant les ouvertures.
+
+DIMENSIONS (intérieures, en studs)
+- Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
+- Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
+- Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
+
+OUVERTURES PAR NIVEAU
+Surface — coin nord-ouest de la cage en (632, 552) sur le plan de l’étage :
+  - face ouest, centrée à 28 studs du coin nord, largeur 12 studs — contrôle « Checkpoint Douane Surface (ACC-0) » (badge L1, CHK)
+Niveau -1 — coin nord-ouest de la cage en (532, 492) sur le plan de l’étage :
+  - face ouest, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
+  - face est, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
+Niveau -2 — coin nord-ouest de la cage en (432, 432) sur le plan de l’étage :
+  - face est, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
+Niveau -3 — coin nord-ouest de la cage en (432, 432) sur le plan de l’étage :
+  - face est, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
+
+CONSIGNE
+Construire uniquement le gros œuvre : cage, dalles de palier, trémies, gaines et ouvertures aux bonnes positions. Ne placer ni rampe décorative, ni mobilier, ni décor.
+```
+
+```text
+NOYAU B — Logistique
+Cage verticale alignée sur tous les niveaux (Surface, −1, −2, −3) : même position et même emprise à chaque étage.
+
+RÔLE
+Noyau Industriel & Fret. Escalier large + Monte-charge lourd (Hangar 0 ↔ Entrepôt −1 ↔ Fret HCZ −2 ↔ Générateurs −3). Pivot des livraisons, matériel lourd et renforts Gate B sur tous les niveaux.
+
+CE QU’ON Y TROUVE (structure, sans mobilier)
+Escalier large (volée de 10 studs) sur un côté, grande gaine de monte-charge de 20 × 20 studs de l’autre côté pour palettes et matériel lourd, palier renforcé devant le monte-charge.
+
+DIMENSIONS (intérieures, en studs)
+- Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
+- Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
+- Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
+
+OUVERTURES PAR NIVEAU
+Surface — coin nord-ouest de la cage en (1312, 552) sur le plan de l’étage :
+  - face est, centrée à 28 studs du coin nord, largeur 12 studs — contrôle « Porte Sectionnelle Quai Fret (GAR-0) » (badge L1, FRET)
+Niveau -1 — coin nord-ouest de la cage en (1212, 492) sur le plan de l’étage :
+  - face ouest, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
+  - face est, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
+  - face nord, centrée à 28 studs du coin ouest, largeur 12 studs — passage libre
+  - face sud, centrée à 28 studs du coin ouest, largeur 12 studs — passage libre
+Niveau -2 — coin nord-ouest de la cage en (1112, 432) sur le plan de l’étage :
+  - face ouest, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
+Niveau -3 — coin nord-ouest de la cage en (1112, 432) sur le plan de l’étage :
+  - face ouest, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
+
+CONSIGNE
+Construire uniquement le gros œuvre : cage, dalles de palier, trémies, gaines et ouvertures aux bonnes positions. Ne placer ni rampe décorative, ni mobilier, ni décor.
+```
+
+```text
+NOYAU C — Sécurité
+Cage verticale alignée sur tous les niveaux (Surface, −1, −2, −3) : même position et même emprise à chaque étage.
+
+RÔLE
+Déploiement Rapide Sécurité / MTF. Escalier tactique + ascenseur prioritaire Sécurité (Garnison 0 ↔ QG −1 ↔ TAC −2 ↔ Critique −3). Permet aux escouades d’intervenir en quelques secondes de la Surface jusqu’au niveau critique −3.
+
+CE QU’ON Y TROUVE (structure, sans mobilier)
+Escalier tactique (volée de 8 studs, paliers dégagés pour une escouade) et une gaine d’ascenseur prioritaire de 10 × 10 studs, palier de 12 studs avec vue directe sur la porte de contrôle.
+
+DIMENSIONS (intérieures, en studs)
+- Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
+- Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
+- Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
+
+OUVERTURES PAR NIVEAU
+Surface — coin nord-ouest de la cage en (972, 377) sur le plan de l’étage :
+  - face nord, centrée à 28 studs du coin ouest, largeur 12 studs — contrôle « Porte Sécurité Garnison Surface » (badge L2, KEYCARD)
+Niveau -1 — coin nord-ouest de la cage en (872, 317) sur le plan de l’étage :
+  - face sud, centrée à 28 studs du coin ouest, largeur 12 studs — contrôle « Checkpoint Sud Noyau C (−1) » (badge L2, CHK)
+  - face nord, centrée à 28 studs du coin ouest, largeur 12 studs — passage libre
+Niveau -2 — coin nord-ouest de la cage en (772, 257) sur le plan de l’étage :
+  - face nord, centrée à 28 studs du coin ouest, largeur 12 studs — passage libre
+  - face sud, centrée à 28 studs du coin ouest, largeur 12 studs — contrôle « Checkpoint Garde Noyau C (−2) » (badge L2, CHK)
+Niveau -3 — coin nord-ouest de la cage en (772, 257) sur le plan de l’étage :
+  - face nord, centrée à 28 studs du coin ouest, largeur 12 studs — passage libre
+  - face sud, centrée à 28 studs du coin ouest, largeur 12 studs — contrôle « Checkpoint Tactique Bastion MTF (−3) » (badge L3, CHK)
+
+CONSIGNE
+Construire uniquement le gros œuvre : cage, dalles de palier, trémies, gaines et ouvertures aux bonnes positions. Ne placer ni rampe décorative, ni mobilier, ni décor.
+```
+
+```text
+NOYAU D — Secours & Conduits
+Cage verticale alignée sur tous les niveaux (Surface, −1, −2, −3) : même position et même emprise à chaque étage.
+
+RÔLE
+Escalier d’évacuation + gaine technique verticale (Égouts/Bunker Surface ↔ Serveurs/CDC −1 ↔ Support −2 ↔ Tunnel/Géothermie −3). Axe vital pour évacuations, réparations Ingénieurs, révoltes CD et infiltrations profondes.
+
+CE QU’ON Y TROUVE (structure, sans mobilier)
+Escalier d’évacuation (volée de 8 studs) et gaine technique verticale de 8 × 8 studs (conduits, câbles, ventilation) accessible par une trappe à chaque niveau ; pas d’ascenseur.
+
+DIMENSIONS (intérieures, en studs)
+- Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
+- Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
+- Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
+
+OUVERTURES PAR NIVEAU
+Surface — coin nord-ouest de la cage en (972, 767) sur le plan de l’étage :
+  - face nord, centrée à 28 studs du coin ouest, largeur 12 studs — contrôle « Sortie Secours Noyau D (Surface) » (badge L1, KEYCARD)
+  - face sud, centrée à 28 studs du coin ouest, largeur 12 studs — passage libre
+Niveau -1 — coin nord-ouest de la cage en (872, 707) sur le plan de l’étage :
+  - face nord, centrée à 28 studs du coin ouest, largeur 12 studs — passage libre
+  - face ouest, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
+  - face sud, centrée à 28 studs du coin ouest, largeur 12 studs — passage libre
+Niveau -2 — coin nord-ouest de la cage en (772, 647) sur le plan de l’étage :
+  - face sud, centrée à 28 studs du coin ouest, largeur 12 studs — contrôle « Sas Réception Classe-D (−2) » (badge L2, AIRLOCK)
+Niveau -3 — coin nord-ouest de la cage en (772, 647) sur le plan de l’étage :
+  - face nord, centrée à 28 studs du coin ouest, largeur 12 studs — passage libre
+  - face sud, centrée à 28 studs du coin ouest, largeur 12 studs — contrôle « Sas Secours Noyau D (−3) » (badge L3, AIRLOCK)
+
+CONSIGNE
+Construire uniquement le gros œuvre : cage, dalles de palier, trémies, gaines et ouvertures aux bonnes positions. Ne placer ni rampe décorative, ni mobilier, ni décor.
+```
