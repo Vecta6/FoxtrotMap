@@ -155,8 +155,11 @@ const FLOORS = [
       {d:'M 522 675 V 935 M 500 777 H 522 M 500 935 H 522 M 755 735 V 935 H 720 M 720 777 H 755', w:18},
       {d:'M 275 675 V 935 H 255 M 255 777 H 275 M 150 845 V 875 M 397 845 V 875 M 632 845 V 875', w:14},
       // Sud-Est Grand CDC & Conciergerie
-      {d:'M 1065 675 V 710 M 1235 675 V 710 M 1415 675 V 710', w:18},
-      {d:'M 1065 800 V 835 M 1065 805 H 1567 V 922 H 1585', w:18},
+      {d:'M 1065 675 V 710', w:18},   // seul accès public au CDC : checkpoint CDC puis Sas
+      // Bloc CDC d'un seul tenant : Sas → Passerelle → Poste de garde en enfilade, grandes portes vers la Cour et le Bloc Cellules
+      {d:'M 1065 797 V 803', w:22},   // grande porte double Sas ↔ Cour
+      {d:'M 1127 755 H 1133 M 1277 755 H 1283', w:16},   // Sas ↔ Passerelle ↔ Poste de garde
+      {d:'M 1400 797 V 828', w:20},   // Poste de garde → Bloc Cellules (intervention anti-émeute)
       {d:'M 1310 922 H 1345 M 1550 922 H 1585', w:16}
     ],
     vents: [
@@ -191,7 +194,8 @@ const FLOORS = [
       {x:522,y:692,v:false,badge:'ING',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Technique Ingénierie & Serveurs', note:'Porte renforcée à badge ING/L3 protégeant l’accès Nord aux baies serveurs et contrôle HVAC.'},
       {x:815,y:735,v:true,badge:'SRV',clr:'L3',pos:'top', type:'KEYCARD', name:'Porte Sécurité Serveurs & Réseau (L3)', note:'Porte blindée L3 fermant l’accès Est depuis le Noyau D vers la Salle Serveurs (SRV-1), Hub Portcam et HVAC.'},
       {x:1065,y:692,v:false,badge:'CDC',clr:'L2',pos:'left', type:'CHK', name:'Checkpoint Anti-Émeute CDC', note:'Poste de garde blindé avec vitre d’observation filtrant l’entrée Nord du Sas CDC.'},
-      {x:1065,y:824,v:false,badge:'SAS-D',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Blindé Transfert Classe-D', note:'Sas double porte asservi (verrouillage alterné) empêchant une ruée CD directe vers l’Atrium.'},
+      {x:1400,y:815,v:false,badge:'GD-CD',clr:'L2',pos:'right', type:'BLAST', name:'Porte Anti-Émeute Bloc Cellules', note:'Grande porte blindée entre le Poste de Garde et le Bloc Cellules : accès direct de la sécurité pour aller chercher ou maîtriser les Classe-D.'},
+      {x:1065,y:800,v:false,badge:'SAS-D',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Blindé Transfert Classe-D', note:'Sas double porte asservi (verrouillage alterné) empêchant une ruée CD directe vers l’Atrium.'},
       {x:942,y:922,v:true,badge:'MNT-D',clr:'ING',pos:'bottom', type:'KEYCARD', name:'Porte Maintenance Atelier CD', note:'Porte lourde à badge ING/L2 (forçable en émeute CD depuis l’Atelier vers le Noyau D).'},
       {x:1291,y:520,v:true,badge:'LOG',clr:'L2',pos:'top', compact:true, type:'FRET', name:'Porte Fret Grand Entrepôt (−1)', note:'Large porte coulissante industrielle entre le Monte-charge Noyau B et LOG-ENT.'},
       {x:1037,y:352,v:false,badge:'MED',clr:'MED',pos:'right', type:'KEYCARD', name:'Porte Double Médicale Automatique', note:'Porte coulissante vitrée à badge MED/L2 isolant le pôle Infirmerie & Bloc Opératoire.'}
@@ -281,13 +285,13 @@ const FLOORS = [
        interior:'lockers', factions:['LOG'], rp:['Local des Agents d’Entretien / Concierges (rattaché au pôle Logistique & Maintenance) : chariots, produits, balais et clés L1–L2.'], combat:['Accès discret vers les couloirs CDC, Médical et Maintenance.']},
 
       // ZONE CARCÉRALE COMPLÈTE (SUD-EST — POUR 15-20 CLASSE-D)
-      {id:'CDC-SAS', passage:true, secteur:'CDC', code:'SAS-D', name:'Sas Transfert\nEscorte CD', x:1000, y:710, w:130, h:90, cat:'sec', clr:'L2', dim:'130 × 90 × 15',
+      {id:'CDC-SAS', secteur:'CDC', code:'SAS-D', name:'Sas Transfert\nEscorte CD', x:1000, y:710, w:130, h:90, cat:'sec', clr:'L2', dim:'130 × 90 × 15',
        interior:'airlock', factions:['SEC','SCI','CD'], rp:['Sas double porte faisant face directement aux Salles de Tests (TST-1A/B).'], combat:['Axe frontal des révoltes.']},
-      {id:'CDC-CTRL', secteur:'CDC', code:'CDC-PC', name:'Passerelle &\nContrôle CDC', x:1160, y:710, w:150, h:75, cat:'sec', clr:'L2', dim:'150 × 75 × 12',
+      {id:'CDC-CTRL', secteur:'CDC', code:'CDC-PC', name:'Passerelle &\nContrôle CDC', x:1130, y:710, w:150, h:90, cat:'sec', clr:'L2', dim:'150 × 90 × 12',
        interior:'control', factions:['SEC'], rp:['Poste surélevé blindé commandant portes cellules, alarme émeute et interphone.'], combat:['Vue dominante sur le bloc cellulaire.']},
-      {id:'CDC-GARDE', secteur:'CDC', code:'CDC-GD', name:'Poste Garde &\nAnti-Émeute CDC', x:1340, y:710, w:150, h:75, cat:'sec', clr:'L2', dim:'150 × 75 × 14',
+      {id:'CDC-GARDE', secteur:'CDC', code:'CDC-GD', name:'Poste Garde &\nAnti-Émeute CDC', x:1280, y:710, w:150, h:90, cat:'sec', clr:'L2', dim:'150 × 90 × 14',
        interior:'armory', factions:['SEC'], rp:['Réserve matraques, boucliers et tazers pour les gardes affectés à la CDC.'], combat:['Permet une réaction rapide sans quitter le secteur.']},
-      {id:'CDC-VIE', entrees:2, porte:'nord', secteur:'CDC', code:'CDC-VIE', name:'Grande Cour, Cantine,\nDouches & Atelier CD', x:985, y:835, w:325, h:170, cat:'cdc', clr:'CD', dim:'325 × 170 × 20',
+      {id:'CDC-VIE', entrees:2, porte:'nord', secteur:'CDC', code:'CDC-VIE', name:'Grande Cour, Cantine,\nDouches & Atelier CD', x:985, y:800, w:325, h:170, cat:'cdc', clr:'CD', dim:'325 × 170 × 20',
        interior:'cafe', factions:['CD','LOG','SEC'], rp:['Cœur de vie des 15–20 Classe-D (55 250 st²) : grande cour centrale, ligne jaune face à SAS-D, tables de réfectoire, sport, douches & blanchisserie/atelier.'], combat:['Plus grand espace du secteur CDC ; porte Maintenance Ouest (MNT-D) + trappe conduit caché Sud vers Noyau D.']},
       {id:'CDC-BLOC', secteur:'CDC', code:'CDC-1', name:'Bloc Cellules CD\n(2 Niveaux)', x:1345, y:825, w:205, h:180, cat:'cdc', clr:'CD', dim:'205 × 180 × 22',
        interior:'cells', factions:['CD','SEC'], rp:['Bloc compact sur 2 étages pour 15–20 lits/cellules ; les CD sortent directement vers la Grande Cour (CDC-VIE) sans y stagner.'], combat:['Double accès : Nord depuis Garde/Anti-Émeute (CDC-GD) et Ouest vers la Grande Cour.']},

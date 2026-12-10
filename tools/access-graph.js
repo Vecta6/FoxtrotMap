@@ -130,8 +130,11 @@ function analyzeFloor(floor, cores = []){
         // point de sol juste à l'extérieur du mur, pour lire la zone
         const out = {nord:[ex, r.y - s.w / 2 - 2], sud:[ex, r.y + r.h + s.w / 2 + 2],
                      ouest:[r.x - s.w / 2 - 2, ey], est:[r.x + r.w + s.w / 2 + 2, ey]}[side];
-        const zone = zoneAt(out[0], out[1]);
-        if(!entrances.some(e => Math.hypot(e.x - ex, e.y - ey) < 4)) entrances.push({x: ex, y: ey, side, zone});
+        // amorce qui entre dans la salle (porte entre deux salles collées) : on lit la zone juste derrière le mur
+        const ins = {nord:[ex, r.y + 3], sud:[ex, r.y + r.h - 3], ouest:[r.x + 3, ey], est:[r.x + r.w - 3, ey]}[side];
+        const zIn = zoneAt(ins[0], ins[1]);
+        const zone = zIn >= 0 ? zIn : zoneAt(out[0], out[1]);
+        if(!entrances.some(e => e.side === side && Math.hypot(e.x - ex, e.y - ey) < 12)) entrances.push({x: ex, y: ey, side, zone});
       }
     }
     // Sans amorce, l'entrée est la porte calculée face au couloir qui longe la salle (room-doors.js)
