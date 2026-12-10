@@ -846,7 +846,7 @@ function selectItem(id, kind){
       <p style="margin:8px 0;font-size:13px;color:#cbd5e1">${c.desc}</p>
       <ul class="detail-list"><li><strong>Intérêt Game Design :</strong> ${c.rp}</li></ul>
       <div class="brief-box">
-        <div class="brief-head"><h4>Fiche de construction (gros œuvre)</h4><button type="button" class="brief-copy">Copier</button></div>
+        <div class="brief-head"><h4>Fiche de construction</h4><button type="button" class="brief-copy">Copier</button></div>
         <pre class="brief-text">${escapeHtml(buildCoreBrief(c, FLOORS, parseCorridorSegments))}</pre>
       </div>
     `;
@@ -876,7 +876,7 @@ function selectItem(id, kind){
         <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Combat & Infiltration</h4>
         <ul class="detail-list">${found.combat.map(x=>`<li>${x}</li>`).join('')}</ul>
         <div class="brief-box">
-          <div class="brief-head"><h4>Fiche de construction (gros œuvre)</h4><button type="button" class="brief-copy">Copier</button></div>
+          <div class="brief-head"><h4>Fiche de construction</h4><button type="button" class="brief-copy">Copier</button></div>
           <pre class="brief-text">${escapeHtml(roomBriefOf(fl, found))}</pre>
         </div>
       `;

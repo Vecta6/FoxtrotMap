@@ -1,6 +1,6 @@
 # Fiches de construction — Site Foxtrot
 
-Une fiche par salle : rôle, zones intérieures, dimensions et ouvertures. Gros œuvre uniquement, sans mobilier.
+Une fiche par salle : rôle, pièces intérieures, style et couleurs, dimensions et ouvertures. Sans mobilier.
 Générées par `node tools/export-briefs.js` depuis les données du plan (1 px = 1 stud).
 
 ## Niveau 0
@@ -12,8 +12,17 @@ Niveau 0 · Sécurité · accès L1
 RÔLE
 Premier poste de contrôle sur la route forestière avant Gate A.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Poste de garde traversé par la voie : guérite fermée et vitrée d’un côté de la voie, passage véhicules au centre, passage piéton séparé par un muret.
+Pièces à cloisonner : 1 guérite de contrôle vitrée.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « BAR-0 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 95 (est-ouest) × 110 (nord-sud), soit 10450 studs²
@@ -26,7 +35,7 @@ OUVERTURES
 - Contrôle « Barrière Routière Ouest (BAR-0) » dans un mur de la salle : badge L1 (GATE)
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -36,8 +45,17 @@ Niveau 0 · Technique · accès L2
 RÔLE
 Antennes radar de détection aérienne / périmètre extérieur.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « RAD-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 115 (nord-sud), soit 18975 studs²
@@ -49,7 +67,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 45 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -59,8 +77,17 @@ Niveau 0 · Sécurité · accès L2
 RÔLE
 Contrôle des convois lourds arrivant par l’autoroute Est.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Poste de garde traversé par la voie : guérite fermée et vitrée d’un côté de la voie, passage véhicules au centre, passage piéton séparé par un muret.
+Pièces à cloisonner : 1 guérite de contrôle vitrée.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « POST-E » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 100 (est-ouest) × 110 (nord-sud), soit 11000 studs²
@@ -72,7 +99,7 @@ OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -82,8 +109,17 @@ Niveau 0 · Sécurité · accès L1
 RÔLE
 Sas double blindé contrôlant véhicules civils et bus CD.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Poste de garde traversé par la voie : guérite fermée et vitrée d’un côté de la voie, passage véhicules au centre, passage piéton séparé par un muret.
+Pièces à cloisonner : 1 guérite de contrôle vitrée.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « GATE A » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 90 (est-ouest) × 120 (nord-sud), soit 10800 studs²
@@ -97,7 +133,7 @@ OUVERTURES
 - Contrôle « Portail Blindé Gate A » dans un mur de la salle : badge L1 (GATE)
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -107,8 +143,17 @@ Niveau 0 · Surface · accès L1
 RÔLE
 Véhicules de fonction, fourgons CD et zone de rassemblement.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Aire de stationnement : dalle ouverte, voies de circulation de 20 studs, aucun cloisonnement.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
+- Sol : asphalte ou dalle béton
+- Plafond : toiture métallique ou ciel ouvert
+- Éclairage : projecteurs extérieurs
+- Signalétique : code « PARC » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 215 (est-ouest) × 140 (nord-sud), soit 30100 studs²
@@ -122,7 +167,7 @@ OUVERTURES
 - Porte mur ouest, centrée à 70 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -132,8 +177,17 @@ Niveau 0 · secteur SURF-DOUANE · Administration / Personnel · accès L1
 RÔLE
 Spawn initial nouveaux arrivants, portiques de sécurité et remise badges L1.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Hall d’accueil : grand volume ouvert avec un comptoir maçonné face à l’entrée et une zone d’attente ; une pièce arrière fermée pour le personnel.
+Pièces à cloisonner : 1 hall + 1 pièce arrière réservée au personnel d’environ 15 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « ACC-0 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 115 (est-ouest) × 100 (nord-sud), soit 11500 studs²
@@ -148,7 +202,7 @@ OUVERTURES
 - Porte mur sud, centrée à 57 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -158,8 +212,17 @@ Niveau 0 · secteur SURF-DOUANE · Administration / Personnel · accès L2
 RÔLE
 Accueil des inspecteurs/O5 et salle d’attente administrative Surface.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Plateau de bureaux : un couloir intérieur dessert plusieurs bureaux fermés par des cloisons légères (environ 10 × 12 studs chacun).
+Pièces à cloisonner : 8 bureaux fermés d’environ 10 × 12 studs desservis par un couloir intérieur de 6 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « VIP-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 140 (est-ouest) × 105 (nord-sud), soit 14700 studs²
@@ -172,7 +235,7 @@ OUVERTURES
 - Porte mur ouest, centrée à 53 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -182,8 +245,17 @@ Niveau 0 · Sécurité · accès L2
 RÔLE
 Tour de guet couvrant Gate A, Parking et Station Radar.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
+Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-NO » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 60 (est-ouest) × 60 (nord-sud), soit 3600 studs²
@@ -195,7 +267,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 30 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -205,8 +277,17 @@ Niveau 0 · secteur SURF-GARNISON · Sécurité · accès L2
 RÔLE
 Réserve munitions et gilets pour défendre la Surface sans redescendre en −1.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
+Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « ARM-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 100 (nord-sud), soit 15000 studs²
@@ -218,7 +299,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 75 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -228,8 +309,17 @@ Niveau 0 · secteur SURF-GARNISON · Sécurité · accès L2
 RÔLE
 Caserne Surface, briefing périmètre et écrans Portcam directement sur Noyau C.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Dortoir / vestiaires : un grand volume pour les couchages ou casiers, et un bloc sanitaires fermé dans un angle.
+Pièces à cloisonner : 1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ 63 × 15 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « CMD-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 190 (est-ouest) × 105 (nord-sud), soit 19950 studs²
@@ -242,7 +332,7 @@ OUVERTURES
 - Porte mur sud, centrée à 25 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -252,8 +342,17 @@ Niveau 0 · secteur SURF-GARNISON · Médical · accès MED
 RÔLE
 Poste médical de terrain pour soigner les défenseurs et évacués en Surface.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
+Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
+
+STYLE ET COULEURS
+- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
+- Sol : sol PVC clair (blanc / vert d’eau) sans joint
+- Plafond : faux plafond blanc
+- Éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-0 » et niveau d’accès « MED » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 100 (nord-sud), soit 15000 studs²
@@ -265,7 +364,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 75 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -275,8 +374,17 @@ Niveau 0 · Sécurité · accès L2
 RÔLE
 Tour de guet surveillant Gate B, le dépôt et la forêt Nord-Est.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
+Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-NE » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 60 (est-ouest) × 60 (nord-sud), soit 3600 studs²
@@ -288,7 +396,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 50 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -298,8 +406,17 @@ Niveau 0 · secteur SURF-LOG · Logistique · accès LOG
 RÔLE
 Zone de stockage extérieur et conteneurs avant descente par Noyau B.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
+Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « DEP-0 » et niveau d’accès « LOG » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 130 (nord-sud), soit 22100 studs²
@@ -313,7 +430,7 @@ OUVERTURES
 - Porte mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -323,8 +440,17 @@ Niveau 0 · secteur SURF-LOG · Logistique · accès L2
 RÔLE
 En retrait au Nord de la chaussée Gate B pour décharger les camions vers Noyau B sans bloquer les convois.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
+Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « GAR-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 115 (nord-sud), soit 18975 studs²
@@ -337,7 +463,7 @@ OUVERTURES
 - Porte mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -347,8 +473,17 @@ Niveau 0 · Surface · accès L2
 RÔLE
 Zone de stationnement des convois MTF et camions arrivés par Gate B au cœur de la Cour Tactique.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Aire de stationnement : dalle ouverte, voies de circulation de 20 studs, aucun cloisonnement.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
+- Sol : asphalte ou dalle béton
+- Plafond : toiture métallique ou ciel ouvert
+- Éclairage : projecteurs extérieurs
+- Signalétique : code « CONV-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 70 (nord-sud), soit 13650 studs²
@@ -360,7 +495,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -370,8 +505,17 @@ Niveau 0 · Sécurité · accès L3
 RÔLE
 Porte blindée lourde pour convois logistiques et renforts MTF.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Poste de garde traversé par la voie : guérite fermée et vitrée d’un côté de la voie, passage véhicules au centre, passage piéton séparé par un muret.
+Pièces à cloisonner : 1 guérite de contrôle vitrée.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « GATE B » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 95 (est-ouest) × 120 (nord-sud), soit 11400 studs²
@@ -385,7 +529,7 @@ OUVERTURES
 - Contrôle « Portail Lourd Gate B » dans un mur de la salle : badge L1 (GATE)
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -395,8 +539,17 @@ Niveau 0 · Surface · accès L2
 RÔLE
 2 pistes hélico + hangar d’extraction VIP/MTF en cas d’alerte Code Noir.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Héliport : dalle surélevée avec plateforme circulaire de 40 studs minimum dégagée, petit abri fermé en bordure.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
+- Sol : asphalte ou dalle béton
+- Plafond : toiture métallique ou ciel ouvert
+- Éclairage : projecteurs extérieurs
+- Signalétique : code « HELI » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 265 (est-ouest) × 190 (nord-sud), soit 50350 studs²
@@ -408,7 +561,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 130 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -418,8 +571,17 @@ Niveau 0 · Sécurité · accès L2
 RÔLE
 Surveille la station de pompage et les bois Sud-Ouest.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
+Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-SO » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 60 (est-ouest) × 60 (nord-sud), soit 3600 studs²
@@ -432,7 +594,7 @@ OUVERTURES
 - Porte mur est, centrée à 30 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -442,8 +604,17 @@ Niveau 0 · Technique · accès L2
 RÔLE
 Station de pompage reliée aux égouts du −3 : sert d’objectif technique en Surface et de future sortie/entrée secrète pour les Classe-D et IC.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Local technique : grand volume avec passages techniques le long des murs, plafond haut pour les conduites, caillebotis en mezzanine possible.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « DRAIN » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 115 (nord-sud), soit 20125 studs²
@@ -455,7 +626,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -465,8 +636,17 @@ Niveau 0 · Administration / Personnel · accès L1
 RÔLE
 Bunker de repli relié au Noyau D : sert à mettre à l’abri les 50 joueurs non-combattants lors d’une alerte Ogive ou brèche totale.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Bunker : grand volume aux murs épais (4 studs), plafond bas renforcé, une seule entrée en chicane, bloc sanitaires fermé.
+Pièces à cloisonner : 1 grand abri + 1 bloc sanitaires + 1 réserve.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « EVAC » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 210 (est-ouest) × 110 (nord-sud), soit 23100 studs²
@@ -479,7 +659,7 @@ OUVERTURES
 - Contrôle « Porte Anti-Souffle Bunker Évacuation » dans un mur de la salle : badge L1 (BLAST)
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -489,8 +669,17 @@ Niveau 0 · Technique · accès L3
 RÔLE
 Alimentation projecteurs, miradors et portails automatiques Surface.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « HT-0 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 145 (est-ouest) × 115 (nord-sud), soit 16675 studs²
@@ -502,7 +691,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 72 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -512,8 +701,17 @@ Niveau 0 · Sécurité · accès L2
 RÔLE
 Surveille l’Héliport et la lisière Sud-Est.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
+Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-SE » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 60 (est-ouest) × 60 (nord-sud), soit 3600 studs²
@@ -526,7 +724,7 @@ OUVERTURES
 - Porte mur ouest, centrée à 30 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -536,8 +734,17 @@ Niveau 0 · Extension future · accès FUTUR
 RÔLE
 Emplacement réservé Insurrection du Chaos (base camouflée Sud-Ouest).
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Emplacement réservé : murs bruts sans finition
+- Sol : dalle béton brute
+- Plafond : à définir
+- Éclairage : à définir
+- Signalétique : code « EXT-IC » et niveau d’accès « FUTUR » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 185 (est-ouest) × 145 (nord-sud), soit 26825 studs²
@@ -549,7 +756,7 @@ OUVERTURES
 - Aucune porte calculée (emplacement réservé).
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -559,8 +766,17 @@ Niveau 0 · Extension future · accès FUTUR
 RÔLE
 Emplacement réservé Main du Serpent hors périmètre Nord-Est.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Emplacement réservé : murs bruts sans finition
+- Sol : dalle béton brute
+- Plafond : à définir
+- Éclairage : à définir
+- Signalétique : code « EXT-MS » et niveau d’accès « FUTUR » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 180 (est-ouest) × 135 (nord-sud), soit 24300 studs²
@@ -572,7 +788,7 @@ OUVERTURES
 - Aucune porte calculée (emplacement réservé).
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ## Niveau -1
@@ -584,8 +800,17 @@ Niveau -1 · secteur ADM · Administration / Personnel · accès L4-L5
 RÔLE
 Coin Nord-Ouest ultra-sécurisé : Bureau du Directeur de Site, bureau d’accueil O5 en visite et terminal Lockdown.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Plateau de bureaux : un couloir intérieur dessert plusieurs bureaux fermés par des cloisons légères (environ 10 × 12 studs chacun).
+Pièces à cloisonner : 8 bureaux fermés d’environ 10 × 12 studs desservis par un couloir intérieur de 6 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-DIR » et niveau d’accès « L4-L5 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 215 (est-ouest) × 115 (nord-sud), soit 24725 studs²
@@ -597,7 +822,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 200 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -607,8 +832,17 @@ Niveau -1 · secteur ADM · Administration / Personnel · accès L4
 RÔLE
 Réunions haut commandement, réceptions officielles VIP.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
+Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-VIP » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 100 (nord-sud), soit 15500 studs²
@@ -620,7 +854,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -630,8 +864,17 @@ Niveau -1 · secteur ADM · Administration / Personnel · accès L3
 RÔLE
 Tribunal du Comité d’Éthique : sert au RP judiciaire/administratif (juger abus de Classe-D, erreurs de protocole, auditions).
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
+Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-ETH » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 115 (nord-sud), soit 17825 studs²
@@ -643,7 +886,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -653,8 +896,17 @@ Niveau -1 · secteur ADM · Administration / Personnel · accès L3
 RÔLE
 Salles d’interrogatoires avec vitre sans tain : sert à questionner suspects, espions présumés ou Classe-D après émeute.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Deux pièces d’interrogatoire fermées (environ 12 × 12 studs) avec, entre elles, une salle d’observation commune reliée à chacune par une vitre sans tain.
+Pièces à cloisonner : 2 salles d’interrogatoire d’environ 12 × 12 studs + 1 salle d’observation commune.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-INT » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 100 (nord-sud), soit 15500 studs²
@@ -667,7 +919,7 @@ OUVERTURES
 - Porte mur ouest, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -677,8 +929,17 @@ Niveau -1 · secteur ADM · Administration / Personnel · accès L2
 RÔLE
 Gestion des grades, badges L1–L4 et dossiers du personnel.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Plateau de bureaux : un couloir intérieur dessert plusieurs bureaux fermés par des cloisons légères (environ 10 × 12 studs chacun).
+Pièces à cloisonner : 8 bureaux fermés d’environ 10 × 12 studs desservis par un couloir intérieur de 6 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-RH » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 105 (nord-sud), soit 17325 studs²
@@ -690,7 +951,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 52 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -700,8 +961,17 @@ Niveau -1 · secteur ADM · Administration / Personnel · accès L3
 RÔLE
 Table tactique centrale et monitoring des alertes du site.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
+Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-BRF » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 100 (nord-sud), soit 16500 studs²
@@ -713,7 +983,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -723,8 +993,17 @@ Niveau -1 · secteur ADM · Administration / Personnel · accès L3
 RÔLE
 Archives papier et données classifiées du Site Foxtrot.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-ARC » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 80 (nord-sud), soit 13200 studs²
@@ -736,7 +1015,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 40 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -746,8 +1025,17 @@ Niveau -1 · secteur ADM · Administration / Personnel · accès L1
 RÔLE
 Lits, casiers et salle de repos pour le RP quotidien à 50 joueurs.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Dortoir / vestiaires : un grand volume pour les couchages ou casiers, et un bloc sanitaires fermé dans un angle.
+Pièces à cloisonner : 1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ 55 × 15 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « DORM-1 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 100 (nord-sud), soit 16500 studs²
@@ -760,7 +1048,7 @@ OUVERTURES
 - Porte mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -770,8 +1058,17 @@ Niveau -1 · secteur ADM · Administration / Personnel · accès L1
 RÔLE
 Vaste hall d’arrivée depuis Noyau A pour fluidifier 50 joueurs sans bouchon.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Hall d’accueil : grand volume ouvert avec un comptoir maçonné face à l’entrée et une zone d’attente ; une pièce arrière fermée pour le personnel.
+Pièces à cloisonner : 1 hall + 1 pièce arrière réservée au personnel d’environ 15 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « ACC-1 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 200 (est-ouest) × 105 (nord-sud), soit 21000 studs²
@@ -785,7 +1082,7 @@ OUVERTURES
 - Porte mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -795,8 +1092,17 @@ Niveau -1 · secteur ING · Logistique · accès ING
 RÔLE
 Établis, pièces blindées, kits de réparation Portcam et portes.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
+Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « ING-1 » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 210 (est-ouest) × 135 (nord-sud), soit 28350 studs²
@@ -809,7 +1115,7 @@ OUVERTURES
 - Porte mur sud, centrée à 105 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -819,8 +1125,17 @@ Niveau -1 · secteur ING · Technique · accès ING-L3
 RÔLE
 Contrôle central de toute la ventilation : sert aux Ingénieurs à verrouiller/déverrouiller ou gazéifier les conduits (vents) pour couper la route aux fuyards et infiltrés.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « ING-HVAC » et niveau d’accès « ING-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 135 (nord-sud), soit 27675 studs²
@@ -833,7 +1148,7 @@ OUVERTURES
 - Porte mur sud, centrée à 102 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -843,8 +1158,17 @@ Niveau -1 · secteur ING · Logistique · accès ING
 RÔLE
 Spawn/vestiaires dédiés aux grades Ingénieurs avec outils par grade.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Dortoir / vestiaires : un grand volume pour les couchages ou casiers, et un bloc sanitaires fermé dans un angle.
+Pièces à cloisonner : 1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ 70 × 15 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « ING-VEST » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 210 (est-ouest) × 120 (nord-sud), soit 25200 studs²
@@ -857,7 +1181,7 @@ OUVERTURES
 - Porte mur nord, centrée à 105 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -867,8 +1191,17 @@ Niveau -1 · secteur ING · Technique · accès ING
 RÔLE
 Gaine de descente technique vers le Niv. −3 (Pompes & Géothermie).
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Local technique : grand volume avec passages techniques le long des murs, plafond haut pour les conduites, caillebotis en mezzanine possible.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « ING-PMP » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 120 (nord-sud), soit 24600 studs²
@@ -881,7 +1214,7 @@ OUVERTURES
 - Porte mur nord, centrée à 102 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -891,8 +1224,17 @@ Niveau -1 · secteur INF · Technique · accès L3
 RÔLE
 Cerveau informatique du site : sert aux pirates (IC / CD avancés) pour débloquer badges/portes ou aux Ingénieurs/Admin pour défendre le réseau.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « SRV-1 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 135 (nord-sud), soit 23625 studs²
@@ -905,7 +1247,7 @@ OUVERTURES
 - Porte mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -915,8 +1257,17 @@ Niveau -1 · secteur INF · Technique · accès ING-L3
 RÔLE
 Relais physique des Portcam : sert à couper ou restaurer l’affichage des caméras CCTV secteur par secteur.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « SRV-CAM » et niveau d’accès « ING-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 120 (nord-sud), soit 21000 studs²
@@ -929,7 +1280,7 @@ OUVERTURES
 - Porte mur nord, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -939,8 +1290,17 @@ Niveau -1 · secteur SEC · Sécurité · accès L2
 RÔLE
 Couloirs de tir + salle CQB d’entraînement pour recrues SD/MTF.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Stand de tir : pas de tir couvert près de l’entrée, couloirs de tir séparés par des murets, mur pare-balles épais au fond.
+Pièces à cloisonner : 1 pas de tir + 1 zone de tir découpée en couloirs.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « SEC-TIR » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 215 (est-ouest) × 105 (nord-sud), soit 22575 studs²
@@ -952,7 +1312,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 107 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -962,8 +1322,17 @@ Niveau -1 · secteur SEC · Sécurité · accès L2
 RÔLE
 Mur géant d’écrans Portcam, dispatch radio et alarme générale au-dessus du Noyau C.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
+Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « SEC-QG » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 110 (nord-sud), soit 18150 studs²
@@ -975,7 +1344,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 83 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -985,8 +1354,17 @@ Niveau -1 · secteur SEC · Sécurité · accès L3
 RÔLE
 Armurerie d’intervention rapide et relais souterrain quand les MTF arrivent de leur Complexe Externe.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
+Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « SD-ELITE » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 110 (nord-sud), soit 18150 studs²
@@ -998,7 +1376,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 82 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1008,8 +1386,17 @@ Niveau -1 · secteur SEC · Sécurité · accès L3
 RÔLE
 Coordination sur place entre Chefs SD et officiers MTF lors des brèches et raids.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
+Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « SEC-CMD » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 110 (nord-sud), soit 16500 studs²
@@ -1021,7 +1408,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 75 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1031,8 +1418,17 @@ Niveau -1 · secteur SEC · Sécurité · accès L2
 RÔLE
 Cellules disciplinaires juste en face des Interrogatoires (ADM-INT).
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Petites cellules de détention (environ 8 × 8 studs) alignées sur un mur, desservies par un couloir intérieur ; une pièce de fouille fermée près de l’entrée.
+Pièces à cloisonner : 8 cellules d’environ 8 × 8 studs, 1 pièce de fouille.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « SEC-BRIG » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 145 (est-ouest) × 115 (nord-sud), soit 16675 studs²
@@ -1044,7 +1440,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 72 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1054,8 +1450,17 @@ Niveau -1 · secteur SEC · Sécurité · accès L2
 RÔLE
 Spawn & casiers Sécurité Standard (Cadet → Officier) juste à l’Ouest du Noyau C.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
+Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « SD-ARM » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 115 (nord-sud), soit 17825 studs²
@@ -1067,7 +1472,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 77 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1077,8 +1482,17 @@ Niveau -1 · secteur MED · Médical · accès MED
 RÔLE
 6 lits de soins, accueil blessés et examen médical des CD.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
+Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
+
+STYLE ET COULEURS
+- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
+- Sol : sol PVC clair (blanc / vert d’eau) sans joint
+- Plafond : faux plafond blanc
+- Éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-1 » et niveau d’accès « MED » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 115 (nord-sud), soit 18975 studs²
@@ -1091,7 +1505,7 @@ OUVERTURES
 - Porte mur est, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1101,8 +1515,17 @@ Niveau -1 · secteur MED · Médical · accès MED-L3
 RÔLE
 Chirurgie avancée + création de sérums/antidotes avec les Scientifiques.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
+Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
+
+STYLE ET COULEURS
+- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
+- Sol : sol PVC clair (blanc / vert d’eau) sans joint
+- Plafond : faux plafond blanc
+- Éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-OP » et niveau d’accès « MED-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 115 (nord-sud), soit 17250 studs²
@@ -1115,7 +1538,7 @@ OUVERTURES
 - Porte mur est, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1125,8 +1548,17 @@ Niveau -1 · secteur MED · Médical · accès MED-L3
 RÔLE
 Sas d’isolement pathogène + réserve pharmaceutique par grade.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
+- Sol : sol PVC clair (blanc / vert d’eau) sans joint
+- Plafond : faux plafond blanc
+- Éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-BIO » et niveau d’accès « MED-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 115 (nord-sud), soit 18975 studs²
@@ -1138,7 +1570,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1148,8 +1580,17 @@ Niveau -1 · secteur ATRIUM · Administration / Personnel · accès L1
 RÔLE
 Cœur social du site (totalement sans SCP) : sert de point de rencontre RP pour manger, discuter entre factions et désamorcer les temps morts entre deux alertes.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grand volume ouvert sur deux hauteurs si possible ; zone cuisine / comptoir fermée par un mur percé d’un passe-plat sur un des grands côtés.
+Pièces à cloisonner : 1 grande salle + 1 cuisine fermée avec passe-plat.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « VIE-1 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 200 (est-ouest) × 86 (nord-sud), soit 17200 studs²
@@ -1162,7 +1603,7 @@ OUVERTURES
 - Porte mur sud, centrée à 100 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1172,8 +1613,17 @@ Niveau -1 · secteur ATRIUM · Administration / Personnel · accès L1
 RÔLE
 Salon & tableau d’affichage : sert de zone de pause RP et de panneau des annonces/grades pour tout le personnel.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
+Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « VIE-2 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 86 (nord-sud), soit 13330 studs²
@@ -1186,7 +1636,7 @@ OUVERTURES
 - Porte mur sud, centrée à 77 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1196,8 +1646,17 @@ Niveau -1 · secteur SCI · Recherche · accès L3
 RÔLE
 Bureau des Chefs de Recherche : sert à attribuer les missions aux jeunes chercheurs, signer les feuilles de tests vers −2/−3 et coordonner le RP scientifique.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
+Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
+- Sol : résine grise claire
+- Plafond : faux plafond technique avec grilles de ventilation
+- Éclairage : blanc froid
+- Signalétique : code « SCI-HQ » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 86 (nord-sud), soit 13330 studs²
@@ -1209,7 +1668,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1219,8 +1678,17 @@ Niveau -1 · secteur SCI · Recherche · accès L2
 RÔLE
 Laboratoire sûr au −1 : sert à analyser prélèvements, fluides ou objets rapportés du −2 sans exposer le reste du personnel à un SCP vivant.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Laboratoire : volume principal avec paillasses maçonnées le long des murs, une pièce de confinement d’échantillons fermée et vitrée.
+Pièces à cloisonner : 1 laboratoire principal + 1 pièce de confinement d’échantillons vitrée d’environ 12 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
+- Sol : résine grise claire
+- Plafond : faux plafond technique avec grilles de ventilation
+- Éclairage : blanc froid
+- Signalétique : code « SCI-PREP » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 95 (nord-sud), soit 15675 studs²
@@ -1233,7 +1701,7 @@ OUVERTURES
 - Porte mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1243,8 +1711,17 @@ Niveau -1 · secteur SCI · Recherche · accès L1
 RÔLE
 Salle administrative scientifique : sert à rédiger les rapports d’expérience, archiver les résultats et faire progresser les grades Scientifiques.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
+Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
+- Sol : résine grise claire
+- Plafond : faux plafond technique avec grilles de ventilation
+- Éclairage : blanc froid
+- Signalétique : code « SCI-DOC » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 95 (nord-sud), soit 16625 studs²
@@ -1257,7 +1734,7 @@ OUVERTURES
 - Porte mur nord, centrée à 87 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1267,8 +1744,17 @@ Niveau -1 · secteur SCI · Recherche · accès L2
 RÔLE
 Vestiaire & sas de briefing avant descente : sert aux Scientifiques à prendre combinaisons/dosimètres et rejoindre leur escorte Sécurité avant d’emprunter le Noyau B ou D.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Vestiaires : grand volume ouvert le long des murs, bloc douches et sanitaires fermé dans un angle.
+Pièces à cloisonner : 1 vestiaire + 1 bloc douches et sanitaires d’environ 20 × 15 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
+- Sol : résine grise claire
+- Plafond : faux plafond technique avec grilles de ventilation
+- Éclairage : blanc froid
+- Signalétique : code « SCI-ARM » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 95 (nord-sud), soit 16150 studs²
@@ -1281,7 +1767,7 @@ OUVERTURES
 - Porte mur nord, centrée à 85 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1291,8 +1777,17 @@ Niveau -1 · secteur LOG · Logistique · accès LOG
 RÔLE
 Hub fret connecté au Monte-charge Noyau B : sert aux Logisticiens à réceptionner les caisses venues de Surface et préparer les livraisons internes.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
+Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « LOG-ENT » et niveau d’accès « LOG » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 175 (nord-sud), soit 30625 studs²
@@ -1305,7 +1800,7 @@ OUVERTURES
 - Porte mur est, centrée à 87 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1315,8 +1810,17 @@ Niveau -1 · secteur LOG · Logistique · accès LOG-L3
 RÔLE
 Réserve blindée de caisses pour approvisionner Armureries SD/MTF.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « LOG-MUN » et niveau d’accès « LOG-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 175 (nord-sud), soit 28875 studs²
@@ -1328,7 +1832,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 87 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1338,8 +1842,17 @@ Niveau -1 · secteur LOG · Logistique · accès LOG
 RÔLE
 Guichet de distribution : sert à fournir rations, équipements par grade et fournitures médicales/techniques aux équipes.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Hall d’accueil : grand volume ouvert avec un comptoir maçonné face à l’entrée et une zone d’attente ; une pièce arrière fermée pour le personnel.
+Pièces à cloisonner : 1 hall + 1 pièce arrière réservée au personnel d’environ 15 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « LOG-INT » et niveau d’accès « LOG » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 100 (nord-sud), soit 17500 studs²
@@ -1352,7 +1865,7 @@ OUVERTURES
 - Porte mur est, centrée à 50 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1362,8 +1875,17 @@ Niveau -1 · secteur LOG · Logistique · accès LOG
 RÔLE
 Spawn & bureaux des différents grades Logistique.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Dortoir / vestiaires : un grand volume pour les couchages ou casiers, et un bloc sanitaires fermé dans un angle.
+Pièces à cloisonner : 1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ 55 × 15 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « LOG-BUR » et niveau d’accès « LOG » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 100 (nord-sud), soit 16500 studs²
@@ -1375,7 +1897,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1385,8 +1907,17 @@ Niveau -1 · secteur LOG · Logistique · accès LOG-L2
 RÔLE
 Quartier général des Concierges / Agents d’Entretien (sous-branche Logistique & Maintenance) : sert de spawn/vestiaire, prise de matériel (balais, nettoyeurs, chariots, clés L1–L2) pour nettoyer le sang/déchets après brèche et signaler anomalies ou conduits ouverts.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Vestiaires : grand volume ouvert le long des murs, bloc douches et sanitaires fermé dans un angle.
+Pièces à cloisonner : 1 vestiaire + 1 bloc douches et sanitaires d’environ 20 × 15 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « CONC-1 » et niveau d’accès « LOG-L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 85 (nord-sud), soit 14025 studs²
@@ -1398,7 +1929,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1408,8 +1939,17 @@ Niveau -1 · secteur CDC · Sécurité · accès L2
 RÔLE
 Sas double porte faisant face directement aux Salles de Tests (TST-1A/B).
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « SAS-D » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 130 (est-ouest) × 90 (nord-sud), soit 11700 studs²
@@ -1427,7 +1967,7 @@ MURS MITOYENS
 - Collée à : CDC-PC (Passerelle & Contrôle CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD)
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1437,8 +1977,17 @@ Niveau -1 · secteur CDC · Sécurité · accès L2
 RÔLE
 Poste surélevé blindé commandant portes cellules, alarme émeute et interphone.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
+Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « CDC-PC » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 90 (nord-sud), soit 13500 studs²
@@ -1454,7 +2003,7 @@ MURS MITOYENS
 - Collée à : SAS-D (Sas Transfert Escorte CD), CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD)
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1464,8 +2013,17 @@ Niveau -1 · secteur CDC · Sécurité · accès L2
 RÔLE
 Réserve matraques, boucliers et tazers pour les gardes affectés à la CDC.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
+Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « CDC-GD » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 90 (nord-sud), soit 13500 studs²
@@ -1482,7 +2040,7 @@ MURS MITOYENS
 - Collée à : CDC-PC (Passerelle & Contrôle CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD), CDC-1 (Bloc Cellules CD (2 Niveaux))
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1492,8 +2050,17 @@ Niveau -1 · secteur CDC · Classe-D · accès CD
 RÔLE
 Cœur de vie des 15–20 Classe-D (55 250 st²) : grande cour centrale, ligne jaune face à SAS-D, tables de réfectoire, sport, douches & blanchisserie/atelier.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grand volume ouvert sur deux hauteurs si possible ; zone cuisine / comptoir fermée par un mur percé d’un passe-plat sur un des grands côtés.
+Pièces à cloisonner : 1 grande salle + 1 cuisine fermée avec passe-plat.
+
+STYLE ET COULEURS
+- Couleur du secteur : orange (#F59E0B), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton brut peint gris moyen, bande orange de 1 stud à mi-hauteur, coins renforcés en acier, aucune fenêtre sur l’extérieur
+- Sol : béton ciré gris avec lignes de marquage jaunes au sol
+- Plafond : plafond béton apparent avec grilles
+- Éclairage : néons blancs froids, éclairage dur
+- Signalétique : code « CDC-VIE » et niveau d’accès « CD » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 325 (est-ouest) × 170 (nord-sud), soit 55250 studs²
@@ -1511,7 +2078,7 @@ MURS MITOYENS
 - Collée à : SAS-D (Sas Transfert Escorte CD), CDC-PC (Passerelle & Contrôle CDC), CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-1 (Bloc Cellules CD (2 Niveaux))
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1521,8 +2088,17 @@ Niveau -1 · secteur CDC · Classe-D · accès CD
 RÔLE
 Bloc compact sur 2 étages pour 15–20 lits/cellules ; les CD sortent directement vers la Grande Cour (CDC-VIE) sans y stagner.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Rangées de cellules individuelles identiques (environ 8 × 10 studs chacune) de part et d’autre d’une allée centrale de 8 à 10 studs. Façades de cellules ouvertes (grilles) sur l’allée. Un poste de surveillance vitré en bout d’allée, côté entrée.
+Pièces à cloisonner : 24 cellules d’environ 8 × 10 studs de part et d’autre d’une allée, 1 poste de surveillance vitré.
+
+STYLE ET COULEURS
+- Couleur du secteur : orange (#F59E0B), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton brut peint gris moyen, bande orange de 1 stud à mi-hauteur, coins renforcés en acier, aucune fenêtre sur l’extérieur
+- Sol : béton ciré gris avec lignes de marquage jaunes au sol
+- Plafond : plafond béton apparent avec grilles
+- Éclairage : néons blancs froids, éclairage dur
+- Signalétique : code « CDC-1 » et niveau d’accès « CD » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 180 (nord-sud), soit 36900 studs²
@@ -1540,7 +2116,7 @@ MURS MITOYENS
 - Collée à : CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD), CDC-ISO (Mitard & Isolement)
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1550,8 +2126,17 @@ Niveau -1 · secteur CDC · Classe-D · accès CD-L2
 RÔLE
 Cellules d’isolement compactes pour CD récidivistes et fouilles poussées.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Petites cellules de détention (environ 8 × 8 studs) alignées sur un mur, desservies par un couloir intérieur ; une pièce de fouille fermée près de l’entrée.
+Pièces à cloisonner : 8 cellules d’environ 8 × 8 studs, 1 pièce de fouille.
+
+STYLE ET COULEURS
+- Couleur du secteur : orange (#F59E0B), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton brut peint gris moyen, bande orange de 1 stud à mi-hauteur, coins renforcés en acier, aucune fenêtre sur l’extérieur
+- Sol : béton ciré gris avec lignes de marquage jaunes au sol
+- Plafond : plafond béton apparent avec grilles
+- Éclairage : néons blancs froids, éclairage dur
+- Signalétique : code « CDC-ISO » et niveau d’accès « CD-L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 105 (est-ouest) × 180 (nord-sud), soit 18900 studs²
@@ -1566,7 +2151,7 @@ MURS MITOYENS
 - Collée à : CDC-1 (Bloc Cellules CD (2 Niveaux))
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ## Niveau -2
@@ -1578,8 +2163,17 @@ Niveau -2 · secteur LCZ-SOUTIEN · Médical · accès MED-L2
 RÔLE
 Soins rapides pour morsures/contusions lors des tests Sûrs et Euclide.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
+Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
+
+STYLE ET COULEURS
+- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
+- Sol : sol PVC clair (blanc / vert d’eau) sans joint
+- Plafond : faux plafond blanc
+- Éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-2 » et niveau d’accès « MED-L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 95 (nord-sud), soit 14725 studs²
@@ -1591,7 +2185,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 90 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1601,8 +2195,17 @@ Niveau -2 · secteur LCZ-SOUTIEN · Sécurité · accès L2-L3
 RÔLE
 Poste d’escorte SD sur le Noyau C : contrôle des couloirs Léger/Moyen et matériel non-létal/létal.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
+Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « GAR-2 » et niveau d’accès « L2-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 200 (est-ouest) × 100 (nord-sud), soit 20000 studs²
@@ -1614,7 +2217,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 100 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1624,8 +2227,17 @@ Niveau -2 · secteur LCZ-SOUTIEN · Médical · accès L2
 RÔLE
 Douches de décontamination à la sortie de l’aile Euclide (M-01..M-06).
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
+- Sol : sol PVC clair (blanc / vert d’eau) sans joint
+- Plafond : faux plafond blanc
+- Éclairage : blanc neutre très lumineux
+- Signalétique : code « DEC-2 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 95 (nord-sud), soit 14725 studs²
@@ -1637,7 +2249,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 65 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1647,8 +2259,17 @@ Niveau -2 · secteur LCZ-TESTS · Sécurité · accès L2
 RÔLE
 Sas relié au Noyau A pour les chercheurs descendant depuis −1.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « SAS-A2 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 75 (est-ouest) × 75 (nord-sud), soit 5625 studs²
@@ -1660,7 +2281,7 @@ OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1670,8 +2291,17 @@ Niveau -2 · secteur LCZ-TESTS · Recherche · accès L2
 RÔLE
 Sert à mener des expériences contrôlées sur les anomalies Légères/Sûres (L-01..L-06) avec des Classe-D. Le chercheur et l’escorte restent protégés derrière la vitre blindée pendant le test ; avoir TST-2A en plus de TST-2B évite les files d’attente à 50 joueurs.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Arène : très grand volume sur toute la hauteur, galerie d’observation vitrée en hauteur sur un côté, accès par sas blindé.
+Pièces à cloisonner : 1 arène, 1 galerie d’observation en hauteur, 1 sas d’accès.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
+- Sol : résine grise claire
+- Plafond : faux plafond technique avec grilles de ventilation
+- Éclairage : blanc froid
+- Signalétique : code « TST-2A » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 190 (nord-sud), soit 28500 studs²
@@ -1683,7 +2313,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 95 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1693,8 +2323,17 @@ Niveau -2 · secteur LCZ-TESTS · Recherche · accès L3
 RÔLE
 Sert aux expériences sur les anomalies Moyennes / Euclide plus dangereuses (173, 035, humanoïdes…) nécessitant un sas double verrouillage et une galerie d’observation haute pour la Sécurité.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Arène : très grand volume sur toute la hauteur, galerie d’observation vitrée en hauteur sur un côté, accès par sas blindé.
+Pièces à cloisonner : 1 arène, 1 galerie d’observation en hauteur, 1 sas d’accès.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
+- Sol : résine grise claire
+- Plafond : faux plafond technique avec grilles de ventilation
+- Éclairage : blanc froid
+- Signalétique : code « TST-2B » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 190 (nord-sud), soit 28500 studs²
@@ -1706,7 +2345,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 95 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1716,8 +2355,17 @@ Niveau -2 · secteur LCZ-TESTS · Recherche · accès L2
 RÔLE
 Poste de supervision des salles de tests TST-2A et TST-2B : sert à ouvrir/verrouiller les sas à distance, activer l’interphone/décontamination et surveiller les expériences depuis les caméras.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
+Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
+- Sol : résine grise claire
+- Plafond : faux plafond technique avec grilles de ventilation
+- Éclairage : blanc froid
+- Signalétique : code « LCZ-PC » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 180 (est-ouest) × 65 (nord-sud), soit 11700 studs²
@@ -1729,7 +2377,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 90 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1739,8 +2387,17 @@ Niveau -2 · secteur LCZ-TESTS · Logistique · accès L2
 RÔLE
 Sas matériel relié au Monte-charge Noyau B pour les caisses et cages Euclide.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « SAS-B2 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 75 (est-ouest) × 75 (nord-sud), soit 5625 studs²
@@ -1752,7 +2409,7 @@ OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1762,8 +2419,17 @@ Niveau -2 · secteur LEGER · Confinement léger (Safe) · accès L1-L2
 RÔLE
 Cellule vitrée chaleureuse et interactive pour anomalies pacifiques/explorables.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
+- Sol : béton lisse gris clair
+- Plafond : béton avec trappe technique
+- Éclairage : blanc neutre
+- Signalétique : code « L-01 » et niveau d’accès « L1-L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 135 (nord-sud), soit 23625 studs²
@@ -1775,7 +2441,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1785,8 +2451,17 @@ Niveau -2 · secteur LEGER · Confinement léger (Safe) · accès L2
 RÔLE
 Cabines Entrée/Sortie + sélecteur de réglage (Rough → Very Fine) pour cartes/objets.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
+- Sol : béton lisse gris clair
+- Plafond : béton avec trappe technique
+- Éclairage : blanc neutre
+- Signalétique : code « L-02 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -1798,7 +2473,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1808,8 +2483,17 @@ Niveau -2 · secteur LEGER · Confinement léger (Safe) · accès L2
 RÔLE
 Casiers individuels blindés pour artefacts Sûrs et table d’examen.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
+- Sol : béton lisse gris clair
+- Plafond : béton avec trappe technique
+- Éclairage : blanc neutre
+- Signalétique : code « L-03 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -1821,7 +2505,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1831,8 +2515,17 @@ Niveau -2 · secteur LEGER · Confinement léger (Safe) · accès L2
 RÔLE
 Serre confinée pour végétaux/champignons anormaux non-létaux.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
+- Sol : béton lisse gris clair
+- Plafond : béton avec trappe technique
+- Éclairage : blanc neutre
+- Signalétique : code « L-04 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -1844,7 +2537,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1854,8 +2547,17 @@ Niveau -2 · secteur LEGER · Confinement léger (Safe) · accès L1-L2
 RÔLE
 Alcôve sécurisée abritant un distributeur ou bassin fluide interactif.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
+- Sol : béton lisse gris clair
+- Plafond : béton avec trappe technique
+- Éclairage : blanc neutre
+- Signalétique : code « L-05 » et niveau d’accès « L1-L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 135 (nord-sud), soit 22275 studs²
@@ -1867,7 +2569,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1877,8 +2579,17 @@ Niveau -2 · secteur LEGER · Confinement léger (Safe) · accès L2
 RÔLE
 Enceinte acoustique/optique modulable pour anomalies sensorielles légères.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
+- Sol : béton lisse gris clair
+- Plafond : béton avec trappe technique
+- Éclairage : blanc neutre
+- Signalétique : code « L-06 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 145 (nord-sud), soit 23925 studs²
@@ -1890,7 +2601,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1900,8 +2611,17 @@ Niveau -2 · secteur MOYEN · Confinement moyen (Euclide) · accès L3
 RÔLE
 Vitrine blindée sous atmosphère contrôlée avec sas double et gaz neutralisant.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
+- Sol : béton gris avec zone de sécurité marquée devant la cellule
+- Plafond : béton renforcé
+- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-01 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 135 (nord-sud), soit 20250 studs²
@@ -1913,7 +2633,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1923,8 +2643,17 @@ Niveau -2 · secteur MOYEN · Confinement moyen (Euclide) · accès L2-L3
 RÔLE
 Sas de nettoyage à 3 personnes + passerelle d’observation haute vitrée.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
+- Sol : béton gris avec zone de sécurité marquée devant la cellule
+- Plafond : béton renforcé
+- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-02 » et niveau d’accès « L2-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
@@ -1936,7 +2665,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1946,8 +2675,17 @@ Niveau -2 · secteur MOYEN · Confinement moyen (Euclide) · accès L3
 RÔLE
 Porte/seuil d’anomalie spatiale stable de classe Euclide avec balises de retour.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
+- Sol : béton gris avec zone de sécurité marquée devant la cellule
+- Plafond : béton renforcé
+- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-03 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
@@ -1959,7 +2697,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1969,8 +2707,17 @@ Niveau -2 · secteur MOYEN · Confinement moyen (Euclide) · accès L2-L3
 RÔLE
 Quartier humanoïde moyen avec sas de fouille, interphone et verrou magnétique.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
+- Sol : béton gris avec zone de sécurité marquée devant la cellule
+- Plafond : béton renforcé
+- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-04 » et niveau d’accès « L2-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
@@ -1982,7 +2729,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -1992,8 +2739,17 @@ Niveau -2 · secteur MOYEN · Confinement moyen (Euclide) · accès L3
 RÔLE
 Filtres optiques et vitre polarisante pour anomalie cognitive/visuelle Euclide.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
+- Sol : béton gris avec zone de sécurité marquée devant la cellule
+- Plafond : béton renforcé
+- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-05 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 145 (nord-sud), soit 21750 studs²
@@ -2005,7 +2761,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2015,8 +2771,17 @@ Niveau -2 · secteur MOYEN · Confinement moyen (Euclide) · accès L3
 RÔLE
 Enceinte biologique Euclide sous pression négative avec sas combiné.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Bloc opératoire : salle d’opération fermée au centre, sas de lavage à l’entrée, petite salle de réveil attenante.
+Pièces à cloisonner : 1 salle d’opération d’environ 25 × 25 studs, 1 sas de lavage, 1 salle de réveil.
+
+STYLE ET COULEURS
+- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
+- Sol : béton gris avec zone de sécurité marquée devant la cellule
+- Plafond : béton renforcé
+- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-06 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
@@ -2028,7 +2793,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2038,8 +2803,17 @@ Niveau -2 · Logistique · accès LOG-L2
 RÔLE
 Matériel de tests, combinaisons et caisses d’équipement pour les 2 ailes.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
+Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « STO-2 » et niveau d’accès « LOG-L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 225 (est-ouest) × 145 (nord-sud), soit 32625 studs²
@@ -2051,7 +2825,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 112 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2061,8 +2835,17 @@ Niveau -2 · Technique · accès ING-L2
 RÔLE
 Sous-tableau électrique, ventilation et accès conduits techniques de −2.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
+Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « MNT-2 » et niveau d’accès « ING-L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 145 (nord-sud), soit 28275 studs²
@@ -2074,7 +2857,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2084,8 +2867,17 @@ Niveau -2 · Sécurité · accès L2
 RÔLE
 Zone tampon entre le Noyau D et les salles de tests : sert à fouiller, aligner et répartir les Classe-D descendus du CDC (−1) avant de les confier aux Scientifiques.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « ESC-CD » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 145 (nord-sud), soit 28275 studs²
@@ -2097,7 +2889,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2107,8 +2899,17 @@ Niveau -2 · Recherche · accès L2
 RÔLE
 Autopsie légère, prélèvements après test et centralisation des dossiers −2.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
+Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
+- Sol : résine grise claire
+- Plafond : faux plafond technique avec grilles de ventilation
+- Éclairage : blanc froid
+- Signalétique : code « LAB-2 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 215 (est-ouest) × 145 (nord-sud), soit 31175 studs²
@@ -2120,7 +2921,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 107 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ## Niveau -3
@@ -2132,8 +2933,17 @@ Niveau -3 · secteur HCZ-SOUTIEN · Médical · accès MED-L4
 RÔLE
 Traumatologie lourde MTF, soins Hazmat et sas de stérilisation biologique.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
+Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
+
+STYLE ET COULEURS
+- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
+- Sol : sol PVC clair (blanc / vert d’eau) sans joint
+- Plafond : faux plafond blanc
+- Éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-3 » et niveau d’accès « MED-L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 95 (nord-sud), soit 14725 studs²
@@ -2145,7 +2955,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 35 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2155,8 +2965,17 @@ Niveau -3 · secteur HCZ-SOUTIEN · Sécurité · accès L4
 RÔLE
 Armurerie lourde MTF (boucliers, fusils lourds, kits de reconfinement Keter) sur Noyau C.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
+Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « TAC-3 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 200 (est-ouest) × 100 (nord-sud), soit 20000 studs²
@@ -2168,7 +2987,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 100 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2178,8 +2997,17 @@ Niveau -3 · secteur HCZ-SOUTIEN · Sécurité · accès L4
 RÔLE
 Poste de confinement d’urgence −3 : sert à fermer les lourdes portes blast des ailes Keter Ouest ou Est lors d’une brèche.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
+Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « LOCK-3 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 95 (nord-sud), soit 14725 studs²
@@ -2191,7 +3019,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 115 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2201,8 +3029,17 @@ Niveau -3 · Recherche · accès L4
 RÔLE
 Grande arène de Cross-Test Keter et de capture : sert à conduire des tests majeurs validés par O5/Direction ou à attirer et reconfiner une anomalie lourde en fuite.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Arène : très grand volume sur toute la hauteur, galerie d’observation vitrée en hauteur sur un côté, accès par sas blindé.
+Pièces à cloisonner : 1 arène, 1 galerie d’observation en hauteur, 1 sas d’accès.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
+- Sol : résine grise claire
+- Plafond : faux plafond technique avec grilles de ventilation
+- Éclairage : blanc froid
+- Signalétique : code « TST-3 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 330 (est-ouest) × 100 (nord-sud), soit 33000 studs²
@@ -2214,7 +3051,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 165 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2224,8 +3061,17 @@ Niveau -3 · secteur REACTEUR · Logistique · accès ING-L3
 RÔLE
 Salle de contrôle du Réacteur : sert à réguler l’énergie du Site Foxtrot, couper certains étages en urgence ou rétablir le courant après un Blackout.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
+Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « MNT-3 » et niveau d’accès « ING-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 115 (est-ouest) × 120 (nord-sud), soit 13800 studs²
@@ -2237,7 +3083,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 55 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2247,8 +3093,17 @@ Niveau -3 · secteur REACTEUR · Technique · accès ING-L3
 RÔLE
 Cœur énergétique du complexe : cible centrale de sabotage (couper l’alimentation met les cellules Keter sous tension de secours) et champ de bataille majeur.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle du réacteur : grand puits central circulaire sur toute la hauteur, coursive périphérique surélevée, salle de contrôle vitrée sur un côté.
+Pièces à cloisonner : 1 puits du réacteur, 1 coursive périphérique, 1 salle de contrôle vitrée.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « REAC-3 » et niveau d’accès « ING-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 330 (est-ouest) × 135 (nord-sud), soit 44550 studs²
@@ -2260,7 +3115,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 165 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2270,8 +3125,17 @@ Niveau -3 · secteur REACTEUR · Technique · accès ING
 RÔLE
 Générateurs diesel/batteries : sert aux Ingénieurs à maintenir l’éclairage d’urgence et les sas vitaux si REAC-3 tombe.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « GEN-3 » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 115 (est-ouest) × 120 (nord-sud), soit 13800 studs²
@@ -2283,7 +3147,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 55 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2293,8 +3157,17 @@ Niveau -3 · secteur KETER-OUEST · Confinement lourd (Keter) · accès L4
 RÔLE
 ZÉRO vitre directe ! Cube d’acier opaque + double sas anti-regard + capteurs de mouvement.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
+- Sol : acier strié ou béton noirci
+- Plafond : béton renforcé avec poutres apparentes
+- Éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-01 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 135 (nord-sud), soit 23625 studs²
@@ -2306,7 +3179,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2316,8 +3189,17 @@ Niveau -3 · secteur KETER-OUEST · Confinement lourd (Keter) · accès L4
 RÔLE
 Cellule humanoïde + table d’opération vitrée + sas d’isolement 049-2.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Bloc opératoire : salle d’opération fermée au centre, sas de lavage à l’entrée, petite salle de réveil attenante.
+Pièces à cloisonner : 1 salle d’opération d’environ 25 × 25 studs, 1 sas de lavage, 1 salle de réveil.
+
+STYLE ET COULEURS
+- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
+- Sol : acier strié ou béton noirci
+- Plafond : béton renforcé avec poutres apparentes
+- Éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-02 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -2329,7 +3211,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2339,8 +3221,17 @@ Niveau -3 · secteur KETER-OUEST · Confinement lourd (Keter) · accès L4
 RÔLE
 Cube magnétique suspendu sur électro-aimants + passerelle + console de rappel.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
+- Sol : acier strié ou béton noirci
+- Plafond : béton renforcé avec poutres apparentes
+- Éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-03 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -2352,7 +3243,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2362,8 +3253,17 @@ Niveau -3 · secteur KETER-OUEST · Confinement lourd (Keter) · accès L3-L4
 RÔLE
 Enceinte cryogénique directement couplée au refroidissement du Réacteur.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
+- Sol : acier strié ou béton noirci
+- Plafond : béton renforcé avec poutres apparentes
+- Éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-04 » et niveau d’accès « L3-L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -2375,7 +3275,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2385,8 +3285,17 @@ Niveau -3 · secteur KETER-OUEST · Confinement lourd (Keter) · accès L4
 RÔLE
 Enceinte biologique L4 avec incinérateur d’urgence et double sas pressurisé.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
+- Sol : acier strié ou béton noirci
+- Plafond : béton renforcé avec poutres apparentes
+- Éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-05 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 145 (nord-sud), soit 23925 studs²
@@ -2398,7 +3307,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2408,8 +3317,17 @@ Niveau -3 · secteur KETER-EST · Confinement lourd (Keter) · accès L4
 RÔLE
 Serveur ancien isolé du réseau ; pont câble débrayable manuellement.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
+- Sol : acier strié ou béton noirci
+- Plafond : béton renforcé avec poutres apparentes
+- Éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-06 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 135 (nord-sud), soit 20250 studs²
@@ -2421,7 +3339,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2431,8 +3349,17 @@ Niveau -3 · secteur KETER-EST · Confinement lourd (Keter) · accès L4-L5
 RÔLE
 Fosse d’acide/béton armé + passerelle supérieure + vannes d’inondation.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
+- Sol : acier strié ou béton noirci
+- Plafond : béton renforcé avec poutres apparentes
+- Éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-07 » et niveau d’accès « L4-L5 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
@@ -2444,7 +3371,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2454,8 +3381,17 @@ Niveau -3 · secteur KETER-EST · Confinement lourd (Keter) · accès L3-L4
 RÔLE
 Chambre pressurisée à gaz neutre avec sas de décompression.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
+- Sol : acier strié ou béton noirci
+- Plafond : béton renforcé avec poutres apparentes
+- Éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-08 » et niveau d’accès « L3-L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
@@ -2467,7 +3403,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2477,8 +3413,17 @@ Niveau -3 · secteur KETER-EST · Confinement lourd (Keter) · accès L4
 RÔLE
 Enceinte sombre insonorisée à plusieurs niveaux avec capteurs sonores.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
+Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
+
+STYLE ET COULEURS
+- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
+- Sol : acier strié ou béton noirci
+- Plafond : béton renforcé avec poutres apparentes
+- Éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-09 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
@@ -2490,7 +3435,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2500,8 +3445,17 @@ Niveau -3 · secteur KETER-EST · Extension future · accès L4 / MS
 RÔLE
 Faille dimensionnelle stabilisée (futur portail Main du Serpent).
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Emplacement réservé : murs bruts sans finition
+- Sol : dalle béton brute
+- Plafond : à définir
+- Éclairage : à définir
+- Signalétique : code « H-10 » et niveau d’accès « L4 / MS » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
@@ -2513,7 +3467,7 @@ OUVERTURES
 - Aucune porte calculée (emplacement réservé).
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2523,8 +3477,17 @@ Niveau -3 · Technique · accès ING
 RÔLE
 Égouts profonds reliés à Surface DRAIN : sert à la maintenance des pompes et constituera l’axe d’infiltration souterrain de l’Insurrection du Chaos.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Local technique : grand volume avec passages techniques le long des murs, plafond haut pour les conduites, caillebotis en mezzanine possible.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « EAUX-3 » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 225 (est-ouest) × 145 (nord-sud), soit 32625 studs²
@@ -2536,7 +3499,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 112 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2546,8 +3509,17 @@ Niveau -3 · Logistique · accès ING
 RÔLE
 Circuit secondaire de refroidissement entretenu par les Ingénieurs.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Local technique : grand volume avec passages techniques le long des murs, plafond haut pour les conduites, caillebotis en mezzanine possible.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « GEO-3 » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 145 (nord-sud), soit 28275 studs²
@@ -2559,7 +3531,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2569,8 +3541,17 @@ Niveau -3 · Administration / Personnel · accès L3
 RÔLE
 Couloir blindé de repli vers le Noyau D ou vers le Bunker Ogive.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Bunker : grand volume aux murs épais (4 studs), plafond bas renforcé, une seule entrée en chicane, bloc sanitaires fermé.
+Pièces à cloisonner : 1 grand abri + 1 bloc sanitaires + 1 réserve.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « TUN-3 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 145 (nord-sud), soit 28275 studs²
@@ -2582,7 +3563,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2592,8 +3573,17 @@ Niveau -3 · Sécurité · accès L5
 RÔLE
 Salle finale Code Noir : sert au Directeur et Chef Sécu (double clé L5) pour déclencher l’Ogive Alpha en cas de brèche incontrôlable.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Bunker : grand volume aux murs épais (4 studs), plafond bas renforcé, une seule entrée en chicane, bloc sanitaires fermé.
+Pièces à cloisonner : 1 grand abri + 1 bloc sanitaires + 1 réserve.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « OGIVE » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 215 (est-ouest) × 145 (nord-sud), soit 31175 studs²
@@ -2605,7 +3595,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 107 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ## Complexe MTF
@@ -2617,8 +3607,17 @@ Complexe MTF (extérieur) · Surface · accès L2
 RÔLE
 Connexion routière directe vers Gate B (Site Foxtrot) : permet aux blindés MTF et convois VIP O5 de rejoindre l’enceinte principale en 15–20 secondes.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
+- Sol : asphalte ou dalle béton
+- Plafond : toiture métallique ou ciel ouvert
+- Éclairage : projecteurs extérieurs
+- Signalétique : code « VERS GATE B » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 145 (est-ouest) × 85 (nord-sud), soit 12325 studs²
@@ -2630,7 +3629,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 72 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2640,8 +3639,17 @@ Complexe MTF (extérieur) · Sécurité · accès L3
 RÔLE
 Tour de guet surveillant l’approche depuis Gate B et le périmètre Nord.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
+Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-F1 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 58 (est-ouest) × 58 (nord-sud), soit 3364 studs²
@@ -2653,7 +3661,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 29 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2663,8 +3671,17 @@ Complexe MTF (extérieur) · Sécurité · accès L3
 RÔLE
 Tour de guet Sud couvrant la route et le Générateur FOB.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
+Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-F2 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 58 (est-ouest) × 58 (nord-sud), soit 3364 studs²
@@ -2676,7 +3693,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 29 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2686,8 +3703,17 @@ Complexe MTF (extérieur) · Sécurité · accès L3
 RÔLE
 Double herse blindée contrôlant l’accès routier au Complexe MTF externe.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Poste de garde traversé par la voie : guérite fermée et vitrée d’un côté de la voie, passage véhicules au centre, passage piéton séparé par un muret.
+Pièces à cloisonner : 1 guérite de contrôle vitrée.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « PORT-FOB » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 90 (est-ouest) × 120 (nord-sud), soit 10800 studs²
@@ -2701,7 +3727,7 @@ OUVERTURES
 - Contrôle « Checkpoint Militaire Entrée FOB » dans un mur de la salle : badge L3 (CHK)
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2711,8 +3737,17 @@ Complexe MTF (extérieur) · Sécurité · accès L3
 RÔLE
 Vérification des identités avant d’entrer dans le camp MTF ou l’aile O5.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Hall d’accueil : grand volume ouvert avec un comptoir maçonné face à l’entrée et une zone d’attente ; une pièce arrière fermée pour le personnel.
+Pièces à cloisonner : 1 hall + 1 pièce arrière réservée au personnel d’environ 15 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « CHK-FOB » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 100 (est-ouest) × 100 (nord-sud), soit 10000 studs²
@@ -2724,7 +3759,7 @@ OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2734,8 +3769,17 @@ Complexe MTF (extérieur) · secteur MTF-OPS · Sécurité · accès L3
 RÔLE
 Zone d’entraînement tactique : sert à occuper les joueurs MTF quand aucune alerte n’est active dans Site Foxtrot.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Stand de tir : pas de tir couvert près de l’entrée, couloirs de tir séparés par des murets, mur pare-balles épais au fond.
+Pièces à cloisonner : 1 pas de tir + 1 zone de tir découpée en couloirs.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MTF-CQB » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 290 (est-ouest) × 130 (nord-sud), soit 37700 studs²
@@ -2747,7 +3791,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 145 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2757,8 +3801,17 @@ Complexe MTF (extérieur) · secteur MTF-OPS · Logistique · accès L3
 RÔLE
 Garage des véhicules d’intervention : sert à lancer les convois rapides vers Gate B ou patrouiller la route périmétrique.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Aire de stationnement : dalle ouverte, voies de circulation de 20 studs, aucun cloisonnement.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « MTF-GAR » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 270 (est-ouest) × 130 (nord-sud), soit 35100 studs²
@@ -2770,7 +3823,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 135 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2780,8 +3833,17 @@ Complexe MTF (extérieur) · secteur MTF-CASERNE · Médical · accès MED
 RÔLE
 Soins rapides pour les opérateurs revenant d’une brèche en Surface ou du −3.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
+Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
+
+STYLE ET COULEURS
+- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
+- Sol : sol PVC clair (blanc / vert d’eau) sans joint
+- Plafond : faux plafond blanc
+- Éclairage : blanc neutre très lumineux
+- Signalétique : code « MTF-MED » et niveau d’accès « MED » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 185 (est-ouest) × 95 (nord-sud), soit 17575 studs²
@@ -2793,7 +3855,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 92 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2803,8 +3865,17 @@ Complexe MTF (extérieur) · secteur MTF-OPS · Sécurité · accès L3
 RÔLE
 Centre de veille externe : sert aux MTF à surveiller les caméras de Site Foxtrot et déclencher un déploiement au bon moment.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
+Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MTF-RAD » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 210 (est-ouest) × 95 (nord-sud), soit 19950 studs²
@@ -2816,7 +3887,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 105 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2826,8 +3897,17 @@ Complexe MTF (extérieur) · secteur MTF-CASERNE · Sécurité · accès L3
 RÔLE
 Spawn principal des opérateurs MTF à l’extérieur du site (fidèle au Lore) : s’y équipent puis prennent blindé ou hélico uniquement quand la situation l’exige.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Dortoir / vestiaires : un grand volume pour les couchages ou casiers, et un bloc sanitaires fermé dans un angle.
+Pièces à cloisonner : 1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ 68 × 15 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MTF-CAS » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 123 (nord-sud), soit 25215 studs²
@@ -2839,7 +3919,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 103 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2849,8 +3929,17 @@ Complexe MTF (extérieur) · secteur MTF-CASERNE · Sécurité · accès L3-L4
 RÔLE
 Armurerie lourde du camp externe MTF : sert à s’armer (boucliers, lunettes SCRAMBLE anti-096, fusils lourds) avant de franchir Gate B.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
+Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MTF-ARM2 » et niveau d’accès « L3-L4 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 123 (nord-sud), soit 23985 studs²
@@ -2862,7 +3951,7 @@ OUVERTURES
 - Porte principale mur sud, centrée à 98 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2872,8 +3961,17 @@ Complexe MTF (extérieur) · secteur MTF-CASERNE · Sécurité · accès L3
 RÔLE
 Table holo/carte du Site Foxtrot pour planifier les assauts ou reconfinements avant départ.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
+Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « MTF-CMD » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 110 (nord-sud), soit 22550 studs²
@@ -2885,7 +3983,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 103 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2895,8 +3993,17 @@ Complexe MTF (extérieur) · secteur MTF-CASERNE · Logistique · accès LOG-L3
 RÔLE
 Réserve munitions et ravitaillement autonome du complexe MTF externe.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
+Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
+- Sol : béton industriel avec allées peintes
+- Plafond : charpente métallique apparente, grande hauteur
+- Éclairage : projecteurs industriels
+- Signalétique : code « MTF-LOG » et niveau d’accès « LOG-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 110 (nord-sud), soit 21450 studs²
@@ -2908,7 +4015,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 98 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2918,8 +4025,17 @@ Complexe MTF (extérieur) · Technique · accès ING-L3
 RÔLE
 Générateur autonome du FOB : garantit que la base MTF et les écrans externes restent allumés même pendant un Blackout de REAC-3.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « FOB-GEN » et niveau d’accès « ING-L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 145 (est-ouest) × 150 (nord-sud), soit 21750 studs²
@@ -2931,7 +4047,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 72 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2941,8 +4057,17 @@ Complexe MTF (extérieur) · Surface · accès L3
 RÔLE
 Double hélipad militaire : sert aux déploiements aéroportés vers l’Héliport principal de Site Foxtrot.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Héliport : dalle surélevée avec plateforme circulaire de 40 studs minimum dégagée, petit abri fermé en bordure.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
+- Sol : asphalte ou dalle béton
+- Plafond : toiture métallique ou ciel ouvert
+- Éclairage : projecteurs extérieurs
+- Signalétique : code « HELI-MTF » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 270 (est-ouest) × 150 (nord-sud), soit 40500 studs²
@@ -2954,7 +4079,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 135 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2964,8 +4089,17 @@ Complexe MTF (extérieur) · secteur MTF-CASERNE · Administration / Personnel �
 RÔLE
 Cantine et zone repos des opérateurs entre deux interventions.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grand volume ouvert sur deux hauteurs si possible ; zone cuisine / comptoir fermée par un mur percé d’un passe-plat sur un des grands côtés.
+Pièces à cloisonner : 1 grande salle + 1 cuisine fermée avec passe-plat.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « MTF-VIE » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 150 (nord-sud), soit 26250 studs²
@@ -2977,7 +4111,7 @@ OUVERTURES
 - Porte principale mur nord, centrée à 87 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -2987,8 +4121,17 @@ Complexe MTF (extérieur) · Sécurité · accès L5
 RÔLE
 Sas blindé niveau L5 : isole complètement le secteur Conseil O5 & Alpha-1 du camp militaire MTF.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « SAS-O5 » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 85 (est-ouest) × 84 (nord-sud), soit 7140 studs²
@@ -3001,7 +4144,7 @@ OUVERTURES
 - Contrôle « Sas Blindé Biométrique O5 (L5) » dans un mur de la salle : badge L5 (BLAST)
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -3011,8 +4154,17 @@ Complexe MTF (extérieur) · secteur O5 · Sécurité · accès L5
 RÔLE
 Quartier général de la garde personnelle Alpha-1 (« Red Right Hand ») : sert au spawn d’élite chargé de protéger et d’escorter les membres O5.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
+Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
+- Sol : caillebotis ou béton gris foncé antidérapant
+- Plafond : plafond technique apparent (chemins de câbles)
+- Éclairage : blanc froid, accents bleus
+- Signalétique : code « A1-POST » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 155 (nord-sud), soit 27125 studs²
@@ -3024,7 +4176,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 77 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -3034,8 +4186,17 @@ Complexe MTF (extérieur) · secteur O5 · Administration / Personnel · accès 
 RÔLE
 Salle du Conseil O5 : sert à voter les directives, autoriser les Cross-Tests Keter et coordonner le Directeur de Site à distance sans risque de révolte CD.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
+Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « O5-SAL » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 155 (nord-sud), soit 27125 studs²
@@ -3047,7 +4208,7 @@ OUVERTURES
 - Porte principale mur est, centrée à 58 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -3057,8 +4218,17 @@ Complexe MTF (extérieur) · secteur O5 · Administration / Personnel · accès 
 RÔLE
 Bureaux & spawn privé des O5 à l’extérieur : fidèle au Lore SCP (les O5 supervisent à distance et ne vivent pas au cœur des cellules).
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Plateau de bureaux : un couloir intérieur dessert plusieurs bureaux fermés par des cloisons légères (environ 10 × 12 studs chacun).
+Pièces à cloisonner : 8 bureaux fermés d’environ 10 × 12 studs desservis par un couloir intérieur de 6 studs.
+
+STYLE ET COULEURS
+- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
+- Sol : moquette gris foncé ou parquet sombre
+- Plafond : faux plafond à dalles blanches
+- Éclairage : lumière chaude et uniforme
+- Signalétique : code « O5-QG » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 135 (est-ouest) × 155 (nord-sud), soit 20925 studs²
@@ -3070,7 +4240,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 77 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -3080,8 +4250,17 @@ Complexe MTF (extérieur) · secteur O5 · Technique · accès L5
 RÔLE
 Terminal exécutif L5 : sert à superviser l’ensemble du site sur Portcam et autoriser Code Noir / Ogive Alpha à distance.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
+Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
+
+STYLE ET COULEURS
+- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
+- Sol : caillebotis métallique ou béton
+- Plafond : technique apparent
+- Éclairage : néons blancs
+- Signalétique : code « O5-SYS » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 135 (est-ouest) × 155 (nord-sud), soit 20925 studs²
@@ -3093,7 +4272,7 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 58 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ```text
@@ -3103,8 +4282,17 @@ Complexe MTF (extérieur) · Surface · accès L5
 RÔLE
 Aire VIP sécurisée O5 : sert à lancer une inspection officielle escortée par Alpha-1 vers Site Foxtrot (Gate A/B → ACC-0 → ADM-DIR).
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Héliport : dalle surélevée avec plateforme circulaire de 40 studs minimum dégagée, petit abri fermé en bordure.
+Pièces à cloisonner : aucune : volume unique.
+
+STYLE ET COULEURS
+- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
+- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
+- Sol : asphalte ou dalle béton
+- Plafond : toiture métallique ou ciel ouvert
+- Éclairage : projecteurs extérieurs
+- Signalétique : code « HELI-VIP » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 345 (est-ouest) × 175 (nord-sud), soit 60375 studs²
@@ -3117,7 +4305,7 @@ OUVERTURES
 - Contrôle « Porte Blindée Escorte VIP O5 » dans un mur de la salle : badge L5 (KEYCARD)
 
 CONSIGNE
-Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
+Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
 
 ## Noyaux verticaux
@@ -3129,13 +4317,19 @@ Cage verticale alignée sur tous les niveaux (Surface, −1, −2, −3) : même
 RÔLE
 Colonne vertébrale Personnel & Administration. Double escalier large + 2 ascenseurs rapides (0 ↔ −1 ↔ −2 ↔ −3). Relie Douane Surface, Grand Hall Admin (−1), Sas Blindé Ouest (−2) et Contrôle Réacteur (−3).
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Double escalier large (deux volées de 10 studs côte à côte) sur la moitié sud de la cage, deux gaines d’ascenseur de 10 × 10 studs côte à côte au nord, palier commun de 12 studs de profondeur devant les ouvertures.
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
 - Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
+
+STYLE ET COULEURS
+- Couleur du noyau : vert sapin (#52B788) en bandeau, sur les portes palières et sur la lettre « A » géante peinte à chaque palier
+- Murs : béton peint gris clair, numéro du niveau peint en grand sur chaque palier (0, −1, −2, −3)
+- Sol : béton antidérapant, nez de marche peints en jaune
+- Éclairage : blanc neutre, éclairage de secours vert au-dessus des sorties
 
 OUVERTURES PAR NIVEAU
 Surface — coin nord-ouest de la cage en (632, 552) sur le plan de l’étage :
@@ -3149,7 +4343,7 @@ Niveau -3 — coin nord-ouest de la cage en (432, 432) sur le plan de l’étage
   - face est, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
 
 CONSIGNE
-Construire uniquement le gros œuvre : cage, dalles de palier, trémies, gaines et ouvertures aux bonnes positions. Ne placer ni rampe décorative, ni mobilier, ni décor.
+Construire la structure complète : cage, escaliers, dalles de palier, trémies, gaines et ouvertures aux bonnes positions, avec les couleurs et l’éclairage indiqués. Ne pas placer de mobilier.
 ```
 
 ```text
@@ -3159,13 +4353,19 @@ Cage verticale alignée sur tous les niveaux (Surface, −1, −2, −3) : même
 RÔLE
 Noyau Industriel & Fret. Escalier large + Monte-charge lourd (Hangar 0 ↔ Entrepôt −1 ↔ Fret HCZ −2 ↔ Générateurs −3). Pivot des livraisons, matériel lourd et renforts Gate B sur tous les niveaux.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Escalier large (volée de 10 studs) sur un côté, grande gaine de monte-charge de 20 × 20 studs de l’autre côté pour palettes et matériel lourd, palier renforcé devant le monte-charge.
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
 - Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
+
+STYLE ET COULEURS
+- Couleur du noyau : vert olive (#A3E635) en bandeau, sur les portes palières et sur la lettre « B » géante peinte à chaque palier
+- Murs : béton peint gris clair, numéro du niveau peint en grand sur chaque palier (0, −1, −2, −3)
+- Sol : béton antidérapant, nez de marche peints en jaune
+- Éclairage : blanc neutre, éclairage de secours vert au-dessus des sorties
 
 OUVERTURES PAR NIVEAU
 Surface — coin nord-ouest de la cage en (1312, 552) sur le plan de l’étage :
@@ -3181,7 +4381,7 @@ Niveau -3 — coin nord-ouest de la cage en (1112, 432) sur le plan de l’étag
   - face ouest, centrée à 28 studs du coin nord, largeur 12 studs — passage libre
 
 CONSIGNE
-Construire uniquement le gros œuvre : cage, dalles de palier, trémies, gaines et ouvertures aux bonnes positions. Ne placer ni rampe décorative, ni mobilier, ni décor.
+Construire la structure complète : cage, escaliers, dalles de palier, trémies, gaines et ouvertures aux bonnes positions, avec les couleurs et l’éclairage indiqués. Ne pas placer de mobilier.
 ```
 
 ```text
@@ -3191,13 +4391,19 @@ Cage verticale alignée sur tous les niveaux (Surface, −1, −2, −3) : même
 RÔLE
 Déploiement Rapide Sécurité / MTF. Escalier tactique + ascenseur prioritaire Sécurité (Garnison 0 ↔ QG −1 ↔ TAC −2 ↔ Critique −3). Permet aux escouades d’intervenir en quelques secondes de la Surface jusqu’au niveau critique −3.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Escalier tactique (volée de 8 studs, paliers dégagés pour une escouade) et une gaine d’ascenseur prioritaire de 10 × 10 studs, palier de 12 studs avec vue directe sur la porte de contrôle.
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
 - Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
+
+STYLE ET COULEURS
+- Couleur du noyau : bleu (#60A5FA) en bandeau, sur les portes palières et sur la lettre « C » géante peinte à chaque palier
+- Murs : béton peint gris clair, numéro du niveau peint en grand sur chaque palier (0, −1, −2, −3)
+- Sol : béton antidérapant, nez de marche peints en jaune
+- Éclairage : blanc neutre, éclairage de secours vert au-dessus des sorties
 
 OUVERTURES PAR NIVEAU
 Surface — coin nord-ouest de la cage en (972, 377) sur le plan de l’étage :
@@ -3213,7 +4419,7 @@ Niveau -3 — coin nord-ouest de la cage en (772, 257) sur le plan de l’étage
   - face sud, centrée à 28 studs du coin ouest, largeur 12 studs — contrôle « Checkpoint Tactique Bastion MTF (−3) » (badge L3, CHK)
 
 CONSIGNE
-Construire uniquement le gros œuvre : cage, dalles de palier, trémies, gaines et ouvertures aux bonnes positions. Ne placer ni rampe décorative, ni mobilier, ni décor.
+Construire la structure complète : cage, escaliers, dalles de palier, trémies, gaines et ouvertures aux bonnes positions, avec les couleurs et l’éclairage indiqués. Ne pas placer de mobilier.
 ```
 
 ```text
@@ -3223,13 +4429,19 @@ Cage verticale alignée sur tous les niveaux (Surface, −1, −2, −3) : même
 RÔLE
 Escalier d’évacuation + gaine technique verticale (Égouts/Bunker Surface ↔ Serveurs/CDC −1 ↔ Support −2 ↔ Tunnel/Géothermie −3). Axe vital pour évacuations, réparations Ingénieurs, révoltes CD et infiltrations profondes.
 
-CE QU’ON Y TROUVE (structure, sans mobilier)
+CE QU’ON Y TROUVE (organisation, sans mobilier)
 Escalier d’évacuation (volée de 8 studs) et gaine technique verticale de 8 × 8 studs (conduits, câbles, ventilation) accessible par une trappe à chaque niveau ; pas d’ascenseur.
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
 - Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
+
+STYLE ET COULEURS
+- Couleur du noyau : turquoise (#2DD4BF) en bandeau, sur les portes palières et sur la lettre « D » géante peinte à chaque palier
+- Murs : béton peint gris clair, numéro du niveau peint en grand sur chaque palier (0, −1, −2, −3)
+- Sol : béton antidérapant, nez de marche peints en jaune
+- Éclairage : blanc neutre, éclairage de secours vert au-dessus des sorties
 
 OUVERTURES PAR NIVEAU
 Surface — coin nord-ouest de la cage en (972, 767) sur le plan de l’étage :
@@ -3246,5 +4458,5 @@ Niveau -3 — coin nord-ouest de la cage en (772, 647) sur le plan de l’étage
   - face sud, centrée à 28 studs du coin ouest, largeur 12 studs — contrôle « Sas Secours Noyau D (−3) » (badge L3, AIRLOCK)
 
 CONSIGNE
-Construire uniquement le gros œuvre : cage, dalles de palier, trémies, gaines et ouvertures aux bonnes positions. Ne placer ni rampe décorative, ni mobilier, ni décor.
+Construire la structure complète : cage, escaliers, dalles de palier, trémies, gaines et ouvertures aux bonnes positions, avec les couleurs et l’éclairage indiqués. Ne pas placer de mobilier.
 ```

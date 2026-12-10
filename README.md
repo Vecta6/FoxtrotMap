@@ -19,4 +19,4 @@ Plan architectural interactif du **Site Foxtrot** et du **Complexe Externe MTF /
 
 ## Fiches de construction
 
-Chaque salle a une fiche « gros œuvre » (rôle, zones intérieures, dimensions, ouvertures, murs mitoyens, sans mobilier), visible dans l’inspecteur avec un bouton Copier, et exportée pour toutes les salles dans `docs/fiches-construction.md` via `node tools/export-briefs.js`. Les zones intérieures par type d’aménagement sont dans `room-brief.js`.
+Chaque salle a une fiche de construction (rôle, pièces intérieures, style et couleurs du secteur, dimensions, ouvertures, murs mitoyens, sans mobilier), visible dans l’inspecteur avec un bouton Copier, et exportée pour toutes les salles dans `docs/fiches-construction.md` via `node tools/export-briefs.js`. Les zones intérieures par type d’aménagement sont dans `room-brief.js`.

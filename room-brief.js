@@ -1,6 +1,6 @@
 // Fiche de construction d'une salle : texte prêt à donner à une IA (ou un builder) pour
-// monter le gros œuvre dans Roblox Studio — rôle, zones intérieures, dimensions, ouvertures.
-// Volontairement SANS mobilier : uniquement la structure (sol, murs, cloisons, ouvertures, hauteurs).
+// construire la salle dans Roblox Studio — rôle, pièces intérieures, style et couleurs, dimensions, ouvertures.
+// Sans mobilier : structure, matériaux, couleurs du secteur et éclairage.
 //
 // Partagé entre le site (inspecteur) et tools/export-briefs.js. 1 px du plan = 1 stud.
 
@@ -35,6 +35,51 @@ const INTERIOR_ZONES = {
   range:    'Stand de tir : pas de tir couvert près de l’entrée, couloirs de tir séparés par des murets, mur pare-balles épais au fond.',
   none:     'Volume libre sans cloisonnement intérieur.',
 };
+// Style attendu par catégorie : murs, sol, plafond, éclairage, couleur du secteur (code couleur du plan)
+const CAT_STYLE = {
+  admin:  {color:'vert sapin', hex:'#52B788', walls:'Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux', floor:'moquette gris foncé ou parquet sombre', ceiling:'faux plafond à dalles blanches', light:'lumière chaude et uniforme'},
+  cdc:    {color:'orange', hex:'#F59E0B', walls:'Béton brut peint gris moyen, bande orange de 1 stud à mi-hauteur, coins renforcés en acier, aucune fenêtre sur l’extérieur', floor:'béton ciré gris avec lignes de marquage jaunes au sol', ceiling:'plafond béton apparent avec grilles', light:'néons blancs froids, éclairage dur'},
+  sec:    {color:'bleu', hex:'#60A5FA', walls:'Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles', floor:'caillebotis ou béton gris foncé antidérapant', ceiling:'plafond technique apparent (chemins de câbles)', light:'blanc froid, accents bleus'},
+  log:    {color:'vert olive', hex:'#A3E635', walls:'Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir', floor:'béton industriel avec allées peintes', ceiling:'charpente métallique apparente, grande hauteur', light:'projecteurs industriels'},
+  med:    {color:'turquoise', hex:'#2DD4BF', walls:'Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin', floor:'sol PVC clair (blanc / vert d’eau) sans joint', ceiling:'faux plafond blanc', light:'blanc neutre très lumineux'},
+  lab:    {color:'violet', hex:'#C084FC', walls:'Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation', floor:'résine grise claire', ceiling:'faux plafond technique avec grilles de ventilation', light:'blanc froid'},
+  light:  {color:'jaune', hex:'#FACC15', walls:'Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée', floor:'béton lisse gris clair', ceiling:'béton avec trappe technique', light:'blanc neutre'},
+  medium: {color:'orange foncé', hex:'#FB923C', walls:'Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée', floor:'béton gris avec zone de sécurité marquée devant la cellule', ceiling:'béton renforcé', light:'blanc neutre, gyrophares orange au-dessus des portes'},
+  heavy:  {color:'rouge', hex:'#F87171', walls:'Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)', floor:'acier strié ou béton noirci', ceiling:'béton renforcé avec poutres apparentes', light:'éclairage rouge d’alerte et blanc faible'},
+  tech:   {color:'gris', hex:'#94A3B8', walls:'Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs', floor:'caillebotis métallique ou béton', ceiling:'technique apparent', light:'néons blancs'},
+  surf:   {color:'bleu ciel', hex:'#7DD3FC', walls:'Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès', floor:'asphalte ou dalle béton', ceiling:'toiture métallique ou ciel ouvert', light:'projecteurs extérieurs'},
+  hook:   {color:'violet', hex:'#C084FC', walls:'Emplacement réservé : murs bruts sans finition', floor:'dalle béton brute', ceiling:'à définir', light:'à définir'},
+};
+// Pièces intérieures à cloisonner (salles dans la salle), selon l'aménagement et la surface
+function innerRooms(r){
+  const A = r.w * r.h, n = (per, min, max) => Math.max(min, Math.min(max, Math.round(A / per)));
+  switch(r.interior){
+    case 'offices':  return `${n(1800, 2, 8)} bureaux fermés d’environ 10 × 12 studs desservis par un couloir intérieur de 6 studs`;
+    case 'meeting':  return '1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs';
+    case 'desk':     return '1 hall + 1 pièce arrière réservée au personnel d’environ 15 × 12 studs';
+    case 'barracks': return `1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ ${Math.round(r.w / 3)} × 15 studs`;
+    case 'lockers':  return '1 vestiaire + 1 bloc douches et sanitaires d’environ 20 × 15 studs';
+    case 'medical':  return `${n(1200, 3, 8)} boxes de soins d’environ 10 × 10 studs + 1 réserve fermée`;
+    case 'surgical': return '1 salle d’opération d’environ 25 × 25 studs, 1 sas de lavage, 1 salle de réveil';
+    case 'lab':      return '1 laboratoire principal + 1 pièce de confinement d’échantillons vitrée d’environ 12 × 12 studs';
+    case 'chamber':  return '1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule';
+    case 'cells':    return `${n(700, 6, 24)} cellules d’environ 8 × 10 studs de part et d’autre d’une allée, 1 poste de surveillance vitré`;
+    case 'brig':     return `${n(1500, 3, 8)} cellules d’environ 8 × 8 studs, 1 pièce de fouille`;
+    case 'interrog': return '2 salles d’interrogatoire d’environ 12 × 12 studs + 1 salle d’observation commune';
+    case 'armory':   return '1 zone de distribution + 1 réserve fermée aux murs renforcés';
+    case 'cafe':     return '1 grande salle + 1 cuisine fermée avec passe-plat';
+    case 'crates':   return '1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs';
+    case 'control':  return '1 salle de contrôle unique (pas de sous-pièce)';
+    case 'reactor':  return '1 puits du réacteur, 1 coursive périphérique, 1 salle de contrôle vitrée';
+    case 'arena':    return '1 arène, 1 galerie d’observation en hauteur, 1 sas d’accès';
+    case 'bunker':   return '1 grand abri + 1 bloc sanitaires + 1 réserve';
+    case 'range':    return '1 pas de tir + 1 zone de tir découpée en couloirs';
+    case 'gate':     return '1 guérite de contrôle vitrée';
+    case 'tower':    return '1 base fermée + 1 plateforme haute';
+    default:         return 'aucune : volume unique';
+  }
+}
+
 const CAT_LABEL = {admin:'Administration / Personnel', cdc:'Classe-D', heavy:'Confinement lourd (Keter)', hook:'Extension future', lab:'Recherche',
   light:'Confinement léger (Safe)', log:'Logistique', med:'Médical', medium:'Confinement moyen (Euclide)', sec:'Sécurité', surf:'Surface', tech:'Technique'};
 const DEFAULT_HEIGHT = {heavy: 24, medium: 18, light: 16, tech: 18, surf: 18};
@@ -57,8 +102,18 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push('RÔLE');
   L.push(purpose || '');
   L.push('');
-  L.push('CE QU’ON Y TROUVE (structure, sans mobilier)');
+  L.push('CE QU’ON Y TROUVE (organisation, sans mobilier)');
   L.push(INTERIOR_ZONES[r.interior] || INTERIOR_ZONES.none);
+  L.push(`Pièces à cloisonner : ${innerRooms(r)}.`);
+  L.push('');
+  const st = CAT_STYLE[r.cat] || CAT_STYLE.tech;
+  L.push('STYLE ET COULEURS');
+  L.push(`- Couleur du secteur : ${st.color} (${st.hex}), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique`);
+  L.push(`- Murs : ${st.walls}`);
+  L.push(`- Sol : ${st.floor}`);
+  L.push(`- Plafond : ${st.ceiling}`);
+  L.push(`- Éclairage : ${st.light}`);
+  L.push(`- Signalétique : code « ${r.code || r.id} » et niveau d’accès « ${r.clr || 'libre'} » peints à côté de chaque porte, dans la couleur du secteur`);
   L.push('');
   L.push('DIMENSIONS (intérieures, en studs)');
   L.push(`- Emprise : ${r.w} (est-ouest) × ${r.h} (nord-sud), soit ${r.w * r.h} studs²`);
@@ -87,7 +142,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   if(near.length){ L.push(''); L.push('MURS MITOYENS'); L.push('- Collée à : ' + near.join(', ')); }
   L.push('');
   L.push('CONSIGNE');
-  L.push('Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.');
+  L.push('Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.');
   return L.join('\n');
 }
 
@@ -130,13 +185,20 @@ function buildCoreBrief(core, floors, parseSegs){
   L.push('RÔLE');
   L.push(core.desc + ' ' + core.rp);
   L.push('');
-  L.push('CE QU’ON Y TROUVE (structure, sans mobilier)');
+  L.push('CE QU’ON Y TROUVE (organisation, sans mobilier)');
   L.push(CORE_LAYOUT[core.code] || 'Escalier et gaine verticale.');
   L.push('');
   L.push('DIMENSIONS (intérieures, en studs)');
   L.push(`- Emprise : ${CORE_SIZE} × ${CORE_SIZE} à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface`);
   L.push(`- Hauteur d’étage : Surface ${LEVEL_HEIGHT[0]}, −1 ${LEVEL_HEIGHT['-1']}, −2 ${LEVEL_HEIGHT['-2']}, −3 ${LEVEL_HEIGHT['-3']} (plus 2 studs de dalle entre deux niveaux)`);
   L.push('- Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur');
+  L.push('');
+  const cc = {A:['vert sapin','#52B788'], B:['vert olive','#A3E635'], C:['bleu','#60A5FA'], D:['turquoise','#2DD4BF']}[core.code] || ['gris','#94A3B8'];
+  L.push('STYLE ET COULEURS');
+  L.push(`- Couleur du noyau : ${cc[0]} (${cc[1]}) en bandeau, sur les portes palières et sur la lettre « ${core.code} » géante peinte à chaque palier`);
+  L.push('- Murs : béton peint gris clair, numéro du niveau peint en grand sur chaque palier (0, −1, −2, −3)');
+  L.push('- Sol : béton antidérapant, nez de marche peints en jaune');
+  L.push('- Éclairage : blanc neutre, éclairage de secours vert au-dessus des sorties');
   L.push('');
   L.push('OUVERTURES PAR NIVEAU');
   for(const fl of floors){
@@ -154,7 +216,7 @@ function buildCoreBrief(core, floors, parseSegs){
   }
   L.push('');
   L.push('CONSIGNE');
-  L.push('Construire uniquement le gros œuvre : cage, dalles de palier, trémies, gaines et ouvertures aux bonnes positions. Ne placer ni rampe décorative, ni mobilier, ni décor.');
+  L.push('Construire la structure complète : cage, escaliers, dalles de palier, trémies, gaines et ouvertures aux bonnes positions, avec les couleurs et l’éclairage indiqués. Ne pas placer de mobilier.');
   return L.join('\n');
 }
 

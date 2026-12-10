@@ -9,7 +9,7 @@ const { computeRoomDoors } = require(path.join(root, 'room-doors.js'));
 const { buildRoomBrief, buildCoreBrief } = require(path.join(root, 'room-brief.js'));
 const { parseCorridorSegments } = require(path.join(root, 'room-doors.js'));
 const out = ['# Fiches de construction — Site Foxtrot', '',
-  'Une fiche par salle : rôle, zones intérieures, dimensions et ouvertures. Gros œuvre uniquement, sans mobilier.',
+  'Une fiche par salle : rôle, pièces intérieures, style et couleurs, dimensions et ouvertures. Sans mobilier.',
   'Générées par `node tools/export-briefs.js` depuis les données du plan (1 px = 1 stud).', ''];
 for (const fl of [...ctx.FLOORS, ctx.MTF_FLOOR]) {
   const doors = computeRoomDoors(fl);
