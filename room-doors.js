@@ -78,6 +78,7 @@ function computeRoomDoor(room, segs, all = false){
   // Toutes les portes : chaque amorce qui arrive sur un mur en est une ; sans amorce, la porte principale
   const stubs = ok.filter(c => c.stub);
   if(!stubs.length) return [ok[0]];
+  if(room.porte) stubs.sort((p, q) => (q.side === room.porte) - (p.side === room.porte));   // porte forcée = principale
   const list = [];
   for(const c of stubs) if(!list.some(p => p.side === c.side && Math.hypot(p.x - c.x, p.y - c.y) < ROOM_DOOR.WIDTH)) list.push(c);
   return list;

@@ -16,3 +16,7 @@ Plan architectural interactif du **Site Foxtrot** et du **Complexe Externe MTF /
 1. Ouvre les paramètres du dépôt sur GitHub : **Settings → Pages**.
 2. Dans **Build and deployment**, choisis **Deploy from a branch** → branche **`main`**, dossier **`/ (root)`**, puis **Save**.
 3. Ton équipe pourra consulter le plan directement sur `https://vecta6.github.io/FoxtrotMap/`.
+
+## Fiches de construction
+
+Chaque salle a une fiche « gros œuvre » (rôle, zones intérieures, dimensions, ouvertures, murs mitoyens, sans mobilier), visible dans l’inspecteur avec un bouton Copier, et exportée pour toutes les salles dans `docs/fiches-construction.md` via `node tools/export-briefs.js`. Les zones intérieures par type d’aménagement sont dans `room-brief.js`.

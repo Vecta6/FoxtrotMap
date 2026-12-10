@@ -603,6 +603,7 @@ function bindCanvasEvents(area){
       document.querySelector('.fs-inspector')?.remove();
       return;
     }
+    if(t.closest('.brief-copy')) return;
     const rdoor = t.closest('.room-door-group');
     if(rdoor) return selectItem(rdoor.dataset.rdoor, 'rdoor');
     const room = t.closest('.room-group');
@@ -746,6 +747,18 @@ function renderAll(){
   area.querySelectorAll('.svg-wrap').forEach(wrap=> applyZoom(wrap.dataset.wrap));
 }
 
+// Bouton « Copier » des fiches de construction (inspecteur latéral ou plein écran)
+document.addEventListener('click', e => {
+  const copy = e.target.closest && e.target.closest('.brief-copy');
+  if(!copy) return;
+  const txt = copy.closest('.brief-box').querySelector('.brief-text').textContent;
+  navigator.clipboard?.writeText(txt).then(() => { copy.textContent = 'Copié ✓'; setTimeout(() => copy.textContent = 'Copier', 1500); });
+});
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function roomBriefOf(fl, r){
+  return buildRoomBrief(fl, r, {purpose: getRoomPurpose(r, fl), doors: roomDoorsOf(fl)[r.id] || [], typeOf: roomDoorType, checkpoints: fl.doors || []});
+}
+
 function getRoomPurpose(r, floor){
   if(ROOM_PURPOSES[r.id]) return ROOM_PURPOSES[r.id];
   const lvl = floor.level === 'mtf' ? 'Complexe MTF Ext.' : `Niveau ${floor.level}`;
@@ -858,6 +871,10 @@ function selectItem(id, kind){
         <ul class="detail-list">${found.rp.map(x=>`<li>${x}</li>`).join('')}</ul>
         <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Combat & Infiltration</h4>
         <ul class="detail-list">${found.combat.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <div class="brief-box">
+          <div class="brief-head"><h4>Fiche de construction (gros œuvre)</h4><button type="button" class="brief-copy">Copier</button></div>
+          <pre class="brief-text">${escapeHtml(roomBriefOf(fl, found))}</pre>
+        </div>
       `;
     }
   }
