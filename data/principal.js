@@ -64,11 +64,11 @@ const FLOORS = [
     ],
     rooms: [
       // HORS ENCEINTE & APPROCHES
-      {id:'SURF-CHECK', code:'BAR-0', name:'Barrage Routier\nAvancé Ouest', x:25, y:525, w:95, h:110, cat:'sec', clr:'L1', dim:'95 × 110 × 16',
+      {id:'SURF-CHECK', passage:true, code:'BAR-0', name:'Barrage Routier\nAvancé Ouest', x:25, y:525, w:95, h:110, cat:'sec', clr:'L1', dim:'95 × 110 × 16',
        interior:'gate', factions:['SEC'], rp:['Premier poste de contrôle sur la route forestière avant Gate A.'], combat:['Ralentit les convois hostiles et donne l’alerte précoce.']},
       {id:'SURF-RADAR', code:'RAD-0', name:'Station Radar\n& Météo Nord-Ouest', x:35, y:110, w:165, h:115, cat:'tech', clr:'L2', dim:'165 × 115 × 22',
        interior:'racks', factions:['LOG','SEC','HOSTILE'], rp:['Antennes radar de détection aérienne / périmètre extérieur.'], combat:['Excellent point d’observation ou d’embuscade hors murs.']},
-      {id:'SURF-POSTE', code:'POST-E', name:'Avant-Poste\nRoutier Est', x:1835, y:525, w:100, h:110, cat:'sec', clr:'L2', dim:'100 × 110 × 16',
+      {id:'SURF-POSTE', passage:true, code:'POST-E', name:'Avant-Poste\nRoutier Est', x:1835, y:525, w:100, h:110, cat:'sec', clr:'L2', dim:'100 × 110 × 16',
        interior:'gate', factions:['SEC','LOG'], rp:['Contrôle des convois lourds arrivant par l’autoroute Est.'], combat:['Couvre l’approche devant Gate B.']},
 
       // PÔLE OUEST : GATE A, PARKING, DOUANE & VIP
@@ -100,7 +100,7 @@ const FLOORS = [
        interior:'crates', factions:['LOG','SEC'], rp:['En retrait au Nord de la chaussée Gate B pour décharger les camions vers Noyau B sans bloquer les convois.'], combat:['Tampon défensif entre Gate B et Cour.']},
       {id:'SURF-CONV', code:'CONV-0', name:'Aire Convois &\nStationnement Blindés', x:1045, y:675, w:195, h:70, cat:'surf', clr:'L2', dim:'195 × 70 × —',
        interior:'parking', factions:['SEC','LOG','ADM'], rp:['Zone de stationnement des convois MTF et camions arrivés par Gate B au cœur de la Cour Tactique.'], combat:['Couvertures véhicules au Sud-Est de la Cour.']},
-      {id:'SURF-GB', code:'GATE B', name:'Portail B\nBlindé Est', x:1665, y:520, w:95, h:120, cat:'sec', clr:'L3', dim:'95 × 120 × 24',
+      {id:'SURF-GB', passage:true, code:'GATE B', name:'Portail B\nBlindé Est', x:1665, y:520, w:95, h:120, cat:'sec', clr:'L3', dim:'95 × 120 × 24',
        interior:'gate', factions:['SEC','LOG'], rp:['Porte blindée lourde pour convois logistiques et renforts MTF.'], combat:['Goulot fortifié Est.']},
       {id:'SURF-HEL', code:'HELI', name:'Héliport Double &\nTour de Contrôle', x:1380, y:745, w:265, h:190, cat:'surf', clr:'L2', dim:'265 × 190 × —',
        interior:'helipad', factions:['SEC','ADM','LOG'], rp:['2 pistes hélico + hangar d’extraction VIP/MTF en cas d’alerte Code Noir.'], combat:['Tour de contrôle offrant une position haute au Sud-Est.']},

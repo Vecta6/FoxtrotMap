@@ -42,6 +42,61 @@ for (const fl of floors) {
   });
 }
 
+// ── Couloirs ─────────────────────────────────────────────────────────────
+// Les chemins SVG (M/L/H/V) sont découpés en segments d'épaisseur w.
+function corridorSegments(fl) {
+  const segs = [];
+  for (const c of fl.corridors || []) {
+    const tok = c.d.match(/[A-Za-z]|-?[\d.]+/g) || [];
+    let x = 0, y = 0, i = 0;
+    while (i < tok.length) {
+      const cmd = tok[i++];
+      const push = (nx, ny) => { segs.push({ x1: x, y1: y, x2: nx, y2: ny, w: c.w || 0, d: c.d }); x = nx; y = ny; };
+      if (cmd === 'M') { x = +tok[i++]; y = +tok[i++]; }
+      else if (cmd === 'L') push(+tok[i++], +tok[i++]);
+      else if (cmd === 'H') push(+tok[i++], y);
+      else if (cmd === 'V') push(x, +tok[i++]);
+      else { err(`Niv. ${fl.level} : commande « ${cmd} » non gérée dans le couloir « ${c.d} »`); break; }
+    }
+  }
+  return segs;
+}
+const rectGap = (a, b) => Math.max(a.x - (b.x + b.w), b.x - (a.x + a.w), a.y - (b.y + b.h), b.y - (a.y + a.h), 0);
+const segBox = (s, pad) => ({ x: Math.min(s.x1, s.x2) - pad, y: Math.min(s.y1, s.y2) - pad,
+  w: Math.abs(s.x2 - s.x1) + 2 * pad, h: Math.abs(s.y2 - s.y1) + 2 * pad });
+const distToSeg = (p, s) => {
+  const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = dx * dx + dy * dy;
+  const t = L ? Math.max(0, Math.min(1, ((p.x - s.x1) * dx + (p.y - s.y1) * dy) / L)) : 0;
+  return Math.hypot(p.x - s.x1 - t * dx, p.y - s.y1 - t * dy);
+};
+const DOOR_TOL = 6;    // une porte peut déborder de 6 px du bord du couloir
+const ROOM_TOL = 8;    // une salle doit être à moins de 8 px d'un couloir (ou avoir une porte à < 20 px)
+const CROSS_INSET = 4; // l'axe d'un couloir ne doit pas entrer à plus de 4 px dans une salle
+
+for (const fl of floors) {
+  const L = `Niv. ${fl.level}`;
+  const segs = corridorSegments(fl);
+  (fl.doors || []).forEach((d, i) => {
+    const m = Math.min(...segs.map(s => distToSeg(d, s) - s.w / 2));
+    if (m > DOOR_TOL) err(`${L} : « ${d.name || 'porte #' + i} » n'est sur aucun couloir (à ${Math.round(m)} px)`);
+  });
+  for (const r of fl.rooms) {
+    if (r.cat !== 'hook') {   // les emplacements d'extension (hook) sont volontairement hors réseau
+      const gap = Math.min(...segs.map(s => rectGap(r, segBox(s, s.w / 2))));
+      const door = (fl.doors || []).some(d => rectGap(r, { x: d.x, y: d.y, w: 0, h: 0 }) <= 20);
+      if (gap > ROOM_TOL && !door) err(`${L} : ${r.id} n'est reliée à aucun couloir ni porte (à ${Math.round(gap)} px)`);
+    }
+    if (r.passage) continue;   // checkpoints, portails, sas : le couloir les traverse volontairement
+    const inner = { x: r.x + CROSS_INSET, y: r.y + CROSS_INSET, w: r.w - 2 * CROSS_INSET, h: r.h - 2 * CROSS_INSET };
+    const crossing = segs.find(s => {
+      const b = segBox(s, 0);
+      return Math.min(b.x + b.w, inner.x + inner.w) >= Math.max(b.x, inner.x)
+          && Math.min(b.y + b.h, inner.y + inner.h) >= Math.max(b.y, inner.y);
+    });
+    if (crossing) warnings.push(`${L} : un couloir traverse ${r.id} (segment ${crossing.x1},${crossing.y1} → ${crossing.x2},${crossing.y2}). Si c'est voulu, ajouter passage:true à la salle.`);
+  }
+}
+
 for (const id of Object.keys(D.ROOM_PURPOSES))
   if (!allIds.has(id)) warnings.push(`ROOM_PURPOSES : « ${id} » ne correspond à aucune salle`);
 

@@ -54,9 +54,9 @@ const MTF_FLOOR =   {
        interior:'tower', factions:['SEC'], rp:['Tour de guet surveillant l’approche depuis Gate B et le périmètre Nord.'], combat:['Couvre le portail principal contre les raids.']},
       {id:'MTF-T2', code:'MIR-F2', name:'Mirador\nS-O FOB', x:215, y:785, w:58, h:58, cat:'sec', clr:'L3', dim:'58 × 58 × 28',
        interior:'tower', factions:['SEC'], rp:['Tour de guet Sud couvrant la route et le Générateur FOB.'], combat:['Feu croisé avec MIR-F1.']},
-      {id:'MTF-PORT', code:'PORT-FOB', name:'Portail FOB\n& Sas Blindé', x:220, y:400, w:90, h:120, cat:'sec', clr:'L3', dim:'90 × 120 × 20',
+      {id:'MTF-PORT', passage:true, code:'PORT-FOB', name:'Portail FOB\n& Sas Blindé', x:220, y:400, w:90, h:120, cat:'sec', clr:'L3', dim:'90 × 120 × 20',
        interior:'gate', factions:['SEC','ADM'], rp:['Double herse blindée contrôlant l’accès routier au Complexe MTF externe.'], combat:['Premier verrou anti-intrusion extérieur.']},
-      {id:'MTF-CHK', code:'CHK-FOB', name:'Poste Contrôle &\nBadges MTF', x:345, y:410, w:100, h:100, cat:'sec', clr:'L3', dim:'100 × 100 × 15',
+      {id:'MTF-CHK', passage:true, code:'CHK-FOB', name:'Poste Contrôle &\nBadges MTF', x:345, y:410, w:100, h:100, cat:'sec', clr:'L3', dim:'100 × 100 × 15',
        interior:'desk', factions:['SEC','ADM'], rp:['Vérification des identités avant d’entrer dans le camp MTF ou l’aile O5.'], combat:['Sas piéton et briefing d’entrée.']},
 
       // NORD FOB : ENTRAÎNEMENT, GARAGE, MÉDICAL & RADIO
@@ -88,7 +88,7 @@ const MTF_FLOOR =   {
        interior:'cafe', factions:['SEC'], rp:['Cantine et zone repos des opérateurs entre deux interventions.'], combat:['Proche du Sas VIP O5.']},
 
       // EST : AILE COMMANDEMENT O5 & ESCORTE ALPHA-1 (NIVEAU L5)
-      {id:'O5-SAS', code:'SAS-O5', name:'Sas L5\nSecteur O5', x:1030, y:418, w:85, h:84, cat:'sec', clr:'L5', dim:'85 × 84 × 16',
+      {id:'O5-SAS', passage:true, code:'SAS-O5', name:'Sas L5\nSecteur O5', x:1030, y:418, w:85, h:84, cat:'sec', clr:'L5', dim:'85 × 84 × 16',
        interior:'airlock', factions:['ADM','SEC'], rp:['Verrou blindé L5 isolant totalement l’aile O5 & Alpha-1 du reste du camp MTF.'], combat:['Seuls les O5 et leur garde Alpha-1 passent librement.']},
       {id:'O5-A1', code:'A1-POST', name:'Base & Armurerie\nAlpha-1 « Red Right Hand »', x:1145, y:215, w:175, h:155, cat:'sec', clr:'L5', dim:'175 × 155 × 16',
        interior:'armory', factions:['SEC','ADM'], rp:['Spawn & équipement d’élite de l’escorte personnelle du Conseil O5 (Alpha-1).'], combat:['Protège l’accès aux bureaux O5 et organise les escortes VIP vers Site Foxtrot.']},
