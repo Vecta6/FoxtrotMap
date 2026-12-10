@@ -97,6 +97,38 @@ for (const fl of floors) {
   }
 }
 
+// ── Secteurs ─────────────────────────────────────────────────────────────
+// Les salles d'un même secteur doivent former un seul bloc : deux salles sont voisines
+// si au plus un couloir les sépare (écart ≤ SECTOR_GAP px, soit la largeur du couloir le plus large + ses murs). Sans champ secteur
+// (tours, portails, parkings, extensions…), une salle n'est pas concernée.
+const SECTOR_GAP = 60;
+for (const fl of floors) {
+  const bySector = new Map();
+  for (const r of fl.rooms) if (r.secteur) {
+    if (!bySector.has(r.secteur)) bySector.set(r.secteur, []);
+    bySector.get(r.secteur).push(r);
+  }
+  for (const [sec, rooms] of bySector) {
+    const blocks = [], seen = new Set();
+    for (const start of rooms) {
+      if (seen.has(start)) continue;
+      const block = [], queue = [start];
+      seen.add(start);
+      while (queue.length) {
+        const a = queue.pop();
+        block.push(a.id);
+        for (const b of rooms) if (!seen.has(b) && rectGap(a, b) <= SECTOR_GAP) { seen.add(b); queue.push(b); }
+      }
+      blocks.push(block);
+    }
+    if (blocks.length > 1) {
+      blocks.sort((a, b) => b.length - a.length);
+      err(`Niv. ${fl.level} : le secteur ${sec} est coupé en ${blocks.length} blocs — ` +
+        blocks.map(b => `[${b.join(', ')}]`).join(' / '));
+    }
+  }
+}
+
 for (const id of Object.keys(D.ROOM_PURPOSES))
   if (!allIds.has(id)) warnings.push(`ROOM_PURPOSES : « ${id} » ne correspond à aucune salle`);
 

@@ -60,23 +60,23 @@ const MTF_FLOOR =   {
        interior:'desk', factions:['SEC','ADM'], rp:['Vérification des identités avant d’entrer dans le camp MTF ou l’aile O5.'], combat:['Sas piéton et briefing d’entrée.']},
 
       // NORD FOB : ENTRAÎNEMENT, GARAGE, MÉDICAL & RADIO
-      {id:'MTF-CQB', code:'MTF-CQB', name:'Stand de Tir &\nParcours CQB MTF', x:345, y:105, w:290, h:130, cat:'sec', clr:'L2', dim:'290 × 130 × 16',
+      {id:'MTF-CQB', secteur:'MTF-OPS', code:'MTF-CQB', name:'Stand de Tir &\nParcours CQB MTF', x:345, y:105, w:290, h:130, cat:'sec', clr:'L2', dim:'290 × 130 × 16',
        interior:'range', factions:['SEC'], rp:['Cibles mouvantes et parcours CQB pour occuper et entraîner les MTF hors alerte !'], combat:['Armes d’exercice & couverture tactique.']},
-      {id:'MTF-GAR', code:'MTF-GAR', name:'Garage Blindés &\nConvois d’Intervention', x:660, y:105, w:270, h:130, cat:'log', clr:'L3', dim:'270 × 130 × 20',
+      {id:'MTF-GAR', secteur:'MTF-OPS', code:'MTF-GAR', name:'Garage Blindés &\nConvois d’Intervention', x:660, y:105, w:270, h:130, cat:'log', clr:'L3', dim:'270 × 130 × 20',
        interior:'parking', factions:['SEC','LOG'], rp:['Véhicules blindés légers et fourgons tactiques prêts à partir vers Gate B en 15 secondes.'], combat:['Couvertures véhicules pour défendre la cour Nord.']},
-      {id:'MTF-MED', code:'MTF-MED', name:'Infirmerie Campagne\n& Soins MTF', x:345, y:265, w:185, h:95, cat:'med', clr:'MED', dim:'185 × 95 × 14',
+      {id:'MTF-MED', secteur:'MTF-CASERNE', code:'MTF-MED', name:'Infirmerie Campagne\n& Soins MTF', x:345, y:265, w:185, h:95, cat:'med', clr:'MED', dim:'185 × 95 × 14',
        interior:'medical', factions:['LOG','SEC'], rp:['Soins rapides pour les opérateurs revenant d’une brèche en Surface ou du −3.'], combat:['Proche du portail d’entrée.']},
-      {id:'MTF-RAD', code:'MTF-RAD', name:'Centre Radio, Drones\n& Supervision CCTV Site', x:555, y:265, w:210, h:95, cat:'sec', clr:'L3', dim:'210 × 95 × 15',
+      {id:'MTF-RAD', secteur:'MTF-OPS', code:'MTF-RAD', name:'Centre Radio, Drones\n& Supervision CCTV Site', x:555, y:265, w:210, h:95, cat:'sec', clr:'L3', dim:'210 × 95 × 15',
        interior:'control', factions:['SEC','ADM'], rp:['Écrans Portcam reliés en direct à Site Foxtrot pour suivre émeutes et brèches depuis l’extérieur !'], combat:['Déclenche le déploiement MTF vers Gate B.']},
 
       // CENTRE FOB : CASERNE, ARMURERIE, BRIEFING & LOGISTIQUE
-      {id:'MTF-CAS', code:'MTF-CAS', name:'Caserne, Vestiaires &\nSpawn Principal MTF', x:505, y:402, w:205, h:123, cat:'sec', clr:'L3', dim:'205 × 123 × 16',
+      {id:'MTF-CAS', secteur:'MTF-CASERNE', code:'MTF-CAS', name:'Caserne, Vestiaires &\nSpawn Principal MTF', x:505, y:402, w:205, h:123, cat:'sec', clr:'L3', dim:'205 × 123 × 16',
        interior:'barracks', factions:['SEC'], rp:['Spawn principal MTF (Nu-7, E-11…) à l’extérieur du complexe, fidèle au Lore SCP !'], combat:['Accès direct vers l’Armurerie et le Garage.']},
-      {id:'MTF-ARM', code:'MTF-ARM2', name:'Armurerie Lourde MTF\n& Boucliers / Kits', x:735, y:402, w:195, h:123, cat:'sec', clr:'L3-L4', dim:'195 × 123 × 16',
+      {id:'MTF-ARM', secteur:'MTF-CASERNE', code:'MTF-ARM2', name:'Armurerie Lourde MTF\n& Boucliers / Kits', x:735, y:402, w:195, h:123, cat:'sec', clr:'L3-L4', dim:'195 × 123 × 16',
        interior:'armory', factions:['SEC'], rp:['Fusils d’assaut, boucliers balistiques, kits SCRAMBLE (096) et grenades de reconfinement.'], combat:['Cœur matériel du FOB MTF.']},
-      {id:'MTF-BRF', code:'MTF-CMD', name:'Salle Opérations &\nBriefing Tactique MTF', x:505, y:548, w:205, h:110, cat:'sec', clr:'L3', dim:'205 × 110 × 15',
+      {id:'MTF-BRF', secteur:'MTF-CASERNE', code:'MTF-CMD', name:'Salle Opérations &\nBriefing Tactique MTF', x:505, y:548, w:205, h:110, cat:'sec', clr:'L3', dim:'205 × 110 × 15',
        interior:'meeting', factions:['SEC','ADM'], rp:['Table holo/carte du Site Foxtrot pour planifier les assauts ou reconfinements avant départ.'], combat:['Face au Héliport tactique.']},
-      {id:'MTF-STO', code:'MTF-LOG', name:'Dépôt Munitions &\nRavitaillement FOB', x:735, y:548, w:195, h:110, cat:'log', clr:'LOG-L3', dim:'195 × 110 × 16',
+      {id:'MTF-STO', secteur:'MTF-CASERNE', code:'MTF-LOG', name:'Dépôt Munitions &\nRavitaillement FOB', x:735, y:548, w:195, h:110, cat:'log', clr:'LOG-L3', dim:'195 × 110 × 16',
        interior:'crates', factions:['LOG','SEC'], rp:['Réserve munitions et ravitaillement autonome du complexe MTF externe.'], combat:['Point de livraison des convois logistiques.']},
 
       // SUD FOB : GÉNÉRATEUR, HÉLIPORT & MESS
@@ -84,19 +84,19 @@ const MTF_FLOOR =   {
        interior:'racks', factions:['LOG','HOSTILE'], rp:['Alimentation électrique indépendante de Site Foxtrot (reste allumée même si REAC-3 tombe !).'], combat:['Cible secondaire en cas de raid externe.']},
       {id:'MTF-HELI', code:'HELI-MTF', name:'Double Héliport Tactique\nDéploiement MTF', x:505, y:700, w:270, h:150, cat:'surf', clr:'L3', dim:'270 × 150 × —',
        interior:'helipad', factions:['SEC','ADM'], rp:['Déploiement héliporté rapide vers l’Héliport principal de Site Foxtrot en cas d’urgence absolue.'], combat:['Aire dégagée Sud du camp.']},
-      {id:'MTF-DORM', code:'MTF-VIE', name:'Mess & Détente\nOpérateurs MTF', x:800, y:700, w:175, h:150, cat:'admin', clr:'L2', dim:'175 × 150 × 14',
+      {id:'MTF-DORM', secteur:'MTF-CASERNE', code:'MTF-VIE', name:'Mess & Détente\nOpérateurs MTF', x:800, y:700, w:175, h:150, cat:'admin', clr:'L2', dim:'175 × 150 × 14',
        interior:'cafe', factions:['SEC'], rp:['Cantine et zone repos des opérateurs entre deux interventions.'], combat:['Proche du Sas VIP O5.']},
 
       // EST : AILE COMMANDEMENT O5 & ESCORTE ALPHA-1 (NIVEAU L5)
       {id:'O5-SAS', passage:true, code:'SAS-O5', name:'Sas L5\nSecteur O5', x:1030, y:418, w:85, h:84, cat:'sec', clr:'L5', dim:'85 × 84 × 16',
        interior:'airlock', factions:['ADM','SEC'], rp:['Verrou blindé L5 isolant totalement l’aile O5 & Alpha-1 du reste du camp MTF.'], combat:['Seuls les O5 et leur garde Alpha-1 passent librement.']},
-      {id:'O5-A1', code:'A1-POST', name:'Base & Armurerie\nAlpha-1 « Red Right Hand »', x:1145, y:215, w:175, h:155, cat:'sec', clr:'L5', dim:'175 × 155 × 16',
+      {id:'O5-A1', secteur:'O5', code:'A1-POST', name:'Base & Armurerie\nAlpha-1 « Red Right Hand »', x:1145, y:215, w:175, h:155, cat:'sec', clr:'L5', dim:'175 × 155 × 16',
        interior:'armory', factions:['SEC','ADM'], rp:['Spawn & équipement d’élite de l’escorte personnelle du Conseil O5 (Alpha-1).'], combat:['Protège l’accès aux bureaux O5 et organise les escortes VIP vers Site Foxtrot.']},
-      {id:'O5-BRF', code:'O5-SAL', name:'Salle du Conseil O5\n& Visio Directeur Site', x:1145, y:402, w:175, h:155, cat:'admin', clr:'L5', dim:'175 × 155 × 16',
+      {id:'O5-BRF', secteur:'O5', code:'O5-SAL', name:'Salle du Conseil O5\n& Visio Directeur Site', x:1145, y:402, w:175, h:155, cat:'admin', clr:'L5', dim:'175 × 155 × 16',
        interior:'meeting', factions:['ADM'], rp:['Table du Conseil O5 pour voter décisions critiques, cross-tests Keter et codes d’urgence à distance.'], combat:['Centre politique de la Fondation hors danger CD.']},
-      {id:'O5-BUR', code:'O5-QG', name:'Quartiers Privés O5\n& Coffre L5', x:1355, y:215, w:135, h:155, cat:'admin', clr:'L5', dim:'135 × 155 × 15',
+      {id:'O5-BUR', secteur:'O5', code:'O5-QG', name:'Quartiers Privés O5\n& Coffre L5', x:1355, y:215, w:135, h:155, cat:'admin', clr:'L5', dim:'135 × 155 × 15',
        interior:'offices', factions:['ADM'], rp:['Spawn O5 sécurisé à l’extérieur + dossiers classifiés niveau Thaumiel/O5.'], combat:['Zone retranchée extrême Est.']},
-      {id:'O5-SYS', code:'O5-SYS', name:'Supervision Globale\nCCTV & Protocole Ogive', x:1355, y:402, w:135, h:155, cat:'tech', clr:'L5', dim:'135 × 155 × 15',
+      {id:'O5-SYS', secteur:'O5', code:'O5-SYS', name:'Supervision Globale\nCCTV & Protocole Ogive', x:1355, y:402, w:135, h:155, cat:'tech', clr:'L5', dim:'135 × 155 × 15',
        interior:'control', factions:['ADM','SEC'], rp:['Monitoring global de Site Foxtrot + autorisation à distance Code Noir / évacuation.'], combat:['Doublon exécutif ultra-sécurisé de ADM-DIR (−1).']},
       {id:'O5-HELI', code:'HELI-VIP', name:'Héliport Privé & Convoi\nBlindé O5 / Alpha-1', x:1145, y:590, w:345, h:175, cat:'surf', clr:'L5', dim:'345 × 175 × —',
        interior:'helipad', factions:['ADM','SEC'], rp:['Héliport & garage blindé privé pour lancer des visites d’inspection officielles vers Gate B / ACC-0.'], combat:['Extraction immédiate des O5 si le FOB était attaqué.']}
