@@ -132,15 +132,32 @@ const CAT_LABEL = {admin:'Administration / Personnel', cdc:'Classe-D', heavy:'Co
 const DEFAULT_HEIGHT = {heavy: 24, medium: 18, light: 16, tech: 18, surf: 18};
 const DOOR_W = {STD:6, BADGE:6, SECURE:7, MED:8, CONT:8, CELL:6, TECH:6};
 
-function briefHeight(r){
+// Altitudes des niveaux (Y du sol fini, en studs) et hauteur libre sous dalle.
+// Chaque niveau souterrain est assez haut pour sa salle la plus haute : aucune salle
+// ne dépasse dans le niveau du dessus. Dalle entre deux niveaux : 2 studs.
+const SLAB = 2;
+const LEVELS = {
+  '0':   {floor: 0,   clear: 30, label: 'Surface'},
+  '-1':  {floor: -24, clear: 22, label: 'Niveau −1'},
+  '-2':  {floor: -50, clear: 24, label: 'Niveau −2'},
+  '-3':  {floor: -84, clear: 32, label: 'Niveau −3'},
+  'mtf': {floor: 0,   clear: 30, label: 'Complexe MTF (surface)'},
+};
+// Hauteur minimale des chambres de confinement (elles doivent rester imposantes)
+const MIN_HEIGHT = {light: 20, medium: 24, heavy: 28};
+
+function briefHeight(r, level){
   const m = String(r.dim || '').match(/(\d+)\s*×\s*(\d+)\s*×\s*(\d+)/);
-  return m ? +m[3] : (DEFAULT_HEIGHT[r.cat] || 15);
+  let h = m ? +m[3] : (DEFAULT_HEIGHT[r.cat] || 15);
+  h = Math.max(h, MIN_HEIGHT[r.cat] || 0);
+  const L = LEVELS[String(level)];
+  return L ? Math.min(h, L.clear) : h;
 }
 
 // Texte de la fiche. purpose : texte « à quoi sert » ; doors : portes de la salle (room-doors.js) ;
 // typeOf : roomDoorType ; checkpoints : portes du plan (badges)
 function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []} = {}){
-  const H = briefHeight(r), lvl = floor.level === 'mtf' ? 'Complexe MTF (extérieur)' : `Niveau ${floor.level}`;
+  const H = briefHeight(r, floor.level), lvl = floor.level === 'mtf' ? 'Complexe MTF (extérieur)' : `Niveau ${floor.level}`;
   const name = r.name.replace(/\n/g, ' ');
   const L = [];
   L.push(`SALLE ${r.code || r.id} — ${name.replace(new RegExp('^' + (r.code || r.id).replace(/[-.]/g, '\\$&') + '\\s*·\\s*'), '')}`);
@@ -165,6 +182,18 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push(`- Hauteur sous plafond : ${H}`);
   L.push(`- Murs : 2 à 3 studs d’épaisseur${['light','medium','heavy','cdc'].includes(r.cat) ? ' (3 à 4 studs, béton blindé)' : ''} ; dalle de sol et plafond pleins`);
   L.push(`- Position sur le plan : coin nord-ouest en (${r.x}, ${r.y}), coin sud-est en (${r.x + r.w}, ${r.y + r.h})`);
+  const LV = LEVELS[String(floor.level)];
+  if(LV){
+    L.push('');
+    L.push('ALTITUDES (axe Y de Roblox, en studs)');
+    L.push(`- Sol fini de la salle : Y = ${LV.floor} (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)`);
+    L.push(`- Plafond de la salle : Y = ${LV.floor + H}`);
+    if(floor.level !== 0 && floor.level !== 'mtf'){
+      L.push(`- Dessous de la dalle du niveau supérieur : Y = ${LV.floor + LV.clear} ; dalle de ${SLAB} studs jusqu’à Y = ${LV.floor + LV.clear + SLAB}`);
+      if(LV.clear > H) L.push(`- Vide technique de ${LV.clear - H} studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle`);
+    }
+    L.push('- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.');
+  }
   L.push('');
   L.push('OUVERTURES');
   if(r.passage) L.push('- Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.');
@@ -202,7 +231,6 @@ const CORE_LAYOUT = {
   C: 'Escalier tactique (volée de 8 studs, paliers dégagés pour une escouade) et une gaine d’ascenseur prioritaire de 10 × 10 studs, palier de 12 studs avec vue directe sur la porte de contrôle.',
   D: 'Escalier d’évacuation (volée de 8 studs) et gaine technique verticale de 8 × 8 studs (conduits, câbles, ventilation) accessible par une trappe à chaque niveau ; pas d’ascenseur.',
 };
-const LEVEL_HEIGHT = {0: 18, '-1': 16, '-2': 18, '-3': 24};
 
 // Ouvertures d'un noyau sur un étage : couloirs qui arrivent sur ses faces + contrôles posés dessus
 function coreOpenings(floor, core, segs){
@@ -238,7 +266,14 @@ function buildCoreBrief(core, floors, parseSegs){
   L.push('');
   L.push('DIMENSIONS (intérieures, en studs)');
   L.push(`- Emprise : ${CORE_SIZE} × ${CORE_SIZE} à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface`);
-  L.push(`- Hauteur d’étage : Surface ${LEVEL_HEIGHT[0]}, −1 ${LEVEL_HEIGHT['-1']}, −2 ${LEVEL_HEIGHT['-2']}, −3 ${LEVEL_HEIGHT['-3']} (plus 2 studs de dalle entre deux niveaux)`);
+  L.push(`- Cage continue de Y = ${LEVELS['-3'].floor} (sol du −3) à Y = ${LEVELS['0'].floor + 18} (toit au-dessus du palier Surface)`);
+  L.push('- Paliers (sol fini, même altitude que les couloirs du niveau) :');
+  const order = ['0', '-1', '-2', '-3'];
+  order.forEach((k, i) => {
+    const lv = LEVELS[k], up = order[i - 1] ? LEVELS[order[i - 1]] : null;
+    const drop = up ? up.floor - lv.floor : 0;
+    L.push(`  - ${lv.label} : Y = ${lv.floor}` + (up ? ` (${drop} studs sous le palier du dessus : ${drop} marches de 1 stud, en 2 volées de ${drop / 2} avec un demi-palier à Y = ${lv.floor + drop / 2})` : ''));
+  });
   L.push('- Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur');
   L.push('');
   const cc = {A:['vert sapin','#52B788'], B:['vert olive','#A3E635'], C:['bleu','#60A5FA'], D:['turquoise','#2DD4BF']}[core.code] || ['gris','#94A3B8'];
@@ -274,4 +309,4 @@ function buildCoreBrief(core, floors, parseSegs){
   return L.join('\n');
 }
 
-if(typeof module !== 'undefined') module.exports = {buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight};
+if(typeof module !== 'undefined') module.exports = {buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight, LEVELS};

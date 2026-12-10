@@ -38,6 +38,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (25, 525), coin sud-est en (120, 635)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 - Contrôle « Barrière Routière Ouest (BAR-0) » dans un mur de la salle : badge L1 (GATE)
@@ -88,6 +93,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (35, 110), coin sud-est en (200, 225)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 22
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 45 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -137,6 +147,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1835, 525), coin sud-est en (1935, 635)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 
@@ -185,6 +200,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (210, 520), coin sud-est en (300, 640)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 20
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
@@ -237,6 +257,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (345, 270), coin sud-est en (560, 410)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 18
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 165 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur sud, centrée à 132 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
@@ -287,6 +312,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 16
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (420, 530), coin sud-est en (535, 630)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
@@ -340,6 +370,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (395, 685), coin sud-est en (535, 790)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 - Porte mur ouest, centrée à 53 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
@@ -390,6 +425,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (270, 90), coin sud-est en (330, 150)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 30
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 30 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -439,6 +479,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (735, 225), coin sud-est en (885, 325)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 75 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -487,6 +532,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 18
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (905, 205), coin sud-est en (1095, 310)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 18
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 95 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
@@ -538,6 +588,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1115, 225), coin sud-est en (1265, 325)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 75 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
 
@@ -587,6 +642,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1630, 90), coin sud-est en (1690, 150)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 30
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 50 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -635,6 +695,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 18
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1410, 170), coin sud-est en (1580, 300)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 18
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 65 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
@@ -687,6 +752,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1410, 350), coin sud-est en (1575, 465)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 22
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
@@ -737,6 +807,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1045, 675), coin sud-est en (1240, 745)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 18
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -785,6 +860,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 24
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1665, 520), coin sud-est en (1760, 640)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 24
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 15 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -837,6 +917,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1380, 745), coin sud-est en (1645, 935)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 18
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 130 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -885,6 +970,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 30
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (270, 1045), coin sud-est en (330, 1105)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 30
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 30 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
@@ -936,6 +1026,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (500, 880), coin sud-est en (675, 995)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -984,6 +1079,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 18
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (895, 885), coin sud-est en (1105, 995)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 18
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 105 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
@@ -1035,6 +1135,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1145, 880), coin sud-est en (1290, 995)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 72 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -1083,6 +1188,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 30
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1630, 1045), coin sud-est en (1690, 1105)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 30
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 50 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
@@ -1134,6 +1244,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (25, 850), coin sud-est en (210, 995)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Aucune porte calculée (emplacement réservé).
 
@@ -1182,6 +1297,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1755, 65), coin sud-est en (1935, 200)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Aucune porte calculée (emplacement réservé).
@@ -1234,6 +1354,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 45), coin sud-est en (260, 160)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -8
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 6 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 200 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -1282,6 +1409,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 205), coin sud-est en (200, 305)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
@@ -1332,6 +1466,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (315, 45), coin sud-est en (470, 160)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -1380,6 +1521,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 14
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (315, 205), coin sud-est en (470, 305)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -1431,6 +1579,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 345), coin sud-est en (210, 450)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur est, centrée à 52 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -1479,6 +1634,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 470), coin sud-est en (210, 570)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
@@ -1529,6 +1691,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 585), coin sud-est en (210, 665)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur est, centrée à 40 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -1577,6 +1746,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 14
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (280, 345), coin sud-est en (445, 445)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 52 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
@@ -1627,6 +1803,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 18
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (280, 470), coin sud-est en (480, 575)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -6
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 50 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
@@ -1679,6 +1862,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 710), coin sud-est en (255, 845)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -8
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 6 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur sud, centrée à 105 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
@@ -1728,6 +1918,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 16
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (295, 710), coin sud-est en (500, 845)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -8
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 6 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
@@ -1779,6 +1976,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 875), coin sud-est en (255, 995)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur nord, centrée à 105 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
@@ -1828,6 +2032,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (295, 875), coin sud-est en (500, 995)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
@@ -1879,6 +2090,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (545, 710), coin sud-est en (720, 845)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
@@ -1928,6 +2146,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 14
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (545, 875), coin sud-est en (720, 995)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
@@ -1979,6 +2204,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (525, 45), coin sud-est en (740, 150)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -8
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 6 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 107 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -2027,6 +2259,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 16
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (817, 45), coin sud-est en (982, 155)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -8
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 6 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 83 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
@@ -2077,6 +2316,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1005, 45), coin sud-est en (1170, 155)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -8
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 6 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 82 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -2125,6 +2371,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1190, 45), coin sud-est en (1340, 155)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 75 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -2175,6 +2428,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (525, 205), coin sud-est en (670, 320)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 72 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -2224,6 +2484,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (690, 205), coin sud-est en (845, 320)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 77 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -2272,6 +2539,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (955, 205), coin sud-est en (1120, 320)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 82 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
@@ -2323,6 +2597,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1140, 205), coin sud-est en (1290, 320)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur ouest, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
 - Porte mur est, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
@@ -2373,6 +2654,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1310, 205), coin sud-est en (1475, 320)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur ouest, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
 
@@ -2421,6 +2709,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 18
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (640, 414), coin sud-est en (840, 500)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -6
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 100 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
@@ -2472,6 +2767,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (860, 414), coin sud-est en (1015, 500)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 77 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur sud, centrée à 77 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
@@ -2522,6 +2824,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1035, 414), coin sud-est en (1190, 500)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -2570,6 +2879,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (640, 540), coin sud-est en (805, 635)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
@@ -2621,6 +2937,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (825, 540), coin sud-est en (1000, 635)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur nord, centrée à 87 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
@@ -2670,6 +2993,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1020, 540), coin sud-est en (1190, 635)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 85 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
@@ -2721,6 +3051,12 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1315, 365), coin sud-est en (1490, 540)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -2
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur ouest, centrée à 155 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur est, centrée à 87 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
@@ -2771,6 +3107,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1525, 365), coin sud-est en (1690, 540)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -6
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur ouest, centrée à 87 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -2819,6 +3162,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 14
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1315, 565), coin sud-est en (1490, 665)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
@@ -2870,6 +3220,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1525, 565), coin sud-est en (1690, 665)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -2919,6 +3276,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1525, 710), coin sud-est en (1690, 795)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -2967,6 +3331,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1000, 710), coin sud-est en (1130, 800)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 65 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
@@ -3023,6 +3394,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1130, 710), coin sud-est en (1280, 800)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -12
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 10 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur ouest, centrée à 45 studs du coin nord : 6 × 9 studs (BADGE), donne sur la salle SAS-D
 - Porte mur est, centrée à 45 studs du coin nord : 6 × 9 studs (BADGE), donne sur la salle CDC-GD
@@ -3075,6 +3453,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 14
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1280, 710), coin sud-est en (1430, 800)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -10
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 45 studs du coin nord : 6 × 9 studs (BADGE), donne sur la salle CDC-PC
@@ -3129,6 +3514,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (985, 800), coin sud-est en (1310, 970)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -4
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 2 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 80 studs du coin ouest : 6 × 9 studs (CELL), donne sur la salle SAS-D
@@ -3185,6 +3577,12 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1310, 800), coin sud-est en (1515, 980)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -2
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 90 studs du coin ouest : 6 × 9 studs (CELL), donne sur la salle CDC-GD
 - Porte mur ouest, centrée à 85 studs du coin nord : 6 × 9 studs (CELL), donne sur la salle CDC-VIE
@@ -3240,6 +3638,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1515, 800), coin sud-est en (1620, 980)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -24 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -9
+- Dessous de la dalle du niveau supérieur : Y = -2 ; dalle de 2 studs jusqu’à Y = 0
+- Vide technique de 7 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur ouest, centrée à 85 studs du coin nord : 6 × 9 studs (CELL), donne sur la salle CDC-1
 
@@ -3294,6 +3699,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (525, 165), coin sud-est en (680, 260)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -36
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 10 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 90 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
 
@@ -3342,6 +3754,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (700, 120), coin sud-est en (900, 220)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -35
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 9 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 100 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -3392,6 +3811,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (920, 165), coin sud-est en (1075, 260)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -36
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 10 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 65 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
 
@@ -3440,6 +3866,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (525, 425), coin sud-est en (600, 500)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -35
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 9 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
@@ -3490,6 +3923,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (635, 365), coin sud-est en (785, 555)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -32
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 6 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur est, centrée à 95 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -3538,6 +3978,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (815, 365), coin sud-est en (965, 555)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -30
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 95 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
@@ -3588,6 +4035,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (710, 570), coin sud-est en (890, 635)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -36
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 10 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 90 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -3637,6 +4091,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1000, 425), coin sud-est en (1075, 500)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -34
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 
@@ -3674,17 +4135,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 135 (nord-sud), soit 23625 studs²
-- Hauteur sous plafond : 15
+- Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 75), coin sud-est en (220, 210)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -30
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -3723,17 +4191,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
-- Hauteur sous plafond : 16
+- Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 225), coin sud-est en (220, 370)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -30
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -3772,17 +4247,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
-- Hauteur sous plafond : 15
+- Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 385), coin sud-est en (220, 530)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -30
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -3821,17 +4303,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
-- Hauteur sous plafond : 15
+- Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 545), coin sud-est en (220, 690)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -30
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -3870,17 +4359,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 135 (nord-sud), soit 22275 studs²
-- Hauteur sous plafond : 15
+- Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (260, 75), coin sud-est en (425, 210)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -30
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -3919,17 +4415,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 145 (nord-sud), soit 23925 studs²
-- Hauteur sous plafond : 15
+- Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (260, 545), coin sud-est en (425, 690)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -30
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -3968,17 +4471,23 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 135 (nord-sud), soit 20250 studs²
-- Hauteur sous plafond : 16
+- Hauteur sous plafond : 24
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1155, 75), coin sud-est en (1305, 210)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -26
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -4017,17 +4526,23 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
-- Hauteur sous plafond : 18
+- Hauteur sous plafond : 24
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1345, 75), coin sud-est en (1515, 220)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -26
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -4066,17 +4581,23 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
-- Hauteur sous plafond : 18
+- Hauteur sous plafond : 24
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1345, 235), coin sud-est en (1515, 375)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -26
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -4115,17 +4636,23 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
-- Hauteur sous plafond : 16
+- Hauteur sous plafond : 24
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1345, 390), coin sud-est en (1515, 530)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -26
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -4164,17 +4691,23 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 145 (nord-sud), soit 21750 studs²
-- Hauteur sous plafond : 16
+- Hauteur sous plafond : 24
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1155, 545), coin sud-est en (1305, 690)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -26
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -4213,17 +4746,23 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 15.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 21, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
-- Hauteur sous plafond : 17
+- Hauteur sous plafond : 24
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1345, 545), coin sud-est en (1515, 690)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -26
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -4274,6 +4813,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (265, 745), coin sud-est en (490, 890)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -34
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 112 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -4322,6 +4868,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (525, 745), coin sud-est en (720, 890)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -35
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 9 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
@@ -4372,6 +4925,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (880, 745), coin sud-est en (1075, 890)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -35
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 9 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -4420,6 +4980,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1105, 745), coin sud-est en (1320, 890)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -50 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -35
+- Dessous de la dalle du niveau supérieur : Y = -26 ; dalle de 2 studs jusqu’à Y = -24
+- Vide technique de 9 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 107 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
@@ -4472,6 +5039,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (525, 165), coin sud-est en (680, 260)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -70
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 18 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 35 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
 
@@ -4520,6 +5094,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 16
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (700, 120), coin sud-est en (900, 220)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -68
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 16 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 100 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -4570,6 +5151,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (920, 165), coin sud-est en (1075, 260)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -70
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 18 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 115 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -4618,6 +5206,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 24
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (635, 345), coin sud-est en (965, 445)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -60
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 165 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -4668,6 +5263,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (505, 490), coin sud-est en (620, 610)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -69
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 17 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 55 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -4716,6 +5318,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (635, 485), coin sud-est en (965, 620)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 165 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
@@ -4766,6 +5375,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (980, 490), coin sud-est en (1095, 610)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -68
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 16 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 55 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -4803,17 +5419,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 135 (nord-sud), soit 23625 studs²
-- Hauteur sous plafond : 20
+- Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 75), coin sud-est en (220, 210)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -4852,17 +5475,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
-- Hauteur sous plafond : 18
+- Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 225), coin sud-est en (220, 370)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -4901,17 +5531,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
-- Hauteur sous plafond : 24
+- Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 385), coin sud-est en (220, 530)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -4950,17 +5587,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
-- Hauteur sous plafond : 18
+- Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (45, 545), coin sud-est en (220, 690)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -4999,17 +5643,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 145 (nord-sud), soit 23925 studs²
-- Hauteur sous plafond : 18
+- Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (260, 545), coin sud-est en (425, 690)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -5048,17 +5699,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 135 (nord-sud), soit 20250 studs²
-- Hauteur sous plafond : 16
+- Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1155, 75), coin sud-est en (1305, 210)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -5097,17 +5755,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 24.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 30, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
-- Hauteur sous plafond : 26
+- Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1345, 75), coin sud-est en (1515, 220)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -5146,17 +5811,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
-- Hauteur sous plafond : 18
+- Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1345, 235), coin sud-est en (1515, 375)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -5195,17 +5867,24 @@ FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
 - Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
 - Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
-- Hauteur sous plafond : 20
+- Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1345, 390), coin sud-est en (1515, 530)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
@@ -5256,6 +5935,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1345, 545), coin sud-est en (1515, 690)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -62
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 10 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Aucune porte calculée (emplacement réservé).
 
@@ -5304,6 +5990,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (265, 745), coin sud-est en (490, 890)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -64
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 12 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 112 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
@@ -5354,6 +6047,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (525, 745), coin sud-est en (720, 890)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -66
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 14 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -5403,6 +6103,13 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (880, 745), coin sud-est en (1075, 890)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -68
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 16 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -5451,6 +6158,13 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 18
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1105, 745), coin sud-est en (1320, 890)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -66
+- Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
+- Vide technique de 14 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 107 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -5503,6 +6217,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (30, 345), coin sud-est en (175, 430)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 18
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 72 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 
@@ -5551,6 +6270,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 28
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (215, 105), coin sud-est en (273, 163)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 28
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 29 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -5601,6 +6325,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (215, 785), coin sud-est en (273, 843)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 28
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 29 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -5649,6 +6378,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 20
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (220, 400), coin sud-est en (310, 520)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 20
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
@@ -5701,6 +6435,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (345, 410), coin sud-est en (445, 510)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 
@@ -5749,6 +6488,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 16
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (345, 105), coin sud-est en (635, 235)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 145 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -5799,6 +6543,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (660, 105), coin sud-est en (930, 235)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 20
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 135 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -5847,6 +6596,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 14
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (345, 265), coin sud-est en (530, 360)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 14
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 92 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
@@ -5897,6 +6651,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (555, 265), coin sud-est en (765, 360)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 105 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -5945,6 +6704,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 16
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (505, 402), coin sud-est en (710, 525)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur sud, centrée à 103 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -5995,6 +6759,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (735, 402), coin sud-est en (930, 525)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur sud, centrée à 98 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -6043,6 +6812,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (505, 548), coin sud-est en (710, 658)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 103 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
@@ -6093,6 +6867,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (735, 548), coin sud-est en (930, 658)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 98 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 
@@ -6141,6 +6920,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 16
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (335, 700), coin sud-est en (480, 850)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur nord, centrée à 72 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
@@ -6191,6 +6975,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (505, 700), coin sud-est en (775, 850)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 18
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 135 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -6240,6 +7029,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (800, 700), coin sud-est en (975, 850)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 14
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 87 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -6288,6 +7082,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 16
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1030, 418), coin sud-est en (1115, 502)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
@@ -6339,6 +7138,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1145, 215), coin sud-est en (1320, 370)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur est, centrée à 77 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -6387,6 +7191,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 16
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1145, 402), coin sud-est en (1320, 557)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 16
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur est, centrée à 58 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
@@ -6437,6 +7246,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1355, 215), coin sud-est en (1490, 370)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur ouest, centrée à 77 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
 
@@ -6485,6 +7299,11 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1355, 402), coin sud-est en (1490, 557)
+
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 15
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 58 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
@@ -6535,6 +7354,11 @@ DIMENSIONS (intérieures, en studs)
 - Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
 - Position sur le plan : coin nord-ouest en (1145, 590), coin sud-est en (1490, 765)
 
+ALTITUDES (axe Y de Roblox, en studs)
+- Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = 18
+- La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
+
 OUVERTURES
 - Porte principale mur nord, centrée à 190 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 - Contrôle « Porte Blindée Escorte VIP O5 » dans un mur de la salle : badge L5 (KEYCARD)
@@ -6566,7 +7390,12 @@ Double escalier large (deux volées de 10 studs côte à côte) sur la moitié s
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
-- Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
+- Cage continue de Y = -84 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
+- Paliers (sol fini, même altitude que les couloirs du niveau) :
+  - Surface : Y = 0
+  - Niveau −1 : Y = -24 (24 studs sous le palier du dessus : 24 marches de 1 stud, en 2 volées de 12 avec un demi-palier à Y = -12)
+  - Niveau −2 : Y = -50 (26 studs sous le palier du dessus : 26 marches de 1 stud, en 2 volées de 13 avec un demi-palier à Y = -37)
+  - Niveau −3 : Y = -84 (34 studs sous le palier du dessus : 34 marches de 1 stud, en 2 volées de 17 avec un demi-palier à Y = -67)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
@@ -6614,7 +7443,12 @@ Escalier large (volée de 10 studs) sur un côté, grande gaine de monte-charge 
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
-- Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
+- Cage continue de Y = -84 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
+- Paliers (sol fini, même altitude que les couloirs du niveau) :
+  - Surface : Y = 0
+  - Niveau −1 : Y = -24 (24 studs sous le palier du dessus : 24 marches de 1 stud, en 2 volées de 12 avec un demi-palier à Y = -12)
+  - Niveau −2 : Y = -50 (26 studs sous le palier du dessus : 26 marches de 1 stud, en 2 volées de 13 avec un demi-palier à Y = -37)
+  - Niveau −3 : Y = -84 (34 studs sous le palier du dessus : 34 marches de 1 stud, en 2 volées de 17 avec un demi-palier à Y = -67)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
@@ -6664,7 +7498,12 @@ Escalier tactique (volée de 8 studs, paliers dégagés pour une escouade) et un
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
-- Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
+- Cage continue de Y = -84 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
+- Paliers (sol fini, même altitude que les couloirs du niveau) :
+  - Surface : Y = 0
+  - Niveau −1 : Y = -24 (24 studs sous le palier du dessus : 24 marches de 1 stud, en 2 volées de 12 avec un demi-palier à Y = -12)
+  - Niveau −2 : Y = -50 (26 studs sous le palier du dessus : 26 marches de 1 stud, en 2 volées de 13 avec un demi-palier à Y = -37)
+  - Niveau −3 : Y = -84 (34 studs sous le palier du dessus : 34 marches de 1 stud, en 2 volées de 17 avec un demi-palier à Y = -67)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
@@ -6714,7 +7553,12 @@ Escalier d’évacuation (volée de 8 studs) et gaine technique verticale de 8 �
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
-- Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
+- Cage continue de Y = -84 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
+- Paliers (sol fini, même altitude que les couloirs du niveau) :
+  - Surface : Y = 0
+  - Niveau −1 : Y = -24 (24 studs sous le palier du dessus : 24 marches de 1 stud, en 2 volées de 12 avec un demi-palier à Y = -12)
+  - Niveau −2 : Y = -50 (26 studs sous le palier du dessus : 26 marches de 1 stud, en 2 volées de 13 avec un demi-palier à Y = -37)
+  - Niveau −3 : Y = -84 (34 studs sous le palier du dessus : 34 marches de 1 stud, en 2 volées de 17 avec un demi-palier à Y = -67)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
