@@ -38,7 +38,7 @@ const INTERIOR_ZONES = {
 // Style attendu par catégorie : murs, sol, plafond, éclairage, couleur du secteur (code couleur du plan)
 const CAT_STYLE = {
   admin:  {color:'vert sapin', hex:'#52B788', walls:'Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux', floor:'moquette gris foncé ou parquet sombre', ceiling:'faux plafond à dalles blanches', light:'lumière chaude et uniforme'},
-  cdc:    {color:'orange', hex:'#F59E0B', walls:'Béton brut peint gris moyen, bande orange de 1 stud à mi-hauteur, coins renforcés en acier, aucune fenêtre sur l’extérieur', floor:'béton ciré gris avec lignes de marquage jaunes au sol', ceiling:'plafond béton apparent avec grilles', light:'néons blancs froids, éclairage dur'},
+  cdc:    {color:'orange', hex:'#F59E0B', walls:'Béton grège texturé avec pilastres saillants, soubassement rouille jusqu’à 4,5 studs surmonté d’un filet noir, plinthe sombre, corniche à double rainure, aucune fenêtre sur l’extérieur', floor:'béton ciré gris avec lignes de marquage jaunes au sol', ceiling:'plafond béton apparent avec grilles', light:'néons blancs froids, éclairage dur'},
   sec:    {color:'bleu', hex:'#60A5FA', walls:'Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles', floor:'caillebotis ou béton gris foncé antidérapant', ceiling:'plafond technique apparent (chemins de câbles)', light:'blanc froid, accents bleus'},
   log:    {color:'vert olive', hex:'#A3E635', walls:'Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir', floor:'béton industriel avec allées peintes', ceiling:'charpente métallique apparente, grande hauteur', light:'projecteurs industriels'},
   med:    {color:'turquoise', hex:'#2DD4BF', walls:'Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin', floor:'sol PVC clair (blanc / vert d’eau) sans joint', ceiling:'faux plafond blanc', light:'blanc neutre très lumineux'},
@@ -50,7 +50,54 @@ const CAT_STYLE = {
   surf:   {color:'bleu ciel', hex:'#7DD3FC', walls:'Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès', floor:'asphalte ou dalle béton', ceiling:'toiture métallique ou ciel ouvert', light:'projecteurs extérieurs'},
   hook:   {color:'violet', hex:'#C084FC', walls:'Emplacement réservé : murs bruts sans finition', floor:'dalle béton brute', ceiling:'à définir', light:'à définir'},
 };
-// Pièces intérieures à cloisonner (salles dans la salle), selon l'aménagement et la surface
+// Finitions détaillées par catégorie, en paramètres Roblox (Material + Color RGB).
+// Base commune inspirée des murs du CDC existant : béton grège, pilastres, corniche, plinthe sombre.
+const FINISH = {
+  admin:  {base:[62,120,84],  baseH:3.5, baseMat:'SmoothPlastic', floor:'dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108', light:[255, 236, 210]},
+  cdc:    {base:[110, 55, 30], baseH:4.5, baseMat:'Concrete',      floor:'béton lisse, Material Concrete, RGB 196, 188, 170, une ligne jaune de 1 stud à 6 studs des portes', light:[255, 244, 225]},
+  sec:    {base:[44, 72, 110], baseH:4,   baseMat:'Metal',         floor:'Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98', light:[225, 238, 255]},
+  log:    {base:[90, 110, 40], baseH:4,   baseMat:'Concrete',      floor:'béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud', light:[255, 248, 235]},
+  med:    {base:[30, 130, 120],baseH:3,   baseMat:'SmoothPlastic', floor:'Material SmoothPlastic, RGB 215, 225, 222, sans joint', light:[245, 252, 255]},
+  lab:    {base:[100, 70, 140],baseH:3,   baseMat:'SmoothPlastic', floor:'Material SmoothPlastic, RGB 190, 190, 195', light:[235, 242, 255]},
+  light:  {base:[170, 140, 30],baseH:4,   baseMat:'Concrete',      floor:'Material Concrete, RGB 185, 182, 172', light:[255, 246, 230]},
+  medium: {base:[150, 75, 25], baseH:4.5, baseMat:'Concrete',      floor:'Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule', light:[255, 240, 220]},
+  heavy:  {base:[120, 30, 30], baseH:5,   baseMat:'Metal',         floor:'Material DiamondPlate, RGB 60, 60, 62', light:[255, 225, 215]},
+  tech:   {base:[80, 86, 94],  baseH:3,   baseMat:'Metal',         floor:'Material Metal (caillebotis) ou Concrete RGB 120, 120, 118', light:[240, 245, 255]},
+  surf:   {base:[70, 100, 120],baseH:4,   baseMat:'Concrete',      floor:'Material Asphalt ou Concrete RGB 120, 120, 118', light:[255, 245, 230]},
+  hook:   {base:[90, 90, 90],  baseH:0,   baseMat:'Concrete',      floor:'Material Concrete brut', light:[255, 255, 255]},
+};
+const rgb = c => `RGB ${c.join(', ')}`;
+
+function finishLines(r, H){
+  const f = FINISH[r.cat] || FINISH.tech, st = CAT_STYLE[r.cat] || CAT_STYLE.tech;
+  const bay = 16, nx = Math.max(1, Math.round(r.w / bay)), ny = Math.max(1, Math.round(r.h / bay));
+  return [
+    'FINITIONS DÉTAILLÉES (paramètres Roblox)',
+    `- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud`,
+    `- Pilastres : un tous les ${bay} studs le long de chaque mur (environ ${nx} sur les murs nord et sud, ${ny} sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)`,
+    `- Soubassement (bande du secteur) : entre chaque pilastre, du sol à ${f.baseH} studs de haut, 0.15 stud de saillie, Material ${f.baseMat}, ${rgb(f.base)} (${st.color} désaturé)`,
+    `- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38`,
+    `- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34`,
+    `- Corniche : à ${H - 1.5} studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres`,
+    `- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre`,
+    `- Sol : ${f.floor} (toujours plus clair que le plafond)`,
+    `- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, ${rgb(f.light)}, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range ${Math.max(14, H + 4)}, même couleur)`,
+    `- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (${st.hex}), linteau en béton de 1 stud au-dessus`,
+  ];
+}
+
+// Règles de propreté : ce qui rend un build « brouillon » et doit être évité
+const CLEAN_RULES = [
+  'Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.',
+  'Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).',
+  'Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.',
+  'Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.',
+  'Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.',
+  'Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.',
+  'Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.',
+];
+
+// Pièces intérieures à cloisonner (salles dans la salle), selon l’aménagement et la surface
 function innerRooms(r){
   const A = r.w * r.h, n = (per, min, max) => Math.max(min, Math.min(max, Math.round(A / per)));
   switch(r.interior){
@@ -107,13 +154,11 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push(`Pièces à cloisonner : ${innerRooms(r)}.`);
   L.push('');
   const st = CAT_STYLE[r.cat] || CAT_STYLE.tech;
-  L.push('STYLE ET COULEURS');
-  L.push(`- Couleur du secteur : ${st.color} (${st.hex}), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique`);
-  L.push(`- Murs : ${st.walls}`);
-  L.push(`- Sol : ${st.floor}`);
-  L.push(`- Plafond : ${st.ceiling}`);
-  L.push(`- Éclairage : ${st.light}`);
-  L.push(`- Signalétique : code « ${r.code || r.id} » et niveau d’accès « ${r.clr || 'libre'} » peints à côté de chaque porte, dans la couleur du secteur`);
+  L.push('AMBIANCE');
+  L.push(`- Couleur du secteur : ${st.color} (${st.hex}) ; murs : ${st.walls} ; éclairage : ${st.light}`);
+  L.push(`- Signalétique : code « ${r.code || r.id} » et accès « ${r.clr || 'libre'} » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur`);
+  L.push('');
+  for(const x of finishLines(r, H)) L.push(x);
   L.push('');
   L.push('DIMENSIONS (intérieures, en studs)');
   L.push(`- Emprise : ${r.w} (est-ouest) × ${r.h} (nord-sud), soit ${r.w * r.h} studs²`);
@@ -140,6 +185,9 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   const near = floor.rooms.filter(o => o !== r && o.x <= r.x + r.w + 2 && o.x + o.w >= r.x - 2 && o.y <= r.y + r.h + 2 && o.y + o.h >= r.y - 2)
     .map(o => `${o.code || o.id} (${o.name.replace(/\n/g, ' ')})`);
   if(near.length){ L.push(''); L.push('MURS MITOYENS'); L.push('- Collée à : ' + near.join(', ')); }
+  L.push('');
+  L.push('RÈGLES DE PROPRETÉ');
+  for(const x of CLEAN_RULES) L.push('- ' + x);
   L.push('');
   L.push('CONSIGNE');
   L.push('Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.');
@@ -194,11 +242,17 @@ function buildCoreBrief(core, floors, parseSegs){
   L.push('- Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur');
   L.push('');
   const cc = {A:['vert sapin','#52B788'], B:['vert olive','#A3E635'], C:['bleu','#60A5FA'], D:['turquoise','#2DD4BF']}[core.code] || ['gris','#94A3B8'];
-  L.push('STYLE ET COULEURS');
-  L.push(`- Couleur du noyau : ${cc[0]} (${cc[1]}) en bandeau, sur les portes palières et sur la lettre « ${core.code} » géante peinte à chaque palier`);
-  L.push('- Murs : béton peint gris clair, numéro du niveau peint en grand sur chaque palier (0, −1, −2, −3)');
-  L.push('- Sol : béton antidérapant, nez de marche peints en jaune');
-  L.push('- Éclairage : blanc neutre, éclairage de secours vert au-dessus des sorties');
+  L.push('FINITIONS DÉTAILLÉES (paramètres Roblox)');
+  L.push(`- Couleur du noyau : ${cc[0]} (${cc[1]})`);
+  L.push('- Murs : Material Concrete, RGB 163, 157, 145, avec une bande de 1 stud de haut à 3 studs du sol, Material SmoothPlastic, couleur du noyau, continue sur tous les murs du palier');
+  L.push('- Numéro du niveau (0, −1, −2, −3) peint en noir (RGB 20, 20, 20), 8 studs de haut, sur le mur face à l’arrivée de l’escalier ; lettre du noyau à côté dans sa couleur');
+  L.push('- Escalier : marches pleines de 1 stud de haut et 1.5 stud de profondeur, limon plein jusqu’au sol (aucun dessous vide visible), demi-palier plein de la largeur de la volée ; nez de marche en bande Neon ou SmoothPlastic jaune (RGB 230, 180, 30) de 0.2 stud');
+  L.push('- Garde-corps : muret plein de 3.5 studs en béton côté vide, ou rambarde métallique (Material Metal, RGB 50, 50, 50) avec poteaux tous les 4 studs');
+  L.push('- Portes d’ascenseur et portes palières : panneaux Material SmoothPlastic couleur du noyau, encadrement saillant de 1 stud, panneau « SORTIE » Neon vert (RGB 40, 220, 120) au-dessus de la sortie');
+  L.push('- Sol : Material Concrete, RGB 150, 146, 138 (jamais noir) ; plafond : RGB 92, 88, 82 ; réglettes Neon encastrées 1 × 5 studs, SurfaceLight Brightness 1.5');
+  L.push('');
+  L.push('RÈGLES DE PROPRETÉ');
+  for(const x of CLEAN_RULES) L.push('- ' + x);
   L.push('');
   L.push('OUVERTURES PAR NIVEAU');
   for(const fl of floors){

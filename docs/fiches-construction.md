@@ -16,13 +16,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Poste de garde traversé par la voie : guérite fermée et vitrée d’un côté de la voie, passage véhicules au centre, passage piéton séparé par un muret.
 Pièces à cloisonner : 1 guérite de contrôle vitrée.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « BAR-0 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « BAR-0 » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 95 (est-ouest) × 110 (nord-sud), soit 10450 studs²
@@ -33,6 +41,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 - Contrôle « Barrière Routière Ouest (BAR-0) » dans un mur de la salle : badge L1 (GATE)
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -49,13 +66,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « RAD-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « RAD-0 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 20.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 26, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 115 (nord-sud), soit 18975 studs²
@@ -65,6 +90,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 45 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -81,13 +115,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Poste de garde traversé par la voie : guérite fermée et vitrée d’un côté de la voie, passage véhicules au centre, passage piéton séparé par un muret.
 Pièces à cloisonner : 1 guérite de contrôle vitrée.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « POST-E » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « POST-E » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 100 (est-ouest) × 110 (nord-sud), soit 11000 studs²
@@ -97,6 +139,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -113,13 +164,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Poste de garde traversé par la voie : guérite fermée et vitrée d’un côté de la voie, passage véhicules au centre, passage piéton séparé par un muret.
 Pièces à cloisonner : 1 guérite de contrôle vitrée.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « GATE A » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « GATE A » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 90 (est-ouest) × 120 (nord-sud), soit 10800 studs²
@@ -131,6 +190,15 @@ OUVERTURES
 - Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur nord, centrée à 45 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Contrôle « Portail Blindé Gate A » dans un mur de la salle : badge L1 (GATE)
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -147,13 +215,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Aire de stationnement : dalle ouverte, voies de circulation de 20 studs, aucun cloisonnement.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
-- Sol : asphalte ou dalle béton
-- Plafond : toiture métallique ou ciel ouvert
-- Éclairage : projecteurs extérieurs
-- Signalétique : code « PARC » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
+- Signalétique : code « PARC » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 215 (est-ouest) × 140 (nord-sud), soit 30100 studs²
@@ -165,6 +241,15 @@ OUVERTURES
 - Porte principale mur sud, centrée à 165 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur sud, centrée à 132 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur ouest, centrée à 70 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -181,13 +266,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Hall d’accueil : grand volume ouvert avec un comptoir maçonné face à l’entrée et une zone d’attente ; une pièce arrière fermée pour le personnel.
 Pièces à cloisonner : 1 hall + 1 pièce arrière réservée au personnel d’environ 15 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « ACC-0 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « ACC-0 » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 115 (est-ouest) × 100 (nord-sud), soit 11500 studs²
@@ -200,6 +293,15 @@ OUVERTURES
 - Porte mur est, centrée à 50 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur nord, centrée à 57 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur sud, centrée à 57 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -216,13 +318,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Plateau de bureaux : un couloir intérieur dessert plusieurs bureaux fermés par des cloisons légères (environ 10 × 12 studs chacun).
 Pièces à cloisonner : 8 bureaux fermés d’environ 10 × 12 studs desservis par un couloir intérieur de 6 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « VIP-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « VIP-0 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 140 (est-ouest) × 105 (nord-sud), soit 14700 studs²
@@ -233,6 +343,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 - Porte mur ouest, centrée à 53 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -249,13 +368,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
 Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MIR-NO » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-NO » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 28.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 34, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 60 (est-ouest) × 60 (nord-sud), soit 3600 studs²
@@ -265,6 +392,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 30 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -281,13 +417,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
 Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « ARM-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « ARM-0 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 100 (nord-sud), soit 15000 studs²
@@ -297,6 +441,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 75 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -313,13 +466,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Dortoir / vestiaires : un grand volume pour les couchages ou casiers, et un bloc sanitaires fermé dans un angle.
 Pièces à cloisonner : 1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ 63 × 15 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « CMD-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « CMD-0 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 190 (est-ouest) × 105 (nord-sud), soit 19950 studs²
@@ -330,6 +491,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur sud, centrée à 95 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 - Porte mur sud, centrée à 25 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -346,13 +516,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
 Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
 
-STYLE ET COULEURS
-- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
-- Sol : sol PVC clair (blanc / vert d’eau) sans joint
-- Plafond : faux plafond blanc
-- Éclairage : blanc neutre très lumineux
-- Signalétique : code « MED-0 » et niveau d’accès « MED » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : turquoise (#2DD4BF) ; murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin ; éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-0 » et accès « MED » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 215, 225, 222, sans joint (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 245, 252, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#2DD4BF), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 100 (nord-sud), soit 15000 studs²
@@ -362,6 +540,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 75 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -378,13 +565,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
 Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MIR-NE » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-NE » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 28.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 34, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 60 (est-ouest) × 60 (nord-sud), soit 3600 studs²
@@ -394,6 +589,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 50 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -410,13 +614,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
 Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « DEP-0 » et niveau d’accès « LOG » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « DEP-0 » et accès « LOG » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 130 (nord-sud), soit 22100 studs²
@@ -428,6 +640,15 @@ OUVERTURES
 - Porte principale mur ouest, centrée à 65 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur est, centrée à 65 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -444,13 +665,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
 Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « GAR-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « GAR-0 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 20.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 26, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 115 (nord-sud), soit 18975 studs²
@@ -461,6 +690,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -477,13 +715,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Aire de stationnement : dalle ouverte, voies de circulation de 20 studs, aucun cloisonnement.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
-- Sol : asphalte ou dalle béton
-- Plafond : toiture métallique ou ciel ouvert
-- Éclairage : projecteurs extérieurs
-- Signalétique : code « CONV-0 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
+- Signalétique : code « CONV-0 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 70 (nord-sud), soit 13650 studs²
@@ -493,6 +739,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -509,13 +764,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Poste de garde traversé par la voie : guérite fermée et vitrée d’un côté de la voie, passage véhicules au centre, passage piéton séparé par un muret.
 Pièces à cloisonner : 1 guérite de contrôle vitrée.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « GATE B » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « GATE B » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 95 (est-ouest) × 120 (nord-sud), soit 11400 studs²
@@ -527,6 +790,15 @@ OUVERTURES
 - Porte principale mur nord, centrée à 15 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 - Porte mur sud, centrée à 15 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 - Contrôle « Portail Lourd Gate B » dans un mur de la salle : badge L1 (GATE)
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -543,13 +815,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Héliport : dalle surélevée avec plateforme circulaire de 40 studs minimum dégagée, petit abri fermé en bordure.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
-- Sol : asphalte ou dalle béton
-- Plafond : toiture métallique ou ciel ouvert
-- Éclairage : projecteurs extérieurs
-- Signalétique : code « HELI » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
+- Signalétique : code « HELI » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 17 sur les murs nord et sud, 12 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 265 (est-ouest) × 190 (nord-sud), soit 50350 studs²
@@ -559,6 +839,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 130 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -575,13 +864,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
 Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MIR-SO » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-SO » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 28.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 34, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 60 (est-ouest) × 60 (nord-sud), soit 3600 studs²
@@ -592,6 +889,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur nord, centrée à 30 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 - Porte mur est, centrée à 30 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -608,13 +914,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Local technique : grand volume avec passages techniques le long des murs, plafond haut pour les conduites, caillebotis en mezzanine possible.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « DRAIN » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « DRAIN » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 115 (nord-sud), soit 20125 studs²
@@ -624,6 +938,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -640,13 +963,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Bunker : grand volume aux murs épais (4 studs), plafond bas renforcé, une seule entrée en chicane, bloc sanitaires fermé.
 Pièces à cloisonner : 1 grand abri + 1 bloc sanitaires + 1 réserve.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « EVAC » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « EVAC » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 210 (est-ouest) × 110 (nord-sud), soit 23100 studs²
@@ -657,6 +988,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur nord, centrée à 105 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Contrôle « Porte Anti-Souffle Bunker Évacuation » dans un mur de la salle : badge L1 (BLAST)
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -673,13 +1013,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « HT-0 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « HT-0 » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 145 (est-ouest) × 115 (nord-sud), soit 16675 studs²
@@ -689,6 +1037,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 72 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -705,13 +1062,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
 Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MIR-SE » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-SE » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 28.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 34, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 60 (est-ouest) × 60 (nord-sud), soit 3600 studs²
@@ -722,6 +1087,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur nord, centrée à 50 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 - Porte mur ouest, centrée à 30 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -738,13 +1112,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Emplacement réservé : murs bruts sans finition
-- Sol : dalle béton brute
-- Plafond : à définir
-- Éclairage : à définir
-- Signalétique : code « EXT-IC » et niveau d’accès « FUTUR » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Emplacement réservé : murs bruts sans finition ; éclairage : à définir
+- Signalétique : code « EXT-IC » et accès « FUTUR » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 0 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 90, 90 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete brut (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 255, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 185 (est-ouest) × 145 (nord-sud), soit 26825 studs²
@@ -754,6 +1136,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Aucune porte calculée (emplacement réservé).
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -770,13 +1161,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Emplacement réservé : murs bruts sans finition
-- Sol : dalle béton brute
-- Plafond : à définir
-- Éclairage : à définir
-- Signalétique : code « EXT-MS » et niveau d’accès « FUTUR » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Emplacement réservé : murs bruts sans finition ; éclairage : à définir
+- Signalétique : code « EXT-MS » et accès « FUTUR » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 0 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 90, 90 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete brut (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 255, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 180 (est-ouest) × 135 (nord-sud), soit 24300 studs²
@@ -786,6 +1185,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Aucune porte calculée (emplacement réservé).
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -804,13 +1212,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Plateau de bureaux : un couloir intérieur dessert plusieurs bureaux fermés par des cloisons légères (environ 10 × 12 studs chacun).
 Pièces à cloisonner : 8 bureaux fermés d’environ 10 × 12 studs desservis par un couloir intérieur de 6 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « ADM-DIR » et niveau d’accès « L4-L5 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-DIR » et accès « L4-L5 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 215 (est-ouest) × 115 (nord-sud), soit 24725 studs²
@@ -820,6 +1236,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 200 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -836,13 +1261,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
 Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « ADM-VIP » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-VIP » et accès « L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 100 (nord-sud), soit 15500 studs²
@@ -852,6 +1285,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -868,13 +1310,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
 Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « ADM-ETH » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-ETH » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 115 (nord-sud), soit 17825 studs²
@@ -884,6 +1334,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -900,13 +1359,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Deux pièces d’interrogatoire fermées (environ 12 × 12 studs) avec, entre elles, une salle d’observation commune reliée à chacune par une vitre sans tain.
 Pièces à cloisonner : 2 salles d’interrogatoire d’environ 12 × 12 studs + 1 salle d’observation commune.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « ADM-INT » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-INT » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 100 (nord-sud), soit 15500 studs²
@@ -917,6 +1384,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur nord, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 - Porte mur ouest, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -933,13 +1409,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Plateau de bureaux : un couloir intérieur dessert plusieurs bureaux fermés par des cloisons légères (environ 10 × 12 studs chacun).
 Pièces à cloisonner : 8 bureaux fermés d’environ 10 × 12 studs desservis par un couloir intérieur de 6 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « ADM-RH » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-RH » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 105 (nord-sud), soit 17325 studs²
@@ -949,6 +1433,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 52 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -965,13 +1458,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
 Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « ADM-BRF » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-BRF » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 100 (nord-sud), soit 16500 studs²
@@ -981,6 +1482,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -997,13 +1507,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « ADM-ARC » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « ADM-ARC » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 80 (nord-sud), soit 13200 studs²
@@ -1013,6 +1531,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 40 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1029,13 +1556,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Dortoir / vestiaires : un grand volume pour les couchages ou casiers, et un bloc sanitaires fermé dans un angle.
 Pièces à cloisonner : 1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ 55 × 15 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « DORM-1 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « DORM-1 » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 100 (nord-sud), soit 16500 studs²
@@ -1046,6 +1581,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur ouest, centrée à 52 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1062,13 +1606,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Hall d’accueil : grand volume ouvert avec un comptoir maçonné face à l’entrée et une zone d’attente ; une pièce arrière fermée pour le personnel.
 Pièces à cloisonner : 1 hall + 1 pièce arrière réservée au personnel d’environ 15 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « ACC-1 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « ACC-1 » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 200 (est-ouest) × 105 (nord-sud), soit 21000 studs²
@@ -1080,6 +1632,15 @@ OUVERTURES
 - Porte principale mur est, centrée à 50 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1096,13 +1657,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
 Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « ING-1 » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « ING-1 » et accès « ING » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 210 (est-ouest) × 135 (nord-sud), soit 28350 studs²
@@ -1113,6 +1682,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur sud, centrée à 105 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1129,13 +1707,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « ING-HVAC » et niveau d’accès « ING-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « ING-HVAC » et accès « ING-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 135 (nord-sud), soit 27675 studs²
@@ -1146,6 +1732,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur sud, centrée à 102 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1162,13 +1757,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Dortoir / vestiaires : un grand volume pour les couchages ou casiers, et un bloc sanitaires fermé dans un angle.
 Pièces à cloisonner : 1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ 70 × 15 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « ING-VEST » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « ING-VEST » et accès « ING » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 210 (est-ouest) × 120 (nord-sud), soit 25200 studs²
@@ -1179,6 +1782,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur nord, centrée à 105 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1195,13 +1807,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Local technique : grand volume avec passages techniques le long des murs, plafond haut pour les conduites, caillebotis en mezzanine possible.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « ING-PMP » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « ING-PMP » et accès « ING » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 120 (nord-sud), soit 24600 studs²
@@ -1212,6 +1832,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur nord, centrée à 102 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1228,13 +1857,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « SRV-1 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « SRV-1 » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 135 (nord-sud), soit 23625 studs²
@@ -1245,6 +1882,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1261,13 +1907,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « SRV-CAM » et niveau d’accès « ING-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « SRV-CAM » et accès « ING-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 120 (nord-sud), soit 21000 studs²
@@ -1278,6 +1932,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur nord, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1294,13 +1957,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Stand de tir : pas de tir couvert près de l’entrée, couloirs de tir séparés par des murets, mur pare-balles épais au fond.
 Pièces à cloisonner : 1 pas de tir + 1 zone de tir découpée en couloirs.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « SEC-TIR » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « SEC-TIR » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 215 (est-ouest) × 105 (nord-sud), soit 22575 studs²
@@ -1310,6 +1981,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 107 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1326,13 +2006,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
 Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « SEC-QG » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « SEC-QG » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 110 (nord-sud), soit 18150 studs²
@@ -1342,6 +2030,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 83 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1358,13 +2055,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
 Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « SD-ELITE » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « SD-ELITE » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 110 (nord-sud), soit 18150 studs²
@@ -1374,6 +2079,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 82 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1390,13 +2104,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
 Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « SEC-CMD » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « SEC-CMD » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 110 (nord-sud), soit 16500 studs²
@@ -1406,6 +2128,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 75 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1422,13 +2153,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Petites cellules de détention (environ 8 × 8 studs) alignées sur un mur, desservies par un couloir intérieur ; une pièce de fouille fermée près de l’entrée.
 Pièces à cloisonner : 8 cellules d’environ 8 × 8 studs, 1 pièce de fouille.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « SEC-BRIG » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « SEC-BRIG » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 145 (est-ouest) × 115 (nord-sud), soit 16675 studs²
@@ -1438,6 +2177,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 72 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1454,13 +2202,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
 Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « SD-ARM » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « SD-ARM » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 115 (nord-sud), soit 17825 studs²
@@ -1470,6 +2226,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 77 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1486,13 +2251,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
 Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
 
-STYLE ET COULEURS
-- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
-- Sol : sol PVC clair (blanc / vert d’eau) sans joint
-- Plafond : faux plafond blanc
-- Éclairage : blanc neutre très lumineux
-- Signalétique : code « MED-1 » et niveau d’accès « MED » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : turquoise (#2DD4BF) ; murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin ; éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-1 » et accès « MED » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 215, 225, 222, sans joint (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 245, 252, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#2DD4BF), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 115 (nord-sud), soit 18975 studs²
@@ -1503,6 +2276,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur sud, centrée à 82 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
 - Porte mur est, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1519,13 +2301,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
 Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
 
-STYLE ET COULEURS
-- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
-- Sol : sol PVC clair (blanc / vert d’eau) sans joint
-- Plafond : faux plafond blanc
-- Éclairage : blanc neutre très lumineux
-- Signalétique : code « MED-OP » et niveau d’accès « MED-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : turquoise (#2DD4BF) ; murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin ; éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-OP » et accès « MED-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 215, 225, 222, sans joint (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 245, 252, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#2DD4BF), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 115 (nord-sud), soit 17250 studs²
@@ -1536,6 +2326,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur ouest, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
 - Porte mur est, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1552,13 +2351,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
-- Sol : sol PVC clair (blanc / vert d’eau) sans joint
-- Plafond : faux plafond blanc
-- Éclairage : blanc neutre très lumineux
-- Signalétique : code « MED-BIO » et niveau d’accès « MED-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : turquoise (#2DD4BF) ; murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin ; éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-BIO » et accès « MED-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 215, 225, 222, sans joint (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 245, 252, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#2DD4BF), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 115 (nord-sud), soit 18975 studs²
@@ -1568,6 +2375,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1584,13 +2400,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grand volume ouvert sur deux hauteurs si possible ; zone cuisine / comptoir fermée par un mur percé d’un passe-plat sur un des grands côtés.
 Pièces à cloisonner : 1 grande salle + 1 cuisine fermée avec passe-plat.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « VIE-1 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « VIE-1 » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 200 (est-ouest) × 86 (nord-sud), soit 17200 studs²
@@ -1601,6 +2425,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur nord, centrée à 100 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur sud, centrée à 100 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1617,13 +2450,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
 Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « VIE-2 » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « VIE-2 » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 86 (nord-sud), soit 13330 studs²
@@ -1634,6 +2475,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur nord, centrée à 77 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur sud, centrée à 77 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1650,13 +2500,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
 Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
-- Sol : résine grise claire
-- Plafond : faux plafond technique avec grilles de ventilation
-- Éclairage : blanc froid
-- Signalétique : code « SCI-HQ » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation ; éclairage : blanc froid
+- Signalétique : code « SCI-HQ » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 190, 190, 195 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 235, 242, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 86 (nord-sud), soit 13330 studs²
@@ -1666,6 +2524,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1682,13 +2549,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Laboratoire : volume principal avec paillasses maçonnées le long des murs, une pièce de confinement d’échantillons fermée et vitrée.
 Pièces à cloisonner : 1 laboratoire principal + 1 pièce de confinement d’échantillons vitrée d’environ 12 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
-- Sol : résine grise claire
-- Plafond : faux plafond technique avec grilles de ventilation
-- Éclairage : blanc froid
-- Signalétique : code « SCI-PREP » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation ; éclairage : blanc froid
+- Signalétique : code « SCI-PREP » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 190, 190, 195 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 235, 242, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 95 (nord-sud), soit 15675 studs²
@@ -1699,6 +2574,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 - Porte mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1715,13 +2599,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
 Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
-- Sol : résine grise claire
-- Plafond : faux plafond technique avec grilles de ventilation
-- Éclairage : blanc froid
-- Signalétique : code « SCI-DOC » et niveau d’accès « L1 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation ; éclairage : blanc froid
+- Signalétique : code « SCI-DOC » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 190, 190, 195 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 235, 242, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 95 (nord-sud), soit 16625 studs²
@@ -1732,6 +2624,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
 - Porte mur nord, centrée à 87 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1748,13 +2649,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Vestiaires : grand volume ouvert le long des murs, bloc douches et sanitaires fermé dans un angle.
 Pièces à cloisonner : 1 vestiaire + 1 bloc douches et sanitaires d’environ 20 × 15 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
-- Sol : résine grise claire
-- Plafond : faux plafond technique avec grilles de ventilation
-- Éclairage : blanc froid
-- Signalétique : code « SCI-ARM » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation ; éclairage : blanc froid
+- Signalétique : code « SCI-ARM » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 190, 190, 195 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 235, 242, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 95 (nord-sud), soit 16150 studs²
@@ -1765,6 +2674,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur sud, centrée à 85 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
 - Porte mur nord, centrée à 85 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1781,13 +2699,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
 Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « LOG-ENT » et niveau d’accès « LOG » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « LOG-ENT » et accès « LOG » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 20.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 26, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 175 (nord-sud), soit 30625 studs²
@@ -1798,6 +2724,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur ouest, centrée à 155 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur est, centrée à 87 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1814,13 +2749,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « LOG-MUN » et niveau d’accès « LOG-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « LOG-MUN » et accès « LOG-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 175 (nord-sud), soit 28875 studs²
@@ -1830,6 +2773,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 87 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1846,13 +2798,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Hall d’accueil : grand volume ouvert avec un comptoir maçonné face à l’entrée et une zone d’attente ; une pièce arrière fermée pour le personnel.
 Pièces à cloisonner : 1 hall + 1 pièce arrière réservée au personnel d’environ 15 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « LOG-INT » et niveau d’accès « LOG » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « LOG-INT » et accès « LOG » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 100 (nord-sud), soit 17500 studs²
@@ -1863,6 +2823,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
 - Porte mur est, centrée à 50 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1879,13 +2848,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Dortoir / vestiaires : un grand volume pour les couchages ou casiers, et un bloc sanitaires fermé dans un angle.
 Pièces à cloisonner : 1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ 55 × 15 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « LOG-BUR » et niveau d’accès « LOG » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « LOG-BUR » et accès « LOG » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 100 (nord-sud), soit 16500 studs²
@@ -1895,6 +2872,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1911,13 +2897,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Vestiaires : grand volume ouvert le long des murs, bloc douches et sanitaires fermé dans un angle.
 Pièces à cloisonner : 1 vestiaire + 1 bloc douches et sanitaires d’environ 20 × 15 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « CONC-1 » et niveau d’accès « LOG-L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « CONC-1 » et accès « LOG-L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 85 (nord-sud), soit 14025 studs²
@@ -1927,6 +2921,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -1943,13 +2946,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « SAS-D » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « SAS-D » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 8 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 130 (est-ouest) × 90 (nord-sud), soit 11700 studs²
@@ -1966,6 +2977,15 @@ OUVERTURES
 MURS MITOYENS
 - Collée à : CDC-PC (Passerelle & Contrôle CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD)
 
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
+
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
@@ -1981,13 +3001,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
 Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « CDC-PC » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « CDC-PC » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 10.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 16, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 90 (nord-sud), soit 13500 studs²
@@ -2001,6 +3029,15 @@ OUVERTURES
 
 MURS MITOYENS
 - Collée à : SAS-D (Sas Transfert Escorte CD), CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD)
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2017,13 +3054,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
 Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « CDC-GD » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « CDC-GD » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 90 (nord-sud), soit 13500 studs²
@@ -2038,6 +3083,15 @@ OUVERTURES
 
 MURS MITOYENS
 - Collée à : CDC-PC (Passerelle & Contrôle CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD), CDC-1 (Bloc Cellules CD (2 Niveaux))
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2054,13 +3108,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grand volume ouvert sur deux hauteurs si possible ; zone cuisine / comptoir fermée par un mur percé d’un passe-plat sur un des grands côtés.
 Pièces à cloisonner : 1 grande salle + 1 cuisine fermée avec passe-plat.
 
-STYLE ET COULEURS
-- Couleur du secteur : orange (#F59E0B), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton brut peint gris moyen, bande orange de 1 stud à mi-hauteur, coins renforcés en acier, aucune fenêtre sur l’extérieur
-- Sol : béton ciré gris avec lignes de marquage jaunes au sol
-- Plafond : plafond béton apparent avec grilles
-- Éclairage : néons blancs froids, éclairage dur
-- Signalétique : code « CDC-VIE » et niveau d’accès « CD » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : orange (#F59E0B) ; murs : Béton grège texturé avec pilastres saillants, soubassement rouille jusqu’à 4,5 studs surmonté d’un filet noir, plinthe sombre, corniche à double rainure, aucune fenêtre sur l’extérieur ; éclairage : néons blancs froids, éclairage dur
+- Signalétique : code « CDC-VIE » et accès « CD » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 20 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 110, 55, 30 (orange désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton lisse, Material Concrete, RGB 196, 188, 170, une ligne jaune de 1 stud à 6 studs des portes (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 244, 225, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F59E0B), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 325 (est-ouest) × 170 (nord-sud), soit 55250 studs²
@@ -2077,6 +3139,15 @@ OUVERTURES
 MURS MITOYENS
 - Collée à : SAS-D (Sas Transfert Escorte CD), CDC-PC (Passerelle & Contrôle CDC), CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-1 (Bloc Cellules CD (2 Niveaux))
 
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
+
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
@@ -2092,13 +3163,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Rangées de cellules individuelles identiques (environ 8 × 10 studs chacune) de part et d’autre d’une allée centrale de 8 à 10 studs. Façades de cellules ouvertes (grilles) sur l’allée. Un poste de surveillance vitré en bout d’allée, côté entrée.
 Pièces à cloisonner : 24 cellules d’environ 8 × 10 studs de part et d’autre d’une allée, 1 poste de surveillance vitré.
 
-STYLE ET COULEURS
-- Couleur du secteur : orange (#F59E0B), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton brut peint gris moyen, bande orange de 1 stud à mi-hauteur, coins renforcés en acier, aucune fenêtre sur l’extérieur
-- Sol : béton ciré gris avec lignes de marquage jaunes au sol
-- Plafond : plafond béton apparent avec grilles
-- Éclairage : néons blancs froids, éclairage dur
-- Signalétique : code « CDC-1 » et niveau d’accès « CD » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : orange (#F59E0B) ; murs : Béton grège texturé avec pilastres saillants, soubassement rouille jusqu’à 4,5 studs surmonté d’un filet noir, plinthe sombre, corniche à double rainure, aucune fenêtre sur l’extérieur ; éclairage : néons blancs froids, éclairage dur
+- Signalétique : code « CDC-1 » et accès « CD » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 110, 55, 30 (orange désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 20.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton lisse, Material Concrete, RGB 196, 188, 170, une ligne jaune de 1 stud à 6 studs des portes (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 244, 225, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 26, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F59E0B), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 180 (nord-sud), soit 36900 studs²
@@ -2115,6 +3194,15 @@ OUVERTURES
 MURS MITOYENS
 - Collée à : CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD), CDC-ISO (Mitard & Isolement)
 
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
+
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
 ```
@@ -2130,13 +3218,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Petites cellules de détention (environ 8 × 8 studs) alignées sur un mur, desservies par un couloir intérieur ; une pièce de fouille fermée près de l’entrée.
 Pièces à cloisonner : 8 cellules d’environ 8 × 8 studs, 1 pièce de fouille.
 
-STYLE ET COULEURS
-- Couleur du secteur : orange (#F59E0B), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton brut peint gris moyen, bande orange de 1 stud à mi-hauteur, coins renforcés en acier, aucune fenêtre sur l’extérieur
-- Sol : béton ciré gris avec lignes de marquage jaunes au sol
-- Plafond : plafond béton apparent avec grilles
-- Éclairage : néons blancs froids, éclairage dur
-- Signalétique : code « CDC-ISO » et niveau d’accès « CD-L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : orange (#F59E0B) ; murs : Béton grège texturé avec pilastres saillants, soubassement rouille jusqu’à 4,5 studs surmonté d’un filet noir, plinthe sombre, corniche à double rainure, aucune fenêtre sur l’extérieur ; éclairage : néons blancs froids, éclairage dur
+- Signalétique : code « CDC-ISO » et accès « CD-L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 110, 55, 30 (orange désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton lisse, Material Concrete, RGB 196, 188, 170, une ligne jaune de 1 stud à 6 studs des portes (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 244, 225, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F59E0B), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 105 (est-ouest) × 180 (nord-sud), soit 18900 studs²
@@ -2149,6 +3245,15 @@ OUVERTURES
 
 MURS MITOYENS
 - Collée à : CDC-1 (Bloc Cellules CD (2 Niveaux))
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2167,13 +3272,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
 Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
 
-STYLE ET COULEURS
-- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
-- Sol : sol PVC clair (blanc / vert d’eau) sans joint
-- Plafond : faux plafond blanc
-- Éclairage : blanc neutre très lumineux
-- Signalétique : code « MED-2 » et niveau d’accès « MED-L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : turquoise (#2DD4BF) ; murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin ; éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-2 » et accès « MED-L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 215, 225, 222, sans joint (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 245, 252, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#2DD4BF), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 95 (nord-sud), soit 14725 studs²
@@ -2183,6 +3296,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 90 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2199,13 +3321,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
 Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « GAR-2 » et niveau d’accès « L2-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « GAR-2 » et accès « L2-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 200 (est-ouest) × 100 (nord-sud), soit 20000 studs²
@@ -2215,6 +3345,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 100 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2231,13 +3370,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
-- Sol : sol PVC clair (blanc / vert d’eau) sans joint
-- Plafond : faux plafond blanc
-- Éclairage : blanc neutre très lumineux
-- Signalétique : code « DEC-2 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : turquoise (#2DD4BF) ; murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin ; éclairage : blanc neutre très lumineux
+- Signalétique : code « DEC-2 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 215, 225, 222, sans joint (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 245, 252, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#2DD4BF), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 95 (nord-sud), soit 14725 studs²
@@ -2247,6 +3394,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 65 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2263,13 +3419,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « SAS-A2 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « SAS-A2 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 5 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 75 (est-ouest) × 75 (nord-sud), soit 5625 studs²
@@ -2279,6 +3443,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2295,13 +3468,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Arène : très grand volume sur toute la hauteur, galerie d’observation vitrée en hauteur sur un côté, accès par sas blindé.
 Pièces à cloisonner : 1 arène, 1 galerie d’observation en hauteur, 1 sas d’accès.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
-- Sol : résine grise claire
-- Plafond : faux plafond technique avec grilles de ventilation
-- Éclairage : blanc froid
-- Signalétique : code « TST-2A » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation ; éclairage : blanc froid
+- Signalétique : code « TST-2A » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 12 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 190, 190, 195 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 235, 242, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 190 (nord-sud), soit 28500 studs²
@@ -2311,6 +3492,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 95 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2327,13 +3517,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Arène : très grand volume sur toute la hauteur, galerie d’observation vitrée en hauteur sur un côté, accès par sas blindé.
 Pièces à cloisonner : 1 arène, 1 galerie d’observation en hauteur, 1 sas d’accès.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
-- Sol : résine grise claire
-- Plafond : faux plafond technique avec grilles de ventilation
-- Éclairage : blanc froid
-- Signalétique : code « TST-2B » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation ; éclairage : blanc froid
+- Signalétique : code « TST-2B » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 12 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 190, 190, 195 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 235, 242, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 190 (nord-sud), soit 28500 studs²
@@ -2343,6 +3541,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 95 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2359,13 +3566,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
 Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
-- Sol : résine grise claire
-- Plafond : faux plafond technique avec grilles de ventilation
-- Éclairage : blanc froid
-- Signalétique : code « LCZ-PC » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation ; éclairage : blanc froid
+- Signalétique : code « LCZ-PC » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 190, 190, 195 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 235, 242, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 180 (est-ouest) × 65 (nord-sud), soit 11700 studs²
@@ -2375,6 +3590,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 90 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2391,13 +3615,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « SAS-B2 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « SAS-B2 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 5 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 75 (est-ouest) × 75 (nord-sud), soit 5625 studs²
@@ -2407,6 +3639,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2423,13 +3664,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
-- Sol : béton lisse gris clair
-- Plafond : béton avec trappe technique
-- Éclairage : blanc neutre
-- Signalétique : code « L-01 » et niveau d’accès « L1-L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : jaune (#FACC15) ; murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée ; éclairage : blanc neutre
+- Signalétique : code « L-01 » et accès « L1-L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 135 (nord-sud), soit 23625 studs²
@@ -2439,6 +3688,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2455,13 +3713,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
-- Sol : béton lisse gris clair
-- Plafond : béton avec trappe technique
-- Éclairage : blanc neutre
-- Signalétique : code « L-02 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : jaune (#FACC15) ; murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée ; éclairage : blanc neutre
+- Signalétique : code « L-02 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -2471,6 +3737,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2487,13 +3762,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
-- Sol : béton lisse gris clair
-- Plafond : béton avec trappe technique
-- Éclairage : blanc neutre
-- Signalétique : code « L-03 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : jaune (#FACC15) ; murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée ; éclairage : blanc neutre
+- Signalétique : code « L-03 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -2503,6 +3786,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2519,13 +3811,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
-- Sol : béton lisse gris clair
-- Plafond : béton avec trappe technique
-- Éclairage : blanc neutre
-- Signalétique : code « L-04 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : jaune (#FACC15) ; murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée ; éclairage : blanc neutre
+- Signalétique : code « L-04 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -2535,6 +3835,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2551,13 +3860,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
-- Sol : béton lisse gris clair
-- Plafond : béton avec trappe technique
-- Éclairage : blanc neutre
-- Signalétique : code « L-05 » et niveau d’accès « L1-L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : jaune (#FACC15) ; murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée ; éclairage : blanc neutre
+- Signalétique : code « L-05 » et accès « L1-L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 135 (nord-sud), soit 22275 studs²
@@ -2567,6 +3884,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2583,13 +3909,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : jaune (#FACC15), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée
-- Sol : béton lisse gris clair
-- Plafond : béton avec trappe technique
-- Éclairage : blanc neutre
-- Signalétique : code « L-06 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : jaune (#FACC15) ; murs : Béton gris clair, bande jaune de confinement, signalétique Safe, vitre d’observation blindée ; éclairage : blanc neutre
+- Signalétique : code « L-06 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 185, 182, 172 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 246, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FACC15), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 145 (nord-sud), soit 23925 studs²
@@ -2599,6 +3933,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2615,13 +3958,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
-- Sol : béton gris avec zone de sécurité marquée devant la cellule
-- Plafond : béton renforcé
-- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
-- Signalétique : code « M-01 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : orange foncé (#FB923C) ; murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée ; éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-01 » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 135 (nord-sud), soit 20250 studs²
@@ -2631,6 +3982,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2647,13 +4007,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
-- Sol : béton gris avec zone de sécurité marquée devant la cellule
-- Plafond : béton renforcé
-- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
-- Signalétique : code « M-02 » et niveau d’accès « L2-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : orange foncé (#FB923C) ; murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée ; éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-02 » et accès « L2-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
@@ -2663,6 +4031,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2679,13 +4056,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
-- Sol : béton gris avec zone de sécurité marquée devant la cellule
-- Plafond : béton renforcé
-- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
-- Signalétique : code « M-03 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : orange foncé (#FB923C) ; murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée ; éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-03 » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
@@ -2695,6 +4080,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2711,13 +4105,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
-- Sol : béton gris avec zone de sécurité marquée devant la cellule
-- Plafond : béton renforcé
-- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
-- Signalétique : code « M-04 » et niveau d’accès « L2-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : orange foncé (#FB923C) ; murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée ; éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-04 » et accès « L2-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
@@ -2727,6 +4129,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2743,13 +4154,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
-- Sol : béton gris avec zone de sécurité marquée devant la cellule
-- Plafond : béton renforcé
-- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
-- Signalétique : code « M-05 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : orange foncé (#FB923C) ; murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée ; éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-05 » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 145 (nord-sud), soit 21750 studs²
@@ -2759,6 +4178,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2775,13 +4203,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Bloc opératoire : salle d’opération fermée au centre, sas de lavage à l’entrée, petite salle de réveil attenante.
 Pièces à cloisonner : 1 salle d’opération d’environ 25 × 25 studs, 1 sas de lavage, 1 salle de réveil.
 
-STYLE ET COULEURS
-- Couleur du secteur : orange foncé (#FB923C), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée
-- Sol : béton gris avec zone de sécurité marquée devant la cellule
-- Plafond : béton renforcé
-- Éclairage : blanc neutre, gyrophares orange au-dessus des portes
-- Signalétique : code « M-06 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : orange foncé (#FB923C) ; murs : Béton armé épais gris moyen, bandes d’alerte orange et noir autour des ouvertures, vitre blindée renforcée ; éclairage : blanc neutre, gyrophares orange au-dessus des portes
+- Signalétique : code « M-06 » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 15.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete, RGB 150, 146, 138, zone de sécurité hachurée orange et noir de 4 studs devant la cellule (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 240, 220, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 21, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#FB923C), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
@@ -2791,6 +4227,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2807,13 +4252,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
 Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « STO-2 » et niveau d’accès « LOG-L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « STO-2 » et accès « LOG-L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 14 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 225 (est-ouest) × 145 (nord-sud), soit 32625 studs²
@@ -2823,6 +4276,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 112 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2839,13 +4301,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
 Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « MNT-2 » et niveau d’accès « ING-L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « MNT-2 » et accès « ING-L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 145 (nord-sud), soit 28275 studs²
@@ -2855,6 +4325,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2871,13 +4350,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « ESC-CD » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « ESC-CD » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 145 (nord-sud), soit 28275 studs²
@@ -2887,6 +4374,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2903,13 +4399,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
 Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
-- Sol : résine grise claire
-- Plafond : faux plafond technique avec grilles de ventilation
-- Éclairage : blanc froid
-- Signalétique : code « LAB-2 » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation ; éclairage : blanc froid
+- Signalétique : code « LAB-2 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 190, 190, 195 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 235, 242, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 215 (est-ouest) × 145 (nord-sud), soit 31175 studs²
@@ -2919,6 +4423,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 107 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2937,13 +4450,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
 Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
 
-STYLE ET COULEURS
-- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
-- Sol : sol PVC clair (blanc / vert d’eau) sans joint
-- Plafond : faux plafond blanc
-- Éclairage : blanc neutre très lumineux
-- Signalétique : code « MED-3 » et niveau d’accès « MED-L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : turquoise (#2DD4BF) ; murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin ; éclairage : blanc neutre très lumineux
+- Signalétique : code « MED-3 » et accès « MED-L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 215, 225, 222, sans joint (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 245, 252, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#2DD4BF), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 95 (nord-sud), soit 14725 studs²
@@ -2953,6 +4474,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 35 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -2969,13 +4499,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
 Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « TAC-3 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « TAC-3 » et accès « L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 200 (est-ouest) × 100 (nord-sud), soit 20000 studs²
@@ -2985,6 +4523,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 100 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3001,13 +4548,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
 Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « LOCK-3 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « LOCK-3 » et accès « L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 155 (est-ouest) × 95 (nord-sud), soit 14725 studs²
@@ -3017,6 +4572,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 115 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3033,13 +4597,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Arène : très grand volume sur toute la hauteur, galerie d’observation vitrée en hauteur sur un côté, accès par sas blindé.
 Pièces à cloisonner : 1 arène, 1 galerie d’observation en hauteur, 1 sas d’accès.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation
-- Sol : résine grise claire
-- Plafond : faux plafond technique avec grilles de ventilation
-- Éclairage : blanc froid
-- Signalétique : code « TST-3 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Panneaux blancs ou gris clair, bandeau violet, grandes vitres d’observation ; éclairage : blanc froid
+- Signalétique : code « TST-3 » et accès « L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 21 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 190, 190, 195 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 235, 242, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 330 (est-ouest) × 100 (nord-sud), soit 33000 studs²
@@ -3049,6 +4621,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 165 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3065,13 +4646,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
 Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « MNT-3 » et niveau d’accès « ING-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « MNT-3 » et accès « ING-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 115 (est-ouest) × 120 (nord-sud), soit 13800 studs²
@@ -3081,6 +4670,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 55 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3097,13 +4695,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle du réacteur : grand puits central circulaire sur toute la hauteur, coursive périphérique surélevée, salle de contrôle vitrée sur un côté.
 Pièces à cloisonner : 1 puits du réacteur, 1 coursive périphérique, 1 salle de contrôle vitrée.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « REAC-3 » et niveau d’accès « ING-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « REAC-3 » et accès « ING-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 21 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 330 (est-ouest) × 135 (nord-sud), soit 44550 studs²
@@ -3113,6 +4719,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 165 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3129,13 +4744,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « GEN-3 » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « GEN-3 » et accès « ING » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 115 (est-ouest) × 120 (nord-sud), soit 13800 studs²
@@ -3145,6 +4768,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 55 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3161,13 +4793,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
-- Sol : acier strié ou béton noirci
-- Plafond : béton renforcé avec poutres apparentes
-- Éclairage : éclairage rouge d’alerte et blanc faible
-- Signalétique : code « H-01 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : rouge (#F87171) ; murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches) ; éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-01 » et accès « L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 135 (nord-sud), soit 23625 studs²
@@ -3177,6 +4817,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3193,13 +4842,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Bloc opératoire : salle d’opération fermée au centre, sas de lavage à l’entrée, petite salle de réveil attenante.
 Pièces à cloisonner : 1 salle d’opération d’environ 25 × 25 studs, 1 sas de lavage, 1 salle de réveil.
 
-STYLE ET COULEURS
-- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
-- Sol : acier strié ou béton noirci
-- Plafond : béton renforcé avec poutres apparentes
-- Éclairage : éclairage rouge d’alerte et blanc faible
-- Signalétique : code « H-02 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : rouge (#F87171) ; murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches) ; éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-02 » et accès « L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -3209,6 +4866,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3225,13 +4891,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
-- Sol : acier strié ou béton noirci
-- Plafond : béton renforcé avec poutres apparentes
-- Éclairage : éclairage rouge d’alerte et blanc faible
-- Signalétique : code « H-03 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : rouge (#F87171) ; murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches) ; éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-03 » et accès « L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -3241,6 +4915,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3257,13 +4940,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
-- Sol : acier strié ou béton noirci
-- Plafond : béton renforcé avec poutres apparentes
-- Éclairage : éclairage rouge d’alerte et blanc faible
-- Signalétique : code « H-04 » et niveau d’accès « L3-L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : rouge (#F87171) ; murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches) ; éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-04 » et accès « L3-L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 145 (nord-sud), soit 25375 studs²
@@ -3273,6 +4964,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3289,13 +4989,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
-- Sol : acier strié ou béton noirci
-- Plafond : béton renforcé avec poutres apparentes
-- Éclairage : éclairage rouge d’alerte et blanc faible
-- Signalétique : code « H-05 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : rouge (#F87171) ; murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches) ; éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-05 » et accès « L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 165 (est-ouest) × 145 (nord-sud), soit 23925 studs²
@@ -3305,6 +5013,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3321,13 +5038,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
-- Sol : acier strié ou béton noirci
-- Plafond : béton renforcé avec poutres apparentes
-- Éclairage : éclairage rouge d’alerte et blanc faible
-- Signalétique : code « H-06 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : rouge (#F87171) ; murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches) ; éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-06 » et accès « L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 150 (est-ouest) × 135 (nord-sud), soit 20250 studs²
@@ -3337,6 +5062,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3353,13 +5087,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
-- Sol : acier strié ou béton noirci
-- Plafond : béton renforcé avec poutres apparentes
-- Éclairage : éclairage rouge d’alerte et blanc faible
-- Signalétique : code « H-07 » et niveau d’accès « L4-L5 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : rouge (#F87171) ; murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches) ; éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-07 » et accès « L4-L5 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 24.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 30, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
@@ -3369,6 +5111,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3385,13 +5136,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
-- Sol : acier strié ou béton noirci
-- Plafond : béton renforcé avec poutres apparentes
-- Éclairage : éclairage rouge d’alerte et blanc faible
-- Signalétique : code « H-08 » et niveau d’accès « L3-L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : rouge (#F87171) ; murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches) ; éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-08 » et accès « L3-L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
@@ -3401,6 +5160,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3417,13 +5185,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Cellule de confinement fermée occupant environ les deux tiers de la surface, séparée par un mur blindé épais (3 studs) d’un couloir de service / observation le long du mur d’entrée. Baie vitrée blindée dans ce mur pour l’observation. Sas d’entrée de la cellule (petit volume à deux portes) côté couloir de service. Sol de la cellule d’un seul tenant, sans recoin.
 Pièces à cloisonner : 1 cellule de confinement, 1 couloir de service / observation, 1 sas d’entrée de la cellule.
 
-STYLE ET COULEURS
-- Couleur du secteur : rouge (#F87171), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches)
-- Sol : acier strié ou béton noirci
-- Plafond : béton renforcé avec poutres apparentes
-- Éclairage : éclairage rouge d’alerte et blanc faible
-- Signalétique : code « H-09 » et niveau d’accès « L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : rouge (#F87171) ; murs : Béton blindé très épais gris foncé, bandes rouges et noires, plaques d’acier rivetées autour des portes, aucune vitre directe (caméras uniquement ou vitre multi-couches) ; éclairage : éclairage rouge d’alerte et blanc faible
+- Signalétique : code « H-09 » et accès « L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 60, 60, 62 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 225, 215, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#F87171), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 140 (nord-sud), soit 23800 studs²
@@ -3433,6 +5209,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3449,13 +5234,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : violet (#C084FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Emplacement réservé : murs bruts sans finition
-- Sol : dalle béton brute
-- Plafond : à définir
-- Éclairage : à définir
-- Signalétique : code « H-10 » et niveau d’accès « L4 / MS » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : violet (#C084FC) ; murs : Emplacement réservé : murs bruts sans finition ; éclairage : à définir
+- Signalétique : code « H-10 » et accès « L4 / MS » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 0 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 90, 90 (violet désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 20.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Concrete brut (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 255, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 26, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#C084FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 170 (est-ouest) × 145 (nord-sud), soit 24650 studs²
@@ -3465,6 +5258,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Aucune porte calculée (emplacement réservé).
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3481,13 +5283,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Local technique : grand volume avec passages techniques le long des murs, plafond haut pour les conduites, caillebotis en mezzanine possible.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « EAUX-3 » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « EAUX-3 » et accès « ING » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 14 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 225 (est-ouest) × 145 (nord-sud), soit 32625 studs²
@@ -3497,6 +5307,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 112 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3513,13 +5332,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Local technique : grand volume avec passages techniques le long des murs, plafond haut pour les conduites, caillebotis en mezzanine possible.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « GEO-3 » et niveau d’accès « ING » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « GEO-3 » et accès « ING » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 145 (nord-sud), soit 28275 studs²
@@ -3529,6 +5356,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3545,13 +5381,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Bunker : grand volume aux murs épais (4 studs), plafond bas renforcé, une seule entrée en chicane, bloc sanitaires fermé.
 Pièces à cloisonner : 1 grand abri + 1 bloc sanitaires + 1 réserve.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « TUN-3 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « TUN-3 » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 145 (nord-sud), soit 28275 studs²
@@ -3561,6 +5405,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 97 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3577,13 +5430,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Bunker : grand volume aux murs épais (4 studs), plafond bas renforcé, une seule entrée en chicane, bloc sanitaires fermé.
 Pièces à cloisonner : 1 grand abri + 1 bloc sanitaires + 1 réserve.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « OGIVE » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « OGIVE » et accès « L5 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 215 (est-ouest) × 145 (nord-sud), soit 31175 studs²
@@ -3593,6 +5454,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 107 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3611,13 +5481,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume libre sans cloisonnement intérieur.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
-- Sol : asphalte ou dalle béton
-- Plafond : toiture métallique ou ciel ouvert
-- Éclairage : projecteurs extérieurs
-- Signalétique : code « VERS GATE B » et niveau d’accès « L2 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
+- Signalétique : code « VERS GATE B » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 145 (est-ouest) × 85 (nord-sud), soit 12325 studs²
@@ -3627,6 +5505,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 72 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3643,13 +5530,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
 Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MIR-F1 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-F1 » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 58 (est-ouest) × 58 (nord-sud), soit 3364 studs²
@@ -3659,6 +5554,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 29 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3675,13 +5579,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Tour de guet : base fermée avec escalier ou échelle, plateforme d’observation en hauteur ouverte sur les quatre côtés par des baies, garde-corps.
 Pièces à cloisonner : 1 base fermée + 1 plateforme haute.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MIR-F2 » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MIR-F2 » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 26.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 32, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 58 (est-ouest) × 58 (nord-sud), soit 3364 studs²
@@ -3691,6 +5603,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 29 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3707,13 +5628,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Poste de garde traversé par la voie : guérite fermée et vitrée d’un côté de la voie, passage véhicules au centre, passage piéton séparé par un muret.
 Pièces à cloisonner : 1 guérite de contrôle vitrée.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « PORT-FOB » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « PORT-FOB » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 90 (est-ouest) × 120 (nord-sud), soit 10800 studs²
@@ -3725,6 +5654,15 @@ OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 - Contrôle « Portail Blindé & Herse FOB » dans un mur de la salle : badge L3 (GATE)
 - Contrôle « Checkpoint Militaire Entrée FOB » dans un mur de la salle : badge L3 (CHK)
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3741,13 +5679,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Hall d’accueil : grand volume ouvert avec un comptoir maçonné face à l’entrée et une zone d’attente ; une pièce arrière fermée pour le personnel.
 Pièces à cloisonner : 1 hall + 1 pièce arrière réservée au personnel d’environ 15 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « CHK-FOB » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « CHK-FOB » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 100 (est-ouest) × 100 (nord-sud), soit 10000 studs²
@@ -3757,6 +5703,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3773,13 +5728,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Stand de tir : pas de tir couvert près de l’entrée, couloirs de tir séparés par des murets, mur pare-balles épais au fond.
 Pièces à cloisonner : 1 pas de tir + 1 zone de tir découpée en couloirs.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MTF-CQB » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MTF-CQB » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 18 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 290 (est-ouest) × 130 (nord-sud), soit 37700 studs²
@@ -3789,6 +5752,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 145 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3805,13 +5777,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Aire de stationnement : dalle ouverte, voies de circulation de 20 studs, aucun cloisonnement.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « MTF-GAR » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « MTF-GAR » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 17 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 270 (est-ouest) × 130 (nord-sud), soit 35100 studs²
@@ -3821,6 +5801,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 135 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3837,13 +5826,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de soins : grand volume avec des boxes séparés par des cloisons basses ; une pièce fermée pour la réserve de matériel.
 Pièces à cloisonner : 8 boxes de soins d’environ 10 × 10 studs + 1 réserve fermée.
 
-STYLE ET COULEURS
-- Couleur du secteur : turquoise (#2DD4BF), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin
-- Sol : sol PVC clair (blanc / vert d’eau) sans joint
-- Plafond : faux plafond blanc
-- Éclairage : blanc neutre très lumineux
-- Signalétique : code « MTF-MED » et niveau d’accès « MED » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : turquoise (#2DD4BF) ; murs : Panneaux lisses blancs lavables, bandeau turquoise, angles arrondis, cloisons vitrées entre les espaces de soin ; éclairage : blanc neutre très lumineux
+- Signalétique : code « MTF-MED » et accès « MED » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material SmoothPlastic, RGB 215, 225, 222, sans joint (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 245, 252, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#2DD4BF), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 185 (est-ouest) × 95 (nord-sud), soit 17575 studs²
@@ -3853,6 +5850,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 92 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3869,13 +5875,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
 Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MTF-RAD » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MTF-RAD » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 210 (est-ouest) × 95 (nord-sud), soit 19950 studs²
@@ -3885,6 +5899,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 105 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3901,13 +5924,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Dortoir / vestiaires : un grand volume pour les couchages ou casiers, et un bloc sanitaires fermé dans un angle.
 Pièces à cloisonner : 1 chambrée ou zone casiers + 1 bloc sanitaires (douches et toilettes) d’environ 68 × 15 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MTF-CAS » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MTF-CAS » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 123 (nord-sud), soit 25215 studs²
@@ -3917,6 +5948,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 103 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3933,13 +5973,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
 Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MTF-ARM2 » et niveau d’accès « L3-L4 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MTF-ARM2 » et accès « L3-L4 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 123 (nord-sud), soit 23985 studs²
@@ -3949,6 +5997,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur sud, centrée à 98 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3965,13 +6022,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
 Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « MTF-CMD » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « MTF-CMD » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 110 (nord-sud), soit 22550 studs²
@@ -3981,6 +6046,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 103 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -3997,13 +6071,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Entrepôt : grand volume libre sans poteau au centre, quai de chargement surélevé (1 à 2 studs) côté accès véhicules, petite pièce de bureau dans un angle.
 Pièces à cloisonner : 1 grand volume de stockage + 1 bureau de quai d’environ 12 × 10 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert olive (#A3E635), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir
-- Sol : béton industriel avec allées peintes
-- Plafond : charpente métallique apparente, grande hauteur
-- Éclairage : projecteurs industriels
-- Signalétique : code « MTF-LOG » et niveau d’accès « LOG-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
+- Signalétique : code « MTF-LOG » et accès « LOG-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 195 (est-ouest) × 110 (nord-sud), soit 21450 studs²
@@ -4013,6 +6095,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 98 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -4029,13 +6120,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle technique : allées parallèles de 4 à 6 studs entre des emplacements de baies, faux plancher, accès par une seule porte.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « FOB-GEN » et niveau d’accès « ING-L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « FOB-GEN » et accès « ING-L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 145 (est-ouest) × 150 (nord-sud), soit 21750 studs²
@@ -4045,6 +6144,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 72 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -4061,13 +6169,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Héliport : dalle surélevée avec plateforme circulaire de 40 studs minimum dégagée, petit abri fermé en bordure.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
-- Sol : asphalte ou dalle béton
-- Plafond : toiture métallique ou ciel ouvert
-- Éclairage : projecteurs extérieurs
-- Signalétique : code « HELI-MTF » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
+- Signalétique : code « HELI-MTF » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 17 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 270 (est-ouest) × 150 (nord-sud), soit 40500 studs²
@@ -4077,6 +6193,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 135 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -4093,13 +6218,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grand volume ouvert sur deux hauteurs si possible ; zone cuisine / comptoir fermée par un mur percé d’un passe-plat sur un des grands côtés.
 Pièces à cloisonner : 1 grande salle + 1 cuisine fermée avec passe-plat.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « MTF-VIE » et niveau d’accès « L3 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « MTF-VIE » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 12.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 18, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 150 (nord-sud), soit 26250 studs²
@@ -4109,6 +6242,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur nord, centrée à 87 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -4125,13 +6267,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Volume de sas : deux ouvertures sur des murs opposés, aucun cloisonnement intérieur, une guérite vitrée de contrôle sur un côté.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « SAS-O5 » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « SAS-O5 » et accès « L5 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 5 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 85 (est-ouest) × 84 (nord-sud), soit 7140 studs²
@@ -4142,6 +6292,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 - Contrôle « Sas Blindé Biométrique O5 (L5) » dans un mur de la salle : badge L5 (BLAST)
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -4158,13 +6317,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Armurerie : zone de distribution derrière un comptoir grillagé près de l’entrée, réserve fermée à l’arrière (murs renforcés), une seule porte vers la réserve.
 Pièces à cloisonner : 1 zone de distribution + 1 réserve fermée aux murs renforcés.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu (#60A5FA), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles
-- Sol : caillebotis ou béton gris foncé antidérapant
-- Plafond : plafond technique apparent (chemins de câbles)
-- Éclairage : blanc froid, accents bleus
-- Signalétique : code « A1-POST » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
+- Signalétique : code « A1-POST » et accès « L5 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 155 (nord-sud), soit 27125 studs²
@@ -4174,6 +6341,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 77 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -4190,13 +6366,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Grande salle d’un seul volume, plafond plus haut, avec éventuellement une petite pièce annexe fermée (archives / bureau) dans un angle.
 Pièces à cloisonner : 1 salle principale + 1 petite pièce annexe (archives ou bureau) d’environ 12 × 12 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « O5-SAL » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « O5-SAL » et accès « L5 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 175 (est-ouest) × 155 (nord-sud), soit 27125 studs²
@@ -4206,6 +6390,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur est, centrée à 58 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -4222,13 +6415,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Plateau de bureaux : un couloir intérieur dessert plusieurs bureaux fermés par des cloisons légères (environ 10 × 12 studs chacun).
 Pièces à cloisonner : 8 bureaux fermés d’environ 10 × 12 studs desservis par un couloir intérieur de 6 studs.
 
-STYLE ET COULEURS
-- Couleur du secteur : vert sapin (#52B788), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux
-- Sol : moquette gris foncé ou parquet sombre
-- Plafond : faux plafond à dalles blanches
-- Éclairage : lumière chaude et uniforme
-- Signalétique : code « O5-QG » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : vert sapin (#52B788) ; murs : Murs lisses beige clair ou blanc cassé, plinthes et bandeau à hauteur des yeux en vert sapin, cloisons vitrées possibles entre les bureaux ; éclairage : lumière chaude et uniforme
+- Signalétique : code « O5-QG » et accès « L5 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 8 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : dalles 6 × 6 studs, Material Slate, RGB 170, 165, 155, joints 0.1 stud RGB 120, 116, 108 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 236, 210, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#52B788), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 135 (est-ouest) × 155 (nord-sud), soit 20925 studs²
@@ -4238,6 +6439,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 77 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -4254,13 +6464,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Salle de contrôle d’un seul volume ; estrade basse (1 stud) face à un mur d’écrans ; éventuelle baie vitrée donnant sur la zone surveillée.
 Pièces à cloisonner : 1 salle de contrôle unique (pas de sous-pièce).
 
-STYLE ET COULEURS
-- Couleur du secteur : gris (#94A3B8), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs
-- Sol : caillebotis métallique ou béton
-- Plafond : technique apparent
-- Éclairage : néons blancs
-- Signalétique : code « O5-SYS » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : gris (#94A3B8) ; murs : Béton ou tôle gris neutre, marquages techniques, gaines et conduites apparentes le long des murs ; éclairage : néons blancs
+- Signalétique : code « O5-SYS » et accès « L5 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 8 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Metal (caillebotis) ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 240, 245, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 19, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#94A3B8), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 135 (est-ouest) × 155 (nord-sud), soit 20925 studs²
@@ -4270,6 +6488,15 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 58 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -4286,13 +6513,21 @@ CE QU’ON Y TROUVE (organisation, sans mobilier)
 Héliport : dalle surélevée avec plateforme circulaire de 40 studs minimum dégagée, petit abri fermé en bordure.
 Pièces à cloisonner : aucune : volume unique.
 
-STYLE ET COULEURS
-- Couleur du secteur : bleu ciel (#7DD3FC), à utiliser en bandeau sur les murs, autour des portes et sur la signalétique
-- Murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès
-- Sol : asphalte ou dalle béton
-- Plafond : toiture métallique ou ciel ouvert
-- Éclairage : projecteurs extérieurs
-- Signalétique : code « HELI-VIP » et niveau d’accès « L5 » peints à côté de chaque porte, dans la couleur du secteur
+AMBIANCE
+- Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
+- Signalétique : code « HELI-VIP » et accès « L5 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
+
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 22 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
+- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
+- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
+- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
+- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
+- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 345 (est-ouest) × 175 (nord-sud), soit 60375 studs²
@@ -4303,6 +6538,15 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur nord, centrée à 190 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
 - Contrôle « Porte Blindée Escorte VIP O5 » dans un mur de la salle : badge L5 (KEYCARD)
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
 Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
@@ -4325,11 +6569,23 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
-STYLE ET COULEURS
-- Couleur du noyau : vert sapin (#52B788) en bandeau, sur les portes palières et sur la lettre « A » géante peinte à chaque palier
-- Murs : béton peint gris clair, numéro du niveau peint en grand sur chaque palier (0, −1, −2, −3)
-- Sol : béton antidérapant, nez de marche peints en jaune
-- Éclairage : blanc neutre, éclairage de secours vert au-dessus des sorties
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Couleur du noyau : vert sapin (#52B788)
+- Murs : Material Concrete, RGB 163, 157, 145, avec une bande de 1 stud de haut à 3 studs du sol, Material SmoothPlastic, couleur du noyau, continue sur tous les murs du palier
+- Numéro du niveau (0, −1, −2, −3) peint en noir (RGB 20, 20, 20), 8 studs de haut, sur le mur face à l’arrivée de l’escalier ; lettre du noyau à côté dans sa couleur
+- Escalier : marches pleines de 1 stud de haut et 1.5 stud de profondeur, limon plein jusqu’au sol (aucun dessous vide visible), demi-palier plein de la largeur de la volée ; nez de marche en bande Neon ou SmoothPlastic jaune (RGB 230, 180, 30) de 0.2 stud
+- Garde-corps : muret plein de 3.5 studs en béton côté vide, ou rambarde métallique (Material Metal, RGB 50, 50, 50) avec poteaux tous les 4 studs
+- Portes d’ascenseur et portes palières : panneaux Material SmoothPlastic couleur du noyau, encadrement saillant de 1 stud, panneau « SORTIE » Neon vert (RGB 40, 220, 120) au-dessus de la sortie
+- Sol : Material Concrete, RGB 150, 146, 138 (jamais noir) ; plafond : RGB 92, 88, 82 ; réglettes Neon encastrées 1 × 5 studs, SurfaceLight Brightness 1.5
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 OUVERTURES PAR NIVEAU
 Surface — coin nord-ouest de la cage en (632, 552) sur le plan de l’étage :
@@ -4361,11 +6617,23 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
-STYLE ET COULEURS
-- Couleur du noyau : vert olive (#A3E635) en bandeau, sur les portes palières et sur la lettre « B » géante peinte à chaque palier
-- Murs : béton peint gris clair, numéro du niveau peint en grand sur chaque palier (0, −1, −2, −3)
-- Sol : béton antidérapant, nez de marche peints en jaune
-- Éclairage : blanc neutre, éclairage de secours vert au-dessus des sorties
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Couleur du noyau : vert olive (#A3E635)
+- Murs : Material Concrete, RGB 163, 157, 145, avec une bande de 1 stud de haut à 3 studs du sol, Material SmoothPlastic, couleur du noyau, continue sur tous les murs du palier
+- Numéro du niveau (0, −1, −2, −3) peint en noir (RGB 20, 20, 20), 8 studs de haut, sur le mur face à l’arrivée de l’escalier ; lettre du noyau à côté dans sa couleur
+- Escalier : marches pleines de 1 stud de haut et 1.5 stud de profondeur, limon plein jusqu’au sol (aucun dessous vide visible), demi-palier plein de la largeur de la volée ; nez de marche en bande Neon ou SmoothPlastic jaune (RGB 230, 180, 30) de 0.2 stud
+- Garde-corps : muret plein de 3.5 studs en béton côté vide, ou rambarde métallique (Material Metal, RGB 50, 50, 50) avec poteaux tous les 4 studs
+- Portes d’ascenseur et portes palières : panneaux Material SmoothPlastic couleur du noyau, encadrement saillant de 1 stud, panneau « SORTIE » Neon vert (RGB 40, 220, 120) au-dessus de la sortie
+- Sol : Material Concrete, RGB 150, 146, 138 (jamais noir) ; plafond : RGB 92, 88, 82 ; réglettes Neon encastrées 1 × 5 studs, SurfaceLight Brightness 1.5
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 OUVERTURES PAR NIVEAU
 Surface — coin nord-ouest de la cage en (1312, 552) sur le plan de l’étage :
@@ -4399,11 +6667,23 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
-STYLE ET COULEURS
-- Couleur du noyau : bleu (#60A5FA) en bandeau, sur les portes palières et sur la lettre « C » géante peinte à chaque palier
-- Murs : béton peint gris clair, numéro du niveau peint en grand sur chaque palier (0, −1, −2, −3)
-- Sol : béton antidérapant, nez de marche peints en jaune
-- Éclairage : blanc neutre, éclairage de secours vert au-dessus des sorties
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Couleur du noyau : bleu (#60A5FA)
+- Murs : Material Concrete, RGB 163, 157, 145, avec une bande de 1 stud de haut à 3 studs du sol, Material SmoothPlastic, couleur du noyau, continue sur tous les murs du palier
+- Numéro du niveau (0, −1, −2, −3) peint en noir (RGB 20, 20, 20), 8 studs de haut, sur le mur face à l’arrivée de l’escalier ; lettre du noyau à côté dans sa couleur
+- Escalier : marches pleines de 1 stud de haut et 1.5 stud de profondeur, limon plein jusqu’au sol (aucun dessous vide visible), demi-palier plein de la largeur de la volée ; nez de marche en bande Neon ou SmoothPlastic jaune (RGB 230, 180, 30) de 0.2 stud
+- Garde-corps : muret plein de 3.5 studs en béton côté vide, ou rambarde métallique (Material Metal, RGB 50, 50, 50) avec poteaux tous les 4 studs
+- Portes d’ascenseur et portes palières : panneaux Material SmoothPlastic couleur du noyau, encadrement saillant de 1 stud, panneau « SORTIE » Neon vert (RGB 40, 220, 120) au-dessus de la sortie
+- Sol : Material Concrete, RGB 150, 146, 138 (jamais noir) ; plafond : RGB 92, 88, 82 ; réglettes Neon encastrées 1 × 5 studs, SurfaceLight Brightness 1.5
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 OUVERTURES PAR NIVEAU
 Surface — coin nord-ouest de la cage en (972, 377) sur le plan de l’étage :
@@ -4437,11 +6717,23 @@ DIMENSIONS (intérieures, en studs)
 - Hauteur d’étage : Surface 18, −1 16, −2 18, −3 24 (plus 2 studs de dalle entre deux niveaux)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
-STYLE ET COULEURS
-- Couleur du noyau : turquoise (#2DD4BF) en bandeau, sur les portes palières et sur la lettre « D » géante peinte à chaque palier
-- Murs : béton peint gris clair, numéro du niveau peint en grand sur chaque palier (0, −1, −2, −3)
-- Sol : béton antidérapant, nez de marche peints en jaune
-- Éclairage : blanc neutre, éclairage de secours vert au-dessus des sorties
+FINITIONS DÉTAILLÉES (paramètres Roblox)
+- Couleur du noyau : turquoise (#2DD4BF)
+- Murs : Material Concrete, RGB 163, 157, 145, avec une bande de 1 stud de haut à 3 studs du sol, Material SmoothPlastic, couleur du noyau, continue sur tous les murs du palier
+- Numéro du niveau (0, −1, −2, −3) peint en noir (RGB 20, 20, 20), 8 studs de haut, sur le mur face à l’arrivée de l’escalier ; lettre du noyau à côté dans sa couleur
+- Escalier : marches pleines de 1 stud de haut et 1.5 stud de profondeur, limon plein jusqu’au sol (aucun dessous vide visible), demi-palier plein de la largeur de la volée ; nez de marche en bande Neon ou SmoothPlastic jaune (RGB 230, 180, 30) de 0.2 stud
+- Garde-corps : muret plein de 3.5 studs en béton côté vide, ou rambarde métallique (Material Metal, RGB 50, 50, 50) avec poteaux tous les 4 studs
+- Portes d’ascenseur et portes palières : panneaux Material SmoothPlastic couleur du noyau, encadrement saillant de 1 stud, panneau « SORTIE » Neon vert (RGB 40, 220, 120) au-dessus de la sortie
+- Sol : Material Concrete, RGB 150, 146, 138 (jamais noir) ; plafond : RGB 92, 88, 82 ; réglettes Neon encastrées 1 × 5 studs, SurfaceLight Brightness 1.5
+
+RÈGLES DE PROPRETÉ
+- Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
+- Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
+- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
+- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
+- Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 OUVERTURES PAR NIVEAU
 Surface — coin nord-ouest de la cage en (972, 767) sur le plan de l’étage :
