@@ -107,7 +107,7 @@ const SCENARIOS = {
     paths: {
       '-1': [
         {d:'M 1365 915 H 1065 V 735 H 928', color:'#22d3ee'},
-        {d:'M 1098 640 V 675 H 900 V 707', color:'#38bdf8', dash:true}
+        {d:'M 1105 635 V 675 H 900 V 707', color:'#38bdf8', dash:true}
       ],
       '-2': [
         {d:'M 800 703 V 720 H 615 V 460 H 635', color:'#22d3ee'},
@@ -120,13 +120,13 @@ const SCENARIOS = {
     title: 'Scénario 2 · Révolte Classe-D (15+ CD · 3 Axes)',
     summary: 'CDC spacieux au Sud-Est (−1) : les CD doivent percer le tampon Sécurité/Logistique avant d’atteindre l’Atrium ou l’Admin au Nord-Ouest.',
     steps: [
-      'Axe Frontal : Poussée coordonnée depuis CDC-1 par le Sas Transfert (SAS-D) vers l’Atrium et le bloc Scientifique (−1).',
+      'Axe Frontal : Poussée coordonnée depuis le Bloc Cellules (CDC-1) et la Grande Cour (CDC-VIE) par le Sas Transfert (SAS-D) vers l’Atrium (−1).',
       'Axe Maintenance (Flanc) : Outils à l’Atelier CD → forçage porte MNT-D vers le Noyau D ou vers les niveaux de confinement (−2 / −3).',
-      'Axe Furtif (Vent) : Conduit sous l’Atelier CD → Noyau D → fuite vers Surface (DRAIN) ou descente clandestine vers les Égouts (−3).'
+      'Axe Furtif (Vent) : Conduit sous la Grande Cour / Atelier CD → Noyau D → fuite vers Surface (DRAIN) ou descente clandestine vers les Égouts (−3).'
     ],
     paths: {
       '-1': [
-        {d:'M 1365 915 H 1065 V 675 H 900', color:'#ef4444'},
+        {d:'M 1420 922 H 1065 V 675 H 900', color:'#ef4444'},
         {d:'M 985 922 H 900 V 763', color:'#f59e0b'},
         {d:'M 1082 1005 V 1035 H 900 V 763', color:'#facc15', dash:true}
       ],
@@ -335,12 +335,13 @@ const FLOORS = [
     subtitle: '1760 × 1080 studs (aéré pour 41 salles & 50 joueurs) · Admin NO, Sécurité N, Médical NE, Logistique E, Ingé SO, CDC SE & Pôle Social/Labo Centre',
     corridors: [
       // Axe Principal Ouest ↔ Est aligné sur Noyau A (560) & Noyau B (1240) à Y:520
-      {d:'M 480 520 H 532 M 588 520 H 1212 M 1268 520 H 1315', w:22},
+      {d:'M 480 520 H 532 M 588 520 H 1212 M 1268 520 H 1315', w:20},
       // Grand Anneau Central (Y:385 / Y:675, X:1240 ; Noyau A ouvre uniquement via ALPHA Ouest & P1 Est)
       {d:'M 597 385 H 1240 M 245 675 H 1607 M 1240 320 V 492 M 1240 548 V 675', w:20},
       {d:'M 900 155 V 317 M 900 373 V 385 M 900 675 V 707 M 755 735 H 872 M 928 735 H 1000 M 900 763 V 922 H 985', w:20},
-      // Pôle Social & Scientifique : entrées Nord/Sud propres
-      {d:'M 735 385 V 405 M 938 385 V 405 M 1115 385 V 405 M 710 640 V 675 M 898 640 V 675 M 1098 640 V 675', w:18},
+      // Pôle Social & Scientifique : entrées Nord, Centre (y=520) & Sud dégagées
+      {d:'M 740 385 V 414 M 937 385 V 414 M 1112 385 V 414 M 722 635 V 675 M 912 635 V 675 M 1105 635 V 675', w:18},
+      {d:'M 740 500 V 520 M 937 500 V 520 M 1112 500 V 520 M 722 520 V 540 M 912 520 V 540 M 1105 520 V 540', w:16},
       // Admin & Direction (Nord-Ouest) — isolé derrière ALPHA (506,520) & ADM-S (410,675), sans contournement Est
       {d:'M 392 160 V 205 M 122 305 V 325 H 245 M 245 160 V 675', w:18},
       {d:'M 200 255 H 315 M 210 397 H 280 M 362 445 V 470 M 210 520 H 280 M 210 625 H 245', w:14},
@@ -357,14 +358,14 @@ const FLOORS = [
       {d:'M 275 675 V 935 H 255 M 255 777 H 275 M 150 845 V 875 M 397 845 V 875 M 632 845 V 875', w:14},
       // Sud-Est Grand CDC & Conciergerie
       {d:'M 1065 675 V 710 M 1235 675 V 710 M 1415 675 V 710 M 1507 675 V 805', w:18},
-      {d:'M 1065 800 V 840 M 1065 805 H 1532 V 922 H 1550 M 1235 785 V 825 M 1415 785 V 825', w:18},
-      {d:'M 1180 922 H 1215 M 1515 922 H 1550', w:16}
+      {d:'M 1065 800 V 835 M 1065 805 H 1567 V 922 H 1585 M 1235 785 V 835 M 1415 785 V 825', w:18},
+      {d:'M 1310 922 H 1345 M 1550 922 H 1585', w:16}
     ],
     vents: [
       {d:'M 1082 1005 V 1035 H 900 V 763', label:'Conduit Évasion Atelier CD (SE) → Noyau D'},
       {d:'M 900 763 V 1035 H 397 V 995', label:'Gaine Technique Profonde Sud (Noyau D ↔ Pompes/HVAC)'},
       {d:'M 1475 262 H 1720 V 615 H 1690', label:'Conduit HVAC Est (Médical ↔ Logistique)'},
-      {d:'M 710 405 V 355 H 597 V 320', label:'Gaine Ventilation Atrium ↔ Brig/Armurerie (Verrouillée)'}
+      {d:'M 710 414 V 355 H 597 V 320', label:'Gaine Ventilation Atrium ↔ Brig/Armurerie (Verrouillée)'}
     ],
     cameras: [
       {x:597,y:385,deg:45,label:'CAM-11 (Carrefour Sécurité / Atrium)'},
@@ -372,7 +373,7 @@ const FLOORS = [
       {x:1240,y:385,deg:135,label:'CAM-13 (Médical / Logistique)'},
       {x:560,y:675,deg:315,label:'CAM-14 (Tampon Ingé / Admin)'},
       {x:1065,y:675,deg:180,label:'CAM-15 (Sas Transfert CDC)'},
-      {x:1235,y:805,deg:0,label:'CAM-16 (Cour CDC Principale)'},
+      {x:1235,y:805,deg:90,label:'CAM-16 (Grande Cour & Espace de Vie CDC)'},
       {x:900,y:675,deg:180,label:'CAM-17 (Noyau D)'},
       {x:1240,y:675,deg:225,label:'CAM-18 (Accès Logistique / CDC)'}
     ],
@@ -385,13 +386,13 @@ const FLOORS = [
     doors: [
       {x:506,y:520,v:true,badge:'ALPHA',clr:'L1',pos:'top', compact:true, type:'CHK', name:'Checkpoint Contrôle Alpha', note:'Portiques scanners + guichet sécurité reliant le Grand Hall Accueil (ACC-1) au Noyau A.'},
       {x:410,y:675,v:true,badge:'ADM-S',clr:'L1',pos:'top', type:'CHK', name:'Checkpoint Sud Admin & Ouest (L1)', note:'Checkpoint L1 sur le couloir Sud (y=675) empêchant de contourner ALPHA entre la zone centrale et le secteur Admin/Ateliers ING.'},
-      {x:606,y:520,v:true,badge:'P1',clr:'L2',pos:'top', compact:true, type:'CHK', name:'Checkpoint Principal P1', note:'Checkpoint double porte avec vitre pare-balles séparant Noyau A de l’Atrium et des Labos.'},
+      {x:614,y:520,v:true,badge:'P1',clr:'L2',pos:'top', compact:true, type:'CHK', name:'Checkpoint Principal P1', note:'Checkpoint double porte avec vitre pare-balles séparant Noyau A de l’Atrium et des Labos.'},
       {x:245,y:185,v:false,badge:'DIR',clr:'L4',pos:'right', type:'AIRLOCK', name:'Sas Blindé Aile Direction (L4)', note:'Sas biométrique double porte haute sécurité isolant l’accès privé vers ADM-DIR (Directeur & visite O5).'},
       {x:900,y:262,v:false,badge:'SEC',clr:'L2',pos:'right', type:'CHK', name:'Checkpoint Sécurité Noyau C (−1)', note:'Poste de contrôle tactique L2 au Nord du Noyau C filtrant l’accès vers QG Sécurité et ailes Nord.'},
       {x:522,y:692,v:false,badge:'ING',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Technique Ingénierie & Serveurs', note:'Porte renforcée à badge ING/L3 protégeant l’accès Nord aux baies serveurs et contrôle HVAC.'},
       {x:815,y:735,v:true,badge:'SRV',clr:'L3',pos:'top', type:'KEYCARD', name:'Porte Sécurité Serveurs & Réseau (L3)', note:'Porte blindée L3 fermant l’accès Est depuis le Noyau D vers la Salle Serveurs (SRV-1), Hub Portcam et HVAC.'},
       {x:1065,y:692,v:false,badge:'CDC',clr:'L2',pos:'left', type:'CHK', name:'Checkpoint Anti-Émeute CDC', note:'Poste de garde blindé avec vitre d’observation filtrant l’entrée Nord du Sas CDC.'},
-      {x:1065,y:820,v:false,badge:'SAS-D',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Blindé Transfert Classe-D', note:'Sas double porte asservi (verrouillage alterné) empêchant une ruée CD directe vers l’Atrium.'},
+      {x:1065,y:824,v:false,badge:'SAS-D',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Blindé Transfert Classe-D', note:'Sas double porte asservi (verrouillage alterné) empêchant une ruée CD directe vers l’Atrium.'},
       {x:942,y:922,v:true,badge:'MNT-D',clr:'ING',pos:'bottom', type:'KEYCARD', name:'Porte Maintenance Atelier CD', note:'Porte lourde à badge ING/L2 (forçable en émeute CD depuis l’Atelier vers le Noyau D).'},
       {x:1291,y:520,v:true,badge:'LOG',clr:'L2',pos:'top', compact:true, type:'FRET', name:'Porte Fret Grand Entrepôt (−1)', note:'Large porte coulissante industrielle entre le Monte-charge Noyau B et LOG-ENT.'},
       {x:1037,y:352,v:false,badge:'MED',clr:'MED',pos:'right', type:'KEYCARD', name:'Porte Double Médicale Automatique', note:'Porte coulissante vitrée à badge MED/L2 isolant le pôle Infirmerie & Bloc Opératoire.'}
@@ -455,17 +456,17 @@ const FLOORS = [
        interior:'chamber', factions:['LOG','SCI'], rp:['Sas d’isolement pathogène + réserve pharmaceutique par grade.'], combat:['Relié au conduit HVAC Est.']},
 
       // CENTRE : GRAND PÔLE SOCIAL & SCIENTIFIQUE (ZÉRO SCP SUR −1 !)
-      {id:'ADM-VIE', code:'VIE-1', name:'Grand Atrium &\nCafétéria Centrale', x:625, y:405, w:221, h:105, cat:'admin', clr:'L1', dim:'221 × 105 × 18',
+      {id:'ADM-VIE', code:'VIE-1', name:'Grand Atrium &\nCafétéria Centrale', x:640, y:414, w:200, h:86, cat:'admin', clr:'L1', dim:'200 × 86 × 18',
        interior:'cafe', factions:['ADM','SCI','LOG','SEC'], rp:['Immense cantine & place centrale pour les 50 joueurs, totalement à l’abri des SCPs !'], combat:['Piliers de cover au carrefour principal.']},
-      {id:'ADM-LOUNGE', code:'VIE-2', name:'Salon Détente &\nSalle Conférence Staff', x:856, y:405, w:165, h:105, cat:'admin', clr:'L1', dim:'165 × 105 × 15',
+      {id:'ADM-LOUNGE', code:'VIE-2', name:'Salon Détente &\nSalle Conférence Staff', x:860, y:414, w:155, h:86, cat:'admin', clr:'L1', dim:'155 × 86 × 15',
        interior:'meeting', factions:['ADM','SCI','LOG','SEC'], rp:['Espace détente RP, tableaux d’affichage des missions et réunions d’équipes.'], combat:['Double sortie Nord/Sud.']},
-      {id:'SCI-DIR', code:'SCI-HQ', name:'Direction Scientifique\n& Briefing Recherche', x:1031, y:405, w:170, h:105, cat:'lab', clr:'L3', dim:'170 × 105 × 15',
+      {id:'SCI-DIR', code:'SCI-HQ', name:'Direction Scientifique\n& Briefing Recherche', x:1035, y:414, w:155, h:86, cat:'lab', clr:'L3', dim:'155 × 86 × 15',
        interior:'meeting', factions:['SCI','ADM'], rp:['Bureaux des Chefs de Recherche, validation des protocoles avant descente en −2 / −3.'], combat:['Proche du Noyau B et de l’aile Médicale.']},
-      {id:'SCI-CHIM', code:'SCI-PREP', name:'Préparation &\nAnalyse Échantillons', x:625, y:530, w:171, h:110, cat:'lab', clr:'L2', dim:'171 × 110 × 15',
+      {id:'SCI-CHIM', code:'SCI-PREP', name:'Préparation &\nAnalyse Échantillons', x:640, y:540, w:165, h:95, cat:'lab', clr:'L2', dim:'165 × 95 × 15',
        interior:'lab', factions:['SCI','MED'], rp:['Analyses non-anormales, microscopie et préparation d’expériences avant descente en −2.'], combat:['Aucun spécimen vivant stocké ici.']},
-      {id:'SCI-BUR', code:'SCI-DOC', name:'Bureaux Chercheurs\n& Archives Tests', x:806, y:530, w:185, h:110, cat:'lab', clr:'L1', dim:'185 × 110 × 15',
+      {id:'SCI-BUR', code:'SCI-DOC', name:'Bureaux Chercheurs\n& Archives Tests', x:825, y:540, w:175, h:95, cat:'lab', clr:'L1', dim:'175 × 95 × 15',
        interior:'meeting', factions:['SCI','ADM'], rp:['Rédaction des rapports, attribution des Classe-D et gestion des grades Scientifiques.'], combat:['Couloir central du personnel.']},
-      {id:'SCI-SURE', code:'SCI-ARM', name:'Équipement Terrain\n& Briefing Escorte', x:1001, y:530, w:195, h:110, cat:'lab', clr:'L2', dim:'195 × 110 × 15',
+      {id:'SCI-SURE', code:'SCI-ARM', name:'Équipement Terrain\n& Briefing Escorte', x:1020, y:540, w:170, h:95, cat:'lab', clr:'L2', dim:'170 × 95 × 15',
        interior:'lockers', factions:['SCI','SEC'], rp:['Combinaisons, dosimètres et jonction Scientifiques + Escorte avant descente vers −2 / −3.'], combat:['Accès rapide vers le Noyau B et la zone CDC.']},
 
       // LOGISTIQUE (EST)
@@ -487,12 +488,12 @@ const FLOORS = [
        interior:'control', factions:['SEC'], rp:['Poste surélevé blindé commandant portes cellules, alarme émeute et interphone.'], combat:['Vue dominante sur le bloc cellulaire.']},
       {id:'CDC-GARDE', code:'CDC-GD', name:'Poste Garde &\nAnti-Émeute CDC', x:1340, y:710, w:150, h:75, cat:'sec', clr:'L2', dim:'150 × 75 × 14',
        interior:'armory', factions:['SEC'], rp:['Réserve matraques, boucliers et tazers pour les gardes affectés à la CDC.'], combat:['Permet une réaction rapide sans quitter le secteur.']},
-      {id:'CDC-ATEL', code:'CDC-AT', name:'Réfectoire, Douches\n& Atelier CD', x:985, y:840, w:195, h:165, cat:'cdc', clr:'CD', dim:'195 × 165 × 16',
-       interior:'cafe', factions:['CD','LOG'], rp:['Grande cantine CD + blanchisserie/atelier pour trouver outils et objets de contrebande.'], combat:['Porte Maintenance Ouest (MNT-D) + trappe conduit caché Sud vers Noyau D !']},
-      {id:'CDC-BLOC', code:'CDC-1', name:'Zone Carcérale\n(Grand Bloc Cellules)', x:1215, y:825, w:300, h:180, cat:'cdc', clr:'CD', dim:'300 × 180 × 22',
-       interior:'cells', factions:['CD','SEC'], rp:['[Votre build Studio] Spacieux pour 15–20 CD : 2 niveaux de cellules, cour centrale, ligne jaune, tables.'], combat:['Espace ample pour émeutes sans blocage de porte.']},
-      {id:'CDC-ISO', code:'CDC-ISO', name:'Mitard / Isolement\n& Cour Discipline', x:1550, y:825, w:140, h:180, cat:'cdc', clr:'CD-L2', dim:'140 × 180 × 15',
-       interior:'brig', factions:['CD','SEC'], rp:['Cellules d’isolement pour CD récidivistes et fouilles poussées.'], combat:['Cul-de-sac carcéral Est.']}
+      {id:'CDC-VIE', code:'CDC-VIE', name:'Grande Cour, Cantine,\nDouches & Atelier CD', x:985, y:835, w:325, h:170, cat:'cdc', clr:'CD', dim:'325 × 170 × 20',
+       interior:'cafe', factions:['CD','LOG','SEC'], rp:['Cœur de vie des 15–20 Classe-D (55 250 st²) : grande cour centrale, ligne jaune face à SAS-D, tables de réfectoire, sport, douches & blanchisserie/atelier.'], combat:['Plus grand espace du secteur CDC ; porte Maintenance Ouest (MNT-D) + trappe conduit caché Sud vers Noyau D.']},
+      {id:'CDC-BLOC', code:'CDC-1', name:'Bloc Cellules CD\n(2 Niveaux)', x:1345, y:825, w:205, h:180, cat:'cdc', clr:'CD', dim:'205 × 180 × 22',
+       interior:'cells', factions:['CD','SEC'], rp:['Bloc compact sur 2 étages pour 15–20 lits/cellules ; les CD sortent directement vers la Grande Cour (CDC-VIE) sans y stagner.'], combat:['Double accès : Nord depuis Garde/Anti-Émeute (CDC-GD) et Ouest vers la Grande Cour.']},
+      {id:'CDC-ISO', code:'CDC-ISO', name:'Mitard &\nIsolement', x:1585, y:825, w:105, h:180, cat:'cdc', clr:'CD-L2', dim:'105 × 180 × 15',
+       interior:'brig', factions:['CD','SEC'], rp:['Cellules d’isolement compactes pour CD récidivistes et fouilles poussées.'], combat:['Cul-de-sac carcéral Est.']}
     ]
   },
   {
@@ -823,10 +824,16 @@ const MTF_FLOOR =   {
 const ALL_FLOORS = [...FLOORS, MTF_FLOOR];
 
 const layers = {rooms:true, tactical:true, vents:true, security:true, cores:true, hooks:true};
-let activeView = (typeof window !== 'undefined' && window.SITE_PAGE === 'mtf') ? 'mtf' : 'all';
+let activeView = (typeof window !== 'undefined' && window.SITE_PAGE === 'mtf')
+  ? 'mtf'
+  : (typeof window !== 'undefined' && window.SITE_PAGE === 'studio-specs')
+    ? 'studio-specs'
+    : 'all';
 let selectedRoomId = null;
 let factionFilter = 'ALL';
 let activeScenario = 'NONE';
+let fullscreenLevel = null;
+let fsInspectorOpen = false;
 const zoomState = {0:{s:1,x:0,y:0}, '-1':{s:1,x:0,y:0}, '-2':{s:1,x:0,y:0}, '-3':{s:1,x:0,y:0}, 'mtf':{s:1,x:0,y:0}};
 
 function drawInterior(r){
@@ -885,7 +892,8 @@ function drawInterior(r){
   } else if(interior === 'medical'){
     for(let i=0;i<3;i++) g += `<rect x="${x+14+i*36}" y="${y+24}" width="24" height="15" rx="2" fill="rgba(45,212,191,0.22)" stroke="#2dd4bf" stroke-width="0.9"/>`;
   } else if(interior === 'cafe'){
-    for(let i=0;i<3;i++) g += `<circle cx="${x+32+i*44}" cy="${y+h-26}" r="10" fill="rgba(0,0,0,0.32)" stroke="#52b788" stroke-width="1"/>`;
+    const cols = Math.max(3, Math.min(6, Math.floor((w - 36) / 48)));
+    for(let i=0;i<cols;i++) g += `<circle cx="${x+32+i*48}" cy="${y+h-26}" r="10" fill="rgba(0,0,0,0.32)" stroke="#52b788" stroke-width="1"/>`;
   } else if(interior === 'range'){
     for(let i=0;i<5;i++) g += `<line x1="${x+22+i*36}" y1="${y+22}" x2="${x+22+i*36}" y2="${y+h-10}" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 2"/>`;
   } else if(interior === 'parking'){
@@ -1140,13 +1148,13 @@ function renderVerticalGuide(){
       <div class="metric-row"><span>Hauteur Confinement Lourd / Arènes / −3</span><strong>20 – 30 studs haut</strong></div>
       <div class="metric-row"><span>Épaisseur des murs</span><strong>2 – 3 studs</strong></div>
       <div class="metric-row"><span>Portes standard / Portes blindées</span><strong>8 – 10 × 10 studs</strong></div>
-      <div class="metric-row"><span>Conduits d’aération (Vents)</span><strong>5 × 5 studs (accroupi/flank)</strong></div>
+      <div class="metric-row"><span>Conduits d’aération (Vents)</span><strong>4 × 4,5 – 5 × 5 studs (accroupi / crouch)</strong></div>
     </div>
 
     <div class="floor-card">
       <div class="floor-head"><h2>Capacité 50 Joueurs (Répartition idéale)</h2><span>109 zones (Complexe Principal) + 22 zones sur la page Complexe MTF &amp; O5</span></div>
       <ul class="detail-list">
-        <li><strong>15–20 Classe-D (−1) :</strong> Grand CDC (<code>280×175</code>) + Atelier + Mitard + descente dédiée via Noyau D vers −2.</li>
+        <li><strong>15–20 Classe-D (−1) :</strong> Grande Cour / Espace de Vie CD (<code>325×170</code>) + Bloc Cellules 2 niveaux (<code>205×180</code>) + Mitard compact (<code>105×180</code>) + descente dédiée via Noyau D vers −2.</li>
         <li><strong>8–10 Scientifiques (−1 / −2 / −3) :</strong> Labos sûrs (−1), 2 Salles Tests + 12 chambres Sûr/Euclide (−2), 10 Keters + Arène (−3).</li>
         <li><strong>10–12 Sécurité / MTF / Alpha-1 :</strong> Sécurité SD à l’intérieur (0 / −1 / −2) + Base dédiée MTF & Commandement O5 à l’extérieur (FOB Est) + Bastion avancé <code>TAC-3</code> (−3).</li>
         <li><strong>8–10 Logistique / Conciergerie / Ingé / Médical :</strong> Bases principales en −1 (loin des SCPs), Conciergerie rattachée Logistique/Entretien, soutiens avancés en −2 et Cœur Réacteur/Égouts en −3.</li>
@@ -1167,6 +1175,66 @@ function renderVerticalGuide(){
   </div>`;
 }
 
+
+function renderStudioSpecs(){
+  return `
+  <div class="floor-card">
+    <div class="floor-head">
+      <h2>AUDIT DIMENSIONS ROBLOX STUDIO · RIG 4 × 5.187 × 1 STUDS &amp; SERVEUR 50 JOUEURS</h2>
+      <span>Validation gabarit personnage, flux simultanés, portes, vents (accroupi) &amp; capacité des salles</span>
+    </div>
+    <p style="margin:4px 0 0;font-size:13px;color:#cbd5e1">
+      Base de calcul (valable pour le <strong>Complexe Principal</strong> et le <strong>Complexe MTF &amp; O5</strong>) : un Rig Roblox standard mesure <strong>4 studs de large × 5.187 studs de haut × 1 stud de profondeur</strong>. Toutes les cotes ci-dessous représentent les <strong>dimensions utiles intérieures</strong> recommandées pour éviter tout blocage à 50 joueurs.
+    </p>
+  </div>
+
+  <div class="guide-grid">
+    <div class="floor-card">
+      <div class="floor-head"><h2>Gabarit Rig (4 × 5.187 × 1) &amp; Couloirs</h2><span>Largeurs utiles hors épaisseur de murs</span></div>
+      <div class="metric-row"><span>Rig Roblox de base (L × H × P)</span><strong>4 × 5.187 × 1 studs</strong></div>
+      <div class="metric-row"><span>Hauteur plafond min. (CDC-PC)</span><strong>12 studs (2,3× le rig)</strong></div>
+      <div class="metric-row"><span>Hauteur plafond standard</span><strong>14 – 18 studs (2,7× – 3,5× le rig)</strong></div>
+      <div class="metric-row"><span>Couloirs secondaires (14 – 16 st)</span><strong>2 – 3 rigs côte à côte</strong></div>
+      <div class="metric-row"><span>Axes principaux (18 – 22 / 24 – 26 st)</span><strong>4 – 5 rigs de front (anti-bouchon)</strong></div>
+      <div class="metric-row"><span>Routes &amp; Voie convois (24 – 30 st)</span><strong>1 – 2 blindés (10–14 st/véhicule)</strong></div>
+      <div class="metric-row"><span>Portes standard / blindées</span><strong>8 – 10 × 10 studs utiles (2 rigs)</strong></div>
+      <div class="metric-row"><span>Conduits d’aération (Vents)</span><strong>4 × 4,5 – 5 × 5 st (script crouch obligatoire)</strong></div>
+    </div>
+
+    <div class="floor-card">
+      <div class="floor-head"><h2>Capacité des Zones Clés (50 Joueurs)</h2><span>Surfaces utiles &amp; densité max</span></div>
+      <div class="metric-row"><span>Espace de Vie &amp; Cour CD (<code>CDC-VIE</code>, 15–20 CD)</span><strong>325 × 170 st (55 250 st² · ~2 760 st²/CD)</strong></div>
+      <div class="metric-row"><span>Bloc Cellules 2 niveaux (<code>CDC-1</code>, 15–20 lits)</span><strong>205 × 180 st (36 900 st²) + Mitard 105 × 180</strong></div>
+      <div class="metric-row"><span>Bunker Évacuation (<code>EVAC</code>, 50 joueurs)</span><strong>210 × 110 st (23 100 st² · 462 st²/joueur)</strong></div>
+      <div class="metric-row"><span>Grand Hall Accueil (<code>ACC-1</code>)</span><strong>200 × 105 st (21 000 st²)</strong></div>
+      <div class="metric-row"><span>Grand Atrium &amp; Cafétéria (<code>VIE-1</code>)</span><strong>200 × 86 st (17 200 st² · ~600 st²/joueur)</strong></div>
+      <div class="metric-row"><span>Salles de Tests (<code>TST-2A/2B</code> &amp; <code>TST-3</code>)</span><strong>150 × 190 st &amp; 330 × 100 st</strong></div>
+      <div class="metric-row"><span>Caserne MTF FOB (<code>MTF-CAS</code>)</span><strong>205 × 123 st (25 215 st²)</strong></div>
+      <div class="metric-row"><span>Postes compacts (<code>MIR</code> / <code>SAS-A2/B2</code>)</span><strong>60 × 60 st (1–3 gardes) · 75 × 75 st (4–8 joueurs)</strong></div>
+    </div>
+  </div>
+
+  <div class="guide-grid">
+    <div class="floor-card">
+      <div class="floor-head"><h2>Règles de Build Roblox Studio (À respecter)</h2><span>Éviter collisions caméra &amp; goulots</span></div>
+      <ul class="detail-list">
+        <li><strong>Murs (2–3 studs) à l’extérieur :</strong> pose les murs à l’extérieur des largeurs de couloirs (<code>14–22</code> st libres) et des ouvertures de portes (<code>8–10</code> st libres) pour ne pas rétrécir les passages.</li>
+        <li><strong>Vents en crouch (<code>4 × 4,5</code> à <code>5 × 5</code> st) :</strong> comme un rig debout mesure <code>5.187</code> st, les vents bloquent naturellement la marche debout et imposent un script accroupi réduisant la hitbox sous <code>4</code> st (avec angles propres pour éviter le blocage caméra).</li>
+        <li><strong>Noyaux Verticaux (<code>56 × 56</code> st) :</strong> garde des cloisons fines pour laisser <code>20–22</code> st libres sur l’escalier et ~<code>12–14 × 16–18</code> st utiles par cabine d’ascenseur (surtout sur <code>NOYAU A</code>).</li>
+        <li><strong>Virages convois Surface (<code>24–26</code> st) :</strong> prévois des angles chanfreinés ou arrondis (<code>y=655</code>, <code>y=495</code>, <code>PARC</code>) pour les châssis longs de camions/blindés.</li>
+      </ul>
+    </div>
+
+    <div class="floor-card">
+      <div class="floor-head"><h2>Synthèse Dimensions par Étage</h2><span>Alignement noyaux A↔B 680 st · C↔D 390 st</span></div>
+      <div class="metric-row"><span>Niveau 0 · Surface Fortifiée</span><strong>1960 × 1200 st · 24 zones · couloirs 14–30 st</strong></div>
+      <div class="metric-row"><span>Niveau −1 · Personnel, Admin &amp; CDC</span><strong>1760 × 1080 st · 41 zones · couloirs 14–20 st</strong></div>
+      <div class="metric-row"><span>Niveau −2 · Léger &amp; Moyen</span><strong>1560 × 960 st · 24 zones · couloirs 18–22 st</strong></div>
+      <div class="metric-row"><span>Niveau −3 · Lourd &amp; Réacteur</span><strong>1560 × 960 st · 21 zones · couloirs 18–22 st</strong></div>
+      <div class="metric-row"><span>Complexe Externe MTF &amp; O5 (FOB)</span><strong>1560 × 960 st · 22 zones · couloirs 16–26 st</strong></div>
+    </div>
+  </div>`;
+}
 
 function renderMtfGuide(){
   return `
@@ -1201,6 +1269,7 @@ function applyZoom(lvl){
 
 function renderScenarioPanel(){
   const el = document.getElementById('scenario-panel');
+  if(!el) return;
   const sc = SCENARIOS[activeScenario];
   if(!sc){ el.innerHTML = ''; return; }
   el.innerHTML = `
@@ -1221,34 +1290,91 @@ window.addEventListener('mousemove', e=>{
 });
 window.addEventListener('mouseup', ()=>{ activeDrag = null; });
 
+function toggleFullscreen(lvl){
+  const key = String(lvl);
+  if(fullscreenLevel === key){
+    fullscreenLevel = null;
+    fsInspectorOpen = false;
+  } else {
+    fullscreenLevel = key;
+    fsInspectorOpen = false;
+  }
+  renderAll();
+}
+
+function switchFullscreenFloor(lvl){
+  const key = String(lvl);
+  fullscreenLevel = key;
+  fsInspectorOpen = false;
+  if(activeView !== 'all'){
+    activeView = key;
+    document.querySelectorAll('#view-tabs .tab-btn').forEach(b=>{
+      b.classList.toggle('active', b.dataset.view === key);
+    });
+  }
+  renderAll();
+}
+
+window.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && fullscreenLevel !== null){
+    fullscreenLevel = null;
+    fsInspectorOpen = false;
+    renderAll();
+  }
+});
+
 function renderAll(){
   renderScenarioPanel();
   const area = document.getElementById('canvas-area');
+  if(typeof document !== 'undefined' && document.body && document.body.classList){
+    document.body.classList.toggle('has-fullscreen', fullscreenLevel !== null);
+  }
   if(activeView === 'vertical'){
+    fullscreenLevel = null;
     area.innerHTML = renderVerticalGuide();
     return;
   }
   if(activeView === 'mtf-guide'){
+    fullscreenLevel = null;
     area.innerHTML = renderMtfGuide();
     return;
   }
+  if(activeView === 'studio-specs'){
+    fullscreenLevel = null;
+    area.innerHTML = renderStudioSpecs();
+    return;
+  }
   const list = activeView === 'mtf' ? [MTF_FLOOR] : (activeView === 'all' ? FLOORS : FLOORS.filter(f => String(f.level) === activeView));
-  area.innerHTML = list.map(f => `
-    <section class="floor-card">
+  const inspEl = document.getElementById('inspector');
+  area.innerHTML = list.map(f => {
+    const isFs = fullscreenLevel === String(f.level);
+    const fsFloorNav = (isFs && f.level !== 'mtf') ? `
+      <div class="fs-floor-nav" role="group" aria-label="Changer d'étage">
+        ${FLOORS.map(fl => {
+          const lbl = fl.level === 0 ? 'Niv. 0 (Surface)' : `Niv. ${fl.level}`;
+          const act = String(fl.level) === String(f.level) ? 'active' : '';
+          return `<button class="zoom-btn fs-floor-btn ${act}" data-fs-lvl="${fl.level}">${lbl}</button>`;
+        }).join('')}
+      </div>` : '';
+    return `
+    <section class="floor-card ${isFs?'is-fullscreen':''}">
       <div class="floor-head">
         <div>
           <h2>${f.title}</h2>
           <span>${f.subtitle}</span>
         </div>
+        ${fsFloorNav}
         <div class="zoom-bar">
           <button class="zoom-btn" data-zoom="in" data-lvl="${f.level}">+</button>
           <button class="zoom-btn" data-zoom="out" data-lvl="${f.level}">−</button>
           <button class="zoom-btn" data-zoom="reset" data-lvl="${f.level}">100%</button>
+          <button class="zoom-btn fs-btn ${isFs?'active':''}" data-fs="${f.level}" title="Afficher ce plan en plein écran (Échap pour quitter)">${isFs ? '✕ Quitter' : '⛶ Plein écran'}</button>
         </div>
       </div>
       <div class="svg-wrap" data-wrap="${f.level}">${renderSVG(f)}</div>
-    </section>
-  `).join('');
+      ${isFs && fsInspectorOpen && inspEl ? `<div class="fs-inspector"><button class="fs-insp-close" id="fs-insp-close" title="Fermer">✕</button>${inspEl.innerHTML}</div>` : ''}
+    </section>`;
+  }).join('');
 
   area.querySelectorAll('.room-group').forEach(el=>{
     el.addEventListener('click', e=>{ e.stopPropagation(); selectItem(el.dataset.room, 'room'); });
@@ -1259,7 +1385,7 @@ function renderAll(){
   area.querySelectorAll('.door-group').forEach(el=>{
     el.addEventListener('click', e=>{ e.stopPropagation(); selectItem(el.dataset.door, 'door'); });
   });
-  area.querySelectorAll('.zoom-btn').forEach(btn=>{
+  area.querySelectorAll('.zoom-btn[data-zoom]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const lvl = btn.dataset.lvl, act = btn.dataset.zoom, st = zoomState[lvl];
       if(act==='in') st.s = Math.min(3.5, +(st.s + 0.35).toFixed(2));
@@ -1268,6 +1394,16 @@ function renderAll(){
       if(st.s === 1){ st.x = 0; st.y = 0; }
       applyZoom(lvl);
     });
+  });
+  area.querySelectorAll('.fs-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> toggleFullscreen(btn.dataset.fs));
+  });
+  area.querySelectorAll('.fs-floor-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> switchFullscreenFloor(btn.dataset.fsLvl));
+  });
+  document.getElementById('fs-insp-close')?.addEventListener('click', ()=>{
+    fsInspectorOpen = false;
+    renderAll();
   });
 
   area.querySelectorAll('.svg-wrap').forEach(wrap=>{
@@ -1356,6 +1492,7 @@ function getRoomPurpose(r, floor){
 
 function selectItem(id, kind){
   selectedRoomId = id;
+  if(fullscreenLevel !== null) fsInspectorOpen = true;
   const insp = document.getElementById('inspector');
   if(kind === 'door'){
     const [, lvlStr, idxStr] = id.split(':');
@@ -1428,6 +1565,8 @@ document.querySelectorAll('#view-tabs .tab-btn').forEach(btn=>{
     document.querySelectorAll('#view-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
     activeView = btn.dataset.view;
+    fullscreenLevel = null;
+    fsInspectorOpen = false;
     renderAll();
   });
 });
