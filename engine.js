@@ -442,7 +442,33 @@ function renderStudioSpecs(){
       <div class="metric-row"><span>Complexe Externe MTF &amp; O5 (FOB)</span><strong>1560 × 960 st · 22 zones · couloirs 16–26 st</strong></div>
     </div>
   </div>
+  ${renderColorTable()}
   ${renderBriefLibrary()}`;
+}
+
+// Tableau des couleurs et ambiances attendues par secteur (source : CAT_STYLE de room-brief.js)
+function renderColorTable(){
+  const rows = Object.entries(CAT_STYLE).filter(([k]) => k !== 'hook').map(([k, st]) => `
+    <tr>
+      <td><span class="swatch" style="background:${st.hex}"></span></td>
+      <td><strong>${escapeHtml(CAT_LABEL[k] || k)}</strong></td>
+      <td>${escapeHtml(st.color)}<br><code>${st.hex}</code></td>
+      <td>${escapeHtml(st.walls)}</td>
+      <td>${escapeHtml(st.floor)}</td>
+      <td>${escapeHtml(st.ceiling)}</td>
+      <td>${escapeHtml(st.light)}</td>
+    </tr>`).join('');
+  const cores = [['A','Principal','vert sapin','#52B788'],['B','Logistique','vert olive','#A3E635'],['C','Sécurité','bleu','#60A5FA'],['D','Secours & Conduits','turquoise','#2DD4BF']]
+    .map(([c, n, col, hex]) => `<span class="core-chip"><span class="swatch" style="background:${hex}"></span>Noyau ${c} · ${n} : ${col} <code>${hex}</code></span>`).join('');
+  return `
+  <div class="floor-card color-table-card">
+    <div class="floor-head"><h2>Couleurs &amp; Ambiances par Secteur</h2><span>La couleur du secteur est celle du plan : bandeau mural, contour des portes et signalétique</span></div>
+    <div class="color-table-wrap"><table class="color-table">
+      <thead><tr><th></th><th>Secteur</th><th>Couleur</th><th>Murs</th><th>Sol</th><th>Plafond</th><th>Éclairage</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <div class="core-chips">${cores}</div>
+  </div>`;
 }
 
 // Bibliothèque des fiches de construction (toutes les salles + noyaux), filtrable
