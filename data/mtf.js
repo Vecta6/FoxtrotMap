@@ -12,7 +12,7 @@ const MTF_FLOOR =   {
       {d:'M 102 430 V 460', w:18},
       // Boucle Centrale FOB MTF (X:475..975, Y:382..678) + Traversant Y:536 + X:722 + Allées alignées
       {d:'M 475 382 H 975 V 678 H 407 V 700 M 475 678 V 382', w:20},
-      {d:'M 475 536 H 975 M 722 382 V 678 M 475 250 V 382', w:20},
+      {d:'M 475 536 H 975 M 722 382 V 678 M 542 250 V 382', w:20},
       // Allée Nord (Stand CQB, Garage, Infirmerie, Centre Radio)
       {d:'M 437 250 H 795 M 795 235 V 382 M 490 235 V 250 M 437 250 V 265 M 660 250 V 265', w:18},
       // Connexion Miradors Ouest
