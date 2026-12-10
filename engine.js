@@ -1,7 +1,14 @@
 // Moteur de rendu — les données sont dans data/*.js (chargés avant ce fichier)
 const ALL_FLOORS = [...FLOORS, MTF_FLOOR];
 
-const layers = {rooms:true, tactical:true, vents:true, security:true, cores:true, hooks:true};
+const layers = {rooms:true, roomDoors:true, tactical:true, vents:true, security:true, cores:true, hooks:true};
+
+// Portes des salles calculées une fois par étage (voir room-doors.js)
+const roomDoorsCache = new Map();
+function roomDoorsOf(floor){
+  if(!roomDoorsCache.has(floor)) roomDoorsCache.set(floor, computeRoomDoors(floor));
+  return roomDoorsCache.get(floor);
+}
 let activeView = (typeof window !== 'undefined' && window.SITE_PAGE === 'mtf')
   ? 'mtf'
   : (typeof window !== 'undefined' && window.SITE_PAGE === 'studio-specs')
@@ -184,6 +191,24 @@ function renderSVG(floor){
       }
       out += `</g>`;
     }
+  }
+
+  if(layers.rooms && layers.roomDoors){
+    out += `<g class="layer-room-doors" pointer-events="none">`;
+    const doors = roomDoorsOf(floor);
+    for(const r of floor.rooms){
+      const d = doors[r.id];
+      if(!d || (r.cat==='hook' && !layers.hooks)) continue;
+      const pal = PALETTE[r.cat], W = ROOM_DOOR.WIDTH, T = 5;
+      const vertical = d.side === 'est' || d.side === 'ouest';
+      // Petit seuil de sol entre le mur et le couloir quand ils ne se touchent pas
+      if(d.gap > 0){
+        const x = vertical ? Math.min(d.x, d.corr) : d.x - W/2, y = vertical ? d.y - W/2 : Math.min(d.y, d.corr);
+        out += `<rect x="${x}" y="${y}" width="${vertical ? Math.abs(d.corr - d.x) : W}" height="${vertical ? W : Math.abs(d.corr - d.y)}" fill="#1b2836"/>`;
+      }
+      out += `<rect class="room-door" x="${vertical ? d.x - T/2 : d.x - W/2}" y="${vertical ? d.y - W/2 : d.y - T/2}" width="${vertical ? T : W}" height="${vertical ? W : T}" rx="1.2" fill="#0b131d" stroke="${pal.stroke}" stroke-width="1.4"/>`;
+    }
+    out += `</g>`;
   }
 
   const sc = SCENARIOS[activeScenario];
@@ -790,6 +815,7 @@ function selectItem(id, kind){
           <span class="pill pill-clr">Accès : ${found.clr}</span>
         </div>
         <div style="font-size:12px;color:var(--muted);margin-top:6px"><strong>Factions :</strong> ${found.factions.join(' · ')}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px"><strong>Porte :</strong> ${(() => { const d = roomDoorsOf(fl)[found.id]; return d ? `mur ${d.side}, vers le couloir` : (found.passage ? 'traversée par le couloir (checkpoint / sas)' : 'aucune'); })()}</div>
         <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(14,165,233,0.09);border:1px solid rgba(56,189,248,0.25)">
           <h4 style="margin:0 0 4px;font-size:11.5px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.4px">À quoi sert cette salle ?</h4>
           <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e2e8f0">${getRoomPurpose(found, fl)}</p>

@@ -97,6 +97,18 @@ for (const fl of floors) {
   }
 }
 
+// ── Portes des salles (calculées par room-doors.js, comme sur le site) ───
+const { computeRoomDoors } = require(path.join(root, 'room-doors.js'));
+for (const fl of floors) {
+  const doors = computeRoomDoors(fl);
+  for (const r of fl.rooms) {
+    if (r.porte && !['nord', 'sud', 'est', 'ouest'].includes(r.porte))
+      err(`Niv. ${fl.level} : ${r.id} a porte:'${r.porte}' (attendu nord, sud, est ou ouest)`);
+    if (!r.passage && r.cat !== 'hook' && !doors[r.id])
+      err(`Niv. ${fl.level} : impossible de placer la porte de ${r.id}${r.porte ? ` côté ${r.porte}` : ''} (aucun couloir ne longe ni n'arrive sur ses murs)`);
+  }
+}
+
 // ── Secteurs ─────────────────────────────────────────────────────────────
 // Les salles d'un même secteur doivent former un seul bloc : deux salles sont voisines
 // si au plus un couloir les sépare (écart ≤ SECTOR_GAP px, soit la largeur du couloir le plus large + ses murs). Sans champ secteur
