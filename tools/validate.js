@@ -109,6 +109,50 @@ for (const fl of floors) {
   }
 }
 
+// ── Accès : checkpoints non contournables, zones sensibles à entrée unique ─
+// Voir tools/access-graph.js. Une salle peut déclarer entrees:N pour autoriser N entrées publiques.
+const { analyzeSite, isSensitive } = require(path.join(__dirname, 'access-graph.js'));
+// Complexe principal (4 niveaux reliés par les noyaux) et complexe MTF (sans noyaux) analysés séparément
+const sites = [...analyzeSite(D.FLOORS, D.CORES_DATA), ...analyzeSite([D.MTF_FLOOR], [])];
+floors.forEach((fl, fi) => {
+  const A = sites[fi];
+  for (const k of A.checkpoints) if (k.bypass) {
+    const msg = `Niv. ${fl.level} : le checkpoint « ${k.d.name || k.d.badge} » (${k.d.clr}) est contournable ${k.bypass.text}`;
+    if (k.bypass.need === 0) err(msg);   // trou de sécurité : aucun badge nécessaire
+    else warnings.push(msg + ' — niveau de badge incohérent avec le chemin de contournement');
+  }
+  // Tout l'étage doit rester joignable (checkpoints franchis, salles et noyaux traversés)
+  const parent = Array.from({ length: A.zones }, (_, i) => i);
+  const find = z => (parent[z] === z ? z : (parent[z] = find(parent[z])));
+  const join = (a, b) => { if (a >= 0 && b >= 0) parent[find(a)] = find(b); };
+  for (const k of A.checkpoints) join(k.a, k.b);
+  for (const t of A.through) for (const z of t.zones) join(t.zones[0], z);
+  const groups = new Map();
+  for (const r of A.rooms) for (const e of r.entrances) if (e.zone >= 0) {
+    const g = find(e.zone);
+    if (!groups.has(g)) groups.set(g, new Set());
+    groups.get(g).add(r.room.id);
+  }
+  if (groups.size > 1) {
+    const list = [...groups.values()].sort((a, b) => b.size - a.size).slice(1);
+    err(`Niv. ${fl.level} : ${list.length} groupe(s) de salles coupé(s) du reste de l'étage — ` +
+      list.map(g => `[${[...g].join(', ')}]`).join(' / '));
+  }
+  // Un noyau ne débouche jamais directement sur un couloir qui dessert des chambres de confinement
+  for (const t of A.through) if (t.room.core) {
+    const cells = A.rooms.filter(r => ['light', 'medium', 'heavy'].includes(r.room.cat)
+      && r.entrances.some(e => t.zones.includes(e.zone))).map(r => r.room.id);
+    if (cells.length) err(`Niv. ${fl.level} : le ${t.room.id} débouche sans checkpoint sur le couloir des chambres ${cells.join(', ')}`);
+  }
+  for (const r of A.rooms) {
+    if (!isSensitive(r.room)) continue;
+    const max = r.room.entrees || 1;
+    if (r.publicEntrances.length > max)
+      err(`Niv. ${fl.level} : zone sensible ${r.room.id} (${r.room.clr}) avec ${r.publicEntrances.length} entrées publiques (max ${max}) — ` +
+        r.publicEntrances.map(e => `${e.side} (${e.x}, ${e.y})`).join(', '));
+  }
+});
+
 // ── Secteurs ─────────────────────────────────────────────────────────────
 // Les salles d'un même secteur doivent former un seul bloc : deux salles sont voisines
 // si au plus un couloir les sépare (écart ≤ SECTOR_GAP px, soit la largeur du couloir le plus large + ses murs). Sans champ secteur

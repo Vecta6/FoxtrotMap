@@ -15,13 +15,13 @@ const FLOORS = [
       {d:'M 1590 580 V 655 H 750 V 495 H 510 V 410', w:26, kind:'road'},
       // Liaisons piétonnes & fret vers Noyaux A / B
       {d:'M 300 580 H 420 M 535 580 H 632', w:24},
-      {d:'M 688 580 H 1312 M 1368 580 H 1590', w:24},
+      {d:'M 750 580 H 1280 M 1368 580 H 1590', w:24},   // Noyau A : sortie Est fermée (accès via Douane) · Noyau B : sortie Ouest fermée (accès via Fret)
       // Axe Nord-Sud Noyau C <-> Noyau D
-      {d:'M 1000 433 V 767', w:26},
+      {d:'M 1000 480 V 767', w:26},   // Noyau C : plus de sortie Sud ; Noyau D : sortie Nord par SORT-D
       // Chemin de ronde périmètre Ouest & Est (hors bâtiments)
       {d:'M 300 150 V 520 M 300 640 V 1045 M 1680 150 V 520 M 1680 640 V 1045', w:14},
       // Allée Nord devant ARM-0 / Noyau C / MED-0 (sans traverser les salles)
-      {d:'M 300 205 H 640 V 405 H 972 M 1028 405 H 1350 V 235 H 1410', w:16},
+      {d:'M 300 205 H 640 V 405 H 950 M 1050 405 H 1350 V 235 H 1410', w:16},   // ne débouche plus sur le Noyau C
       // Allée Sud le long du périmètre Sud (sans traverser DRAIN / EVAC / HT-0 ; EVAC reste isolé derrière sa porte blast Noyau D)
       {d:'M 330 1075 H 1630', w:14},
       {d:'M 587 995 V 1075 M 1217 995 V 1075', w:16},
@@ -29,9 +29,9 @@ const FLOORS = [
       {d:'M 477 410 V 530 M 477 630 V 685 M 255 520 V 340 H 345 M 300 738 H 395', w:16},
       {d:'M 80 225 V 525', w:16},
       // Desserte Pôle Nord (Garnison / Armurerie / Médical Surface)
-      {d:'M 1000 310 V 377 M 810 325 V 455 M 1190 325 V 455', w:18},
+      {d:'M 1000 310 V 377 M 930 310 V 405 M 810 325 V 455 M 1190 325 V 455', w:18},   // Garnison : entrée depuis l'allée Nord, Noyau C derrière la porte SEC
       // Desserte Pôle Est (Dépôt / Hangar Blindés / Double Héliport / Aire Convois)
-      {d:'M 1580 235 H 1680 M 1492 300 V 350 M 1492 465 V 580 M 1510 655 V 745 M 1340 608 V 655 M 1142 655 V 675', w:18},
+      {d:'M 1580 235 H 1680 M 1492 300 V 350 M 1492 465 V 580 M 1510 655 V 745 M 1142 655 V 675', w:18},
       // Desserte Pôle Sud (Escalier Secours EVAC)
       {d:'M 1000 823 V 885', w:18}
     ],
@@ -60,6 +60,7 @@ const FLOORS = [
       {x:1798,y:580,v:true,badge:'GB',clr:'L2',pos:'top', type:'GATE', name:'Portail Lourd Gate B', note:'Double portail blindé lourd pour convois MTF et camions logistiques venant du FOB.'},
       {x:1415,y:580,v:true,badge:'FRET',clr:'L2',pos:'top', type:'FRET', name:'Porte Sectionnelle Quai Fret (GAR-0)', note:'Grand rideau blindé motorisé reliant le Hangar Blindés au Monte-charge Noyau B.'},
       {x:1000,y:344,v:false,badge:'SEC',clr:'L2',pos:'right', type:'KEYCARD', name:'Porte Sécurité Garnison Surface', note:'Porte blindée coulissante L2 contrôlant l’accès entre Garnison CMD-0 et Noyau C.'},
+      {x:1000,y:757,v:false,badge:'SORT-D',clr:'L1',pos:'right', type:'KEYCARD', name:'Sortie Secours Noyau D (Surface)', note:'Porte à badge L1 entre la cour et le Noyau D : sortie d’évacuation vers la surface, mais plus d’accès libre aux étages depuis la cour.'},
       {x:1000,y:854,v:false,badge:'EVAC',clr:'L3',pos:'right', type:'BLAST', name:'Porte Anti-Souffle Bunker Évacuation', note:'Lourde porte blast anti-retour protégeant les 50 joueurs dans le Bunker EVAC.'}
     ],
     rooms: [
@@ -134,28 +135,28 @@ const FLOORS = [
       // Axe Principal Ouest ↔ Est aligné sur Noyau A (560) & Noyau B (1240) à Y:520
       {d:'M 480 520 H 532 M 588 520 H 1212 M 1268 520 H 1315', w:20},
       // Grand Anneau Central (Y:385 / Y:675, X:1240 ; Noyau A ouvre uniquement via ALPHA Ouest & P1 Est)
-      {d:'M 597 385 H 1240 M 245 675 H 1607 M 1240 320 V 492 M 1240 548 V 675', w:20},
-      {d:'M 900 155 V 317 M 900 373 V 385 M 900 675 V 707 M 755 735 H 872 M 928 735 H 1000 M 900 763 V 922 H 985', w:20},
+      {d:'M 597 385 H 1240 M 245 675 H 1607 M 1240 385 V 492 M 1240 548 V 675', w:20},
+      {d:'M 900 155 V 317 M 900 373 V 385 M 900 675 V 707 M 755 735 H 872 M 900 763 V 922 H 985', w:20},
       // Pôle Social & Scientifique : entrées Nord, Centre (y=520) & Sud dégagées
-      {d:'M 740 385 V 414 M 937 385 V 414 M 1112 385 V 414 M 722 635 V 675 M 912 635 V 675 M 1105 635 V 675', w:18},
+      {d:'M 740 385 V 414 M 937 385 V 414 M 722 635 V 675 M 912 635 V 675 M 1105 635 V 675', w:18},
       {d:'M 740 500 V 520 M 937 500 V 520 M 1112 500 V 520 M 722 520 V 540 M 912 520 V 540 M 1105 520 V 540', w:16},
       // Admin & Direction (Nord-Ouest) — isolé derrière ALPHA (506,520) & ADM-S (410,675), sans contournement Est
-      {d:'M 392 160 V 205 M 122 305 V 325 H 245 M 245 160 V 675', w:18},
+      {d:'M 392 160 V 205 M 245 160 V 675', w:18},
       {d:'M 200 255 H 315 M 210 397 H 280 M 362 445 V 470 M 210 520 H 280 M 210 625 H 245', w:14},
       // Nord Sécurité (SD + MTF) & Médical autour de Noyau C (900, 345)
       {d:'M 597 180 H 1390 M 632 150 V 180 M 900 155 V 180 M 1087 155 V 180 M 1265 155 V 180', w:18},
-      {d:'M 597 180 V 205 M 767 180 V 205 M 1037 180 V 205 M 1215 180 V 205 M 1390 180 V 205', w:18},
-      {d:'M 597 320 V 385 M 767 320 V 385 M 1037 320 V 385 M 1390 320 V 345 H 1240', w:18},
-      {d:'M 1290 262 H 1310', w:14},
+      {d:'M 597 180 V 205 M 767 180 V 205', w:18},   // Médical séparé de l'aile Sécurité
+      {d:'M 1037 320 V 385', w:18},   // BRIG & SD : entrée Nord seule (derrière checkpoint SEC) · Médical : entrée unique par la porte MED
+      {d:'M 1120 262 H 1140 M 1290 262 H 1310', w:14},   // Triage → Bloc Op → Quarantaine (enfilade interne)
       // Est Logistique autour de Noyau B (1240, 520)
-      {d:'M 1390 345 V 365 M 1240 615 H 1315 M 1607 675 V 710', w:18},
+      {d:'M 1240 615 H 1315 M 1607 675 V 710', w:18},
       {d:'M 1490 452 H 1525 M 1490 615 H 1525', w:14},
       // Sud-Ouest Ingénierie & Serveurs (ING-HVAC/PMP + SRV-1/CAM sécurisés derrière ING & SRV)
-      {d:'M 522 675 V 935 M 500 777 H 545 M 500 935 H 545 M 755 735 V 935 H 720 M 720 777 H 755', w:18},
+      {d:'M 522 675 V 935 M 500 777 H 522 M 500 935 H 522 M 755 735 V 935 H 720 M 720 777 H 755', w:18},
       {d:'M 275 675 V 935 H 255 M 255 777 H 275 M 150 845 V 875 M 397 845 V 875 M 632 845 V 875', w:14},
       // Sud-Est Grand CDC & Conciergerie
-      {d:'M 1065 675 V 710 M 1235 675 V 710 M 1415 675 V 710 M 1507 675 V 805', w:18},
-      {d:'M 1065 800 V 835 M 1065 805 H 1567 V 922 H 1585 M 1235 785 V 835 M 1415 785 V 825', w:18},
+      {d:'M 1065 675 V 710 M 1235 675 V 710 M 1415 675 V 710', w:18},
+      {d:'M 1065 800 V 835 M 1065 805 H 1567 V 922 H 1585', w:18},
       {d:'M 1310 922 H 1345 M 1550 922 H 1585', w:16}
     ],
     vents: [
@@ -279,13 +280,13 @@ const FLOORS = [
        interior:'lockers', factions:['LOG'], rp:['Local des Agents d’Entretien / Concierges (rattaché au pôle Logistique & Maintenance) : chariots, produits, balais et clés L1–L2.'], combat:['Accès discret vers les couloirs CDC, Médical et Maintenance.']},
 
       // ZONE CARCÉRALE COMPLÈTE (SUD-EST — POUR 15-20 CLASSE-D)
-      {id:'CDC-SAS', secteur:'CDC', code:'SAS-D', name:'Sas Transfert\nEscorte CD', x:1000, y:710, w:130, h:90, cat:'sec', clr:'L2', dim:'130 × 90 × 15',
+      {id:'CDC-SAS', passage:true, secteur:'CDC', code:'SAS-D', name:'Sas Transfert\nEscorte CD', x:1000, y:710, w:130, h:90, cat:'sec', clr:'L2', dim:'130 × 90 × 15',
        interior:'airlock', factions:['SEC','SCI','CD'], rp:['Sas double porte faisant face directement aux Salles de Tests (TST-1A/B).'], combat:['Axe frontal des révoltes.']},
       {id:'CDC-CTRL', secteur:'CDC', code:'CDC-PC', name:'Passerelle &\nContrôle CDC', x:1160, y:710, w:150, h:75, cat:'sec', clr:'L2', dim:'150 × 75 × 12',
        interior:'control', factions:['SEC'], rp:['Poste surélevé blindé commandant portes cellules, alarme émeute et interphone.'], combat:['Vue dominante sur le bloc cellulaire.']},
       {id:'CDC-GARDE', secteur:'CDC', code:'CDC-GD', name:'Poste Garde &\nAnti-Émeute CDC', x:1340, y:710, w:150, h:75, cat:'sec', clr:'L2', dim:'150 × 75 × 14',
        interior:'armory', factions:['SEC'], rp:['Réserve matraques, boucliers et tazers pour les gardes affectés à la CDC.'], combat:['Permet une réaction rapide sans quitter le secteur.']},
-      {id:'CDC-VIE', secteur:'CDC', code:'CDC-VIE', name:'Grande Cour, Cantine,\nDouches & Atelier CD', x:985, y:835, w:325, h:170, cat:'cdc', clr:'CD', dim:'325 × 170 × 20',
+      {id:'CDC-VIE', entrees:2, porte:'nord', secteur:'CDC', code:'CDC-VIE', name:'Grande Cour, Cantine,\nDouches & Atelier CD', x:985, y:835, w:325, h:170, cat:'cdc', clr:'CD', dim:'325 × 170 × 20',
        interior:'cafe', factions:['CD','LOG','SEC'], rp:['Cœur de vie des 15–20 Classe-D (55 250 st²) : grande cour centrale, ligne jaune face à SAS-D, tables de réfectoire, sport, douches & blanchisserie/atelier.'], combat:['Plus grand espace du secteur CDC ; porte Maintenance Ouest (MNT-D) + trappe conduit caché Sud vers Noyau D.']},
       {id:'CDC-BLOC', secteur:'CDC', code:'CDC-1', name:'Bloc Cellules CD\n(2 Niveaux)', x:1345, y:825, w:205, h:180, cat:'cdc', clr:'CD', dim:'205 × 180 × 22',
        interior:'cells', factions:['CD','SEC'], rp:['Bloc compact sur 2 étages pour 15–20 lits/cellules ; les CD sortent directement vers la Grande Cour (CDC-VIE) sans y stagner.'], combat:['Double accès : Nord depuis Garde/Anti-Émeute (CDC-GD) et Ouest vers la Grande Cour.']},
@@ -300,22 +301,20 @@ const FLOORS = [
     subtitle: '1560 × 960 studs · Zone d’expérimentation dédiée : 6 Chambres Légères (L-01..L-06), 6 Moyennes/Euclide (M-01..M-06) & 2 Salles Tests',
     corridors: [
       // Boucle principale LCZ/MCZ (X:240..1325, Y:330..720) & Ailes Nord (Y:142..330)
-      {d:'M 240 142 V 720 H 1325 V 142 M 240 330 H 1325', w:22},
+      {d:'M 240 142 V 720 M 1325 142 V 720 M 240 330 H 1325 M 300 720 H 1265', w:22},   // ailes Ouest/Est dédiées, accès uniquement par leur porte (y:330)
       // Anneau intérieur encadrant les Salles Tests (X:615 et X:985)
       {d:'M 615 330 V 720 M 985 330 V 720', w:20},
       // Axe complet Ouest ↔ Noyau A ↔ Tests ↔ Noyau B ↔ Est (Y:460)
-      {d:'M 240 460 H 432 M 488 460 H 525 M 600 460 H 635 M 785 460 H 815 M 965 460 H 1000 M 1075 460 H 1112 M 1168 460 H 1345', w:22},
+      {d:'M 488 460 H 525 M 600 460 H 615 M 785 460 H 815 M 985 460 H 1000 M 1075 460 H 1112', w:22},
       // Raccords Noyaux C et D (axe central entre TST-2A & TST-2B jusqu'à LCZ-PC)
       {d:'M 800 220 V 257 M 800 313 V 570', w:20},
-      {d:'M 800 635 V 647 M 800 703 V 720', w:22},
+      {d:'M 800 703 V 720', w:22},
       // Nord Garde, Médical Léger, Décon autour de Noyau C (800, 285) aligné sur X:615 et X:985
-      {d:'M 615 260 V 330 M 615 285 H 772 M 828 285 H 985 M 985 260 V 330', w:20},
+      {d:'M 615 260 V 330 M 985 260 V 330', w:20},
       // Aile Ouest Confinement Léger (L-01..L-06)
       {d:'M 220 142 H 260 M 220 297 H 240 M 220 457 H 240 M 220 617 H 260', w:18},
-      {d:'M 342 210 V 330 M 342 690 V 720', w:18},
       // Aile Est Confinement Moyen / Euclide (M-01..M-06)
-      {d:'M 1305 142 H 1345 M 1325 305 H 1345 M 1305 617 H 1345', w:18},
-      {d:'M 1230 210 V 330 M 1230 690 V 720', w:18},
+      {d:'M 1305 142 H 1345 M 1325 305 H 1345 M 1325 460 H 1345 M 1305 617 H 1345', w:18},
       // Sud Support & Réception Classe-D
       {d:'M 377 720 V 745 M 622 720 V 745 M 977 720 V 745 M 1212 720 V 745', w:18}
     ],
@@ -342,10 +341,10 @@ const FLOORS = [
     doors: [
       {x:506,y:460,v:true,badge:'SAS-A',clr:'L2',pos:'top', compact:true, type:'AIRLOCK', name:'Sas Scientifique Ouest (SAS-A2)', note:'Sas double porte L2 entre Noyau A et le couloir des Salles de Tests TST-2A/2B.'},
       {x:1093,y:460,v:true,badge:'SAS-B',clr:'L2',pos:'top', compact:true, type:'FRET', name:'Sas Fret & Matériel Est (SAS-B2)', note:'Sas logistique large entre Monte-charge Noyau B et l’aile Euclide.'},
-      {x:800,y:325,v:false,badge:'GAR',clr:'L2',pos:'right', type:'CHK', name:'Checkpoint Garde Noyau C (−2)', note:'Checkpoint sécurité L2 sous le Poste de Garde GAR-2 contrôlant le couloir central −2.'},
-      {x:800,y:712,v:false,badge:'ESC-CD',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Réception Classe-D (−2)', note:'Sas double porte asservi à la sortie du Noyau D pour fouiller et trier les Classe-D avant tests.'},
-      {x:240,y:265,v:false,badge:'LÉGER',clr:'L2',pos:'right', type:'KEYCARD', name:'Porte Secteur Confinement Léger', note:'Porte blindée L2 isolant l’aile Ouest (L-01..L-06 dont SCP-914) en cas d’alerte.'},
-      {x:1325,y:265,v:false,badge:'MOYEN',clr:'L3',pos:'left', type:'BLAST', name:'Porte Blindée Secteur Euclide', note:'Porte blindée renforcée L3 isolant l’aile Est (M-01..M-06 dont SCP-173 et SCP-035).'}
+      {x:800,y:316,v:false,badge:'GAR',clr:'L2',pos:'right', type:'CHK', name:'Checkpoint Garde Noyau C (−2)', note:'Checkpoint sécurité L2 sous le Poste de Garde GAR-2 contrôlant le couloir central −2.'},
+      {x:800,y:706,v:false,badge:'ESC-CD',clr:'L2',pos:'right', type:'AIRLOCK', name:'Sas Réception Classe-D (−2)', note:'Sas double porte asservi à la sortie du Noyau D pour fouiller et trier les Classe-D avant tests.'},
+      {x:262,y:330,v:true,badge:'LÉGER',clr:'L2',pos:'right', type:'KEYCARD', name:'Porte Secteur Confinement Léger', note:'Porte blindée L2 isolant l’aile Ouest (L-01..L-06 dont SCP-914) en cas d’alerte.'},
+      {x:1303,y:330,v:true,badge:'MOYEN',clr:'L3',pos:'left', type:'BLAST', name:'Porte Blindée Secteur Euclide', note:'Porte blindée renforcée L3 isolant l’aile Est (M-01..M-06 dont SCP-173 et SCP-035).'}
     ],
     rooms: [
       // NORD-CENTRE : GARDE + MÉDICAL + DÉCON
@@ -357,7 +356,7 @@ const FLOORS = [
        interior:'airlock', factions:['MED','SCI','SEC'], rp:['Douches de décontamination à la sortie de l’aile Euclide (M-01..M-06).'], combat:['Flanc Est du Noyau C.']},
 
       // CENTRE : SAS A + 2 SALLES DE TESTS + SUPERVISION + SAS B
-      {id:'LCZ-SAS-A', secteur:'LCZ-TESTS', code:'SAS-A2', name:'Sas Accès\nScientifique Ouest', x:525, y:425, w:75, h:75, cat:'sec', clr:'L2', dim:'75 × 75 × 15',
+      {id:'LCZ-SAS-A', passage:true, secteur:'LCZ-TESTS', code:'SAS-A2', name:'Sas Accès\nScientifique Ouest', x:525, y:425, w:75, h:75, cat:'sec', clr:'L2', dim:'75 × 75 × 15',
        interior:'airlock', factions:['SCI','SEC','ADM'], rp:['Sas relié au Noyau A pour les chercheurs descendant depuis −1.'], combat:['Chokepoint sur le flanc Ouest des labos.']},
       {id:'SCI-TEST1', secteur:'LCZ-TESTS', code:'TST-2A', name:'Salle Tests\nLégers & Sûrs A', x:635, y:365, w:150, h:190, cat:'lab', clr:'L2', dim:'150 × 190 × 18',
        interior:'arena', factions:['SCI','SEC','CD'], rp:['Salle d’expériences pour SCP Sûrs/Légers avec vitre blindée et sas Classe-D.'], combat:['Évite les embouteillages à 50 joueurs grâce aux 2 salles jumelles.']},
@@ -365,7 +364,7 @@ const FLOORS = [
        interior:'arena', factions:['SCI','SEC','CD','ADM'], rp:['Salle renforcée dédiée aux tests Moyens/Euclide (035, 173, etc.) avec sas d’isolement.'], combat:['4 points d’accès contrôlés + galerie haute.']},
       {id:'LCZ-PC', secteur:'LCZ-TESTS', code:'LCZ-PC', name:'Galerie Supervision\n& Contrôle Tests', x:710, y:570, w:180, h:65, cat:'lab', clr:'L2', dim:'180 × 65 × 14',
        interior:'control', factions:['SCI','SEC'], rp:['Consoles de verrouillage des sas TST-2A/2B, caméras et interphones.'], combat:['Surplombe l’arrivée Classe-D via le Noyau D.']},
-      {id:'LCZ-SAS-B', secteur:'LCZ-TESTS', code:'SAS-B2', name:'Sas Logistique &\nMatériel Est', x:1000, y:425, w:75, h:75, cat:'log', clr:'L2', dim:'75 × 75 × 16',
+      {id:'LCZ-SAS-B', passage:true, secteur:'LCZ-TESTS', code:'SAS-B2', name:'Sas Logistique &\nMatériel Est', x:1000, y:425, w:75, h:75, cat:'log', clr:'L2', dim:'75 × 75 × 16',
        interior:'airlock', factions:['LOG','SEC'], rp:['Sas matériel relié au Monte-charge Noyau B pour les caisses et cages Euclide.'], combat:['Lien rapide vers les chambres Est.']},
 
       // AILE OUEST : 6 CHAMBRES CONFINEMENT LÉGER (L-01..L-06)
@@ -414,20 +413,17 @@ const FLOORS = [
     subtitle: '1560 × 960 studs · Zone critique L4–L5 : 10 Enceintes Keter dédiées (096, 049, 106, 682, 079, 939...), Arène TST-3, Réacteur, Égouts & Ogive Alpha',
     corridors: [
       // Boucle principale HCZ (X:240..1325, Y:330..720) & Ailes Nord (Y:142..330)
-      {d:'M 240 142 V 720 H 1325 V 142 M 240 330 H 1325', w:22},
+      {d:'M 240 142 V 720 M 1325 142 V 720 M 240 330 H 1325 M 300 720 H 1265 M 1200 330 V 720', w:22},   // ailes Ouest/Est dédiées, accès uniquement par leur porte (y:330)
       // Axe horizontal central Y:460 + montées alignées X:560 et X:1035 (du Nord MED/LOCK au Réacteur)
-      {d:'M 240 460 H 432 M 488 460 H 1112 M 1168 460 H 1345 M 560 260 V 490 M 1035 260 V 490', w:22},
+      {d:'M 488 460 H 1112 M 560 260 V 490 M 1035 260 V 490', w:22},
       // Raccords Noyaux C et D + entrées Ouest/Est de TST-3
-      {d:'M 800 220 V 257 M 800 313 V 345 M 560 395 H 635 M 965 395 H 1035', w:20},
+      {d:'M 800 220 V 257 M 800 313 V 345', w:20},
       {d:'M 800 620 V 647 M 800 703 V 720', w:22},
       // Nord Médical Lourd & Lockdown autour de Noyau C (800, 285)
-      {d:'M 560 285 H 772 M 828 285 H 1035', w:18},
       // Aile Ouest (H-01..H-05)
       {d:'M 220 142 H 240 M 220 297 H 240 M 220 457 H 240 M 220 617 H 260', w:18},
-      {d:'M 342 690 V 720', w:18},
       // Aile Est (H-06..H-10)
-      {d:'M 1305 142 H 1345 M 1325 305 H 1345 M 1325 617 H 1345', w:18},
-      {d:'M 1230 210 V 330', w:18},
+      {d:'M 1305 142 H 1345 M 1325 305 H 1345 M 1325 460 H 1345 M 1325 617 H 1345', w:18},
       // Sud Égouts, Géothermie, Tunnel Secours & Ogive Alpha
       {d:'M 377 720 V 745 M 622 720 V 745 M 977 720 V 745 M 1212 720 V 745', w:18}
     ],
@@ -451,11 +447,12 @@ const FLOORS = [
       {x:235,y:400,w:10,h:26},{x:1320,y:400,w:10,h:26}
     ],
     doors: [
+      {x:800,y:706,v:false,badge:'SAS-D3',clr:'L3',pos:'right', type:'AIRLOCK', name:'Sas Secours Noyau D (−3)', note:'Sas entre le Noyau D et la galerie Sud HCZ : l’escalier de secours ne débouche plus librement en zone lourde.'},
       {x:522,y:460,v:true,badge:'SAS-A3',clr:'L3',pos:'top', type:'AIRLOCK', name:'Sas Blindé Lourd Ouest (HCZ)', note:'Sas pressurisé épais L3 protégeant l’accès entre Noyau A, Contrôle Réacteur et HCZ.'},
       {x:1078,y:460,v:true,badge:'SAS-B3',clr:'L3',pos:'top', type:'AIRLOCK', name:'Sas Fret Blindé Lourd Est (HCZ)', note:'Double porte blindée large L3 entre Monte-charge Noyau B et les Générateurs −3.'},
-      {x:800,y:320,v:false,badge:'TAC-3',clr:'L4',pos:'right', type:'CHK', name:'Checkpoint Tactique Bastion MTF (−3)', note:'Checkpoint blindé lourd L4 entre Noyau C / Bastion TAC-3 et l’Arène Cross-Test TST-3.'},
-      {x:240,y:265,v:false,badge:'BL-O',clr:'L4',pos:'right', type:'BLAST', name:'Porte Anti-Souffle Keter Ouest', note:'Massive porte blast hydraulique (commandée depuis LOCK-3) isolant H-01..H-05 (096, 049, 106).'},
-      {x:1325,y:265,v:false,badge:'BL-E',clr:'L4',pos:'left', type:'BLAST', name:'Porte Anti-Souffle Keter Est', note:'Massive porte blast hydraulique (commandée depuis LOCK-3) isolant H-06..H-10 (079, 682, 939).'},
+      {x:800,y:316,v:false,badge:'TAC-3',clr:'L4',pos:'right', type:'CHK', name:'Checkpoint Tactique Bastion MTF (−3)', note:'Checkpoint blindé lourd L4 entre Noyau C / Bastion TAC-3 et l’Arène Cross-Test TST-3.'},
+      {x:262,y:330,v:true,badge:'BL-O',clr:'L4',pos:'right', type:'BLAST', name:'Porte Anti-Souffle Keter Ouest', note:'Massive porte blast hydraulique (commandée depuis LOCK-3) isolant H-01..H-05 (096, 049, 106).'},
+      {x:1303,y:330,v:true,badge:'BL-E',clr:'L4',pos:'left', type:'BLAST', name:'Porte Anti-Souffle Keter Est', note:'Massive porte blast hydraulique (commandée depuis LOCK-3) isolant H-06..H-10 (079, 682, 939).'},
       {x:377,y:732,v:false,badge:'EAUX',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Étanche Égouts Profonds', note:'Cloison étanche à badge ING/L3 fermant le passage entre couloir Sud −3 et EAUX-3.'},
       {x:1212,y:732,v:false,badge:'OGIVE',clr:'L5',pos:'right', type:'BLAST', name:'Porte Sas Bunker Ogive Alpha (L5)', note:'Porte blindée ultime L5 à double validation (Directeur + Chef Sécu) devant l’Ogive Alpha.'}
     ],

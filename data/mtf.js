@@ -20,7 +20,7 @@ const MTF_FLOOR =   {
       // Sud FOB (Héliport, Mess)
       {d:'M 640 678 V 700 M 887 678 V 700', w:18},
       // Secteur Est O5 & Alpha-1 (isolé derrière Sas L5 O5-SAS à Y:460)
-      {d:'M 975 460 H 1145 M 1320 460 H 1355 M 975 678 H 1145', w:20},
+      {d:'M 975 460 H 1128 V 386 H 1335 M 1320 460 H 1355', w:20},   // Sas O5 → couloir intérieur sans traverser le Conseil ; Héliport O5 uniquement via VIP-A1
       {d:'M 1335 292 V 590 M 1320 292 H 1355', w:18}
     ],
     vents: [
