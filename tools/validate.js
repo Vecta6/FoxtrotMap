@@ -87,6 +87,8 @@ for (const fl of floors) {
       if (gap > ROOM_TOL && !door) err(`${L} : ${r.id} n'est reliée à aucun couloir ni porte (à ${Math.round(gap)} px)`);
     }
     if (r.passage) continue;   // checkpoints, portails, sas : le couloir les traverse volontairement
+    // poste de garde dont la porte est dans ses murs : le couloir le traverse, la porte le ferme
+    if ((fl.doors || []).some(d => d.x >= r.x - 6 && d.x <= r.x + r.w + 6 && d.y >= r.y - 6 && d.y <= r.y + r.h + 6)) continue;
     const inner = { x: r.x + CROSS_INSET, y: r.y + CROSS_INSET, w: r.w - 2 * CROSS_INSET, h: r.h - 2 * CROSS_INSET };
     const crossing = segs.find(s => {
       const b = segBox(s, 0);
@@ -104,7 +106,7 @@ for (const fl of floors) {
   for (const r of fl.rooms) {
     if (r.porte && !['nord', 'sud', 'est', 'ouest'].includes(r.porte))
       err(`Niv. ${fl.level} : ${r.id} a porte:'${r.porte}' (attendu nord, sud, est ou ouest)`);
-    if (!r.passage && r.cat !== 'hook' && !doors[r.id])
+    if (!r.passage && r.cat !== 'hook' && !doors[r.id].length)
       err(`Niv. ${fl.level} : impossible de placer la porte de ${r.id}${r.porte ? ` côté ${r.porte}` : ''} (aucun couloir ne longe ni n'arrive sur ses murs)`);
   }
 }
@@ -113,7 +115,12 @@ for (const fl of floors) {
 // Voir tools/access-graph.js. Une salle peut déclarer entrees:N pour autoriser N entrées publiques.
 const { analyzeSite, isSensitive } = require(path.join(__dirname, 'access-graph.js'));
 // Complexe principal (4 niveaux reliés par les noyaux) et complexe MTF (sans noyaux) analysés séparément
-const sites = [...analyzeSite(D.FLOORS, D.CORES_DATA), ...analyzeSite([D.MTF_FLOOR], [])];
+// Points d'entrée : les deux routes du site (Gate A à l'Ouest, Gate B à l'Est) et la route du FOB
+const sites = [
+  ...analyzeSite(D.FLOORS, D.CORES_DATA, [{ floor: D.FLOORS[0], x: 15, y: 580 }, { floor: D.FLOORS[0], x: 1940, y: 580 }]),
+  ...analyzeSite([D.MTF_FLOOR], [], [{ floor: D.MTF_FLOOR, x: 20, y: 460 }]),
+];
+const roomLevel = clr => { const m = String(clr || '').match(/L(\d)/g); return m ? Math.max(...m.map(x => +x[1])) : null; };
 floors.forEach((fl, fi) => {
   const A = sites[fi];
   for (const k of A.checkpoints) if (k.bypass) {
@@ -143,6 +150,13 @@ floors.forEach((fl, fi) => {
     const cells = A.rooms.filter(r => ['light', 'medium', 'heavy'].includes(r.room.cat)
       && r.entrances.some(e => t.zones.includes(e.zone))).map(r => r.room.id);
     if (cells.length) err(`Niv. ${fl.level} : le ${t.room.id} débouche sans checkpoint sur le couloir des chambres ${cells.join(', ')}`);
+  }
+  // Une salle doit être accessible avec son propre niveau : pas de porte L3 devant une salle L1
+  for (const r of A.rooms) {
+    const lvl = roomLevel(r.room.clr);
+    if (lvl === null || r.room.cat === 'hook' || r.need === Infinity) continue;
+    if (r.need > lvl) err(`Niv. ${fl.level} : ${r.room.id} (${r.room.clr}) n'est accessible qu'avec un badge L${r.need}` +
+      (r.needDoor ? ` (porte « ${r.needDoor.name || r.needDoor.badge} », ${r.needDoor.clr})` : ''));
   }
   for (const r of A.rooms) {
     if (!isSensitive(r.room)) continue;

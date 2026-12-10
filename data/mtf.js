@@ -16,12 +16,13 @@ const MTF_FLOOR =   {
       // Allée Nord (Stand CQB, Garage, Infirmerie, Centre Radio)
       {d:'M 437 250 H 795 M 795 235 V 382 M 490 235 V 250 M 437 250 V 265 M 660 250 V 265', w:18},
       // Connexion Miradors Ouest
-      {d:'M 244 163 V 400 M 244 520 V 785', w:16},
+      {d:'M 244 163 V 380 M 244 540 V 785 M 244 250 H 437 M 244 690 H 407', w:16},   // miradors reliés à la base, plus par le portail
       // Sud FOB (Héliport, Mess)
       {d:'M 640 678 V 700 M 887 678 V 700', w:18},
       // Secteur Est O5 & Alpha-1 (isolé derrière Sas L5 O5-SAS à Y:460)
-      {d:'M 975 460 H 1128 V 386 H 1335 M 1320 460 H 1355', w:20},   // Sas O5 → couloir intérieur sans traverser le Conseil ; Héliport O5 uniquement via VIP-A1
-      {d:'M 1335 292 V 590 M 1320 292 H 1355', w:18}
+      {d:'M 975 460 H 1115', w:20},   // traverse le sas (porte O5-L5 sur son mur Ouest)
+      {d:'M 1115 460 H 1128 V 386 H 1335 M 1320 460 H 1355', w:20, kind:'tunnel'},   // couloirs intérieurs de l'aile O5   // Sas O5 → couloir intérieur sans traverser le Conseil ; Héliport O5 uniquement via VIP-A1
+      {d:'M 1335 292 V 590 M 1320 292 H 1355', w:18, kind:'tunnel'}
     ],
     vents: [
       {d:'M 244 700 H 335', label:'Câblage blindé & tunnel technique Générateur ↔ Mirador SO'},
@@ -41,10 +42,10 @@ const MTF_FLOOR =   {
       {x:470,y:485,w:10,h:24},{x:970,y:410,w:10,h:24}
     ],
     doors: [
-      {x:192,y:460,v:true,badge:'FOB-1',clr:'L3',pos:'top', type:'GATE', name:'Portail Blindé & Herse FOB', note:'Double herse + portail blindé lourd contrôlant la route entre Gate B et le camp MTF.'},
-      {x:327,y:460,v:true,badge:'CHK-M',clr:'L3',pos:'bottom', type:'CHK', name:'Checkpoint Militaire Entrée FOB', note:'Poste de contrôle gardé (L3) devant CHK-FOB filtrant piétons et véhicules entrant dans le camp.'},
-      {x:1004,y:460,v:true,badge:'O5-L5',clr:'L5',pos:'top', type:'BLAST', name:'Sas Blindé Biométrique O5 (L5)', note:'Lourde porte blast biométrique L5 isolant complètement l’aile Conseil O5 & Alpha-1 du camp MTF.'},
-      {x:1335,y:572,v:false,badge:'VIP-A1',clr:'L5',pos:'right', type:'KEYCARD', name:'Porte Blindée Escorte VIP O5', note:'Porte blindée L5 réservée aux O5 et Alpha-1 entre leurs quartiers et l’Héliport Privé.'}
+      {x:220,y:460,v:true,badge:'FOB-1',clr:'L3',pos:'top', type:'GATE', name:'Portail Blindé & Herse FOB', note:'Double herse + portail blindé lourd contrôlant la route entre Gate B et le camp MTF.'},
+      {x:310,y:460,v:true,badge:'CHK-M',clr:'L3',pos:'bottom', type:'CHK', name:'Checkpoint Militaire Entrée FOB', note:'Poste de contrôle gardé (L3) devant CHK-FOB filtrant piétons et véhicules entrant dans le camp.'},
+      {x:1030,y:460,v:true,badge:'O5-L5',clr:'L5',pos:'top', type:'BLAST', name:'Sas Blindé Biométrique O5 (L5)', note:'Lourde porte blast biométrique L5 isolant complètement l’aile Conseil O5 & Alpha-1 du camp MTF.'},
+      {x:1335,y:590,v:false,badge:'VIP-A1',clr:'L5',pos:'right', type:'KEYCARD', name:'Porte Blindée Escorte VIP O5', note:'Porte blindée L5 réservée aux O5 et Alpha-1 entre leurs quartiers et l’Héliport Privé.'}
     ],
     rooms: [
       // CONNEXION SITE FOXTROT & PÉRIMÈTRE OUEST
@@ -60,7 +61,7 @@ const MTF_FLOOR =   {
        interior:'desk', factions:['SEC','ADM'], rp:['Vérification des identités avant d’entrer dans le camp MTF ou l’aile O5.'], combat:['Sas piéton et briefing d’entrée.']},
 
       // NORD FOB : ENTRAÎNEMENT, GARAGE, MÉDICAL & RADIO
-      {id:'MTF-CQB', secteur:'MTF-OPS', code:'MTF-CQB', name:'Stand de Tir &\nParcours CQB MTF', x:345, y:105, w:290, h:130, cat:'sec', clr:'L2', dim:'290 × 130 × 16',
+      {id:'MTF-CQB', secteur:'MTF-OPS', code:'MTF-CQB', name:'Stand de Tir &\nParcours CQB MTF', x:345, y:105, w:290, h:130, cat:'sec', clr:'L3', dim:'290 × 130 × 16',
        interior:'range', factions:['SEC'], rp:['Cibles mouvantes et parcours CQB pour occuper et entraîner les MTF hors alerte !'], combat:['Armes d’exercice & couverture tactique.']},
       {id:'MTF-GAR', secteur:'MTF-OPS', code:'MTF-GAR', name:'Garage Blindés &\nConvois d’Intervention', x:660, y:105, w:270, h:130, cat:'log', clr:'L3', dim:'270 × 130 × 20',
        interior:'parking', factions:['SEC','LOG'], rp:['Véhicules blindés légers et fourgons tactiques prêts à partir vers Gate B en 15 secondes.'], combat:['Couvertures véhicules pour défendre la cour Nord.']},
@@ -84,7 +85,7 @@ const MTF_FLOOR =   {
        interior:'racks', factions:['LOG','HOSTILE'], rp:['Alimentation électrique indépendante de Site Foxtrot (reste allumée même si REAC-3 tombe !).'], combat:['Cible secondaire en cas de raid externe.']},
       {id:'MTF-HELI', code:'HELI-MTF', name:'Double Héliport Tactique\nDéploiement MTF', x:505, y:700, w:270, h:150, cat:'surf', clr:'L3', dim:'270 × 150 × —',
        interior:'helipad', factions:['SEC','ADM'], rp:['Déploiement héliporté rapide vers l’Héliport principal de Site Foxtrot en cas d’urgence absolue.'], combat:['Aire dégagée Sud du camp.']},
-      {id:'MTF-DORM', secteur:'MTF-CASERNE', code:'MTF-VIE', name:'Mess & Détente\nOpérateurs MTF', x:800, y:700, w:175, h:150, cat:'admin', clr:'L2', dim:'175 × 150 × 14',
+      {id:'MTF-DORM', secteur:'MTF-CASERNE', code:'MTF-VIE', name:'Mess & Détente\nOpérateurs MTF', x:800, y:700, w:175, h:150, cat:'admin', clr:'L3', dim:'175 × 150 × 14',
        interior:'cafe', factions:['SEC'], rp:['Cantine et zone repos des opérateurs entre deux interventions.'], combat:['Proche du Sas VIP O5.']},
 
       // EST : AILE COMMANDEMENT O5 & ESCORTE ALPHA-1 (NIVEAU L5)

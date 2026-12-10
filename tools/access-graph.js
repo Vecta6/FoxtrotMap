@@ -16,17 +16,19 @@ const CUT = 3;           // épaisseur de la coupure d'un checkpoint (px)
 function buildGrid(floor){
   const W = Math.ceil(floor.w / CELL) + 1, H = Math.ceil(floor.h / CELL) + 1;
   const grid = new Int32Array(W * H).fill(-1);    // -1 = mur, -2 = sol de couloir, >=0 = zone
+  const tunnel = new Uint8Array(W * H);           // 1 = couloir couvert (kind:'tunnel')
   const segs = parseCorridorSegments(floor);
-  const fill = (x0, y0, x1, y1, v) => {
+  const fill = (x0, y0, x1, y1, t) => {
     for(let gy = Math.max(0, Math.floor(y0 / CELL)); gy <= Math.min(H - 1, Math.ceil(y1 / CELL)); gy++)
-      for(let gx = Math.max(0, Math.floor(x0 / CELL)); gx <= Math.min(W - 1, Math.ceil(x1 / CELL)); gx++)
-        grid[gy * W + gx] = v;
+      for(let gx = Math.max(0, Math.floor(x0 / CELL)); gx <= Math.min(W - 1, Math.ceil(x1 / CELL)); gx++){
+        grid[gy * W + gx] = -2; if(t) tunnel[gy * W + gx] = 1;
+      }
   };
   for(const s of segs){
     const h = s.w / 2;   // extrémités carrées (stroke-linecap: square), comme le rendu SVG
-    fill(Math.min(s.x1, s.x2) - h, Math.min(s.y1, s.y2) - h, Math.max(s.x1, s.x2) + h, Math.max(s.y1, s.y2) + h, -2);
+    fill(Math.min(s.x1, s.x2) - h, Math.min(s.y1, s.y2) - h, Math.max(s.x1, s.x2) + h, Math.max(s.y1, s.y2) + h, s.kind === 'tunnel');
   }
-  return {grid, W, H, segs};
+  return {grid, tunnel, W, H, segs};
 }
 
 // Segment qui porte la porte : celui dont l'axe est le plus proche (porte dans sa largeur).
@@ -42,7 +44,7 @@ function doorSegment(d, segs){
 }
 
 function analyzeFloor(floor, cores = []){
-  const {grid, W, H, segs} = buildGrid(floor);
+  const {grid, tunnel, W, H, segs} = buildGrid(floor);
   const cutCells = (x0, y0, x1, y1) => {
     for(let gy = Math.max(0, Math.floor(y0 / CELL)); gy <= Math.min(H - 1, Math.ceil(y1 / CELL)); gy++)
       for(let gx = Math.max(0, Math.floor(x0 / CELL)); gx <= Math.min(W - 1, Math.ceil(x1 / CELL)); gx++)
@@ -71,6 +73,37 @@ function analyzeFloor(floor, cores = []){
     }
     zones++;
   }
+  // Étage à ciel ouvert (surface, FOB) : hors tunnels, les allées ne sont que du terrain ouvert.
+  // Tout ce qui est dans l'enceinte forme une seule zone, tout ce qui est dehors une autre ;
+  // seuls les murs des bâtiments (salles, noyaux) et l'enceinte séparent quelque chose.
+  if(floor.perimeter){
+    const P = floor.perimeter, inside = new Uint8Array(zones), outside = new Uint8Array(zones), covered = new Uint8Array(zones).fill(1);
+    const ox = floor.coreOffset ? floor.coreOffset.x : 0, oy = floor.coreOffset ? floor.coreOffset.y : 0;
+    const boxes = [...floor.rooms, ...(floor.hideCores ? [] : cores.map(c => ({x: c.x + ox - 28, y: c.y + oy - 28, w: 56, h: 56})))];
+    const inBuilding = (x, y) => boxes.some(b => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h);
+    for(let i = 0; i < grid.length; i++){
+      const z = grid[i]; if(z < 0) continue;
+      // un bout de couloir qui mord sur un bâtiment n'est pas du terrain ouvert
+      if(!tunnel[i] && !inBuilding((i % W) * CELL, ((i / W) | 0) * CELL)) covered[z] = 0;
+      const x = (i % W) * CELL, y = ((i / W) | 0) * CELL;
+      // bande de 8 px autour du mur d'enceinte : un chemin de ronde qui longe le mur n'est pas « dehors »
+      if(x > P.x && x < P.x + P.w && y > P.y && y < P.y + P.h) inside[z] = 1;
+      else if(x < P.x - 8 || x > P.x + P.w + 8 || y < P.y - 8 || y > P.y + P.h + 8) outside[z] = 1;
+    }
+    const map = new Int32Array(zones).map((_, z) => z);
+    const root = z => (map[z] === z ? z : (map[z] = root(map[z])));
+    let IN = -1, OUT = -1;
+    for(let z = 0; z < zones; z++){
+      if(covered[z]) continue;
+      if(inside[z]){ if(IN < 0) IN = z; else map[root(z)] = root(IN); }
+      if(outside[z]){ if(OUT < 0) OUT = z; else map[root(z)] = root(OUT); }
+    }
+    const ids = new Map(); let n = 0;
+    for(let z = 0; z < zones; z++){ const r = root(z); if(!ids.has(r)) ids.set(r, n++); }
+    for(let i = 0; i < grid.length; i++) if(grid[i] >= 0) grid[i] = ids.get(root(grid[i]));
+    zones = n;
+  }
+
   const zoneAt = (x, y) => {
     for(let r = 0; r <= 4; r++)            // tolérance de quelques cellules autour du point
       for(let dy = -r; dy <= r; dy++) for(let dx = -r; dx <= r; dx++){
@@ -139,12 +172,24 @@ function analyzeFloor(floor, cores = []){
   // un mur ne communique pas avec le noyau.
   const at = (px, py) => { const gx = Math.round(px / CELL), gy = Math.round(py / CELL);
     return gx >= 0 && gy >= 0 && gx < W && gy < H ? grid[gy * W + gx] : -1; };
+  // Face du noyau (0 N, 1 S, 2 O, 3 E) sur laquelle une porte est posée, ou -1
+  function coreFace(d, x0, y0){
+    const x1 = x0 + 56, y1 = y0 + 56, inX = d.x > x0 && d.x < x1, inY = d.y > y0 && d.y < y1;
+    if(inX && Math.abs(d.y - y0) <= 8) return 0;
+    if(inX && Math.abs(d.y - y1) <= 8) return 1;
+    if(inY && Math.abs(d.x - x0) <= 8) return 2;
+    if(inY && Math.abs(d.x - x1) <= 8) return 3;
+    return -1;
+  }
   coreList.forEach(({c, x0, y0}, k) => {
     const node = zones + k, x1 = x0 + 56, y1 = y0 + 56, zs = new Set();
+    // une face qui porte une porte ne communique que par cette porte (arête du checkpoint)
+    const open = [0, 1, 2, 3].map(f => !(floor.doors || []).some(d => coreFace(d, x0, y0) === f));
     for(let t = 4; t <= 52; t += 2) for(const d of [-6, -4, -2, 1, 2, 3])   // négatif : bout de couloir qui mord sur le noyau
-      for(const [px, py] of [[x0 + t, y0 - d], [x0 + t, y1 + d], [x0 - d, y0 + t], [x1 + d, y0 + t]]){
+      [[x0 + t, y0 - d], [x0 + t, y1 + d], [x0 - d, y0 + t], [x1 + d, y0 + t]].forEach(([px, py], f) => {
+        if(!open[f]) return;
         const z = at(px, py); if(z >= 0) zs.add(z);
-      }
+      });
     const label = 'Noyau ' + c.code;
     through.push({room: {id: label, core: true}, zones: [node, ...zs]});
     for(const z of zs) link(node, z, label);
@@ -173,7 +218,15 @@ function analyzeFloor(floor, cores = []){
   };
   const checkpoints = doors.map(({i, d, horizontal}) => {
     const off = 14;   // de part et d'autre de la coupure
-    const [a, b] = horizontal ? [sideNode(d.x - off, d.y), sideNode(d.x + off, d.y)] : [sideNode(d.x, d.y - off), sideNode(d.x, d.y + off)];
+    let [a, b] = horizontal ? [sideNode(d.x - off, d.y), sideNode(d.x + off, d.y)] : [sideNode(d.x, d.y - off), sideNode(d.x, d.y + off)];
+    // porte dans le mur d'un noyau : elle relie le noyau au couloir qui est devant
+    const ck = coreList.findIndex(({x0, y0}) => coreFace(d, x0, y0) >= 0);
+    if(ck >= 0){
+      const {x0, y0} = coreList[ck], f = coreFace(d, x0, y0);
+      const out = [[d.x, y0 - 12], [d.x, y0 + 68], [x0 - 12, d.y], [x0 + 68, d.y]][f];
+      a = zones + ck; b = zoneAt(out[0], out[1]);
+      if(b < 0) b = -1;
+    }
     let bypass = null;
     if(a < 0 || b < 0) bypass = null;              // porte en bout de couloir (accès à une salle) : pas de contournement possible
     else if(a === b) bypass = 'couloir';           // les deux côtés sont la même zone : on fait le tour
@@ -202,6 +255,18 @@ function analyzeFloor(floor, cores = []){
   }
 
   const coreNodes = Object.fromEntries(coreList.map(({c}, k) => [c.code, zones + k]));
+  // Porte posée sur le mur d'une salle : elle contrôle l'entrée de la salle qui est à cet endroit
+  for(const k of checkpoints){
+    const d = k.d;
+    for(const rr of rooms){
+      const r = rr.room;
+      const onWall = (Math.abs(d.x - r.x) <= 6 || Math.abs(d.x - r.x - r.w) <= 6) && d.y >= r.y - 2 && d.y <= r.y + r.h + 2
+                  || (Math.abs(d.y - r.y) <= 6 || Math.abs(d.y - r.y - r.h) <= 6) && d.x >= r.x - 2 && d.x <= r.x + r.w + 2;
+      if(!onWall) continue;
+      for(const e of rr.entrances) if(Math.hypot(e.x - d.x, e.y - d.y) <= 16) e.door = d;
+    }
+  }
+
   return {zones: nodes, rooms, through, checkpoints, adj, coreNodes, zoneAt};
 }
 
@@ -211,18 +276,18 @@ function isSensitive(r){
   return /L[345]/.test(r.clr || '') || ['medium', 'heavy', 'cdc'].includes(r.cat);
 }
 
-// Niveau d'accès d'un badge ou d'une salle : chiffre L1..L5 ; badges métier (ING, MED, LOG) = niveau 3.
+// Niveau d'accès d'un badge ou d'une salle : chiffre L1..L5 ; badges métier (ING, MED, LOG) = niveau 2.
 function clearance(clr){
   const m = String(clr || '').match(/L(\d)/g);
   if(m) return Math.max(...m.map(x => +x[1]));
-  return /ING|MED|LOG|CD/.test(String(clr || '')) ? 3 : 0;
+  return /ING|MED|LOG|CD/.test(String(clr || '')) ? 2 : 0;   // badges métier : équivalent L2
 }
 
 // Graphe de tout un complexe : les étages sont reliés par les cages des noyaux (même code = même cage).
 // Un checkpoint est contournable si l'on peut passer d'un de ses côtés à l'autre sans lui, en ne
 // franchissant que des checkpoints de niveau inférieur au sien (autre couloir, salle traversée,
 // ou détour par un autre étage via les noyaux).
-function analyzeSite(floors, cores){
+function analyzeSite(floors, cores, spawns = []){
   const per = [], base = [];
   let total = 0;
   for(const fl of floors){ const A = analyzeFloor(fl, cores); per.push(A); base.push(total); total += A.zones; }
@@ -237,31 +302,53 @@ function analyzeSite(floors, cores){
     A.adj.forEach((m, a) => m.forEach((via, b) => { if(a < b) add(o + a, o + b, 0, via); }));
     for(const [code, node] of Object.entries(A.coreNodes)) add(o + node, shafts[code], 0, 'Noyau ' + code);
     for(const k of A.checkpoints) if(k.a >= 0 && k.b >= 0){
+      if(k.d.vehicule){ k.bypass = null; add(o + k.a, o + k.b, 0, `barrière ${k.d.badge}`); continue; }   // barrière routière : ne bloque pas un piéton
       const lvl = Math.max(1, clearance(k.d.clr));
       cps.push({f, k, lvl, a: o + k.a, b: o + k.b, id: add(o + k.a, o + k.b, lvl, `porte ${k.d.badge} (${k.d.clr})`)});
     }
   });
-  // Chemin « goulot » de a à b sans l'arête exclue : badge minimal nécessaire + ce qu'on traverse
+  // Chemin « goulot » de a à b sans l'arête exclue : badge minimal nécessaire + ce qu'on traverse.
+  // Les poids sont des niveaux 0..5 : on essaie chaque niveau, du plus bas au plus haut.
   const bottleneck = (a, b, skip) => {
-    const need = new Array(total).fill(Infinity), prev = new Array(total).fill(null), q = [a];
-    need[a] = 0;
-    while(q.length){
-      q.sort((x, y) => need[x] - need[y]);
-      const n = q.shift();
-      if(n === b) break;
-      for(const e of edges[n]) if(e.id !== skip){
-        const v = Math.max(need[n], e.w);
-        if(v < need[e.to]){ need[e.to] = v; prev[e.to] = {from: n, via: e.via}; q.push(e.to); }
+    for(let L = 0; L <= 5; L++){
+      const prev = new Map([[a, null]]), q = [a];
+      for(let i = 0; i < q.length && !prev.has(b); i++)
+        for(const e of edges[q[i]]) if(e.id !== skip && e.w <= L && !prev.has(e.to)){ prev.set(e.to, {from: q[i], via: e.via}); q.push(e.to); }
+      if(prev.has(b)){
+        const via = [];
+        for(let c = b; prev.get(c); c = prev.get(c).from) via.unshift(prev.get(c).via);
+        return {need: L, via: via.filter((x, i) => x !== via[i - 1])};
       }
     }
-    const via = [];
-    for(let c = b; prev[c]; c = prev[c].from) via.unshift(prev[c].via);
-    return {need: need[b], via: via.filter((x, i) => x !== via[i - 1])};
+    return {need: Infinity, via: []};
   };
   for(const c of cps){
+    if(c.k.d.vehicule){ c.k.bypass = null; continue; }   // barrière routière : on ne la teste pas comme un contrôle piéton
+    if(c.a === c.b){ c.k.bypass = {need: 0, text: 'à pied : la porte n’est pas dans un mur, on passe à côté (même couloir ou terrain ouvert des deux côtés)'}; continue; }
     const r = bottleneck(c.a, c.b, c.id);
     c.k.bypass = r.need < c.lvl ? {need: r.need, text: `${r.need ? 'avec un badge L' + r.need : 'sans badge'} par ${r.via.join(' → ')}`} : null;
   }
+  // Badge minimal pour atteindre chaque nœud depuis les points d'entrée du site
+  const need = new Array(total).fill(Infinity), starts = [];
+  for(const s of spawns){
+    const f = floors.indexOf(s.floor), z = f >= 0 ? per[f].zoneAt(s.x, s.y) : -1;
+    if(z >= 0) starts.push(base[f] + z);
+  }
+  for(let L = 0; L <= 5; L++){
+    const q = [...starts, ...need.map((v, n) => (v <= L ? n : -1)).filter(n => n >= 0)];
+    for(const n of q) if(need[n] > L) need[n] = L;
+    for(let i = 0; i < q.length; i++)
+      for(const e of edges[q[i]]) if(e.w <= L && need[e.to] > L){ need[e.to] = L; q.push(e.to); }
+  }
+  per.forEach((A, f) => {
+    for(const r of A.rooms){
+      const via = r.entrances.filter(e => e.zone >= 0).map(e => ({
+        need: Math.max(need[base[f] + e.zone], e.door && !e.door.vehicule ? Math.max(1, clearance(e.door.clr)) : 0), door: e.door}));
+      via.sort((a, b) => a.need - b.need);
+      r.need = via.length ? via[0].need : Infinity;
+      r.needDoor = via.length ? via[0].door : null;
+    }
+  });
   return per;
 }
 

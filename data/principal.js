@@ -10,7 +10,7 @@ const FLOORS = [
     yard: {x:720, y:455, w:560, h:295, label:'COUR TACTIQUE CENTRALE · CONVOIS, BUNKER & COUVERTURES'},
     corridors: [
       // Route véhicules principale : Gate B → Cour Tactique (contournement Noyaux B & A) → Parking → Gate A
-      {d:'M 10 580 H 210', w:30, kind:'road'},
+      {d:'M 10 580 H 300', w:30, kind:'road'},   // traverse le portail A (porte GA sur l'enceinte)
       {d:'M 1590 580 H 1945', w:30, kind:'road'},
       {d:'M 1590 580 V 655 H 750 V 495 H 510 V 410', w:26, kind:'road'},
       // Liaisons piétonnes & fret vers Noyaux A / B
@@ -33,7 +33,7 @@ const FLOORS = [
       // Desserte Pôle Est (Dépôt / Hangar Blindés / Double Héliport / Aire Convois)
       {d:'M 1580 235 H 1680 M 1492 300 V 350 M 1492 465 V 580 M 1510 655 V 745 M 1142 655 V 675', w:18},
       // Desserte Pôle Sud (Escalier Secours EVAC)
-      {d:'M 1000 823 V 885', w:18}
+      {d:'M 1000 823 V 885', w:18, kind:'tunnel'}
     ],
     vents: [
       {d:'M 210 935 H 500 M 675 935 H 820 V 795 H 972', label:'Collecteur égouts DRAIN → Noyau D (vers EAUX-3)'},
@@ -54,14 +54,14 @@ const FLOORS = [
       {x:790,y:568,w:26,h:26,round:true},{x:1190,y:568,w:26,h:26,round:true}
     ],
     doors: [
-      {x:148,y:580,v:true,badge:'BAR',clr:'L1',pos:'top', type:'GATE', name:'Barrière Routière Ouest (BAR-0)', note:'Barrière levante + herse routière amovible devant le poste avancé BAR-0.'},
-      {x:188,y:580,v:true,badge:'GA',clr:'L1',pos:'bottom', type:'GATE', name:'Portail Blindé Gate A', note:'Portail coulissant blindé véhicules/bus CD avec passerelle de tir supérieure.'},
-      {x:585,y:580,v:true,badge:'CHK',clr:'L1',pos:'top', type:'CHK', name:'Checkpoint Douane Surface (ACC-0)', note:'Portiques détecteurs de métaux + sas tourniquet/badge L1 avant le Noyau A.'},
-      {x:1798,y:580,v:true,badge:'GB',clr:'L2',pos:'top', type:'GATE', name:'Portail Lourd Gate B', note:'Double portail blindé lourd pour convois MTF et camions logistiques venant du FOB.'},
-      {x:1415,y:580,v:true,badge:'FRET',clr:'L2',pos:'top', type:'FRET', name:'Porte Sectionnelle Quai Fret (GAR-0)', note:'Grand rideau blindé motorisé reliant le Hangar Blindés au Monte-charge Noyau B.'},
-      {x:1000,y:344,v:false,badge:'SEC',clr:'L2',pos:'right', type:'KEYCARD', name:'Porte Sécurité Garnison Surface', note:'Porte blindée coulissante L2 contrôlant l’accès entre Garnison CMD-0 et Noyau C.'},
-      {x:1000,y:757,v:false,badge:'SORT-D',clr:'L1',pos:'right', type:'KEYCARD', name:'Sortie Secours Noyau D (Surface)', note:'Porte à badge L1 entre la cour et le Noyau D : sortie d’évacuation vers la surface, mais plus d’accès libre aux étages depuis la cour.'},
-      {x:1000,y:854,v:false,badge:'EVAC',clr:'L3',pos:'right', type:'BLAST', name:'Porte Anti-Souffle Bunker Évacuation', note:'Lourde porte blast anti-retour protégeant les 50 joueurs dans le Bunker EVAC.'}
+      {vehicule:true, x:120,y:580,v:true,badge:'BAR',clr:'L1',pos:'top', type:'GATE', name:'Barrière Routière Ouest (BAR-0)', note:'Barrière levante + herse routière amovible devant le poste avancé BAR-0.'},
+      {x:250,y:580,v:true,badge:'GA',clr:'L1',pos:'bottom', type:'GATE', name:'Portail Blindé Gate A', note:'Portail coulissant blindé véhicules/bus CD avec passerelle de tir supérieure.'},
+      {x:632,y:580,v:true,badge:'CHK',clr:'L1',pos:'top', type:'CHK', name:'Checkpoint Douane Surface (ACC-0)', note:'Portiques détecteurs de métaux + sas tourniquet/badge L1 avant le Noyau A.'},
+      {x:1710,y:580,v:true,badge:'GB',clr:'L1',pos:'top', type:'GATE', name:'Portail Lourd Gate B', note:'Double portail blindé lourd pour convois MTF et camions logistiques venant du FOB.'},
+      {x:1368,y:580,v:true,badge:'FRET',clr:'L1',pos:'top', type:'FRET', name:'Porte Sectionnelle Quai Fret (GAR-0)', note:'Grand rideau blindé motorisé reliant le Hangar Blindés au Monte-charge Noyau B.'},
+      {x:1000,y:377,v:false,badge:'SEC',clr:'L2',pos:'right', type:'KEYCARD', name:'Porte Sécurité Garnison Surface', note:'Porte blindée coulissante L2 contrôlant l’accès entre Garnison CMD-0 et Noyau C.'},
+      {x:1000,y:767,v:false,badge:'SORT-D',clr:'L1',pos:'right', type:'KEYCARD', name:'Sortie Secours Noyau D (Surface)', note:'Porte à badge L1 entre la cour et le Noyau D : sortie d’évacuation vers la surface, mais plus d’accès libre aux étages depuis la cour.'},
+      {x:1000,y:880,v:false,badge:'EVAC',clr:'L1',pos:'right', type:'BLAST', name:'Porte Anti-Souffle Bunker Évacuation', note:'Lourde porte blast anti-retour protégeant les 50 joueurs dans le Bunker EVAC.'}
     ],
     rooms: [
       // HORS ENCEINTE & APPROCHES
@@ -101,7 +101,7 @@ const FLOORS = [
        interior:'crates', factions:['LOG','SEC'], rp:['En retrait au Nord de la chaussée Gate B pour décharger les camions vers Noyau B sans bloquer les convois.'], combat:['Tampon défensif entre Gate B et Cour.']},
       {id:'SURF-CONV', code:'CONV-0', name:'Aire Convois &\nStationnement Blindés', x:1045, y:675, w:195, h:70, cat:'surf', clr:'L2', dim:'195 × 70 × —',
        interior:'parking', factions:['SEC','LOG','ADM'], rp:['Zone de stationnement des convois MTF et camions arrivés par Gate B au cœur de la Cour Tactique.'], combat:['Couvertures véhicules au Sud-Est de la Cour.']},
-      {id:'SURF-GB', passage:true, code:'GATE B', name:'Portail B\nBlindé Est', x:1665, y:520, w:95, h:120, cat:'sec', clr:'L3', dim:'95 × 120 × 24',
+      {id:'SURF-GB', entrees:2, code:'GATE B', name:'Portail B\nBlindé Est', x:1665, y:520, w:95, h:120, cat:'sec', clr:'L3', dim:'95 × 120 × 24',
        interior:'gate', factions:['SEC','LOG'], rp:['Porte blindée lourde pour convois logistiques et renforts MTF.'], combat:['Goulot fortifié Est.']},
       {id:'SURF-HEL', code:'HELI', name:'Héliport Double &\nTour de Contrôle', x:1380, y:745, w:265, h:190, cat:'surf', clr:'L2', dim:'265 × 190 × —',
        interior:'helipad', factions:['SEC','ADM','LOG'], rp:['2 pistes hélico + hangar d’extraction VIP/MTF en cas d’alerte Code Noir.'], combat:['Tour de contrôle offrant une position haute au Sud-Est.']},
@@ -182,9 +182,10 @@ const FLOORS = [
       {x:795,y:515,w:24,h:10},{x:990,y:515,w:24,h:10}
     ],
     doors: [
+      {x:900,y:381,v:false,badge:'SEC-S',clr:'L2',pos:'right', type:'CHK', name:'Checkpoint Sud Noyau C (−1)', note:'Le Noyau C (Sécurité) ne débouche plus librement sur l’anneau central : badge L2 comme sur tous ses autres paliers.'},
       {x:506,y:520,v:true,badge:'ALPHA',clr:'L1',pos:'top', compact:true, type:'CHK', name:'Checkpoint Contrôle Alpha', note:'Portiques scanners + guichet sécurité reliant le Grand Hall Accueil (ACC-1) au Noyau A.'},
       {x:410,y:675,v:true,badge:'ADM-S',clr:'L1',pos:'top', type:'CHK', name:'Checkpoint Sud Admin & Ouest (L1)', note:'Checkpoint L1 sur le couloir Sud (y=675) empêchant de contourner ALPHA entre la zone centrale et le secteur Admin/Ateliers ING.'},
-      {x:614,y:520,v:true,badge:'P1',clr:'L2',pos:'top', compact:true, type:'CHK', name:'Checkpoint Principal P1', note:'Checkpoint double porte avec vitre pare-balles séparant Noyau A de l’Atrium et des Labos.'},
+      {x:614,y:520,v:true,badge:'P1',clr:'L1',pos:'top', compact:true, type:'CHK', name:'Checkpoint Principal P1', note:'Checkpoint double porte avec vitre pare-balles séparant Noyau A de l’Atrium et des Labos.'},
       {x:245,y:185,v:false,badge:'DIR',clr:'L4',pos:'right', type:'AIRLOCK', name:'Sas Blindé Aile Direction (L4)', note:'Sas biométrique double porte haute sécurité isolant l’accès privé vers ADM-DIR (Directeur & visite O5).'},
       {x:900,y:262,v:false,badge:'SEC',clr:'L2',pos:'right', type:'CHK', name:'Checkpoint Sécurité Noyau C (−1)', note:'Poste de contrôle tactique L2 au Nord du Noyau C filtrant l’accès vers QG Sécurité et ailes Nord.'},
       {x:522,y:692,v:false,badge:'ING',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Technique Ingénierie & Serveurs', note:'Porte renforcée à badge ING/L3 protégeant l’accès Nord aux baies serveurs et contrôle HVAC.'},
@@ -450,7 +451,7 @@ const FLOORS = [
       {x:800,y:706,v:false,badge:'SAS-D3',clr:'L3',pos:'right', type:'AIRLOCK', name:'Sas Secours Noyau D (−3)', note:'Sas entre le Noyau D et la galerie Sud HCZ : l’escalier de secours ne débouche plus librement en zone lourde.'},
       {x:522,y:460,v:true,badge:'SAS-A3',clr:'L3',pos:'top', type:'AIRLOCK', name:'Sas Blindé Lourd Ouest (HCZ)', note:'Sas pressurisé épais L3 protégeant l’accès entre Noyau A, Contrôle Réacteur et HCZ.'},
       {x:1078,y:460,v:true,badge:'SAS-B3',clr:'L3',pos:'top', type:'AIRLOCK', name:'Sas Fret Blindé Lourd Est (HCZ)', note:'Double porte blindée large L3 entre Monte-charge Noyau B et les Générateurs −3.'},
-      {x:800,y:316,v:false,badge:'TAC-3',clr:'L4',pos:'right', type:'CHK', name:'Checkpoint Tactique Bastion MTF (−3)', note:'Checkpoint blindé lourd L4 entre Noyau C / Bastion TAC-3 et l’Arène Cross-Test TST-3.'},
+      {x:800,y:316,v:false,badge:'TAC-3',clr:'L3',pos:'right', type:'CHK', name:'Checkpoint Tactique Bastion MTF (−3)', note:'Checkpoint blindé lourd L4 entre Noyau C / Bastion TAC-3 et l’Arène Cross-Test TST-3.'},
       {x:262,y:330,v:true,badge:'BL-O',clr:'L4',pos:'right', type:'BLAST', name:'Porte Anti-Souffle Keter Ouest', note:'Massive porte blast hydraulique (commandée depuis LOCK-3) isolant H-01..H-05 (096, 049, 106).'},
       {x:1303,y:330,v:true,badge:'BL-E',clr:'L4',pos:'left', type:'BLAST', name:'Porte Anti-Souffle Keter Est', note:'Massive porte blast hydraulique (commandée depuis LOCK-3) isolant H-06..H-10 (079, 682, 939).'},
       {x:377,y:732,v:false,badge:'EAUX',clr:'ING',pos:'right', type:'KEYCARD', name:'Porte Étanche Égouts Profonds', note:'Cloison étanche à badge ING/L3 fermant le passage entre couloir Sud −3 et EAUX-3.'},

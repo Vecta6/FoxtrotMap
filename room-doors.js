@@ -34,8 +34,8 @@ function parseCorridorSegments(floor){
   return segs;
 }
 
-function computeRoomDoor(room, segs){
-  if(room.passage || room.cat === 'hook') return null;
+function computeRoomDoor(room, segs, all = false){
+  if(room.passage || room.cat === 'hook') return all ? [] : null;
   const r = room, cands = [];
   for(const s of segs){
     const half = s.w / 2;
@@ -70,17 +70,24 @@ function computeRoomDoor(room, segs){
   }
   const ok = cands.filter(c => c.gap >= ROOM_DOOR.MIN_GAP
                             && c.gap <= (c.stub ? ROOM_DOOR.STUB_GAP : ROOM_DOOR.MAX_GAP)
-                            && (!room.porte || c.side === room.porte));
-  if(!ok.length) return null;
+                            && (!room.porte || all && c.stub || c.side === room.porte));
+  if(!ok.length) return all ? [] : null;
   ok.sort((p, q) => (q.stub ? 1 : 0) - (p.stub ? 1 : 0)
                  || Math.max(p.gap, 0) - Math.max(q.gap, 0) || q.face - p.face);
-  return ok[0];
+  if(!all) return ok[0];
+  // Toutes les portes : chaque amorce qui arrive sur un mur en est une ; sans amorce, la porte principale
+  const stubs = ok.filter(c => c.stub);
+  if(!stubs.length) return [ok[0]];
+  const list = [];
+  for(const c of stubs) if(!list.some(p => p.side === c.side && Math.hypot(p.x - c.x, p.y - c.y) < ROOM_DOOR.WIDTH)) list.push(c);
+  return list;
 }
 
+// Toutes les portes de chaque salle : {id: [porte, ...]} (la première est la porte principale)
 function computeRoomDoors(floor){
   const segs = parseCorridorSegments(floor);
   const out = {};
-  for(const r of floor.rooms) out[r.id] = computeRoomDoor(r, segs);
+  for(const r of floor.rooms) out[r.id] = computeRoomDoor(r, segs, true);
   return out;
 }
 
