@@ -1,0 +1,740 @@
+// Moteur de rendu — les données sont dans data/*.js (chargés avant ce fichier)
+const ALL_FLOORS = [...FLOORS, MTF_FLOOR];
+
+const layers = {rooms:true, tactical:true, vents:true, security:true, cores:true, hooks:true};
+let activeView = (typeof window !== 'undefined' && window.SITE_PAGE === 'mtf')
+  ? 'mtf'
+  : (typeof window !== 'undefined' && window.SITE_PAGE === 'studio-specs')
+    ? 'studio-specs'
+    : 'all';
+let selectedRoomId = null;
+let factionFilter = 'ALL';
+let activeScenario = 'NONE';
+let fullscreenLevel = null;
+let fsInspectorOpen = false;
+const zoomState = {0:{s:1,x:0,y:0}, '-1':{s:1,x:0,y:0}, '-2':{s:1,x:0,y:0}, '-3':{s:1,x:0,y:0}, 'mtf':{s:1,x:0,y:0}};
+
+function drawInterior(r){
+  const {x, y, w, h, interior} = r;
+  let g = '<g opacity="0.48" pointer-events="none">';
+  if(interior === 'blind_cell'){
+    const sasW = Math.round(w * 0.26);
+    g += `<rect x="${x+8}" y="${y+22}" width="${sasW}" height="${h-30}" fill="rgba(0,0,0,0.45)" stroke="#ef4444" stroke-width="1.4"/>`;
+    g += `<rect x="${x+sasW+14}" y="${y+22}" width="${w-sasW-22}" height="${h-30}" fill="rgba(0,0,0,0.55)" stroke="#f87171" stroke-width="1.8"/>`;
+    g += `<circle cx="${x+w-16}" cy="${y+32}" r="3.5" fill="#ef4444"/>`;
+  } else if(interior === 'surgical'){
+    const obsW = Math.round(w * 0.25);
+    g += `<rect x="${x+6}" y="${y+20}" width="${obsW}" height="${h-26}" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>`;
+    g += `<rect x="${x+obsW+12}" y="${y+24}" width="${w-obsW-22}" height="${Math.round((h-34)*0.55)}" fill="rgba(0,0,0,0.35)" stroke="#2dd4bf" stroke-width="1"/>`;
+    g += `<rect x="${x+obsW+24}" y="${y+h-36}" width="38" height="16" rx="2" fill="rgba(45,212,191,0.25)" stroke="#2dd4bf" stroke-width="1"/>`;
+  } else if(interior === 'chamber' || interior === 'chamber_hex'){
+    const obsW = Math.round(w * 0.27);
+    g += `<rect x="${x+6}" y="${y+20}" width="${obsW}" height="${h-26}" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>`;
+    if(interior === 'chamber_hex'){
+      const cx = x + obsW + (w - obsW)/2, cy = y + h/2 + 4, rad = Math.min(w-obsW, h-28)*0.34;
+      const pts = [0,1,2,3,4,5].map(i=>{
+        const a = i*Math.PI/3;
+        return `${(cx+rad*Math.cos(a)).toFixed(1)},${(cy+rad*Math.sin(a)).toFixed(1)}`;
+      }).join(' ');
+      g += `<polygon points="${pts}" fill="rgba(0,0,0,0.35)" stroke="#facc15" stroke-width="1.2"/>`;
+    } else {
+      g += `<rect x="${x+obsW+10}" y="${y+22}" width="${w-obsW-18}" height="${h-30}" rx="3" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>`;
+    }
+  } else if(interior === 'cells'){
+    const cols = Math.floor((w - 20)/42);
+    for(let i=0;i<cols;i++){
+      g += `<rect x="${x+12+i*42}" y="${y+22}" width="34" height="28" fill="rgba(0,0,0,0.35)" stroke="#f59e0b" stroke-width="0.9"/>`;
+      g += `<rect x="${x+12+i*42}" y="${y+h-38}" width="34" height="28" fill="rgba(0,0,0,0.35)" stroke="#f59e0b" stroke-width="0.9"/>`;
+    }
+    g += `<line x1="${x+10}" y1="${y+58}" x2="${x+w-10}" y2="${y+58}" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+  } else if(interior === 'arena'){
+    const cx = x + w/2, cy = y + h/2 + 4;
+    g += `<ellipse cx="${cx}" cy="${cy}" rx="${w*0.35}" ry="${h*0.34}" fill="rgba(0,0,0,0.35)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+    g += `<circle cx="${cx}" cy="${cy}" r="26" fill="rgba(239,68,68,0.18)" stroke="#f87171" stroke-width="1.2"/>`;
+  } else if(interior === 'reactor'){
+    const cx = x + w/2, cy = y + h/2 + 4;
+    g += `<circle cx="${cx}" cy="${cy}" r="46" fill="rgba(14,165,233,0.18)" stroke="#38bdf8" stroke-width="1.5"/>`;
+    g += `<circle cx="${cx}" cy="${cy}" r="22" fill="rgba(56,189,248,0.35)" stroke="#bae6fd" stroke-width="1.2"/>`;
+    g += `<line x1="${x+12}" y1="${cy}" x2="${x+w-12}" y2="${cy}" stroke="#94a3b8" stroke-width="2"/>`;
+  } else if(interior === 'helipad'){
+    const cx = x + w/2, cy = y + h/2 + 4;
+    g += `<circle cx="${cx}" cy="${cy}" r="44" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="8 4"/>`;
+    g += `<path d="M${cx-14} ${cy-18} V${cy+18} M${cx+14} ${cy-18} V${cy+18} M${cx-14} ${cy} H${cx+14}" stroke="#facc15" stroke-width="3"/>`;
+  } else if(interior === 'crates'){
+    const cols = Math.max(1, Math.min(3, Math.floor((w - 24) / 34)));
+    for(let i=0;i<cols;i++) g += `<rect x="${x+12+i*34}" y="${y+24}" width="24" height="14" fill="rgba(0,0,0,0.35)" stroke="#a3e635" stroke-width="0.9"/>`;
+    for(let i=0;i<cols;i++) g += `<rect x="${x+16+i*34}" y="${y+h-24}" width="22" height="14" fill="rgba(0,0,0,0.35)" stroke="#a3e635" stroke-width="0.9"/>`;
+  } else if(interior === 'racks'){
+    const cols = Math.min(5, Math.floor((w-24)/26));
+    for(let i=0;i<cols;i++) g += `<rect x="${x+14+i*26}" y="${y+24}" width="16" height="${h-36}" fill="rgba(0,0,0,0.35)" stroke="#94a3b8" stroke-width="0.9"/>`;
+  } else if(interior === 'medical'){
+    for(let i=0;i<3;i++) g += `<rect x="${x+14+i*36}" y="${y+24}" width="24" height="15" rx="2" fill="rgba(45,212,191,0.22)" stroke="#2dd4bf" stroke-width="0.9"/>`;
+  } else if(interior === 'cafe'){
+    const cols = Math.max(3, Math.min(6, Math.floor((w - 36) / 48)));
+    for(let i=0;i<cols;i++) g += `<circle cx="${x+32+i*48}" cy="${y+h-26}" r="10" fill="rgba(0,0,0,0.32)" stroke="#52b788" stroke-width="1"/>`;
+  } else if(interior === 'range'){
+    for(let i=0;i<5;i++) g += `<line x1="${x+22+i*36}" y1="${y+22}" x2="${x+22+i*36}" y2="${y+h-10}" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 2"/>`;
+  } else if(interior === 'parking'){
+    for(let i=0;i<4;i++) g += `<rect x="${x+12+i*32}" y="${y+26}" width="20" height="36" rx="3" fill="rgba(0,0,0,0.28)" stroke="#7dd3fc" stroke-width="0.9"/>`;
+  }
+  g += '</g>';
+  return g;
+}
+
+function renderSVG(floor){
+  const W = floor.w, H = floor.h;
+  let out = `<svg class="blueprint" id="svg-${floor.level}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="grid-${floor.level}" width="16" height="16" patternUnits="userSpaceOnUse">
+        <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#162230" stroke-width="0.6"/>
+      </pattern>
+      <pattern id="gridM-${floor.level}" width="64" height="64" patternUnits="userSpaceOnUse">
+        <rect width="64" height="64" fill="url(#grid-${floor.level})"/>
+        <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#1f3144" stroke-width="1"/>
+      </pattern>
+      <marker id="arr-sc-${floor.level}" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8"/>
+      </marker>
+    </defs>
+    <rect width="${W}" height="${H}" fill="#0b131d"/>
+    <rect width="${W}" height="${H}" fill="url(#gridM-${floor.level})"/>
+  `;
+
+  if(floor.perimeter){
+    const p = floor.perimeter;
+    out += `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="10 5"/>`;
+  }
+
+  if(floor.yard){
+    const y = floor.yard;
+    out += `<rect x="${y.x}" y="${y.y}" width="${y.w}" height="${y.h}" rx="8" fill="#131e2b" stroke="#2a3f55" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="${y.x+16}" y="${y.y+18}" text-anchor="start" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1">COUR TACTIQUE CENTRALE</text>
+            <text x="${y.x+y.w-16}" y="${y.y+18}" text-anchor="end" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1">CONVOIS · BUNKER · COUVERTURES</text>`;
+  }
+
+  for(const c of floor.corridors){
+    const wallColor = c.kind==='road' ? '#334155' : '#3a5068';
+    out += `<path d="${c.d}" fill="none" stroke="${wallColor}" stroke-width="${c.w+4}" stroke-linejoin="round" stroke-linecap="square"/>`;
+  }
+  for(const c of floor.corridors){
+    const floorColor = c.kind==='road' ? '#17222f' : '#1b2836';
+    out += `<path d="${c.d}" fill="none" stroke="${floorColor}" stroke-width="${c.w}" stroke-linejoin="round" stroke-linecap="square"/>`;
+  }
+  for(const c of floor.corridors){
+    if(c.kind==='road' || c.w >= 20){
+      const dashColor = c.kind==='road' ? 'rgba(250,204,21,0.18)' : 'rgba(148,163,184,0.14)';
+      out += `<path d="${c.d}" fill="none" stroke="${dashColor}" stroke-width="1.2" stroke-dasharray="7 7" pointer-events="none"/>`;
+    }
+  }
+
+  if(layers.tactical){
+    out += `<g class="layer-tactical">`;
+    if(floor.covers){
+      for(const cv of floor.covers){
+        out += `<rect x="${cv.x}" y="${cv.y}" width="${cv.w}" height="${cv.h}" rx="${cv.round?6:2}" fill="#475569" stroke="#94a3b8" stroke-width="1"/>`;
+      }
+    }
+    if(floor.cameras){
+      for(const cam of floor.cameras){
+        const r = 36, a1 = (cam.deg-16)*Math.PI/180, a2 = (cam.deg+16)*Math.PI/180;
+        const x1 = cam.x + r*Math.cos(a1), y1 = cam.y + r*Math.sin(a1);
+        const x2 = cam.x + r*Math.cos(a2), y2 = cam.y + r*Math.sin(a2);
+        out += `<path d="M${cam.x} ${cam.y} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.4)" stroke-width="0.8"/>`;
+        out += `<circle cx="${cam.x}" cy="${cam.y}" r="3.5" fill="#38bdf8" stroke="#082f49" stroke-width="1"/>`;
+      }
+    }
+    out += `</g>`;
+  }
+
+  if(layers.vents){
+    out += `<g class="layer-vents">`;
+    for(const v of floor.vents){
+      out += `<path d="${v.d}" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="7 5" opacity="0.88"/>`;
+    }
+    out += `</g>`;
+  }
+
+  if(layers.rooms){
+    for(const r of floor.rooms){
+      if(r.cat==='hook' && !layers.hooks) continue;
+      const pal = PALETTE[r.cat];
+      const matchesFaction = factionFilter==='ALL' || r.factions.includes(factionFilter);
+      const isSel = selectedRoomId === r.id;
+      const lines = r.name.split('\n');
+      const cx = r.x + r.w/2, cy = r.y + r.h/2;
+      const fontSize = r.w < 75 ? 8.2 : (r.w < 98 ? 9 : 11);
+      const dimmedClass = matchesFaction ? '' : 'dimmed';
+      const selClass = isSel ? 'selected' : '';
+      const dashAttr = pal.dashed ? 'stroke-dasharray="6 4"' : '';
+
+      out += `<g class="room-group ${dimmedClass} ${selClass}" data-room="${r.id}">
+        <rect class="room-box" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.8" ${dashAttr}/>
+        ${drawInterior(r)}
+        <rect x="${r.x+4}" y="${r.y+4}" width="${Math.min(50, r.w-8)}" height="14" rx="3" fill="rgba(0,0,0,0.55)"/>
+        <text x="${r.x+8}" y="${r.y+13.5}" fill="${pal.stroke}" font-size="${r.w<70?7.2:8.2}" font-weight="700">${r.code}</text>
+        ${r.w >= 70 ? `<text x="${r.x+r.w-6}" y="${r.y+13.5}" text-anchor="end" fill="#e2e8f0" font-size="7.8" font-weight="700">${r.clr}</text>` : `<text x="${cx}" y="${r.y+r.h-5}" text-anchor="middle" fill="#e2e8f0" font-size="7.2" font-weight="700">${r.clr}</text>`}`;
+
+      const startY = cy - ((lines.length-1)*6.5) + 3;
+      lines.forEach((ln, idx)=>{
+        out += `<text x="${cx}" y="${startY + idx*13}" text-anchor="middle" fill="${pal.text}" font-size="${fontSize}" font-weight="700" style="text-shadow:0 1px 3px rgba(0,0,0,0.85)">${ln}</text>`;
+      });
+
+      if(r.h >= 72){
+        out += `<text x="${cx}" y="${r.y+r.h-7}" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="7.8">${r.dim.split(' × ').slice(0,2).join('×')} st</text>`;
+      }
+      out += `</g>`;
+    }
+  }
+
+  const sc = SCENARIOS[activeScenario];
+  if(sc && sc.paths[String(floor.level)]){
+    out += `<g class="layer-scenario">`;
+    for(const p of sc.paths[String(floor.level)]){
+      out += `<path d="${p.d}" fill="none" stroke="${p.color}" stroke-width="3.4" ${p.dash?'stroke-dasharray="7 5"':''} marker-end="url(#arr-sc-${floor.level})"/>`;
+    }
+    out += `</g>`;
+  }
+
+  if(layers.security){
+    out += `<g class="layer-security">`;
+    floor.doors.forEach((d, idx)=>{
+      const dt = DOOR_TYPES[d.type || 'KEYCARD'] || DOOR_TYPES.KEYCARD;
+      const doorId = `door:${floor.level}:${idx}`;
+      const isSel = selectedRoomId === doorId;
+      const rot = d.v ? 'rotate(90)' : '';
+      const pos = d.pos || 'top';
+      const bw = d.compact ? 34 : 40, bh = 15;
+      let bx = -bw/2, by = -20;
+      if(pos === 'bottom'){ bx = -bw/2; by = 6; }
+      else if(pos === 'left'){ bx = -(bw + 10); by = -bh/2; }
+      else if(pos === 'right'){ bx = 10; by = -bh/2; }
+
+      let shape = '';
+      if(dt.code === 'CHK'){
+        shape = `<line x1="-9" y1="-2.6" x2="9" y2="-2.6" stroke="${dt.color}" stroke-width="2.2" stroke-linecap="round"/>
+                 <line x1="-9" y1="2.6" x2="9" y2="2.6" stroke="${dt.color}" stroke-width="2.2" stroke-linecap="round"/>
+                 <circle cx="0" cy="0" r="2.4" fill="${dt.color}" stroke="#090e14" stroke-width="0.8"/>`;
+      } else if(dt.code === 'GATE'){
+        shape = `<line x1="-11" y1="0" x2="11" y2="0" stroke="${dt.color}" stroke-width="4.5" stroke-linecap="butt"/>
+                 <line x1="-11" y1="0" x2="11" y2="0" stroke="#fef3c7" stroke-width="1.3" stroke-dasharray="3 3"/>
+                 <line x1="-11" y1="-4" x2="-11" y2="4" stroke="${dt.color}" stroke-width="1.6"/>
+                 <line x1="11" y1="-4" x2="11" y2="4" stroke="${dt.color}" stroke-width="1.6"/>`;
+      } else if(dt.code === 'AIRLOCK'){
+        shape = `<line x1="-9" y1="-3" x2="9" y2="-3" stroke="${dt.color}" stroke-width="2.2" stroke-linecap="round"/>
+                 <line x1="-9" y1="3" x2="9" y2="3" stroke="${dt.color}" stroke-width="2.2" stroke-linecap="round"/>
+                 <path d="M-10 -4 V4 M10 -4 V4" stroke="#e9d5ff" stroke-width="1.2" fill="none"/>`;
+      } else if(dt.code === 'BLAST'){
+        shape = `<line x1="-10" y1="0" x2="10" y2="0" stroke="${dt.color}" stroke-width="5.6" stroke-linecap="butt"/>
+                 <line x1="-10" y1="0" x2="10" y2="0" stroke="#090e14" stroke-width="1.4"/>
+                 <line x1="-10" y1="-4.5" x2="-10" y2="4.5" stroke="#fecaca" stroke-width="1.6"/>
+                 <line x1="10" y1="-4.5" x2="10" y2="4.5" stroke="#fecaca" stroke-width="1.6"/>`;
+      } else if(dt.code === 'FRET'){
+        shape = `<line x1="-12" y1="0" x2="12" y2="0" stroke="${dt.color}" stroke-width="4" stroke-linecap="butt"/>
+                 <line x1="-12" y1="0" x2="12" y2="0" stroke="#ecfccb" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>`;
+      } else {
+        shape = `<line x1="-9" y1="0" x2="9" y2="0" stroke="${dt.color}" stroke-width="3.2" stroke-linecap="round"/>
+                 <rect x="4" y="-4.5" width="3" height="3" rx="0.6" fill="#e0f2fe" stroke="#090e14" stroke-width="0.6"/>`;
+      }
+
+      out += `<g class="door-group ${isSel?'selected':''}" data-door="${doorId}" transform="translate(${d.x},${d.y})">
+        <g transform="${rot}">${shape}</g>
+        <rect class="door-badge" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${dt.bg}" stroke="${isSel?'#ffffff':dt.color}" stroke-width="${isSel?1.8:1}"/>
+        <text x="${bx+bw/2}" y="${by+5.8}" text-anchor="middle" fill="${dt.color}" font-size="${d.compact?4.8:5.2}" font-weight="700">${dt.short} · ${d.clr}</text>
+        <text x="${bx+bw/2}" y="${by+12.6}" text-anchor="middle" fill="#f8fafc" font-size="${d.compact?6.6:7.1}" font-weight="800">${d.badge}</text>
+      </g>`;
+    });
+    out += `</g>`;
+  }
+
+  if(layers.cores && !floor.hideCores){
+    const ox = floor.coreOffset ? floor.coreOffset.x : 0;
+    const oy = floor.coreOffset ? floor.coreOffset.y : 0;
+    for(const c of CORES_DATA){
+      const cx = c.x + ox, cy = c.y + oy;
+      const isSel = selectedRoomId === c.id;
+      const stroke = isSel ? '#ffffff' : '#2dd4bf';
+      out += `<g class="core-group" data-core="${c.id}" transform="translate(${cx-28},${cy-28})">
+        <rect class="core-box" width="56" height="56" rx="6" fill="#0f3d38" stroke="${stroke}" stroke-width="${isSel?3:2}"/>
+        <path d="M7 28 H22 M7 33 H22 M7 38 H22 M7 43 H22 M7 48 H22" stroke="#5eead4" stroke-width="1.5"/>
+        ${c.code!=='D'
+          ? `<rect x="30" y="27" width="19" height="21" rx="2" fill="#062825" stroke="#5eead4" stroke-width="1.2"/>
+             <path d="M39.5 31 L36 36 H43 Z M39.5 44 L36 39 H43 Z" fill="#99f6e4"/>`
+          : `<rect x="30" y="27" width="19" height="21" rx="2" fill="#2e1d08" stroke="#f59e0b" stroke-width="1.2"/>
+             <text x="39.5" y="40" text-anchor="middle" fill="#fbbf24" font-size="7" font-weight="800">VENT</text>`
+        }
+        <text x="28" y="16" text-anchor="middle" fill="#ccfbf1" font-size="10.5" font-weight="800">NOYAU ${c.code}</text>
+      </g>`;
+    }
+  }
+
+  out += `<g transform="translate(18,18)">
+    <rect width="208" height="22" rx="4" fill="rgba(9,14,20,0.85)" stroke="#243649"/>
+    <text x="8" y="14.5" fill="#94a3b8" font-size="9.5" font-weight="700">N ↑ · GRILLE 16/64 STUDS · ${W}×${H}</text>
+  </g></svg>`;
+  return out;
+}
+
+function renderVerticalGuide(){
+  return `
+  <div class="floor-card">
+    <div class="floor-head">
+      <h2>COUPE VERTICALE · SURFACE (1960×1200) · NIV. −1 (1760×1080) · NIV. −2/−3 (1560×960) & ALIGNEMENT NOYAUX</h2>
+      <span>Mêmes écarts entre noyaux (A↔B 680 · C↔D 390) sur les 4 étages</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="blueprint" viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
+        <rect width="1100" height="470" fill="#0b131d"/>
+        <rect x="40" y="35" width="1020" height="78" rx="6" fill="#13202e" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="56" y="58" fill="#7dd3fc" font-size="12" font-weight="800">NIVEAU 0 · SURFACE FORTIFIÉE (1960×1200 st · Y = 0 · Centrée sur les 4 Noyaux)</text>
+        <text x="56" y="78" fill="#94a3b8" font-size="11">Barrage · Gate A/B · 4 Miradors · Garnison+Armurerie+Médical · Aire Convois · Double Héliport · Bunker Évac · Hooks IC/MS</text>
+
+        <rect x="40" y="138" width="1020" height="86" rx="6" fill="#15221d" stroke="#52b788" stroke-width="1.5"/>
+        <text x="56" y="162" fill="#6ee7b7" font-size="12" font-weight="800">NIVEAU −1 · SECTEUR PERSONNEL, ADMIN, SUPPORT & CDC (1760×1080 st · Y = −28)</text>
+        <text x="56" y="182" fill="#94a3b8" font-size="11">0 SCP libre ! Admin & O5 · Sécurité SD+MTF · Médical 3 salles · Grand Atrium & Labos · Logistique · Ingé · Grand CDC</text>
+
+        <rect x="40" y="246" width="1020" height="86" rx="6" fill="#423315" stroke="#fb923c" stroke-width="1.5"/>
+        <text x="56" y="270" fill="#fed7aa" font-size="12" font-weight="800">NIVEAU −2 · CONFINEMENT LÉGER & MOYEN (1560×960 st · Y = −58)</text>
+        <text x="56" y="290" fill="#cbd5e1" font-size="11">6 Chambres Sûres (L-01..06) + 6 Chambres Moyennes/Euclides (M-01..06 dont 173, 035, 3008) + 2 Salles Tests + Réception CD</text>
+
+        <rect x="40" y="354" width="1020" height="86" rx="6" fill="#23161b" stroke="#f87171" stroke-width="1.5"/>
+        <text x="56" y="378" fill="#fca5a5" font-size="12" font-weight="800">NIVEAU −3 · CONFINEMENT LOURD & CŒUR PROFOND (1560×960 st · Y = −90)</text>
+        <text x="56" y="398" fill="#cbd5e1" font-size="11">10 Chambres Keter dédiées (H-01..10 : 096, 049, 106, 682, 079, 939…) · Bastion MTF · Arène Cross-Test · Réacteur · Égouts [IC] · Ogive L5</text>
+
+        ${[
+          {x:260, name:'NOYAU A (Principal)', sub:'Escalier + 2 Asc.', c:'#2dd4bf'},
+          {x:470, name:'NOYAU C (Sécurité)', sub:'Escalier + Asc. MTF', c:'#60a5fa'},
+          {x:680, name:'NOYAU D (Secours/Vent)', sub:'Escalier + Conduits', c:'#f59e0b'},
+          {x:880, name:'NOYAU B (Fret/Logistique)', sub:'Escalier + Monte-charge', c:'#a3e635'},
+        ].map(s=>`
+          <rect x="${s.x-48}" y="25" width="96" height="425" rx="6" fill="rgba(9,14,20,0.85)" stroke="${s.c}" stroke-width="2" stroke-dasharray="${s.name.includes('D')?'6 3':'none'}"/>
+          <text x="${s.x}" y="82" text-anchor="middle" fill="${s.c}" font-size="10" font-weight="800">${s.name}</text>
+          <text x="${s.x}" y="97" text-anchor="middle" fill="#cbd5e1" font-size="9">${s.sub}</text>
+          <text x="${s.x}" y="205" text-anchor="middle" fill="${s.c}" font-size="10" font-weight="700">Niv. −1</text>
+          <text x="${s.x}" y="313" text-anchor="middle" fill="${s.c}" font-size="10" font-weight="700">Niv. −2</text>
+          <text x="${s.x}" y="421" text-anchor="middle" fill="${s.c}" font-size="10" font-weight="700">Niv. −3</text>
+        `).join('')}
+      </svg>
+    </div>
+  </div>
+
+  <div class="guide-grid">
+    <div class="floor-card">
+      <div class="floor-head"><h2>Cotes & Standards Roblox Studio (50 Joueurs)</h2><span>Optimisé R15/R6 & trafic simultané</span></div>
+      <div class="metric-row"><span>Axes principaux (Boucles & Ailes)</span><strong>18 – 22 studs large</strong></div>
+      <div class="metric-row"><span>Couloirs secondaires / Branches</span><strong>14 – 16 studs large</strong></div>
+      <div class="metric-row"><span>Hauteur sous plafond standard</span><strong>14 – 16 studs haut</strong></div>
+      <div class="metric-row"><span>Hauteur Confinement Lourd / Arènes / −3</span><strong>20 – 30 studs haut</strong></div>
+      <div class="metric-row"><span>Épaisseur des murs</span><strong>2 – 3 studs</strong></div>
+      <div class="metric-row"><span>Portes standard / Portes blindées</span><strong>8 – 10 × 10 studs</strong></div>
+      <div class="metric-row"><span>Conduits d’aération (Vents)</span><strong>4 × 4,5 – 5 × 5 studs (accroupi / crouch)</strong></div>
+    </div>
+
+    <div class="floor-card">
+      <div class="floor-head"><h2>Capacité 50 Joueurs (Répartition idéale)</h2><span>109 zones (Complexe Principal) + 22 zones sur la page Complexe MTF &amp; O5</span></div>
+      <ul class="detail-list">
+        <li><strong>15–20 Classe-D (−1) :</strong> Grande Cour / Espace de Vie CD (<code>325×170</code>) + Bloc Cellules 2 niveaux (<code>205×180</code>) + Mitard compact (<code>105×180</code>) + descente dédiée via Noyau D vers −2.</li>
+        <li><strong>8–10 Scientifiques (−1 / −2 / −3) :</strong> Labos sûrs (−1), 2 Salles Tests + 12 chambres Sûr/Euclide (−2), 10 Keters + Arène (−3).</li>
+        <li><strong>10–12 Sécurité / MTF / Alpha-1 :</strong> Sécurité SD à l’intérieur (0 / −1 / −2) + Base dédiée MTF & Commandement O5 à l’extérieur (FOB Est) + Bastion avancé <code>TAC-3</code> (−3).</li>
+        <li><strong>8–10 Logistique / Conciergerie / Ingé / Médical :</strong> Bases principales en −1 (loin des SCPs), Conciergerie rattachée Logistique/Entretien, soutiens avancés en −2 et Cœur Réacteur/Égouts en −3.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="floor-card" style="margin-top:14px">
+    <div class="floor-head"><h2>Types de Portes &amp; Checkpoints (Standards Roblox Studio)</h2><span>Clique sur n’importe quelle porte sur un plan pour voir ses cotes et mécaniques</span></div>
+    <div class="guide-grid">
+      ${Object.values(DOOR_TYPES).map(dt=>`
+        <div class="metric-row" style="flex-direction:column;gap:3px;align-items:flex-start">
+          <div><span class="pill" style="background:${dt.bg};color:${dt.color};border-color:${dt.color};margin-right:6px">${dt.short}</span><strong>${dt.label}</strong></div>
+          <span style="font-size:12px;color:#cbd5e1">${dt.dim} — ${dt.spec}</span>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+
+function renderStudioSpecs(){
+  return `
+  <div class="floor-card">
+    <div class="floor-head">
+      <h2>AUDIT DIMENSIONS ROBLOX STUDIO · RIG 4 × 5.187 × 1 STUDS &amp; SERVEUR 50 JOUEURS</h2>
+      <span>Validation gabarit personnage, flux simultanés, portes, vents (accroupi) &amp; capacité des salles</span>
+    </div>
+    <p style="margin:4px 0 0;font-size:13px;color:#cbd5e1">
+      Base de calcul (valable pour le <strong>Complexe Principal</strong> et le <strong>Complexe MTF &amp; O5</strong>) : un Rig Roblox standard mesure <strong>4 studs de large × 5.187 studs de haut × 1 stud de profondeur</strong>. Toutes les cotes ci-dessous représentent les <strong>dimensions utiles intérieures</strong> recommandées pour éviter tout blocage à 50 joueurs.
+    </p>
+  </div>
+
+  <div class="guide-grid">
+    <div class="floor-card">
+      <div class="floor-head"><h2>Gabarit Rig (4 × 5.187 × 1) &amp; Couloirs</h2><span>Largeurs utiles hors épaisseur de murs</span></div>
+      <div class="metric-row"><span>Rig Roblox de base (L × H × P)</span><strong>4 × 5.187 × 1 studs</strong></div>
+      <div class="metric-row"><span>Hauteur plafond min. (CDC-PC)</span><strong>12 studs (2,3× le rig)</strong></div>
+      <div class="metric-row"><span>Hauteur plafond standard</span><strong>14 – 18 studs (2,7× – 3,5× le rig)</strong></div>
+      <div class="metric-row"><span>Couloirs secondaires (14 – 16 st)</span><strong>2 – 3 rigs côte à côte</strong></div>
+      <div class="metric-row"><span>Axes principaux (18 – 22 / 24 – 26 st)</span><strong>4 – 5 rigs de front (anti-bouchon)</strong></div>
+      <div class="metric-row"><span>Routes &amp; Voie convois (24 – 30 st)</span><strong>1 – 2 blindés (10–14 st/véhicule)</strong></div>
+      <div class="metric-row"><span>Portes standard / blindées</span><strong>8 – 10 × 10 studs utiles (2 rigs)</strong></div>
+      <div class="metric-row"><span>Conduits d’aération (Vents)</span><strong>4 × 4,5 – 5 × 5 st (script crouch obligatoire)</strong></div>
+    </div>
+
+    <div class="floor-card">
+      <div class="floor-head"><h2>Capacité des Zones Clés (50 Joueurs)</h2><span>Surfaces utiles &amp; densité max</span></div>
+      <div class="metric-row"><span>Espace de Vie &amp; Cour CD (<code>CDC-VIE</code>, 15–20 CD)</span><strong>325 × 170 st (55 250 st² · ~2 760 st²/CD)</strong></div>
+      <div class="metric-row"><span>Bloc Cellules 2 niveaux (<code>CDC-1</code>, 15–20 lits)</span><strong>205 × 180 st (36 900 st²) + Mitard 105 × 180</strong></div>
+      <div class="metric-row"><span>Bunker Évacuation (<code>EVAC</code>, 50 joueurs)</span><strong>210 × 110 st (23 100 st² · 462 st²/joueur)</strong></div>
+      <div class="metric-row"><span>Grand Hall Accueil (<code>ACC-1</code>)</span><strong>200 × 105 st (21 000 st²)</strong></div>
+      <div class="metric-row"><span>Grand Atrium &amp; Cafétéria (<code>VIE-1</code>)</span><strong>200 × 86 st (17 200 st² · ~600 st²/joueur)</strong></div>
+      <div class="metric-row"><span>Salles de Tests (<code>TST-2A/2B</code> &amp; <code>TST-3</code>)</span><strong>150 × 190 st &amp; 330 × 100 st</strong></div>
+      <div class="metric-row"><span>Caserne MTF FOB (<code>MTF-CAS</code>)</span><strong>205 × 123 st (25 215 st²)</strong></div>
+      <div class="metric-row"><span>Postes compacts (<code>MIR</code> / <code>SAS-A2/B2</code>)</span><strong>60 × 60 st (1–3 gardes) · 75 × 75 st (4–8 joueurs)</strong></div>
+    </div>
+  </div>
+
+  <div class="guide-grid">
+    <div class="floor-card">
+      <div class="floor-head"><h2>Règles de Build Roblox Studio (À respecter)</h2><span>Éviter collisions caméra &amp; goulots</span></div>
+      <ul class="detail-list">
+        <li><strong>Murs (2–3 studs) à l’extérieur :</strong> pose les murs à l’extérieur des largeurs de couloirs (<code>14–22</code> st libres) et des ouvertures de portes (<code>8–10</code> st libres) pour ne pas rétrécir les passages.</li>
+        <li><strong>Vents en crouch (<code>4 × 4,5</code> à <code>5 × 5</code> st) :</strong> comme un rig debout mesure <code>5.187</code> st, les vents bloquent naturellement la marche debout et imposent un script accroupi réduisant la hitbox sous <code>4</code> st (avec angles propres pour éviter le blocage caméra).</li>
+        <li><strong>Noyaux Verticaux (<code>56 × 56</code> st) :</strong> garde des cloisons fines pour laisser <code>20–22</code> st libres sur l’escalier et ~<code>12–14 × 16–18</code> st utiles par cabine d’ascenseur (surtout sur <code>NOYAU A</code>).</li>
+        <li><strong>Virages convois Surface (<code>24–26</code> st) :</strong> prévois des angles chanfreinés ou arrondis (<code>y=655</code>, <code>y=495</code>, <code>PARC</code>) pour les châssis longs de camions/blindés.</li>
+      </ul>
+    </div>
+
+    <div class="floor-card">
+      <div class="floor-head"><h2>Synthèse Dimensions par Étage</h2><span>Alignement noyaux A↔B 680 st · C↔D 390 st</span></div>
+      <div class="metric-row"><span>Niveau 0 · Surface Fortifiée</span><strong>1960 × 1200 st · 24 zones · couloirs 14–30 st</strong></div>
+      <div class="metric-row"><span>Niveau −1 · Personnel, Admin &amp; CDC</span><strong>1760 × 1080 st · 41 zones · couloirs 14–20 st</strong></div>
+      <div class="metric-row"><span>Niveau −2 · Léger &amp; Moyen</span><strong>1560 × 960 st · 24 zones · couloirs 18–22 st</strong></div>
+      <div class="metric-row"><span>Niveau −3 · Lourd &amp; Réacteur</span><strong>1560 × 960 st · 21 zones · couloirs 18–22 st</strong></div>
+      <div class="metric-row"><span>Complexe Externe MTF &amp; O5 (FOB)</span><strong>1560 × 960 st · 22 zones · couloirs 16–26 st</strong></div>
+    </div>
+  </div>`;
+}
+
+function renderMtfGuide(){
+  return `
+  <div class="guide-grid">
+    <div class="floor-card">
+      <div class="floor-head"><h2>Chaîne de Déploiement &amp; Lore (FOB → Site Foxtrot)</h2><span>15–20 sec en véhicule blindé</span></div>
+      <div class="metric-row"><span>1. Alerte sur Site Foxtrot</span><strong>MTF-RAD / O5-SYS (Écrans Portcam)</strong></div>
+      <div class="metric-row"><span>2. Briefing &amp; Équipement</span><strong>MTF-CAS → MTF-ARM2 → MTF-CMD</strong></div>
+      <div class="metric-row"><span>3. Sortie Convoi / Hélico</span><strong>MTF-GAR / HELI-MTF → Gate B (150 st)</strong></div>
+      <div class="metric-row"><span>4. Entrée &amp; Descente Keter</span><strong>Gate B → Noyau B / C → TAC-3 (−3)</strong></div>
+      <div class="metric-row"><span>5. Visite VIP Conseil O5</span><strong>HELI-VIP + Alpha-1 → Gate B → ADM-DIR (−1)</strong></div>
+    </div>
+
+    <div class="floor-card">
+      <div class="floor-head"><h2>Répartition des Rôles (MTF vs SD vs O5)</h2><span>Complémentarité RP &amp; Combat</span></div>
+      <ul class="detail-list">
+        <li><strong>Sécurité (SD — Complexe Principal) :</strong> Gère les Classe-D (CDC), escortes de tests (−2), fouilles et garde permanente de la Surface (<code>CMD-0</code> / <code>Gate A</code>).</li>
+        <li><strong>MTF (FOB Extérieur) :</strong> Entraînement CQB (<code>MTF-CQB</code>), contrôle convois Est et intervention lourde lors des Code Rouge, brèches Keter (−3) et raids.</li>
+        <li><strong>Alpha-1 &amp; Conseil O5 (Aile L5 isolée) :</strong> Supervisent tout le complexe à distance sans subir les émeutes CD, et descendent sous escorte lourde pour les inspections.</li>
+        <li><strong>Autonomie énergétique :</strong> <code>FOB-GEN</code> reste alimenté même si le Réacteur central <code>REAC-3</code> subit un Blackout.</li>
+      </ul>
+    </div>
+  </div>`;
+}
+
+function applyZoom(lvl){
+  const svg = document.getElementById(`svg-${lvl}`);
+  const st = zoomState[lvl];
+  if(!svg || !st) return;
+  svg.style.transform = `translate(${st.x}px, ${st.y}px) scale(${st.s})`;
+}
+
+function renderScenarioPanel(){
+  const el = document.getElementById('scenario-panel');
+  if(!el) return;
+  const sc = SCENARIOS[activeScenario];
+  if(!sc){ el.innerHTML = ''; return; }
+  el.innerHTML = `
+    <div class="card scenario-banner">
+      <h3>${sc.title}</h3>
+      <p style="margin:0 0 10px;font-size:12.5px;color:#cbd5e1">${sc.summary}</p>
+      ${sc.steps.map((s,i)=>`<div class="step-item"><span class="step-num">${i+1}</span><span>${s}</span></div>`).join('')}
+    </div>`;
+}
+
+let activeDrag = null;
+window.addEventListener('mousemove', e=>{
+  if(!activeDrag) return;
+  const st = zoomState[activeDrag.lvl];
+  st.x = e.clientX - activeDrag.sx;
+  st.y = e.clientY - activeDrag.sy;
+  applyZoom(activeDrag.lvl);
+});
+window.addEventListener('mouseup', ()=>{ activeDrag = null; });
+
+function toggleFullscreen(lvl){
+  const key = String(lvl);
+  if(fullscreenLevel === key){
+    fullscreenLevel = null;
+    fsInspectorOpen = false;
+  } else {
+    fullscreenLevel = key;
+    fsInspectorOpen = false;
+  }
+  renderAll();
+}
+
+function switchFullscreenFloor(lvl){
+  const key = String(lvl);
+  fullscreenLevel = key;
+  fsInspectorOpen = false;
+  if(activeView !== 'all'){
+    activeView = key;
+    document.querySelectorAll('#view-tabs .tab-btn').forEach(b=>{
+      b.classList.toggle('active', b.dataset.view === key);
+    });
+  }
+  renderAll();
+}
+
+window.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && fullscreenLevel !== null){
+    fullscreenLevel = null;
+    fsInspectorOpen = false;
+    renderAll();
+  }
+});
+
+function renderAll(){
+  renderScenarioPanel();
+  const area = document.getElementById('canvas-area');
+  if(typeof document !== 'undefined' && document.body && document.body.classList){
+    document.body.classList.toggle('has-fullscreen', fullscreenLevel !== null);
+  }
+  if(activeView === 'vertical'){
+    fullscreenLevel = null;
+    area.innerHTML = renderVerticalGuide();
+    return;
+  }
+  if(activeView === 'mtf-guide'){
+    fullscreenLevel = null;
+    area.innerHTML = renderMtfGuide();
+    return;
+  }
+  if(activeView === 'studio-specs'){
+    fullscreenLevel = null;
+    area.innerHTML = renderStudioSpecs();
+    return;
+  }
+  const list = activeView === 'mtf' ? [MTF_FLOOR] : (activeView === 'all' ? FLOORS : FLOORS.filter(f => String(f.level) === activeView));
+  const inspEl = document.getElementById('inspector');
+  area.innerHTML = list.map(f => {
+    const isFs = fullscreenLevel === String(f.level);
+    const fsFloorNav = (isFs && f.level !== 'mtf') ? `
+      <div class="fs-floor-nav" role="group" aria-label="Changer d'étage">
+        ${FLOORS.map(fl => {
+          const lbl = fl.level === 0 ? 'Niv. 0 (Surface)' : `Niv. ${fl.level}`;
+          const act = String(fl.level) === String(f.level) ? 'active' : '';
+          return `<button class="zoom-btn fs-floor-btn ${act}" data-fs-lvl="${fl.level}">${lbl}</button>`;
+        }).join('')}
+      </div>` : '';
+    return `
+    <section class="floor-card ${isFs?'is-fullscreen':''}">
+      <div class="floor-head">
+        <div>
+          <h2>${f.title}</h2>
+          <span>${f.subtitle}</span>
+        </div>
+        ${fsFloorNav}
+        <div class="zoom-bar">
+          <button class="zoom-btn" data-zoom="in" data-lvl="${f.level}">+</button>
+          <button class="zoom-btn" data-zoom="out" data-lvl="${f.level}">−</button>
+          <button class="zoom-btn" data-zoom="reset" data-lvl="${f.level}">100%</button>
+          <button class="zoom-btn fs-btn ${isFs?'active':''}" data-fs="${f.level}" title="Afficher ce plan en plein écran (Échap pour quitter)">${isFs ? '✕ Quitter' : '⛶ Plein écran'}</button>
+        </div>
+      </div>
+      <div class="svg-wrap" data-wrap="${f.level}">${renderSVG(f)}</div>
+      ${isFs && fsInspectorOpen && inspEl ? `<div class="fs-inspector"><button class="fs-insp-close" id="fs-insp-close" title="Fermer">✕</button>${inspEl.innerHTML}</div>` : ''}
+    </section>`;
+  }).join('');
+
+  area.querySelectorAll('.room-group').forEach(el=>{
+    el.addEventListener('click', e=>{ e.stopPropagation(); selectItem(el.dataset.room, 'room'); });
+  });
+  area.querySelectorAll('.core-group').forEach(el=>{
+    el.addEventListener('click', e=>{ e.stopPropagation(); selectItem(el.dataset.core, 'core'); });
+  });
+  area.querySelectorAll('.door-group').forEach(el=>{
+    el.addEventListener('click', e=>{ e.stopPropagation(); selectItem(el.dataset.door, 'door'); });
+  });
+  area.querySelectorAll('.zoom-btn[data-zoom]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const lvl = btn.dataset.lvl, act = btn.dataset.zoom, st = zoomState[lvl];
+      if(act==='in') st.s = Math.min(3.5, +(st.s + 0.35).toFixed(2));
+      else if(act==='out') st.s = Math.max(1, +(st.s - 0.35).toFixed(2));
+      else { st.s = 1; st.x = 0; st.y = 0; }
+      if(st.s === 1){ st.x = 0; st.y = 0; }
+      applyZoom(lvl);
+    });
+  });
+  area.querySelectorAll('.fs-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> toggleFullscreen(btn.dataset.fs));
+  });
+  area.querySelectorAll('.fs-floor-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> switchFullscreenFloor(btn.dataset.fsLvl));
+  });
+  document.getElementById('fs-insp-close')?.addEventListener('click', ()=>{
+    fsInspectorOpen = false;
+    renderAll();
+  });
+
+  area.querySelectorAll('.svg-wrap').forEach(wrap=>{
+    const lvl = wrap.dataset.wrap;
+    applyZoom(lvl);
+    wrap.addEventListener('wheel', e=>{
+      if(!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const st = zoomState[lvl];
+      const delta = e.deltaY < 0 ? 0.2 : -0.2;
+      st.s = Math.max(1, Math.min(3.5, +(st.s + delta).toFixed(2)));
+      if(st.s === 1){ st.x = 0; st.y = 0; }
+      applyZoom(lvl);
+    }, {passive:false});
+
+    wrap.addEventListener('mousedown', e=>{
+      if(zoomState[lvl].s <= 1) return;
+      activeDrag = {lvl, sx: e.clientX - zoomState[lvl].x, sy: e.clientY - zoomState[lvl].y};
+    });
+  });
+}
+
+
+function getRoomPurpose(r, floor){
+  if(ROOM_PURPOSES[r.id]) return ROOM_PURPOSES[r.id];
+  const lvl = floor.level === 'mtf' ? 'Complexe MTF Ext.' : `Niveau ${floor.level}`;
+  const byCat = {
+    light: `Chambre de confinement Léger/Sûr (${lvl}) : sert à héberger cette anomalie pacifique/utilitaire pour des tests accessibles aux chercheurs débutants et Classe-D.`,
+    medium: `Chambre de confinement Moyen/Euclide (${lvl}) : sert à contenir une anomalie active nécessitant escorte armée, sas double et transfert vers TST-2B pour les expériences.`,
+    heavy: `Enceinte Keter spécialisée (${lvl}) : sert à isoler un SCP très dangereux avec ses propres mécaniques de confinement (séparé des autres Keters et loin des zones de vie).`,
+    lab: `Installation scientifique (${lvl}) : sert au déroulement, à l’analyse ou à la supervision des expériences sur anomalies.`,
+    sec: `Point névralgique Sécurité (${lvl}) : sert au spawn/armement des agents ou au verrouillage tactique d’un secteur.`,
+    med: `Structure médicale (${lvl}) : sert à soigner les blessés RP/combat, décontaminer le personnel exposé et éviter de traverser tout le site pour un soin.`,
+    log: `Infrastructure Logistique/Ingénierie (${lvl}) : sert au ravitaillement, au stockage matériel et à la maintenance technique du complexe.`,
+    tech: `Salle technique critique (${lvl}) : sert au fonctionnement énergétique, réseau ou de ventilation ; cible clé en cas de sabotage.`,
+    admin: `Zone Administrative / Vie du Personnel (${lvl}) : sert au commandement, à la gestion des grades ou au RP quotidien sans menace SCP.`,
+    cdc: `Zone Carcérale Classe-D (${lvl}) : sert de lieu de vie, de travail et de départ d’émeutes pour 15 à 20 joueurs Classe-D.`,
+    surf: `Zone opérationnelle Surface : sert au spawn initial, à l’arrivée de convois ou à l’extraction d’urgence.`,
+    hook: `Emplacement d’extension prévu dès la construction pour intégrer proprement les futures factions hostiles (IC / Main du Serpent) sans casser la map.`
+  };
+  return byCat[r.cat] || r.rp[0] || 'Zone fonctionnelle du Site Foxtrot.';
+}
+
+function selectItem(id, kind){
+  selectedRoomId = id;
+  if(fullscreenLevel !== null) fsInspectorOpen = true;
+  const insp = document.getElementById('inspector');
+  if(kind === 'door'){
+    const [, lvlStr, idxStr] = id.split(':');
+    const fl = ALL_FLOORS.find(f => String(f.level) === lvlStr);
+    const d = fl && fl.doors[Number(idxStr)];
+    if(d){
+      const dt = DOOR_TYPES[d.type || 'KEYCARD'] || DOOR_TYPES.KEYCARD;
+      insp.innerHTML = `
+        <h3>Porte / Checkpoint</h3>
+        <div class="room-title">${d.name || d.badge}</div>
+        <div class="room-meta">
+          <span class="pill pill-lvl">${fl.level === 'mtf' ? 'FOB Ext.' : 'Niv. ' + fl.level} · ${d.badge}</span>
+          <span class="pill" style="background:${dt.bg};color:${dt.color};border-color:${dt.color}">${dt.label}</span>
+          <span class="pill pill-clr">Badge : ${d.clr}</span>
+        </div>
+        <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(14,165,233,0.09);border:1px solid rgba(56,189,248,0.25)">
+          <h4 style="margin:0 0 4px;font-size:11.5px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.4px">Type de porte recommandé (Roblox Studio)</h4>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e2e8f0"><strong>${dt.label}</strong> (${dt.dim})</p>
+        </div>
+        <h4 style="margin:10px 0 4px;font-size:12px;color:#7dd3fc;text-transform:uppercase">Rôle à cet emplacement</h4>
+        <p style="margin:0 0 8px;font-size:12.5px;color:#cbd5e1">${d.note || 'Contrôle de passage sécurisé.'}</p>
+        <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Spécifications &amp; Mécaniques</h4>
+        <p style="margin:0;font-size:12.5px;color:#cbd5e1">${dt.spec}</p>
+      `;
+    }
+  } else if(kind === 'core'){
+    const c = CORES_DATA.find(x=>x.id===id);
+    insp.innerHTML = `
+      <h3>Noyau Vertical Aligné</h3>
+      <div class="room-title">${c.label}</div>
+      <div class="room-meta">
+        <span class="pill pill-lvl">Surface · −1 · −2 · −3</span>
+        <span class="pill pill-dim">Coords unifiées : X=${c.x}, Y=${c.y}</span>
+      </div>
+      <p style="margin:8px 0;font-size:13px;color:#cbd5e1">${c.desc}</p>
+      <ul class="detail-list"><li><strong>Intérêt Game Design :</strong> ${c.rp}</li></ul>
+    `;
+  } else {
+    let found = null, fl = null;
+    for(const f of ALL_FLOORS){
+      const r = f.rooms.find(x=>x.id===id);
+      if(r){ found=r; fl=f; break; }
+    }
+    if(found){
+      insp.innerHTML = `
+        <h3>Inspecteur de Salle</h3>
+        <div class="room-title">${found.name.replace('\n',' ')}</div>
+        <div class="room-meta">
+          <span class="pill pill-lvl">${fl.level === 'mtf' ? 'FOB Ext.' : 'Niv. ' + fl.level} · ${found.code}</span>
+          <span class="pill pill-dim">${found.dim} studs</span>
+          <span class="pill pill-clr">Accès : ${found.clr}</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px"><strong>Factions :</strong> ${found.factions.join(' · ')}</div>
+        <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(14,165,233,0.09);border:1px solid rgba(56,189,248,0.25)">
+          <h4 style="margin:0 0 4px;font-size:11.5px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.4px">À quoi sert cette salle ?</h4>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e2e8f0">${getRoomPurpose(found, fl)}</p>
+        </div>
+        <h4 style="margin:10px 0 4px;font-size:12px;color:#7dd3fc;text-transform:uppercase">Aménagement & RP</h4>
+        <ul class="detail-list">${found.rp.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Combat & Infiltration</h4>
+        <ul class="detail-list">${found.combat.map(x=>`<li>${x}</li>`).join('')}</ul>
+      `;
+    }
+  }
+  renderAll();
+}
+
+document.querySelectorAll('#view-tabs .tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#view-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeView = btn.dataset.view;
+    fullscreenLevel = null;
+    fsInspectorOpen = false;
+    renderAll();
+  });
+});
+
+document.querySelectorAll('#layer-toggles .chip').forEach(ch=>{
+  ch.addEventListener('click', ()=>{
+    const l = ch.dataset.layer;
+    layers[l] = !layers[l];
+    ch.classList.toggle('active', layers[l]);
+    renderAll();
+  });
+});
+
+document.getElementById('faction-filter')?.addEventListener('change', e=>{
+  factionFilter = e.target.value;
+  renderAll();
+});
+
+document.getElementById('scenario-select')?.addEventListener('change', e=>{
+  activeScenario = e.target.value;
+  renderAll();
+});
+
+renderAll();
+
+// Comptes de zones calculés depuis les données (évite les chiffres écrits à la main)
+(function updateZoneCounts(){
+  const counts = {
+    principal: FLOORS.reduce((n, f) => n + f.rooms.length, 0),
+    mtf: MTF_FLOOR.rooms.length,
+  };
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const n = counts[el.dataset.count];
+    if(n != null) el.textContent = el.textContent.replace(/\d+ zones/, `${n} zones`);
+  });
+})();
