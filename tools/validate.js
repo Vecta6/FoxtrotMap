@@ -99,6 +99,17 @@ for (const fl of floors) {
   }
 }
 
+// ── Caméras : chaque checkpoint est filmé (caméra à moins de 130 px, tournée vers lui à ±20°) ──
+for (const fl of floors) for (const d of fl.doors || []) {
+  if (d.vehicule) continue;
+  const seen = (fl.cameras || []).some(k => {
+    if (Math.hypot(d.x - k.x, d.y - k.y) > 130) return false;
+    const diff = ((Math.atan2(d.y - k.y, d.x - k.x) * 180 / Math.PI - k.deg) % 360 + 540) % 360 - 180;
+    return Math.abs(diff) <= 20;
+  });
+  if (!seen) warnings.push(`Niv. ${fl.level} : aucune caméra ne filme le checkpoint « ${d.name || d.badge} »`);
+}
+
 // ── Portes des salles (calculées par room-doors.js, comme sur le site) ───
 const { computeRoomDoors } = require(path.join(root, 'room-doors.js'));
 for (const fl of floors) {

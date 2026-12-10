@@ -34,7 +34,10 @@ const MTF_FLOOR =   {
       {x:475,y:678,deg:0,label:'CAM-M3 (Héliport Tactique MTF)'},
       {x:975,y:460,deg:0,label:'CAM-M4 (Sas L5 Secteur O5)'},
       {x:1335,y:292,deg:90,label:'CAM-M5 (Couloir Quartiers O5 / A1)'},
-      {x:975,y:678,deg:0,label:'CAM-M6 (Aire VIP / Blindés O5)'}
+      {x:975,y:678,deg:0,label:'CAM-M6 (Aire VIP / Blindés O5)'},
+      {x:220,y:530,deg:270,label:'CAM-M7 (Checkpoint FOB-1)'},
+      {x:310,y:530,deg:270,label:'CAM-M8 (Checkpoint CHK-M)'},
+      {x:1405,y:590,deg:180,label:'CAM-M9 (Checkpoint VIP-A1)'},
     ],
     covers: [
       {x:580,y:377,w:26,h:10},{x:820,y:377,w:26,h:10},
