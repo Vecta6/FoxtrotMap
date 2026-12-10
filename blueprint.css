@@ -215,3 +215,22 @@ body.has-fullscreen{overflow:hidden}
 ::-webkit-scrollbar-thumb{background:#2a3b4f;border-radius:6px;border:2px solid var(--panel)}
 ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 ::-webkit-scrollbar-corner{background:transparent}
+
+/* Bibliothèque des fiches de construction (page Infos en plus) */
+.brief-library{margin-top:16px}
+.brief-tools{display:flex;gap:8px;margin:10px 0 12px}
+.brief-tools input{flex:1;font:inherit;padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--panel-2);color:var(--text)}
+.brief-tools input:focus{outline:none;border-color:var(--accent)}
+.brief-copy-all{font:inherit;font-size:12px;padding:6px 12px;border-radius:6px;border:1px solid var(--accent);background:#0c2d48;color:#e0f2fe;cursor:pointer}
+.brief-group h3{margin:14px 0 6px;font-size:13px;color:#7dd3fc;text-transform:uppercase;letter-spacing:.4px}
+.brief-group h3 span{color:var(--muted);font-weight:500;text-transform:none;margin-left:6px}
+.brief-item{border:1px solid var(--border);border-radius:6px;background:var(--panel-2);margin:5px 0}
+.brief-item summary{display:flex;align-items:center;gap:8px;padding:7px 10px;cursor:pointer;font-size:13px;list-style:none}
+.brief-item summary::-webkit-details-marker{display:none}
+.brief-item summary::after{content:'▸';margin-left:auto;color:var(--muted)}
+.brief-item[open] summary::after{content:'▾'}
+.brief-item summary:hover{background:rgba(56,189,248,.06)}
+.brief-dot{width:9px;height:9px;border-radius:2px;flex:none}
+.brief-meta{color:var(--muted);font-size:11.5px}
+.brief-item .brief-box{margin:0 10px 10px}
+.brief-item .brief-text{max-height:none}

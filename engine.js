@@ -441,8 +441,51 @@ function renderStudioSpecs(){
       <div class="metric-row"><span>Niveau −3 · Lourd &amp; Réacteur</span><strong>1560 × 960 st · 21 zones · couloirs 18–22 st</strong></div>
       <div class="metric-row"><span>Complexe Externe MTF &amp; O5 (FOB)</span><strong>1560 × 960 st · 22 zones · couloirs 16–26 st</strong></div>
     </div>
+  </div>
+  ${renderBriefLibrary()}`;
+}
+
+// Bibliothèque des fiches de construction (toutes les salles + noyaux), filtrable
+function renderBriefLibrary(){
+  const item = (key, title, meta, color, text) => `
+    <details class="brief-item" data-brief-key="${escapeHtml(key.toLowerCase())}">
+      <summary><span class="brief-dot" style="background:${color}"></span><strong>${escapeHtml(title)}</strong><span class="brief-meta">${escapeHtml(meta)}</span></summary>
+      <div class="brief-box">
+        <div class="brief-head"><h4>Fiche de construction</h4><button type="button" class="brief-copy">Copier</button></div>
+        <pre class="brief-text">${escapeHtml(text)}</pre>
+      </div>
+    </details>`;
+  const groups = [...FLOORS, MTF_FLOOR].map(fl => {
+    const name = fl.level === 'mtf' ? 'Complexe MTF & O5' : (fl.level === 0 ? 'Niveau 0 · Surface' : 'Niveau ' + fl.level);
+    const rooms = fl.rooms.map(r => item(`${r.id} ${r.code} ${r.name} ${name}`, `${r.code || r.id} — ${r.name.replace(/\n/g, ' ')}`,
+      `${CAT_LABEL[r.cat] || r.cat} · ${r.clr || 'libre'} · ${r.w}×${r.h} st`, (PALETTE[r.cat] || PALETTE.tech).stroke, roomBriefOf(fl, r))).join('');
+    return `<div class="brief-group" data-brief-group><h3>${name} <span>${fl.rooms.length} salles</span></h3>${rooms}</div>`;
+  });
+  const cores = CORES_DATA.map(c => item(`${c.id} noyau ${c.code} ${c.label}`, c.label, 'Cage 56×56 st · tous niveaux', '#2dd4bf',
+    buildCoreBrief(c, FLOORS, parseCorridorSegments))).join('');
+  return `
+  <div class="floor-card brief-library">
+    <div class="floor-head"><h2>Fiches de Construction (salles &amp; noyaux)</h2><span>Rôle, pièces intérieures, style &amp; couleurs du secteur, dimensions, ouvertures · sans mobilier</span></div>
+    <div class="brief-tools">
+      <input type="search" id="brief-filter" placeholder="Filtrer : code, nom, niveau, catégorie…" autocomplete="off">
+      <button type="button" class="brief-copy-all">Tout copier</button>
+    </div>
+    <div class="brief-group" data-brief-group><h3>Noyaux verticaux <span>4 noyaux</span></h3>${cores}</div>
+    ${groups.join('')}
   </div>`;
 }
+document.addEventListener('input', e => {
+  if(e.target.id !== 'brief-filter') return;
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.brief-item').forEach(el => { el.hidden = q && !el.dataset.briefKey.includes(q); });
+  document.querySelectorAll('[data-brief-group]').forEach(g => { g.hidden = !g.querySelector('.brief-item:not([hidden])'); });
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.brief-copy-all');
+  if(!b) return;
+  const txt = [...document.querySelectorAll('.brief-item:not([hidden]) .brief-text')].map(p => p.textContent).join('\n\n────────\n\n');
+  navigator.clipboard?.writeText(txt).then(() => { b.textContent = 'Copié ✓'; setTimeout(() => b.textContent = 'Tout copier', 1500); });
+});
 
 function renderMtfGuide(){
   return `
