@@ -160,6 +160,9 @@ svg.blueprint{display:block;width:100%;height:auto;transform-origin:0 0}
 .core-group{cursor:pointer}
 .core-group:hover rect.core-box{stroke:#fff;stroke-width:2.5}
 .door-group{cursor:pointer}
+.room-door-group{cursor:pointer}
+.room-door-group:hover rect.room-door{filter:brightness(1.4);stroke-width:2.2}
+.room-door-group.selected rect.room-door{stroke:#fff;stroke-width:2.2}
 .door-group:hover rect.door-badge{filter:brightness(1.25);stroke:#fff;stroke-width:1.6}
 .door-group.selected rect.door-badge{filter:brightness(1.3)}
 

@@ -194,18 +194,24 @@ function renderSVG(floor){
   }
 
   if(layers.rooms && layers.roomDoors){
-    out += `<g class="layer-room-doors" pointer-events="none">`;
+    out += `<g class="layer-room-doors">`;
     const doors = roomDoorsOf(floor);
     for(const r of floor.rooms) for(const d of doors[r.id] || []){
       if(r.cat==='hook' && !layers.hooks) continue;
-      const pal = PALETTE[r.cat], W = ROOM_DOOR.WIDTH, T = 5;
+      const W = ROOM_DOOR.WIDTH, T = 5, dt = ROOM_DOOR_TYPES[roomDoorType(r)];
       const vertical = d.side === 'est' || d.side === 'ouest';
+      const rid = `rdoor:${floor.level}:${r.id}:${(doors[r.id] || []).indexOf(d)}`;
       // Petit seuil de sol entre le mur et le couloir quand ils ne se touchent pas
       if(d.gap > 0){
         const x = vertical ? Math.min(d.x, d.corr) : d.x - W/2, y = vertical ? d.y - W/2 : Math.min(d.y, d.corr);
         out += `<rect x="${x}" y="${y}" width="${vertical ? Math.abs(d.corr - d.x) : W}" height="${vertical ? W : Math.abs(d.corr - d.y)}" fill="#1b2836"/>`;
       }
-      out += `<rect class="room-door" x="${vertical ? d.x - T/2 : d.x - W/2}" y="${vertical ? d.y - W/2 : d.y - T/2}" width="${vertical ? T : W}" height="${vertical ? W : T}" rx="1.2" fill="#0b131d" stroke="${pal.stroke}" stroke-width="1.4"/>`;
+      // battant de la couleur du type + trait central (fermeture), zone cliquable élargie
+      out += `<g class="room-door-group ${selectedRoomId === rid ? 'selected' : ''}" data-rdoor="${rid}">
+        <rect x="${vertical ? d.x - 7 : d.x - W/2 - 2}" y="${vertical ? d.y - W/2 - 2 : d.y - 7}" width="${vertical ? 14 : W + 4}" height="${vertical ? W + 4 : 14}" fill="transparent"/>
+        <rect class="room-door" x="${vertical ? d.x - T/2 : d.x - W/2}" y="${vertical ? d.y - W/2 : d.y - T/2}" width="${vertical ? T : W}" height="${vertical ? W : T}" rx="1.2" fill="${dt.bg}" stroke="${dt.color}" stroke-width="1.5"/>
+        <line x1="${vertical ? d.x : d.x - W/2 + 2}" y1="${vertical ? d.y - W/2 + 2 : d.y}" x2="${vertical ? d.x : d.x + W/2 - 2}" y2="${vertical ? d.y + W/2 - 2 : d.y}" stroke="${dt.color}" stroke-width="0.9" ${dt === ROOM_DOOR_TYPES.CELL ? 'stroke-dasharray="1.2 1.2"' : ''}/>
+      </g>`;
     }
     out += `</g>`;
   }
@@ -597,6 +603,8 @@ function bindCanvasEvents(area){
       document.querySelector('.fs-inspector')?.remove();
       return;
     }
+    const rdoor = t.closest('.room-door-group');
+    if(rdoor) return selectItem(rdoor.dataset.rdoor, 'rdoor');
     const room = t.closest('.room-group');
     if(room) return selectItem(room.dataset.room, 'room');
     const core = t.closest('.core-group');
@@ -636,7 +644,7 @@ function refreshSelection(){
   area.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
   if(selectedRoomId){
     const esc = CSS.escape(selectedRoomId);
-    area.querySelectorAll(`[data-room="${esc}"],[data-core="${esc}"],[data-door="${esc}"]`)
+    area.querySelectorAll(`[data-room="${esc}"],[data-core="${esc}"],[data-door="${esc}"],[data-rdoor="${esc}"]`)
       .forEach(el => el.classList.add('selected'));
   }
   const card = area.querySelector('.floor-card.is-fullscreen');
@@ -762,7 +770,34 @@ function selectItem(id, kind){
   selectedRoomId = id;
   if(fullscreenLevel !== null) fsInspectorOpen = true;
   const insp = document.getElementById('inspector');
-  if(kind === 'door'){
+  if(kind === 'rdoor'){
+    const [, lvlStr, roomId, idxStr] = id.split(':');
+    const fl = ALL_FLOORS.find(f => String(f.level) === lvlStr);
+    const r = fl && fl.rooms.find(x => x.id === roomId);
+    const list = r ? roomDoorsOf(fl)[r.id] || [] : [];
+    const d = list[Number(idxStr)];
+    if(d){
+      const dt = ROOM_DOOR_TYPES[roomDoorType(r)];
+      const others = list.filter(x => x !== d).map(x => 'mur ' + x.side);
+      insp.innerHTML = `
+        <h3>Porte de Salle</h3>
+        <div class="room-title">${r.name.replace(/\n/g, ' ')}</div>
+        <div class="room-meta">
+          <span class="pill pill-lvl">${fl.level === 'mtf' ? 'FOB Ext.' : 'Niv. ' + fl.level} · ${r.code || r.id}</span>
+          <span class="pill" style="background:${dt.bg};color:${dt.color};border-color:${dt.color}">${dt.label}</span>
+          <span class="pill pill-clr">Accès : ${r.clr || '—'}</span>
+        </div>
+        <ul class="detail-list">
+          <li><strong>Emplacement :</strong> mur ${d.side}${Number(idxStr) === 0 ? ' (porte principale)' : ''}</li>
+          <li><strong>Autres portes :</strong> ${others.length ? others.join(', ') : 'aucune, entrée unique'}</li>
+          <li><strong>Dimensions :</strong> ${dt.dim}</li>
+        </ul>
+        <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Spécifications &amp; Mécaniques</h4>
+        <p style="margin:0;font-size:12.5px;color:#cbd5e1">${dt.spec}</p>
+        <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">Cliquer sur la salle pour sa fiche complète.</p>
+      `;
+    }
+  } else if(kind === 'door'){
     const [, lvlStr, idxStr] = id.split(':');
     const fl = ALL_FLOORS.find(f => String(f.level) === lvlStr);
     const d = fl && fl.doors[Number(idxStr)];

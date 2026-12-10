@@ -14,6 +14,34 @@ const PALETTE = {
   hook:   {fill:'#341a47', stroke:'#c084fc', text:'#f3e8ff', dashed:true},
 };
 
+// Portes des salles (calculées par room-doors.js) : type déduit de la salle, forçable avec porteType:'...'
+const ROOM_DOOR_TYPES = {
+  STD:    {label:'Porte Standard', short:'STD', color:'#94a3b8', bg:'#1e293b', dim:'6 × 9 st',
+           spec:'Porte battante ou coulissante simple, ouverte en service normal. Aucun lecteur, ou lecteur L1 pour les locaux du personnel.'},
+  BADGE:  {label:'Porte à Badge', short:'BADGE', color:'#38bdf8', bg:'#0c2d48', dim:'6 × 9 st',
+           spec:'Porte coulissante verrouillée, lecteur de badge côté couloir, sortie libre côté salle. Se verrouille au confinement du site.'},
+  SECURE: {label:'Porte Sécurisée', short:'SÉC', color:'#facc15', bg:'#422006', dim:'7 × 10 st',
+           spec:'Porte blindée à lecteur double (badge + code), refermeture automatique, alarme si maintenue ouverte. Réservée aux salles L3 et plus.'},
+  MED:    {label:'Porte Médicale', short:'MED', color:'#2dd4bf', bg:'#042f2e', dim:'8 × 9 st (brancard)',
+           spec:'Double porte coulissante large pour brancards, ouverture par badge MED ou pédale côté salle. Étanche en cas de quarantaine.'},
+  CONT:   {label:'Porte de Confinement', short:'CONF', color:'#f87171', bg:'#450a0a', dim:'8 × 10 st',
+           spec:'Porte blindée de chambre de confinement : verrouillage magnétique, ouverture uniquement depuis le pupitre ou par badge du niveau de la chambre. Se scelle lors d’une brèche.'},
+  CELL:   {label:'Grille de Détention', short:'GRILLE', color:'#fb923c', bg:'#431407', dim:'6 × 9 st',
+           spec:'Grille ou porte à barreaux pilotée par le poste de garde CD. Ouverture centralisée, jamais par badge depuis l’intérieur.'},
+  TECH:   {label:'Porte Technique', short:'TECH', color:'#a3e635', bg:'#1a2e05', dim:'6 × 9 st',
+           spec:'Porte métallique de local technique, badge ING ou LOG. Utilisée par les ingénieurs et la logistique.'},
+};
+function roomDoorType(r){
+  if(r.porteType && ROOM_DOOR_TYPES[r.porteType]) return r.porteType;
+  if(['light','medium','heavy'].includes(r.cat)) return 'CONT';
+  if(r.cat === 'cdc') return 'CELL';
+  if(r.cat === 'med' || /MED/.test(r.clr || '')) return 'MED';
+  if(/ING|LOG/.test(r.clr || '') || ['tech','log'].includes(r.cat)) return 'TECH';
+  if(/L[345]/.test(r.clr || '')) return 'SECURE';
+  if(/L2/.test(r.clr || '')) return 'BADGE';
+  return 'STD';
+}
+
 const DOOR_TYPES = {
   CHK: {
     code: 'CHK',
