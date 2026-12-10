@@ -1475,10 +1475,11 @@ DIMENSIONS (intérieures, en studs)
 
 OUVERTURES
 - Porte principale mur ouest, centrée à 45 studs du coin nord : 6 × 9 studs (BADGE), donne sur la salle CDC-PC
-- Porte mur sud, centrée à 120 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte mur sud, centrée à 120 studs du coin ouest : 6 × 9 studs (BADGE), donne sur la salle CDC-1
+- Contrôle « Porte Anti-Émeute Bloc Cellules » dans un mur de la salle : badge L2 (BLAST)
 
 MURS MITOYENS
-- Collée à : CDC-PC (Passerelle & Contrôle CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD)
+- Collée à : CDC-PC (Passerelle & Contrôle CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD), CDC-1 (Bloc Cellules CD (2 Niveaux))
 
 CONSIGNE
 Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
@@ -1503,11 +1504,11 @@ DIMENSIONS (intérieures, en studs)
 OUVERTURES
 - Porte principale mur nord, centrée à 80 studs du coin ouest : 6 × 9 studs (CELL), donne sur la salle SAS-D
 - Porte mur ouest, centrée à 122 studs du coin nord : 6 × 9 studs (CELL), donne sur le couloir
-- Porte mur est, centrée à 122 studs du coin nord : 6 × 9 studs (CELL), donne sur le couloir
+- Porte mur est, centrée à 85 studs du coin nord : 6 × 9 studs (CELL), donne sur la salle CDC-1
 - Contrôle « Sas Blindé Transfert Classe-D » dans un mur de la salle : badge L2 (AIRLOCK)
 
 MURS MITOYENS
-- Collée à : SAS-D (Sas Transfert Escorte CD), CDC-PC (Passerelle & Contrôle CDC), CDC-GD (Poste Garde & Anti-Émeute CDC)
+- Collée à : SAS-D (Sas Transfert Escorte CD), CDC-PC (Passerelle & Contrôle CDC), CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-1 (Bloc Cellules CD (2 Niveaux))
 
 CONSIGNE
 Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
@@ -1527,12 +1528,16 @@ DIMENSIONS (intérieures, en studs)
 - Emprise : 205 (est-ouest) × 180 (nord-sud), soit 36900 studs²
 - Hauteur sous plafond : 22
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
-- Position sur le plan : coin nord-ouest en (1345, 825), coin sud-est en (1550, 1005)
+- Position sur le plan : coin nord-ouest en (1310, 800), coin sud-est en (1515, 980)
 
 OUVERTURES
-- Porte principale mur nord, centrée à 55 studs du coin ouest : 6 × 9 studs (CELL), donne sur le couloir
-- Porte mur ouest, centrée à 97 studs du coin nord : 6 × 9 studs (CELL), donne sur le couloir
-- Porte mur est, centrée à 97 studs du coin nord : 6 × 9 studs (CELL), donne sur le couloir
+- Porte principale mur nord, centrée à 90 studs du coin ouest : 6 × 9 studs (CELL), donne sur la salle CDC-GD
+- Porte mur ouest, centrée à 85 studs du coin nord : 6 × 9 studs (CELL), donne sur la salle CDC-VIE
+- Porte mur est, centrée à 85 studs du coin nord : 6 × 9 studs (CELL), donne sur la salle CDC-ISO
+- Contrôle « Porte Anti-Émeute Bloc Cellules » dans un mur de la salle : badge L2 (BLAST)
+
+MURS MITOYENS
+- Collée à : CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD), CDC-ISO (Mitard & Isolement)
 
 CONSIGNE
 Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
@@ -1552,10 +1557,13 @@ DIMENSIONS (intérieures, en studs)
 - Emprise : 105 (est-ouest) × 180 (nord-sud), soit 18900 studs²
 - Hauteur sous plafond : 15
 - Murs : 2 à 3 studs d’épaisseur (3 à 4 studs, béton blindé) ; dalle de sol et plafond pleins
-- Position sur le plan : coin nord-ouest en (1585, 825), coin sud-est en (1690, 1005)
+- Position sur le plan : coin nord-ouest en (1515, 800), coin sud-est en (1620, 980)
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 97 studs du coin nord : 6 × 9 studs (CELL), donne sur le couloir
+- Porte principale mur ouest, centrée à 85 studs du coin nord : 6 × 9 studs (CELL), donne sur la salle CDC-1
+
+MURS MITOYENS
+- Collée à : CDC-1 (Bloc Cellules CD (2 Niveaux))
 
 CONSIGNE
 Construire uniquement le gros œuvre : sol, murs, cloisons et zones décrites, ouvertures aux bonnes positions et dimensions. Ne placer aucun mobilier ni décor.
