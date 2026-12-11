@@ -6,10 +6,12 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.join(__dirname, '..');
+// FOXTROT_DATA_DIR : valider une carte candidate (service MapManager) sans toucher à data/.
+const dataDir = process.env.FOXTROT_DATA_DIR || path.join(root, 'data');
 const files = ['common.js', 'principal.js', 'mtf.js', 'purposes.js'];
 const ctx = {};
 vm.createContext(ctx);
-const src = files.map(f => fs.readFileSync(path.join(root, 'data', f), 'utf8')).join('\n')
+const src = files.map(f => fs.readFileSync(path.join(dataDir, f), 'utf8')).join('\n')
   + '\n;({PALETTE, DOOR_TYPES, CORES_DATA, SCENARIOS, FLOORS, MTF_FLOOR, ROOM_PURPOSES})';
 const D = vm.runInContext(src, ctx);
 
@@ -221,7 +223,8 @@ for (const [key, sc] of Object.entries(D.SCENARIOS)) {
 
 // Comptes affichés dans les pages HTML (texte de repli avant le JS)
 const counts = { principal: D.FLOORS.reduce((n, f) => n + f.rooms.length, 0), mtf: D.MTF_FLOOR.rooms.length };
-for (const page of ['plan-site-scp-foxtrot.html', 'complexe-mtf.html', 'cotes-studio.html']) {
+// (pas en mode service : les pages servies affichent le compte réel)
+if (!process.env.FOXTROT_DATA_DIR) for (const page of ['plan-site-scp-foxtrot.html', 'complexe-mtf.html', 'cotes-studio.html']) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
   for (const m of html.matchAll(/data-count="(\w+)">[^<]*?(\d+) zones/g))
     if (Number(m[2]) !== counts[m[1]]) err(`${page} : « ${m[2]} zones » pour ${m[1]}, attendu ${counts[m[1]]}`);

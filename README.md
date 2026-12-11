@@ -20,3 +20,16 @@ Plan architectural interactif du **Site Foxtrot** et du **Complexe Externe MTF /
 ## Fiches de construction
 
 Chaque salle a une fiche de construction (rôle, pièces intérieures, style et couleurs du secteur, dimensions, ouvertures, murs mitoyens, sans mobilier), visible dans l’inspecteur avec un bouton Copier, et exportée pour toutes les salles dans `docs/fiches-construction.md` via `node tools/export-briefs.js`. Les zones intérieures par type d’aménagement sont dans `room-brief.js`.
+
+## Service MapManager (`server/`)
+La carte est servie par un service Node (sans dépendance), joignable uniquement via le portail
+(Vecta6/FoxtrotPortail), qui transmet l'utilisateur dans les en-têtes `X-Portail-*`.
+
+- Données : base SQLite (`DB_FILE`, volume `/data`). Au premier démarrage, `data/*.js` du dépôt est importé ;
+  ensuite **la base fait foi** : modifier `data/` dans le dépôt n'a plus d'effet sur une base existante.
+- `GET /data/<fichier>.js` : dernière version. `GET /api/map` : `{ version, files }`.
+- `POST /api/map` `{ base, message, files }` (rôles `EDIT_ROLES`, défaut `builder,admin`) :
+  409 si `base` est périmée, 422 si `tools/validate.js` refuse, sinon nouvelle version.
+- `GET /api/versions`, `GET /api/versions/<id>`, `POST /api/versions/<id>/restore` (admin).
+- Variables : `PORTAIL_SECRET` (obligatoire, identique à `MAPMANAGER_SECRET` du portail), `PORT` (4000), `DB_FILE`.
+- Local : `DEV=1 node server/server.mjs` (utilisateur admin fictif, pas de secret).
