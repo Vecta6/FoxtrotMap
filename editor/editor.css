@@ -1,0 +1,53 @@
+/* Éditeur de carte (chargé seulement si la carte est servie par le MapManager) */
+.ed-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  max-width:calc(100vw - 32px);padding:8px 10px;border-radius:12px;background:rgba(16,24,34,.92);backdrop-filter:blur(10px);
+  border:1px solid var(--border);box-shadow:0 12px 40px -10px rgba(0,0,0,.8);font-size:13px}
+.ed-bar .ed-only{display:none;align-items:center;gap:8px}
+body.ed-on .ed-bar .ed-only{display:inline-flex}
+.ed-btn{font:inherit;color:var(--text);background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.ed-btn:hover:not(:disabled){border-color:var(--accent)}
+.ed-btn:disabled{opacity:.45;cursor:default}
+.ed-primary{background:#0c4a6e;border-color:#0369a1}
+.ed-primary:hover:not(:disabled){background:#075985}
+.ed-danger{color:#fecaca;border-color:#7f1d1d;background:#2a1215}
+.ed-grid{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.ed-grid select{font:inherit;color:var(--text);background:var(--panel-2);border:1px solid var(--border);border-radius:6px;padding:3px}
+.ed-status{color:var(--muted);max-width:420px}
+.ed-status[data-kind="err"]{color:#fca5a5}.ed-status[data-kind="ok"]{color:#86efac}.ed-status[data-kind="warn"]{color:#fcd34d}
+.ed-save{display:flex;gap:6px;flex-basis:100%}
+.ed-save[hidden]{display:none}
+.ed-save input{flex:1;min-width:200px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+
+/* Plan en mode édition */
+body.ed-on .room-group,body.ed-on .door-group{cursor:move}
+body.ed-on .svg-wrap{outline:1px dashed rgba(56,189,248,.35);outline-offset:-1px}
+.ed-handles{pointer-events:none}
+.ed-outline{fill:none;stroke:#38bdf8;stroke-width:1.2;stroke-dasharray:4 3}
+.ed-handle{fill:#fff;stroke:#0284c7;stroke-width:1;pointer-events:all;cursor:nwse-resize}
+.ed-handle[data-ed-handle="ne"],.ed-handle[data-ed-handle="sw"]{cursor:nesw-resize}
+.room-group.ed-err rect.room-box{stroke:#ef4444;stroke-width:3;stroke-dasharray:5 3}
+
+/* Formulaire dans l'inspecteur */
+.ed-form{margin:0 0 14px;padding:12px;border:1px dashed #0369a1;border-radius:10px;background:rgba(56,189,248,.05)}
+.ed-form h4{margin:0 0 10px;color:var(--accent);font-size:13px}
+.ed-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ed-form label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+.ed-form .ed-wide{grid-column:1/-1}
+.ed-form .ed-check{flex-direction:row;align-items:center;gap:6px;grid-column:1/-1}
+.ed-form input:not([type=checkbox]),.ed-form select,.ed-form textarea{font:12.5px system-ui,sans-serif;color:var(--text);background:var(--bg);
+  border:1px solid var(--border);border-radius:6px;padding:5px 7px;width:100%;resize:vertical}
+.ed-form input:focus,.ed-form select:focus,.ed-form textarea:focus{outline:none;border-color:var(--accent)}
+.ed-form input:disabled{opacity:.6}
+.ed-actions{display:flex;gap:8px;margin-top:12px}
+
+/* Résultat de validation */
+.ed-issues{position:fixed;left:16px;bottom:80px;z-index:1000;width:min(460px,calc(100vw - 32px));max-height:45vh;display:flex;flex-direction:column;
+  border-radius:12px;background:rgba(16,24,34,.96);border:1px solid var(--border);box-shadow:0 12px 40px -10px rgba(0,0,0,.8);font-size:12.5px}
+.ed-issues header{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.ed-issues header span{color:var(--muted);flex:1}
+.ed-x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px}
+.ed-issues ul{margin:0;padding:6px;list-style:none;overflow:auto}
+.ed-issues li{padding:6px 8px;border-radius:6px;white-space:pre-wrap}
+.ed-issues li.err{color:#fca5a5}.ed-issues li.warn{color:#fcd34d}
+.ed-issues li[data-ed-goto]{cursor:pointer}
+.ed-issues li[data-ed-goto]:hover{background:var(--panel-2)}

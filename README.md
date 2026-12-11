@@ -33,3 +33,14 @@ La carte est servie par un service Node (sans dépendance), joignable uniquement
 - `GET /api/versions`, `GET /api/versions/<id>`, `POST /api/versions/<id>/restore` (admin).
 - Variables : `PORTAIL_SECRET` (obligatoire, identique à `MAPMANAGER_SECRET` du portail), `PORT` (4000), `DB_FILE`.
 - Local : `DEV=1 node server/server.mjs` (utilisateur admin fictif, pas de secret).
+
+## Éditeur de carte (`editor/`)
+Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouton **✎ Éditer la carte** en bas de la page.
+- Glisser une salle ou une porte de checkpoint pour la déplacer ; coins de la salle sélectionnée pour la redimensionner
+  (aimantation réglable : 1, 5, 10 ou 20 studs). Flèches du clavier : déplacer d'un pas (Maj : 4 pas). Suppr : supprimer.
+- Formulaire en haut de l'inspecteur : nom, code, position, taille, catégorie, accès, porte forcée, entrées…
+  Dupliquer / Supprimer. Ctrl+Z : annuler.
+- **Vérifier** lance `tools/validate.js` sur le serveur sans enregistrer ; les salles en erreur sont entourées en rouge,
+  cliquer une ligne sélectionne la salle.
+- **Enregistrer** : message obligatoire ; refusé si la validation échoue ou si quelqu'un a enregistré entre-temps.
+- `editor/literal.js` réécrit uniquement les objets modifiés dans `data/*.js` : commentaires et mise en forme conservés.

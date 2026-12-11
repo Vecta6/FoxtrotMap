@@ -174,6 +174,19 @@ async function route(req, res) {
     });
   }
 
+  // Vérification sans enregistrer (bouton « Vérifier » de l'éditeur).
+  if (path === '/api/validate' && req.method === 'POST') {
+    if (!canEdit(user)) return json(res, 403, { error: "droit d'édition requis" });
+    const body = await readJson(req);
+    const files = { ...current.files };
+    for (const [f, content] of Object.entries(body.files ?? {})) {
+      if (!DATA_FILES.includes(f) || typeof content !== 'string') return json(res, 400, { error: `fichier invalide : ${f}` });
+      files[f] = content;
+    }
+    const v = await validate(files);
+    return json(res, 200, { ok: v.ok, output: v.output.slice(-20000) });
+  }
+
   if (path === '/api/versions' && req.method === 'GET') {
     const rows = db.prepare('SELECT id, at, user_name, message, restored_from FROM versions ORDER BY id DESC LIMIT 200').all();
     return json(res, 200, rows);
