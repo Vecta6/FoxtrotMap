@@ -51,6 +51,10 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
   un segment pour le retirer. Largeur, type (route, tunnel) et tracé SVG modifiables dans l'inspecteur.
   « + Couloir » : cliquer le départ puis chaque coude (angles droits automatiques, aimantation sur l'axe des couloirs
   voisins) ; commencer sur une extrémité du couloir sélectionné le prolonge. Double-clic ou Entrée : terminer, Échap : annuler.
+- **Caméras** (bouton « Caméras ») : glisser une caméra pour la déplacer, la poignée jaune pour l'orienter (pas de 5°) ;
+  le champ réellement pris en compte par la validation (130 studs, ±20°) est dessiné en jaune. Les checkpoints sont
+  entourés en vert s'ils sont filmés, en rouge sinon. « + Caméra » puis un clic : la caméra est numérotée et tournée
+  vers le checkpoint le plus proche.
 - **🕘 Historique** : liste des versions (auteur, date, message, lignes changées, salles/portes concernées),
   « Aperçu » pour voir la carte telle qu'elle était, « Restaurer » (admin, double clic de confirmation).
 - `editor/literal.js` réécrit uniquement les objets modifiés dans `data/*.js` : commentaires et mise en forme conservés.

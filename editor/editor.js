@@ -56,7 +56,7 @@
     for(const [file, nodes, floors] of pairs){
       if(nodes.length !== floors.length) throw new Error('carte modifiée depuis le chargement de la page');
       floors.forEach((fl, i) => {
-        for(const arr of ['rooms', 'doors', 'corridors']){
+        for(const arr of ['rooms', 'doors', 'corridors', 'cameras']){
           const node = L.prop(nodes[i], arr);
           const list = fl[arr] || [];
           if((node?.items.length || 0) !== list.length) throw new Error('carte modifiée depuis le chargement de la page');
@@ -77,7 +77,9 @@
         <span class="ed-modes" role="group" aria-label="Que modifier">
           <button class="ed-btn active" data-ed="mode-rooms">Salles &amp; portes</button>
           <button class="ed-btn" data-ed="mode-corr">Couloirs</button>
+          <button class="ed-btn" data-ed="mode-cam">Caméras</button>
         </span>
+        <button class="ed-btn ed-cam-only" data-ed="new-cam" title="Puis clique sur la carte pour la placer">+ Caméra</button>
         <button class="ed-btn ed-corr-only" data-ed="new-corr" title="Cliquer les points du tracé, double-clic ou Entrée pour finir">+ Couloir</button>
         <button class="ed-btn" data-ed="undo" title="Annuler (Ctrl+Z)">↶</button>
         <label class="ed-grid" title="Aimantation">Grille
@@ -101,7 +103,8 @@
       if(act === 'toggle') toggle();
       else if(act === 'undo') undo();
       else if(act === 'history') toggleHistory();
-      else if(act === 'mode-rooms' || act === 'mode-corr') setMode(act === 'mode-corr' ? 'corr' : 'rooms');
+      else if(act.startsWith('mode-')) setMode(act.slice(5));
+      else if(act === 'new-cam') startPlacingCam();
       else if(act === 'new-corr') startDrawing();
       else if(act === 'check') check();
       else if(act === 'save'){ $('.ed-save', bar).hidden = false; $('.ed-save input', bar).focus(); }
@@ -169,6 +172,7 @@
     for(const id of Ed.errIds)
       area.querySelectorAll(`[data-room="${CSS.escape(id)}"]`).forEach(g => g.classList.add('ed-err'));
     if(Ed.mode === 'corr') return decorateCorridors();
+    if(Ed.mode === 'cam') return decorateCameras();
     const sel = selected();
     if(!sel || sel.kind !== 'room') return;
     const svg = document.getElementById(`svg-${sel.floor.level}`);
@@ -187,6 +191,11 @@
   function selected(){
     const id = selectedRoomId;
     if(!id) return null;
+    if(id.startsWith('cam:')){
+      const [, lvl, idx] = id.split(':');
+      const floor = floorOf(lvl), obj = floor?.cameras?.[+idx];
+      return obj ? {kind: 'cam', floor, obj} : null;
+    }
     if(id.startsWith('corr:')){
       const [, lvl, idx] = id.split(':');
       const floor = floorOf(lvl), obj = floor?.corridors?.[+idx];
@@ -243,12 +252,13 @@
     }
   });
 
-  const ARR = {room: 'rooms', door: 'doors', corr: 'corridors'};
+  const ARR = {room: 'rooms', door: 'doors', corr: 'corridors', cam: 'cameras'};
   function idOf(floor, arr, obj){
     if(arr === 'corridors') return `corr:${floor.level}:${floor.corridors.indexOf(obj)}`;
+    if(arr === 'cameras') return `cam:${floor.level}:${floor.cameras.indexOf(obj)}`;
     return arr === 'doors' ? `door:${floor.level}:${floor.doors.indexOf(obj)}` : obj.id;
   }
-  function select(id, kind){ if(kind === 'corr') selectCorr(id); else selectItem(id, kind); }
+  function select(id, kind){ if(kind === 'corr') selectCorr(id); else if(kind === 'cam') selectCam(id); else selectItem(id, kind); }
 
   function duplicateSelected(){
     const sel = selected(); if(!sel) return;
@@ -256,6 +266,7 @@
     if(sel.kind === 'corr') copy.d = pathText(parsePath(copy.d).map(sub => sub.map(p => ({x: p.x + 20, y: p.y + 20}))));
     else { copy.x += 20; copy.y += 20; }
     const arr = ARR[sel.kind];
+    if(arr === 'cameras') copy.label = nextCamLabel(copy.label);
     if(arr === 'rooms'){
       const ids = new Set(ALL_FLOORS.flatMap(f => f.rooms.map(r => r.id)));
       let n = 2; while(ids.has(`${sel.obj.id}-${n}`)) n++;
@@ -294,6 +305,7 @@
     if(!Ed.on || e.button !== 0) return;
     const svg = e.target.closest('svg.blueprint'); if(!svg) return;
     if(Ed.mode === 'corr') return corrPointerDown(e, svg);
+    if(Ed.mode === 'cam') return camPointerDown(e, svg);
     const handle = e.target.closest('[data-ed-handle]');
     const roomG = e.target.closest('.room-group'), doorG = e.target.closest('.door-group');
     let sel;
@@ -312,6 +324,7 @@
     const d = Ed.drag; if(!d) return;
     const svg = document.getElementById(d.svgId); if(!svg) return;
     if(d.type === 'corr') return corrDragMove(d, svgPoint(svg, e));
+    if(d.type === 'cam') return camDragMove(d, svgPoint(svg, e));
     const p = svgPoint(svg, e), dx = p.x - d.start.x, dy = p.y - d.start.y;
     if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true; remember(d.obj); }
     const o = d.orig, r = d.obj, MIN = 10;
@@ -398,15 +411,17 @@
 
   function setMode(m){
     if(m === Ed.mode) return;
-    cancelDrawing();
+    cancelDrawing(); cancelPlacingCam();
     Ed.mode = m;
     document.body.classList.toggle('ed-corr', m === 'corr');
+    document.body.classList.toggle('ed-cam', m === 'cam');
     Ed.bar.querySelectorAll('[data-ed^="mode-"]').forEach(b => b.classList.toggle('active', b.dataset.ed === `mode-${m}`));
     selectedRoomId = null;
     document.querySelectorAll('.ed-form').forEach(f => f.remove());
-    status(m === 'corr'
-      ? 'Couloirs : clique un couloir pour le modifier, ou « + Couloir » pour en tracer un.'
-      : 'Salles & portes : glisse pour déplacer, coins pour redimensionner.');
+    status({
+      corr: 'Couloirs : clique un couloir pour le modifier, ou « + Couloir » pour en tracer un.',
+      cam: 'Caméras : glisse une caméra pour la déplacer, la poignée jaune pour l’orienter. Checkpoints : vert = filmé, rouge = non filmé.',
+    }[m] || 'Salles & portes : glisse pour déplacer, coins pour redimensionner.');
     rerender();
   }
 
@@ -614,6 +629,110 @@
     });
   }
 
+  // ---------------------------------------------------------------- Caméras
+  // Même règle que tools/validate.js : un checkpoint est filmé par une caméra à moins de 130 studs,
+  // tournée vers lui à ±20°.
+  const CAM_RANGE = 130, CAM_HALF = 20;
+  const angleDiff = (a, b) => ((a - b) % 360 + 540) % 360 - 180;
+  const films = (k, d) => Math.hypot(d.x - k.x, d.y - k.y) <= CAM_RANGE
+    && Math.abs(angleDiff(Math.atan2(d.y - k.y, d.x - k.x) * 180 / Math.PI, k.deg)) <= CAM_HALF;
+  const camTargets = (floor, k) => (floor.doors || []).filter(d => !d.vehicule && films(k, d));
+  function nextCamLabel(base){
+    const used = new Set(ALL_FLOORS.flatMap(f => (f.cameras || []).map(c => (/CAM-([A-Z]?\d+)/.exec(c.label) || [])[1])));
+    const prefix = /CAM-M/.test(base || '') ? 'M' : '';
+    let n = 1; while(used.has(prefix + String(n).padStart(2, '0'))) n++;
+    return `CAM-${prefix}${String(n).padStart(2, '0')}`;
+  }
+
+  function selectCam(id){
+    selectedRoomId = id;
+    const sel = selected(), insp = document.getElementById('inspector');
+    if(sel && insp) insp.innerHTML = `<h3>Caméra</h3><p class="ed-hint">Niveau ${esc(sel.floor.level)} · ${esc(sel.obj.label || '')}</p>`;
+    showForm(); rerender();
+  }
+
+  function startPlacingCam(){
+    if(Ed.mode !== 'cam') setMode('cam');
+    Ed.placingCam = true;
+    document.body.classList.add('ed-drawing');
+    status('Clique sur la carte pour poser la caméra (Échap : annuler).');
+  }
+  function cancelPlacingCam(){
+    if(!Ed.placingCam) return;
+    Ed.placingCam = false; document.body.classList.remove('ed-drawing');
+  }
+  document.addEventListener('keydown', e => { if(Ed.placingCam && e.key === 'Escape'){ e.stopImmediatePropagation(); cancelPlacingCam(); status(''); } }, true);
+
+  function camPointerDown(e, svg){
+    const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e), t = e.target;
+    if(Ed.placingCam){
+      e.stopPropagation(); cancelPlacingCam();
+      // orientée par défaut vers le checkpoint le plus proche
+      const near = (floor.doors || []).filter(d => !d.vehicule).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+      const deg = near ? Math.round(Math.atan2(near.y - p.y, near.x - p.x) * 180 / Math.PI / 5) * 5 : 0;
+      const label = `${nextCamLabel(floor === MTF_FLOOR ? 'CAM-M' : '')}${near ? ` (${near.badge})` : ''}`;
+      const obj = {x: snap(p.x), y: snap(p.y), deg: (deg + 360) % 360, label};
+      (floor.cameras ||= []).push(obj);
+      Ed.meta.set(obj, {file: fileOfFloor(floor), floor, arr: 'cameras', added: true});
+      Ed.added.add(obj);
+      Ed.history.push({type: 'add', obj, floor, arr: 'cameras'});
+      refreshBar();
+      selectCam(idOf(floor, 'cameras', obj));
+      status(`${label} posée${near ? `, tournée vers ${near.badge}` : ''}.`, 'ok');
+      return;
+    }
+    const rot = t.closest('[data-ed-rot]'), cam = t.closest('[data-ed-cam]');
+    if(!rot && !cam) return;
+    e.stopPropagation();
+    if(cam && cam.getAttribute('data-ed-cam') !== selectedRoomId) selectCam(cam.getAttribute('data-ed-cam'));
+    const sel = selected(); if(sel?.kind !== 'cam') return;
+    Ed.drag = {type: 'cam', kind: rot ? 'rot' : 'move', svgId: svg.id, obj: sel.obj, start: p, orig: {x: sel.obj.x, y: sel.obj.y}, moved: false};
+  }
+  function camDragMove(d, p){
+    const dx = p.x - d.start.x, dy = p.y - d.start.y;
+    if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true; remember(d.obj); }
+    const k = d.obj;
+    if(d.kind === 'move'){ k.x = snap(d.orig.x + dx); k.y = snap(d.orig.y + dy); }
+    else {
+      const a = Math.atan2(p.y - k.y, p.x - k.x) * 180 / Math.PI;
+      k.deg = ((Math.round(a / 5) * 5) % 360 + 360) % 360;
+    }
+    touch(k); rerender(); syncForm();
+  }
+
+  function decorateCameras(){
+    const sel = selected();
+    area.querySelectorAll('svg.blueprint[id^="svg-"]').forEach(svg => {
+      const floor = floorOf(svg.id.slice(4)); if(!floor) return;
+      const z = zoomState[floor.level]?.s || 1;
+      let h = '';
+      // portée réelle de la règle de validation, pour la caméra sélectionnée
+      if(sel?.kind === 'cam' && sel.floor === floor){
+        const k = sel.obj, R = CAM_RANGE, a1 = (k.deg - CAM_HALF) * Math.PI / 180, a2 = (k.deg + CAM_HALF) * Math.PI / 180;
+        h += `<path class="ed-cam-range" d="M${k.x} ${k.y} L${k.x + R * Math.cos(a1)} ${k.y + R * Math.sin(a1)} A${R} ${R} 0 0 1 ${k.x + R * Math.cos(a2)} ${k.y + R * Math.sin(a2)} Z"/>`;
+      }
+      // checkpoints : vert = filmé, rouge = non filmé
+      for(const d of floor.doors || []){
+        if(d.vehicule) continue;
+        const ok = (floor.cameras || []).some(k => films(k, d));
+        h += `<circle class="ed-cov ${ok ? 'ok' : 'ko'}" cx="${d.x}" cy="${d.y}" r="${14 / Math.sqrt(z)}"><title>${esc(d.badge)} : ${ok ? 'filmé' : 'non filmé'}</title></circle>`;
+      }
+      (floor.cameras || []).forEach((k, i) => {
+        const id = `cam:${floor.level}:${i}`, isSel = id === selectedRoomId;
+        h += `<g class="ed-cam ${isSel ? 'sel' : ''}" data-ed-cam="${id}"><circle cx="${k.x}" cy="${k.y}" r="${7 / Math.sqrt(z)}"/></g>`;
+        if(isSel){
+          const L = 46, hx = k.x + L * Math.cos(k.deg * Math.PI / 180), hy = k.y + L * Math.sin(k.deg * Math.PI / 180);
+          h += `<line class="ed-rot-line" x1="${k.x}" y1="${k.y}" x2="${hx}" y2="${hy}"/>
+                <circle class="ed-rot" data-ed-rot="1" cx="${hx}" cy="${hy}" r="${5.5 / Math.sqrt(z)}"/>`;
+        }
+      });
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'ed-cam-layer');
+      g.innerHTML = h;
+      svg.append(g);
+    });
+  }
+
   // ---------------------------------------------------------------- Historique des versions
   // Les pages d'aperçu sont servies sous …/v/<id>/<page> ; BASE = dossier de la carte sans ce préfixe.
   const PAGE = location.pathname.split('/').pop() || 'plan-site-scp-foxtrot.html';
@@ -712,9 +831,16 @@
     insp.querySelector('.ed-form')?.remove();
     const sel = selected(); if(!sel) return;
     const o = sel.obj, isNew = Ed.added.has(o);
-    const what = {room: 'la salle', door: 'la porte', corr: 'le couloir'}[sel.kind];
+    const what = {room: 'la salle', door: 'la porte', corr: 'le couloir', cam: 'la caméra'}[sel.kind];
     let html = `<div class="ed-form" data-kind="${sel.kind}"><h4>✎ Modifier ${what}</h4><div class="ed-grid2">`;
-    if(sel.kind === 'corr'){
+    if(sel.kind === 'cam'){
+      const seen = camTargets(sel.floor, o);
+      html += field('Nom', 'label', o.label, 'textarea')
+        + field('X', 'x', o.x, 'number') + field('Y', 'y', o.y, 'number')
+        + field('Orientation (°)', 'deg', o.deg, 'number')
+        + `<p class="ed-hint">0° = est, 90° = sud, 180° = ouest, 270° = nord. Filme les checkpoints à moins de ${CAM_RANGE} studs et à ±${CAM_HALF}° :
+           ${seen.length ? seen.map(d => `<b>${esc(d.badge)}</b>`).join(', ') : 'aucun'}.</p>`;
+    } else if(sel.kind === 'corr'){
       const subs = parsePath(o.d), segs = subs.reduce((n, sub) => n + sub.length - 1, 0);
       html += field('Largeur', 'w', o.w, 'number')
         + field('Type', 'kind', o.kind || '', null, ['', 'road', 'tunnel'])

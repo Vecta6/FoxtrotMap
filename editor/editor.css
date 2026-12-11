@@ -94,3 +94,17 @@ body.ed-drawing .svg-wrap{cursor:crosshair}
 .ed-preview-bar{border-color:#a16207;background:rgba(41,28,6,.94)}
 .ed-preview-bar a.ed-btn{text-decoration:none}
 body.ed-previewing .svg-wrap{outline:2px solid rgba(250,204,21,.35);outline-offset:-2px}
+
+/* Caméras */
+.ed-bar .ed-cam-only{display:none}
+body.ed-on.ed-cam .ed-bar .ed-cam-only{display:inline-block}
+body.ed-on.ed-cam .room-group,body.ed-on.ed-cam .door-group,body.ed-on.ed-cam .room-door-group{pointer-events:none;opacity:.55}
+.ed-cam circle{fill:rgba(56,189,248,.15);stroke:#38bdf8;stroke-width:1.2;cursor:move;vector-effect:non-scaling-stroke}
+.ed-cam:hover circle{fill:rgba(56,189,248,.4)}
+.ed-cam.sel circle{fill:rgba(255,255,255,.25);stroke:#fff;stroke-width:2}
+.ed-cam-range{fill:rgba(250,204,21,.07);stroke:rgba(250,204,21,.5);stroke-dasharray:4 3;stroke-width:1;pointer-events:none;vector-effect:non-scaling-stroke}
+.ed-rot-line{stroke:#facc15;stroke-width:1.2;stroke-dasharray:3 2;pointer-events:none;vector-effect:non-scaling-stroke}
+.ed-rot{fill:#facc15;stroke:#422006;stroke-width:1;cursor:grab;vector-effect:non-scaling-stroke}
+.ed-cov{fill:none;stroke-width:2.2;pointer-events:none;vector-effect:non-scaling-stroke}
+.ed-cov.ok{stroke:rgba(34,197,94,.85)}
+.ed-cov.ko{stroke:rgba(239,68,68,.95);stroke-dasharray:4 3}
