@@ -79,6 +79,8 @@
           <button class="ed-btn" data-ed="mode-corr">Couloirs</button>
           <button class="ed-btn" data-ed="mode-cam">Caméras</button>
         </span>
+        <button class="ed-btn ed-rooms-only" data-ed="new-room" title="Puis dessine un rectangle sur la carte">+ Salle</button>
+        <button class="ed-btn ed-rooms-only" data-ed="new-door" title="Puis clique sur un couloir">+ Checkpoint</button>
         <button class="ed-btn ed-cam-only" data-ed="new-cam" title="Puis clique sur la carte pour la placer">+ Caméra</button>
         <button class="ed-btn ed-corr-only" data-ed="new-corr" title="Cliquer les points du tracé, double-clic ou Entrée pour finir">+ Couloir</button>
         <button class="ed-btn" data-ed="undo" title="Annuler (Ctrl+Z)">↶</button>
@@ -105,6 +107,7 @@
       else if(act === 'history') toggleHistory();
       else if(act.startsWith('mode-')) setMode(act.slice(5));
       else if(act === 'new-cam') startPlacingCam();
+      else if(act === 'new-room' || act === 'new-door') startPlacing(act === 'new-room' ? 'room' : 'door');
       else if(act === 'new-corr') startDrawing();
       else if(act === 'check') check();
       else if(act === 'save'){ $('.ed-save', bar).hidden = false; $('.ed-save input', bar).focus(); }
@@ -173,6 +176,16 @@
       area.querySelectorAll(`[data-room="${CSS.escape(id)}"]`).forEach(g => g.classList.add('ed-err'));
     if(Ed.mode === 'corr') return decorateCorridors();
     if(Ed.mode === 'cam') return decorateCameras();
+    if(Ed.newRect){
+      const n = Ed.newRect, svg = document.getElementById(`svg-${n.floor.level}`);
+      if(svg){
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'ed-handles');
+        g.innerHTML = `<rect class="ed-newrect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}"/>
+          <text class="ed-newrect-txt" x="${n.x + n.w / 2}" y="${n.y + n.h / 2 + 4}" text-anchor="middle">${n.w} × ${n.h}</text>`;
+        svg.append(g);
+      }
+    }
     const sel = selected();
     if(!sel || sel.kind !== 'room') return;
     const svg = document.getElementById(`svg-${sel.floor.level}`);
@@ -306,6 +319,7 @@
     const svg = e.target.closest('svg.blueprint'); if(!svg) return;
     if(Ed.mode === 'corr') return corrPointerDown(e, svg);
     if(Ed.mode === 'cam') return camPointerDown(e, svg);
+    if(Ed.placing) return placePointerDown(e, svg);
     const handle = e.target.closest('[data-ed-handle]');
     const roomG = e.target.closest('.room-group'), doorG = e.target.closest('.door-group');
     let sel;
@@ -325,6 +339,7 @@
     const svg = document.getElementById(d.svgId); if(!svg) return;
     if(d.type === 'corr') return corrDragMove(d, svgPoint(svg, e));
     if(d.type === 'cam') return camDragMove(d, svgPoint(svg, e));
+    if(d.type === 'newroom') return newRoomMove(d, svgPoint(svg, e));
     const p = svgPoint(svg, e), dx = p.x - d.start.x, dy = p.y - d.start.y;
     if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true; remember(d.obj); }
     const o = d.orig, r = d.obj, MIN = 10;
@@ -340,6 +355,7 @@
   });
   window.addEventListener('pointerup', () => {
     if(Ed.drag?.type === 'corr' && Ed.drag.moved) corrDragEnd(Ed.drag);
+    if(Ed.drag?.type === 'newroom'){ const d = Ed.drag; Ed.drag = null; return newRoomEnd(d); }
     if(Ed.drag?.moved){ Ed.blockClick = true; setTimeout(() => { Ed.blockClick = false; }, 0); }
     Ed.drag = null;
   });
@@ -411,7 +427,7 @@
 
   function setMode(m){
     if(m === Ed.mode) return;
-    cancelDrawing(); cancelPlacingCam();
+    cancelDrawing(); cancelPlacingCam(); cancelPlacing();
     Ed.mode = m;
     document.body.classList.toggle('ed-corr', m === 'corr');
     document.body.classList.toggle('ed-cam', m === 'cam');
@@ -627,6 +643,96 @@
       g.innerHTML = h;
       svg.append(g);
     });
+  }
+
+  // ---------------------------------------------------------------- Nouvelle salle / nouveau checkpoint
+  // Accès et hauteur sous plafond proposés selon la catégorie (modifiables ensuite).
+  const CAT_DEFAULTS = {
+    admin: {clr: 'L1', height: 20}, cdc: {clr: 'CD', height: 20}, sec: {clr: 'L2', height: 20}, log: {clr: 'LOG', height: 22},
+    med: {clr: 'MED', height: 20}, lab: {clr: 'L2', height: 22}, light: {clr: 'L2', height: 20}, medium: {clr: 'L3', height: 24},
+    heavy: {clr: 'L4', height: 28}, tech: {clr: 'ING', height: 22}, surf: {clr: 'L1', height: 20}, hook: {clr: 'L1', height: 20},
+  };
+  function startPlacing(kind){
+    if(Ed.mode !== 'rooms') setMode('rooms');
+    Ed.placing = kind;
+    document.body.classList.add('ed-drawing');
+    status(kind === 'room'
+      ? 'Dessine la salle : clique-glisse un rectangle sur la carte (Échap : annuler).'
+      : 'Clique sur un couloir pour y poser le checkpoint (Échap : annuler).');
+  }
+  function cancelPlacing(){
+    if(!Ed.placing && !Ed.newRect) return;
+    Ed.placing = null; Ed.newRect = null; document.body.classList.remove('ed-drawing'); rerender();
+  }
+  document.addEventListener('keydown', e => { if((Ed.placing || Ed.newRect) && e.key === 'Escape'){ e.stopImmediatePropagation(); cancelPlacing(); status(''); } }, true);
+
+  function freeId(base){
+    const ids = new Set(ALL_FLOORS.flatMap(f => f.rooms.map(r => r.id)));
+    let n = 1; while(ids.has(`${base}-${n}`)) n++;
+    return `${base}-${n}`;
+  }
+
+  function placePointerDown(e, svg){
+    e.stopPropagation();
+    const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e);
+    if(Ed.placing === 'room'){
+      const x = snap(p.x), y = snap(p.y);
+      Ed.newRect = {floor, x, y, w: 0, h: 0};
+      Ed.drag = {type: 'newroom', svgId: svg.id, floor, x0: x, y0: y, moved: false};
+      return;
+    }
+    // checkpoint : posé en travers du couloir le plus proche
+    let best = null;
+    for(const c of floor.corridors || []) for(const sub of parsePath(c.d)) for(let k = 1; k < sub.length; k++){
+      const a = sub[k-1], b = sub[k];
+      const t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / ((b.x - a.x) ** 2 + (b.y - a.y) ** 2 || 1)));
+      const q = {x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y)}, dist = Math.hypot(p.x - q.x, p.y - q.y);
+      if(dist <= Math.max(c.w, 16) && (!best || dist < best.dist)) best = {dist, q, horiz: a.y === b.y, c};
+    }
+    if(!best){ status('Clique sur un couloir : un checkpoint se pose toujours en travers d’un couloir.', 'warn'); return; }
+    const used = new Set((floor.doors || []).map(d => d.badge));
+    let n = 1; while(used.has(`CHK-${n}`)) n++;
+    const obj = {x: best.horiz ? snap(best.q.x) : best.q.x, y: best.horiz ? best.q.y : snap(best.q.y), v: best.horiz,
+      badge: `CHK-${n}`, clr: 'L1', pos: best.horiz ? 'top' : 'right', type: 'CHK', name: 'Nouveau checkpoint', note: ''};
+    cancelPlacing();
+    (floor.doors ||= []).push(obj);
+    Ed.meta.set(obj, {file: fileOfFloor(floor), floor, arr: 'doors', added: true});
+    Ed.added.add(obj);
+    Ed.history.push({type: 'add', obj, floor, arr: 'doors'});
+    refreshBar();
+    selectItem(idOf(floor, 'doors', obj), 'door');
+    status(`Checkpoint ${obj.badge} posé. Règle son nom, son niveau d’accès et son type dans l’inspecteur ; pense à une caméra.`, 'ok');
+    focusField('badge');
+  }
+
+  function newRoomMove(d, p){
+    const x = snap(p.x), y = snap(p.y);
+    d.moved = true;
+    Ed.newRect = {floor: d.floor, x: Math.min(d.x0, x), y: Math.min(d.y0, y), w: Math.abs(x - d.x0), h: Math.abs(y - d.y0)};
+    rerender();
+  }
+  function newRoomEnd(d){
+    const n = Ed.newRect;
+    Ed.newRect = null; Ed.placing = null; document.body.classList.remove('ed-drawing');
+    if(!n || n.w < 20 || n.h < 20){ status('Salle trop petite (20 × 20 studs minimum) : recommence avec « + Salle ».', 'warn'); rerender(); return; }
+    const cat = 'admin', id = freeId('NOUV');
+    const obj = {id, code: id, name: 'Nouvelle salle', x: n.x, y: n.y, w: n.w, h: n.h, cat, clr: CAT_DEFAULTS[cat].clr,
+      dim: `${n.w} × ${n.h} × ${CAT_DEFAULTS[cat].height}`, interior: 'none', factions: [], rp: [], combat: []};
+    d.floor.rooms.push(obj);
+    Ed.meta.set(obj, {file: fileOfFloor(d.floor), floor: d.floor, arr: 'rooms', added: true});
+    Ed.added.add(obj);
+    Ed.history.push({type: 'add', obj, floor: d.floor, arr: 'rooms'});
+    refreshBar();
+    selectItem(id, 'room');
+    roomDoorsCache.clear();
+    const doors = roomDoorsOf(d.floor)[id] || [];
+    status(doors.length
+      ? `Salle ${id} créée (${n.w} × ${n.h}). Donne-lui un identifiant, un nom et une catégorie.`
+      : `Salle ${id} créée, mais aucun couloir ne longe ses murs : rapproche-la d’un couloir ou traces-en un.`, doors.length ? 'ok' : 'warn');
+    focusField('id');
+  }
+  function focusField(k){
+    setTimeout(() => { const i = document.querySelector(`#inspector [data-ed-field="${k}"]`); i?.focus(); i?.select?.(); }, 50);
   }
 
   // ---------------------------------------------------------------- Caméras
@@ -902,6 +1008,11 @@
       }
     }
     remember(o);
+    if(k === 'cat' && Ed.added.has(o)){
+      if(!o.clr || o.clr === CAT_DEFAULTS[o.cat]?.clr) o.clr = CAT_DEFAULTS[v]?.clr || o.clr;
+      o.dim = `${o.w} × ${o.h} × ${CAT_DEFAULTS[v]?.height || 20}`;
+    }
+    if(k === 'id' && Ed.added.has(o) && o.code === o.id) o.code = v;   // le code suit l'identifiant tant qu'on ne l'a pas changé
     if(v === '' || v === undefined || v === false){ if(k === 'id') return; delete o[k]; }
     else o[k] = v;
     if(k === 'w' || k === 'h') syncDim(o);

@@ -51,6 +51,9 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
   un segment pour le retirer. Largeur, type (route, tunnel) et tracé SVG modifiables dans l'inspecteur.
   « + Couloir » : cliquer le départ puis chaque coude (angles droits automatiques, aimantation sur l'axe des couloirs
   voisins) ; commencer sur une extrémité du couloir sélectionné le prolonge. Double-clic ou Entrée : terminer, Échap : annuler.
+- **+ Salle** (mode Salles & portes) : clique-glisse un rectangle ; la salle est créée vierge (`NOUV-1`…), à renommer
+  dans l'inspecteur (le code suit l'identifiant ; accès et hauteur suivent la catégorie). Elle doit longer un couloir.
+- **+ Checkpoint** : clique sur un couloir, le checkpoint se pose en travers (`CHK-1`…) ; règle nom, accès et type.
 - **Caméras** (bouton « Caméras ») : glisser une caméra pour la déplacer, la poignée jaune pour l'orienter (pas de 5°) ;
   le champ réellement pris en compte par la validation (130 studs, ±20°) est dessiné en jaune. Les checkpoints sont
   entourés en vert s'ils sont filmés, en rouge sinon. « + Caméra » puis un clic : la caméra est numérotée et tournée
