@@ -43,4 +43,10 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
 - **Vérifier** lance `tools/validate.js` sur le serveur sans enregistrer ; les salles en erreur sont entourées en rouge,
   cliquer une ligne sélectionne la salle.
 - **Enregistrer** : message obligatoire ; refusé si la validation échoue ou si quelqu'un a enregistré entre-temps.
+- **Couloirs** (bouton « Couloirs » de la barre) : cliquer un couloir pour le sélectionner, glisser un segment pour le décaler
+  (les segments voisins restent droits), glisser une extrémité ronde pour l'allonger, « + » au milieu d'un segment pour
+  ajouter un point (puis glisser une moitié pour faire un décalage), Alt+clic sur un point pour le supprimer, Maj+clic sur
+  un segment pour le retirer. Largeur, type (route, tunnel) et tracé SVG modifiables dans l'inspecteur.
+  « + Couloir » : cliquer le départ puis chaque coude (angles droits automatiques, aimantation sur l'axe des couloirs
+  voisins) ; commencer sur une extrémité du couloir sélectionné le prolonge. Double-clic ou Entrée : terminer, Échap : annuler.
 - `editor/literal.js` réécrit uniquement les objets modifiés dans `data/*.js` : commentaires et mise en forme conservés.
