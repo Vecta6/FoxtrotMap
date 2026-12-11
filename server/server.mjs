@@ -83,6 +83,39 @@ async function validate(files) {
   }
 }
 
+// ---------- Résumé des changements d'une version (par rapport à la précédente) ----------
+const changeCache = new Map();
+function changesOf(id) {
+  if (changeCache.has(id)) return changeCache.get(id);
+  const row = db.prepare('SELECT files FROM versions WHERE id = ?').get(id);
+  const prev = db.prepare('SELECT files FROM versions WHERE id < ? ORDER BY id DESC LIMIT 1').get(id);
+  let out = null;
+  if (row && prev) {
+    const a = JSON.parse(prev.files), b = JSON.parse(row.files);
+    out = { added: 0, removed: 0, files: [], ids: [], corridors: 0 };
+    const ids = new Set();
+    for (const f of DATA_FILES) {
+      if (a[f] === b[f]) continue;
+      out.files.push(f);
+      // différence ligne à ligne (multi-ensembles) : suffisant pour un résumé
+      const count = new Map();
+      for (const l of a[f].split('\n')) count.set(l, (count.get(l) || 0) + 1);
+      const added = [];
+      for (const l of b[f].split('\n')) { const n = count.get(l) || 0; if (n) count.set(l, n - 1); else added.push(l); }
+      const removed = [...count].flatMap(([l, n]) => Array(n).fill(l));
+      out.added += added.length; out.removed += removed.length;
+      for (const l of [...added, ...removed]) {
+        for (const m of l.matchAll(/(?:\bid|badge):'([^']+)'/g)) ids.add(m[1]);
+        if (/^\s*\{d:'/.test(l)) out.corridors++;
+      }
+    }
+    out.ids = [...ids].slice(0, 15);
+    out.corridors = Math.ceil(out.corridors / 2) || (out.corridors ? 1 : 0);
+  }
+  changeCache.set(id, out);
+  return out;
+}
+
 // ---------- HTTP ----------
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -138,18 +171,36 @@ function serveStatic(res, urlPath) {
 
 async function route(req, res) {
   const url = new URL(req.url, 'http://x');
-  const path = url.pathname;
+  let path = url.pathname;
   if (path === '/healthz') return send(res, 200, 'ok');
 
   const user = fromPortail(req);
   if (!user) return send(res, 401, 'Accès uniquement via le portail');
 
-  // Données de la carte : toujours la dernière version de la base.
-  const dm = path.match(/^\/data\/([a-z]+\.js)$/);
-  if (dm && DATA_FILES.includes(dm[1]))
-    return send(res, 200, current.files[dm[1]], MIME['.js'], { 'X-Map-Version': String(current.id) });
+  // Aperçu d'une ancienne version : /v/<id>/… sert les mêmes pages avec les données de cette version
+  // (lecture seule).
+  let preview = null;
+  const pv = path.match(/^\/v\/(\d+)(\/.*)?$/);
+  if (pv) {
+    if (!pv[2]) return send(res, 302, '', 'text/plain', { Location: `${pv[1]}/` });
+    const row = db.prepare('SELECT id, at, user_name, message, files FROM versions WHERE id = ?').get(Number(pv[1]));
+    if (!row) return send(res, 404, 'Version inconnue');
+    preview = { ...row, files: JSON.parse(row.files) };
+    path = pv[2];
+    if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 403, { error: 'aperçu en lecture seule' });
+  }
 
-  if (path === '/api/me') return json(res, 200, { user, canEdit: canEdit(user), version: current.id });
+  // Données de la carte : la dernière version de la base (ou celle de l'aperçu).
+  const dm = path.match(/^\/data\/([a-z]+\.js)$/);
+  if (dm && DATA_FILES.includes(dm[1])) {
+    const v = preview ?? current;
+    return send(res, 200, v.files[dm[1]], MIME['.js'], { 'X-Map-Version': String(v.id) });
+  }
+
+  if (path === '/api/me') return json(res, 200, {
+    user, canEdit: !preview && canEdit(user), canRestore: user.roles.includes('admin'), version: current.id,
+    preview: preview && { id: preview.id, at: preview.at, user_name: preview.user_name, message: preview.message },
+  });
 
   if (path === '/api/map') {
     if (req.method === 'GET') return json(res, 200, { version: current.id, files: current.files });
@@ -188,8 +239,8 @@ async function route(req, res) {
   }
 
   if (path === '/api/versions' && req.method === 'GET') {
-    const rows = db.prepare('SELECT id, at, user_name, message, restored_from FROM versions ORDER BY id DESC LIMIT 200').all();
-    return json(res, 200, rows);
+    const rows = db.prepare('SELECT id, at, user_name, message, restored_from FROM versions ORDER BY id DESC LIMIT 100').all();
+    return json(res, 200, rows.map(r => ({ ...r, changes: changesOf(r.id) })));
   }
   const vm = path.match(/^\/api\/versions\/(\d+)(\/restore)?$/);
   if (vm) {

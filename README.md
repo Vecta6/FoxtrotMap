@@ -30,7 +30,9 @@ La carte est servie par un service Node (sans dépendance), joignable uniquement
 - `GET /data/<fichier>.js` : dernière version. `GET /api/map` : `{ version, files }`.
 - `POST /api/map` `{ base, message, files }` (rôles `EDIT_ROLES`, défaut `builder,admin`) :
   409 si `base` est périmée, 422 si `tools/validate.js` refuse, sinon nouvelle version.
-- `GET /api/versions`, `GET /api/versions/<id>`, `POST /api/versions/<id>/restore` (admin).
+- `GET /api/versions` (avec un résumé des changements de chaque version), `GET /api/versions/<id>`,
+  `POST /api/versions/<id>/restore` (admin : crée une nouvelle version identique à l'ancienne).
+- Aperçu en lecture seule d'une ancienne version : `…/v/<id>/plan-site-scp-foxtrot.html`.
 - Variables : `PORTAIL_SECRET` (obligatoire, identique à `MAPMANAGER_SECRET` du portail), `PORT` (4000), `DB_FILE`.
 - Local : `DEV=1 node server/server.mjs` (utilisateur admin fictif, pas de secret).
 
@@ -49,4 +51,6 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
   un segment pour le retirer. Largeur, type (route, tunnel) et tracé SVG modifiables dans l'inspecteur.
   « + Couloir » : cliquer le départ puis chaque coude (angles droits automatiques, aimantation sur l'axe des couloirs
   voisins) ; commencer sur une extrémité du couloir sélectionné le prolonge. Double-clic ou Entrée : terminer, Échap : annuler.
+- **🕘 Historique** : liste des versions (auteur, date, message, lignes changées, salles/portes concernées),
+  « Aperçu » pour voir la carte telle qu'elle était, « Restaurer » (admin, double clic de confirmation).
 - `editor/literal.js` réécrit uniquement les objets modifiés dans `data/*.js` : commentaires et mise en forme conservés.

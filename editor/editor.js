@@ -32,9 +32,10 @@
 
   // ---------------------------------------------------------------- Démarrage
   fetch('api/me').then(r => r.ok ? r.json() : null).then(me => {
-    if(!me?.canEdit) return;
-    Ed.user = me.user;
-    mountToolbar();
+    if(!me) return;
+    Ed.me = me; Ed.user = me.user;
+    if(me.preview) return mountPreviewBanner(me);
+    if(me.canEdit) mountToolbar();
   }).catch(() => {});
 
   async function loadSources(){
@@ -71,6 +72,7 @@
     bar.className = 'ed-bar';
     bar.innerHTML = `
       <button class="ed-btn ed-primary" data-ed="toggle">✎ Éditer la carte</button>
+      <button class="ed-btn" data-ed="history" title="Versions enregistrées de la carte">🕘 Historique</button>
       <span class="ed-only">
         <span class="ed-modes" role="group" aria-label="Que modifier">
           <button class="ed-btn active" data-ed="mode-rooms">Salles &amp; portes</button>
@@ -98,6 +100,7 @@
       const act = b.dataset.ed;
       if(act === 'toggle') toggle();
       else if(act === 'undo') undo();
+      else if(act === 'history') toggleHistory();
       else if(act === 'mode-rooms' || act === 'mode-corr') setMode(act === 'mode-corr' ? 'corr' : 'rooms');
       else if(act === 'new-corr') startDrawing();
       else if(act === 'check') check();
@@ -609,6 +612,87 @@
       g.innerHTML = h;
       svg.append(g);
     });
+  }
+
+  // ---------------------------------------------------------------- Historique des versions
+  // Les pages d'aperçu sont servies sous …/v/<id>/<page> ; BASE = dossier de la carte sans ce préfixe.
+  const PAGE = location.pathname.split('/').pop() || 'plan-site-scp-foxtrot.html';
+  const BASE = location.pathname.replace(/[^/]*$/, '').replace(/v\/\d+\/$/, '');
+  const previewUrl = id => `${BASE}v/${id}/${PAGE}`;
+  const latestUrl = () => `${BASE}${PAGE}`;
+  const rtf = new Intl.RelativeTimeFormat('fr', {numeric: 'auto'});
+  function ago(t){
+    const s = (t - Date.now()) / 1000, units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+    for(const [u, n] of units) if(Math.abs(s) >= n) return rtf.format(Math.round(s / n), u);
+    return 'à l’instant';
+  }
+  const fullDate = t => new Date(t).toLocaleString('fr-FR', {dateStyle: 'medium', timeStyle: 'short'});
+
+  async function toggleHistory(){
+    let box = document.querySelector('.ed-history');
+    if(box){ box.remove(); return; }
+    box = document.createElement('aside');
+    box.className = 'ed-history';
+    box.innerHTML = `<header><strong>Historique de la carte</strong><button class="ed-x" data-ed-hclose title="Fermer">✕</button></header><div class="ed-hlist"><p class="ed-hint">Chargement…</p></div>`;
+    document.body.append(box);
+    const r = await fetch(`${BASE}api/versions`, {cache: 'no-store'});
+    const list = r.ok ? await r.json() : [];
+    const latest = list[0]?.id;
+    box.querySelector('.ed-hlist').innerHTML = list.map(v => {
+      const c = v.changes;
+      const what = !c ? 'Version de départ'
+        : [c.added || c.removed ? `<span class="ed-plus">+${c.added}</span> <span class="ed-minus">−${c.removed}</span> lignes` : 'aucun changement',
+           c.ids.length ? `<span class="ed-ids">${c.ids.map(esc).join(', ')}${c.ids.length >= 15 ? '…' : ''}</span>` : '',
+           c.corridors ? `${c.corridors} couloir(s)` : ''].filter(Boolean).join(' · ');
+      return `<article class="ed-ver ${v.id === latest ? 'current' : ''}" data-ver="${v.id}">
+        <div class="ed-ver-top"><b>v${v.id}</b>${v.id === latest ? '<span class="ed-tag">actuelle</span>' : ''}${v.restored_from ? `<span class="ed-tag alt">retour à v${v.restored_from}</span>` : ''}
+          <time title="${esc(fullDate(v.at))}">${esc(ago(v.at))}</time></div>
+        <div class="ed-ver-msg">${esc(v.message)}</div>
+        <div class="ed-ver-meta">${esc(v.user_name || 'système')} · ${what}</div>
+        ${v.id === latest ? '' : `<div class="ed-ver-act"><a class="ed-btn" href="${previewUrl(v.id)}">Aperçu</a>
+          ${Ed.me?.canRestore ? `<button class="ed-btn ed-danger" data-ed-restore="${v.id}">Restaurer</button>` : ''}</div>`}
+      </article>`;
+    }).join('') || '<p class="ed-hint">Aucune version.</p>';
+  }
+
+  async function restore(id, btn){
+    if(Ed.on && changes()){ status('Enregistre ou abandonne tes modifications avant de restaurer une version.', 'err'); return; }
+    if(btn.dataset.armed !== '1'){
+      btn.dataset.armed = '1'; btn.textContent = 'Confirmer ?';
+      setTimeout(() => { btn.dataset.armed = ''; btn.textContent = 'Restaurer'; }, 4000);
+      return;
+    }
+    btn.disabled = true; btn.textContent = '…';
+    const r = await fetch(`${BASE}api/versions/${id}/restore`, {method: 'POST'});
+    const data = await r.json().catch(() => ({}));
+    if(!r.ok){ btn.disabled = false; btn.textContent = 'Restaurer'; alertBox(data.error || `Erreur ${r.status}`); return; }
+    location.href = latestUrl();
+  }
+  function alertBox(msg){
+    if(Ed.bar) status(msg, 'err');
+    else document.querySelector('.ed-preview-bar .ed-status')?.replaceChildren(msg);
+  }
+
+  document.addEventListener('click', e => {
+    if(e.target.closest?.('[data-ed-hclose]')) return document.querySelector('.ed-history')?.remove();
+    const rb = e.target.closest?.('[data-ed-restore]');
+    if(rb) restore(rb.dataset.edRestore, rb);
+  });
+
+  // Bandeau affiché sur une page d'aperçu (…/v/<id>/…) : lecture seule.
+  function mountPreviewBanner(me){
+    const v = me.preview;
+    const bar = document.createElement('div');
+    bar.className = 'ed-bar ed-preview-bar';
+    bar.innerHTML = `<span class="ed-tag alt">Aperçu</span>
+      <span><b>Version ${v.id}</b> · ${esc(fullDate(v.at))} · ${esc(v.user_name || 'système')} — « ${esc(v.message)} »</span>
+      <a class="ed-btn" href="${latestUrl()}">Retour à la version actuelle (v${me.version})</a>
+      ${me.canRestore && v.id !== me.version ? `<button class="ed-btn ed-danger" data-ed-restore="${v.id}">Restaurer cette version</button>` : ''}
+      <button class="ed-btn" data-ed="history">🕘 Historique</button>
+      <span class="ed-status"></span>`;
+    document.body.append(bar);
+    document.body.classList.add('ed-previewing');
+    bar.addEventListener('click', e => { if(e.target.closest('[data-ed="history"]')) toggleHistory(); });
   }
 
   // ---------------------------------------------------------------- Formulaire de propriétés
