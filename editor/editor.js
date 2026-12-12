@@ -289,7 +289,13 @@
       e.preventDefault();
       const {obj} = selected(), [dx, dy] = arrows[e.key], step = e.shiftKey ? Ed.grid * 4 : Ed.grid;
       remember(obj);
-      if(selected().kind === 'corr') obj.d = pathText(parsePath(obj.d).map(sub => sub.map(p => ({x: p.x + dx * step, y: p.y + dy * step}))));
+      const {kind, floor} = selected();
+      if(kind === 'corr'){
+        const before = parsePath(obj.d), after = before.map(sub => sub.map(p => ({x: p.x + dx * step, y: p.y + dy * step})));
+        const links = doorsOn(floor, before);
+        rememberDoors(links); obj.d = pathText(after); followCorridor(links, before, after);
+      }
+      else if(kind === 'door') putDoor(floor, obj, {x: obj.x + dx * step, y: obj.y + dy * step}, false);
       else { obj.x += dx * step; obj.y += dy * step; }
       touch(obj); rerender(); syncForm();
     }
@@ -329,6 +335,7 @@
     const sel = selected(); if(!sel) return;
     const arr = ARR[sel.kind];
     const list = sel.floor[arr], index = list.indexOf(sel.obj);
+    const links = sel.kind === 'corr' ? doorsOn(sel.floor, parsePath(sel.obj.d)) : [];
     list.splice(index, 1);
     if(Ed.added.has(sel.obj)) Ed.added.delete(sel.obj);
     else { Ed.removed.add(sel.obj); Ed.touched.delete(sel.obj); }
@@ -336,6 +343,7 @@
     selectedRoomId = null;
     $('#inspector .ed-form')?.remove();
     refreshBar(); rerender();
+    warnOrphans(links, sel.floor);
   }
 
   // ---------------------------------------------------------------- Glisser / redimensionner
@@ -359,7 +367,7 @@
     if(!sel) return;
     e.stopPropagation();                       // pas de déplacement du plan
     const p = svgPoint(svg, e);
-    Ed.drag = {svgId: svg.id, obj: sel.obj, mode: handle ? handle.dataset.edHandle : 'move',
+    Ed.drag = {svgId: svg.id, obj: sel.obj, floor: sel.floor, door: sel.kind === 'door', mode: handle ? handle.dataset.edHandle : 'move',
       start: p, orig: {x: sel.obj.x, y: sel.obj.y, w: sel.obj.w, h: sel.obj.h}, moved: false};
   }, true);
 
@@ -373,7 +381,8 @@
     const p = svgPoint(svg, e), dx = p.x - d.start.x, dy = p.y - d.start.y;
     if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true; remember(d.obj); }
     const o = d.orig, r = d.obj, MIN = 10;
-    if(d.mode === 'move'){ r.x = snap(o.x + dx); r.y = snap(o.y + dy); }
+    if(d.door) putDoor(d.floor, r, {x: o.x + dx, y: o.y + dy});
+    else if(d.mode === 'move'){ r.x = snap(o.x + dx); r.y = snap(o.y + dy); }
     else {
       if(d.mode.includes('w')){ const x = Math.min(snap(o.x + dx), o.x + o.w - MIN); r.w = o.x + o.w - x; r.x = x; }
       if(d.mode.includes('e')) r.w = Math.max(MIN, snap(o.x + o.w + dx) - o.x);
@@ -474,6 +483,65 @@
     return pt;
   }
 
+  // ---------------------------------------------------------------- Portes fixées aux couloirs
+  // Une porte appartient au segment dont elle occupe l'axe, en travers (v = couloir horizontal).
+  // Rien n'est stocké dans le fichier : le lien se déduit de la position.
+  function doorsOn(floor, subs){
+    const out = [];
+    for(const door of floor.doors || []){
+      let found = null;
+      subs.forEach((sub, si) => { for(let k = 0; k < sub.length - 1 && !found; k++){
+        const a = sub[k], b = sub[k+1], horiz = a.y === b.y;
+        if(a.x === b.x && horiz || !horiz && a.x !== b.x || !!door.v !== horiz) continue;
+        const off = horiz ? door.y - a.y : door.x - a.x, t = horiz ? door.x : door.y;
+        const lo = horiz ? Math.min(a.x, b.x) : Math.min(a.y, b.y), hi = horiz ? Math.max(a.x, b.x) : Math.max(a.y, b.y);
+        if(Math.abs(off) <= 1 && t >= lo - 1 && t <= hi + 1) found = {door, si, k, horiz, x: door.x, y: door.y};
+      } });
+      if(found) out.push(found);
+    }
+    return out;
+  }
+  // Après remember(couloir) : l'annulation du couloir remet aussi ses portes en place.
+  function rememberDoors(links){ for(const l of links){ remember(l.door); Ed.history[Ed.history.length - 1].chain = true; } }
+  // Replace les portes quand le couloir passe de « before » à « after » (mêmes points, déplacés).
+  function followCorridor(links, before, after){
+    for(const {door, si, k, horiz, x, y} of links){
+      const a0 = before[si][k], b0 = before[si][k+1], a = after[si][k], b = after[si][k+1];
+      const ax = horiz ? 'x' : 'y', cross = horiz ? 'y' : 'x', pos = horiz ? x : y;
+      const da = a[ax] - a0[ax], slide = da === b[ax] - b0[ax] ? da : 0;   // couloir déplacé en entier
+      door[ax] = Math.max(Math.min(a[ax], b[ax]), Math.min(Math.max(a[ax], b[ax]), pos + slide));
+      door[cross] = a[cross];
+      touch(door);
+    }
+  }
+  // Point le plus proche sur l'axe d'un couloir ; à distance voisine, on garde le sens actuel de la porte.
+  function nearestOnCorridor(floor, p, {max = () => Infinity, v = null, grid = true} = {}){
+    let best = null;
+    for(const c of floor.corridors || []) for(const sub of parsePath(c.d)) for(let k = 1; k < sub.length; k++){
+      const a = sub[k-1], b = sub[k], horiz = a.y === b.y;
+      if(!horiz && a.x !== b.x || horiz && a.x === b.x) continue;
+      const clamp = (n, u, w) => Math.max(Math.min(u, w), Math.min(Math.max(u, w), n));
+      const q = {x: clamp(p.x, a.x, b.x), y: clamp(p.y, a.y, b.y)}, dist = Math.hypot(p.x - q.x, p.y - q.y);
+      const score = dist - (v === horiz ? 3 : 0);
+      if(dist > max(c) || best && score >= best.score) continue;
+      if(grid){ if(horiz) q.x = clamp(snap(q.x), a.x, b.x); else q.y = clamp(snap(q.y), a.y, b.y); }
+      best = {score, x: q.x, y: q.y, horiz};
+    }
+    return best;
+  }
+  function putDoor(floor, door, p, grid = true){
+    const best = nearestOnCorridor(floor, p, {v: !!door.v, grid});
+    if(!best){ door.x = p.x; door.y = p.y; return; }
+    door.x = best.x; door.y = best.y;
+    if(!!door.v !== best.horiz){ door.v = best.horiz; door.pos = best.horiz ? 'top' : 'right'; }
+  }
+  // Portes privées de couloir par une coupe ou une suppression : on prévient, on ne les supprime pas.
+  function warnOrphans(links, floor){
+    const all = (floor.corridors || []).flatMap(c => parsePath(c.d)), ok = new Set(doorsOn(floor, all).map(l => l.door));
+    const lost = links.filter(l => !ok.has(l.door)).map(l => l.door.badge);
+    if(lost.length) status(`Plus de couloir sous : ${lost.join(', ')}. Déplace ou supprime ces portes (mode Salles & portes).`, 'warn');
+  }
+
   function setMode(m){
     if(m === Ed.mode) return;
     cancelDrawing(); cancelPlacingCam(); cancelPlacing();
@@ -502,11 +570,13 @@
 
   // Modification d'un couloir en une fois (avec annulation) : fn reçoit les tronçons.
   function editCorr(obj, fn){
+    const floor = Ed.meta.get(obj).floor, links = doorsOn(floor, parsePath(obj.d));
     remember(obj);
     const subs = parsePath(obj.d); fn(subs);
     const clean = cleanSubs(subs);
     if(!clean.length){ Ed.history.pop(); status('Le couloir doit garder au moins un segment : utilise « Supprimer ».', 'err'); return; }
     obj.d = pathText(clean); touch(obj); rerender(); showForm();
+    warnOrphans(links, floor);
   }
 
   // Un couloir coupé en deux donne deux couloirs indépendants.
@@ -522,7 +592,7 @@
       Ed.history.push({type: 'add', obj, floor: sel.floor, arr: 'corridors', chain: true});
     }
     refreshBar(); rerender(); showForm();
-    status('Couloir coupé : les morceaux sont maintenant indépendants.', 'ok');
+    if($('.ed-status', Ed.bar).dataset.kind !== 'warn') status('Couloir coupé : les morceaux sont maintenant indépendants.', 'ok');
   }
 
   function corrPointerDown(e, svg){
@@ -578,7 +648,7 @@
 
   function corrDragMove(d, p){
     const dx = p.x - d.start.x, dy = p.y - d.start.y;
-    if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true; remember(d.obj); }
+    if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true; d.links = doorsOn(d.floor, d.subs); remember(d.obj); rememberDoors(d.links); }
     const subs = JSON.parse(JSON.stringify(d.subs)), sub = subs[d.si], orig = d.subs[d.si];
     if(d.kind === 'seg'){
       for(const i of [d.k, d.k + 1]){
@@ -592,6 +662,7 @@
       snapToCorridors(d.floor, pt, {x: !d.vert, y: !d.horiz}, d.obj);
     }
     d.obj.d = pathText(subs);
+    followCorridor(d.links, d.subs, subs);
     touch(d.obj); rerender(); syncForm();
   }
   function corrDragEnd(d){
@@ -747,18 +818,12 @@
       return;
     }
     // porte : posée en travers du couloir le plus proche
-    let best = null;
-    for(const c of floor.corridors || []) for(const sub of parsePath(c.d)) for(let k = 1; k < sub.length; k++){
-      const a = sub[k-1], b = sub[k];
-      const t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / ((b.x - a.x) ** 2 + (b.y - a.y) ** 2 || 1)));
-      const q = {x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y)}, dist = Math.hypot(p.x - q.x, p.y - q.y);
-      if(dist <= Math.max(c.w, 16) && (!best || dist < best.dist)) best = {dist, q, horiz: a.y === b.y, c};
-    }
+    const best = nearestOnCorridor(floor, p, {max: c => Math.max(c.w, 16)});
     if(!best){ status('Clique sur un couloir : une porte se pose toujours en travers d’un couloir.', 'warn'); return; }
     const used = new Set((floor.doors || []).map(d => d.badge));
     const type = $('[data-ed="door-type"]', Ed.bar).value, dt = DOOR_TYPES[type];
     let n = 1; while(used.has(`${dt.short}-${n}`)) n++;
-    const obj = {x: best.horiz ? snap(best.q.x) : best.q.x, y: best.horiz ? best.q.y : snap(best.q.y), v: best.horiz,
+    const obj = {x: best.x, y: best.y, v: best.horiz,
       badge: `${dt.short}-${n}`, clr: 'L1', pos: best.horiz ? 'top' : 'right', type, name: dt.label, note: ''};
     cancelPlacing();
     (floor.doors ||= []).push(obj);
@@ -1073,6 +1138,7 @@
         status('Identifiant invalide ou déjà utilisé.', 'err'); inp.value = o.id; return;
       }
     }
+    const links = k === 'd' ? doorsOn(sel.floor, parsePath(o.d)) : [], before = k === 'd' ? parsePath(o.d) : null;
     remember(o);
     if(k === 'cat' && Ed.added.has(o)){
       if(!o.clr || o.clr === CAT_DEFAULTS[o.cat]?.clr) o.clr = CAT_DEFAULTS[v]?.clr || o.clr;
@@ -1082,6 +1148,14 @@
     if(v === '' || v === undefined || v === false){ if(k === 'id') return; delete o[k]; }
     else o[k] = v;
     if(k === 'w' || k === 'h') syncDim(o);
+    if(sel.kind === 'door' && (k === 'x' || k === 'y')) putDoor(sel.floor, o, {x: o.x ?? 0, y: o.y ?? 0}, false);
+    if(k === 'd'){
+      const after = parsePath(v);                // mêmes points déplacés : les portes suivent
+      const axis = (p, q) => p.y === q.y ? 'H' : p.x === q.x ? 'V' : 'L';
+      const same = after.length === before.length && after.every((sub, i) => sub.length === before[i].length
+        && sub.every((pt, n) => !n || axis(sub[n-1], pt) === axis(before[i][n-1], before[i][n])));
+      if(same){ rememberDoors(links); followCorridor(links, before, after); } else warnOrphans(links, sel.floor);
+    }
     touch(o);
     if(k === 'id') selectedRoomId = o.id;
     rerender(); syncForm();

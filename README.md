@@ -55,6 +55,9 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
   dans l'inspecteur (le code suit l'identifiant ; accès et hauteur suivent la catégorie). Elle doit longer un couloir.
 - **+ Porte** : choisis le type (checkpoint, portail, sas, anti-souffle, fret, porte à badge) puis clique sur un couloir,
   la porte se pose en travers ; règle son nom et son accès.
+- **Portes fixées aux couloirs** : déplacer un couloir (ou un segment) emmène ses portes ; glisser une porte la fait
+  coulisser dans l'axe du couloir, ou sauter sur un autre couloir, et elle se tourne toute seule. Couper ou supprimer
+  un couloir ne supprime pas ses portes : l'éditeur signale celles qui n'ont plus de couloir.
 - **Couloirs indépendants** : un objet du fichier peut regrouper des morceaux qui ne se touchent pas ; l'éditeur les
   sépare, et n'écrit cette séparation que si l'un des morceaux est modifié. Maj+clic coupe un couloir en deux.
 - **Caméras** (bouton « Caméras ») : glisser une caméra pour la déplacer, la poignée jaune pour l'orienter (pas de 5°) ;
