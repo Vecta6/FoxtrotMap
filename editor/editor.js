@@ -296,7 +296,12 @@
         rememberLinks(net); obj.d = pathText(after); followLinks(net, after);
       }
       else if(kind === 'door') putDoor(floor, obj, {x: obj.x + dx * step, y: obj.y + dy * step}, false);
-      else { obj.x += dx * step; obj.y += dy * step; }
+      else {
+        const net = kind === 'room' ? linkRoom(floor, obj) : null;
+        if(net) rememberRoom(net);
+        obj.x += dx * step; obj.y += dy * step;
+        if(net) followRoom(net, obj);
+      }
       touch(obj); rerender(); syncForm();
     }
   });
@@ -367,7 +372,7 @@
     if(!sel) return;
     e.stopPropagation();                       // pas de déplacement du plan
     const p = svgPoint(svg, e);
-    Ed.drag = {svgId: svg.id, obj: sel.obj, floor: sel.floor, door: sel.kind === 'door', mode: handle ? handle.dataset.edHandle : 'move',
+    Ed.drag = {svgId: svg.id, obj: sel.obj, floor: sel.floor, door: sel.kind === 'door', room: sel.kind === 'room', mode: handle ? handle.dataset.edHandle : 'move',
       start: p, orig: {x: sel.obj.x, y: sel.obj.y, w: sel.obj.w, h: sel.obj.h}, moved: false};
   }, true);
 
@@ -380,7 +385,10 @@
     if(d.type === 'cam') return camDragMove(d, svgPoint(svg, e));
     if(d.type === 'newroom') return newRoomMove(d, svgPoint(svg, e));
     const p = svgPoint(svg, e), dx = p.x - d.start.x, dy = p.y - d.start.y;
-    if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true; remember(d.obj); }
+    if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true;
+      d.net = d.room ? linkRoom(d.floor, d.obj) : null;
+      remember(d.obj); if(d.net) rememberRoom(d.net);
+    }
     const o = d.orig, r = d.obj, MIN = 10;
     if(d.door) putDoor(d.floor, r, {x: o.x + dx, y: o.y + dy});
     else if(d.mode === 'move'){ r.x = snap(o.x + dx); r.y = snap(o.y + dy); }
@@ -391,6 +399,7 @@
       if(d.mode.includes('s')) r.h = Math.max(MIN, snap(o.y + o.h + dy) - o.y);
       syncDim(r);
     }
+    if(d.net) followRoom(d.net, r);
     touch(r); rerender(); syncForm();
   });
   const endDrag = () => {
@@ -587,6 +596,95 @@
       b.obj.d = moved ? pathText(subs.map(simplify)) : b.d;
       followCorridor(b.doors, b.base, subs);
       touch(b.obj);
+    }
+  }
+  // ---------------------------------------------------------------- Accès des salles
+  // Bouts de couloir qui arrivent sur un mur de la salle (même tolérance que tools/access-graph.js).
+  const WALL_GAP = 8, SLIDE_MAX = 120;
+  function wallEnd(r, pt, nb){
+    const ax = pt.x === nb.x ? 'y' : pt.y === nb.y ? 'x' : null; if(!ax || pt[ax] === nb[ax]) return null;
+    const al = ax === 'y' ? 'x' : 'y', size = {x: 'w', y: 'h'};
+    if(pt[al] <= r[al] + 2 || pt[al] >= r[al] + r[size[al]] - 2) return null;
+    const lo = r[ax], hi = r[ax] + r[size[ax]];
+    if(nb[ax] < lo && Math.abs(pt[ax] - lo) <= WALL_GAP) return {ax, al, far: false};
+    if(nb[ax] > hi && Math.abs(pt[ax] - hi) <= WALL_GAP) return {ax, al, far: true};
+    return null;
+  }
+  const wallAt = (r, {ax, far}) => r[ax] + (far ? r[ax === 'x' ? 'w' : 'h'] : 0);
+  const wallSpan = (r, al, w) => { const m = w / 2 + 2, a = r[al] + m, b = r[al] + r[al === 'x' ? 'w' : 'h'] - m; return a <= b ? [a, b] : [(a + b) / 2, (a + b) / 2]; };
+
+  function linkRoom(floor, room){
+    const r = {x: room.x, y: room.y, w: room.w, h: room.h}, out = [];
+    const paths = (floor.corridors || []).map(c => ({c, subs: parsePath(c.d).filter(sub => sub.length >= 2)}));
+    // Jusqu'où un accès droit peut glisser de côté : le long du couloir qu'il rejoint, ou du mur d'en face.
+    const slideRange = (own, pt, nb, {ax, al}, w) => {
+      // un vrai couloir (long, ou sur lequel d'autres se raccordent) ne glisse pas avec une salle
+      if(Math.abs(pt[ax] - nb[ax]) > SLIDE_MAX) return null;
+      const between = p => Math.abs(p[al] - pt[al]) <= w / 2 + 1 && p[ax] > Math.min(pt[ax], nb[ax]) && p[ax] < Math.max(pt[ax], nb[ax]);
+      if(paths.some(({subs}) => subs.some(sub => sub !== own && (between(sub[0]) || between(sub[sub.length - 1]))))) return null;
+      let range = null, grow = null;
+      for(const path of paths) for(const sub of path.subs){ const {c} = path; if(sub === own) continue;
+        for(let k = 1; k < sub.length; k++){
+          const a = sub[k-1], b = sub[k], half = c.w / 2 + 1;
+          if(a[ax] !== b[ax] || a[al] === b[al]) continue;
+          if(a[ax] < Math.min(pt[ax], nb[ax]) - half || a[ax] > Math.max(pt[ax], nb[ax]) + half) continue;
+          const lo = Math.min(a[al], b[al]), hi = Math.max(a[al], b[al]);
+          if(pt[al] >= lo - half && pt[al] <= hi + half && (!range || hi - lo > range[1] - range[0])){
+            range = [Math.min(lo, pt[al]), Math.max(hi, pt[al])];
+            // accès posé au bout du couloir : ce bout pourra s'allonger pour le suivre
+            const tip = (n, end) => n === (end === 'lo' ? lo : hi) && Math.abs(pt[al] - n) <= half;
+            grow = {path, si: path.subs.indexOf(sub)};
+            for(const [q, at] of [[k === 1 ? a : null, 0], [k === sub.length - 1 ? b : null, sub.length - 1]]) if(q)
+              for(const end of ['lo', 'hi']) if(tip(q[al], end)) grow[end] = at;
+          }
+        }
+      }
+      const other = floor.rooms.find(o => o !== room && wallEnd(o, nb, pt));
+      if(other){ const [a, b] = wallSpan(other, al, w); range = range ? [Math.max(a, range[0]), Math.min(b, range[1])] : [a, b]; grow = null; }
+      return range && {range, grow};
+    };
+    for(const {c, subs} of paths){
+      const ends = [];
+      subs.forEach((sub, si) => { for(const first of [true, false]){
+        const last = sub.length - 1, pt = sub[first ? 0 : last], nb = sub[first ? 1 : last - 1], hit = wallEnd(r, pt, nb);
+        if(!hit) continue;
+        const nn = sub[first ? 2 : last - 2];      // coude : le segment suivant s'allonge, pas de limite
+        const range = !nn ? slideRange(sub, pt, nb, hit, c.w) : nn[hit.ax] === nb[hit.ax] && Math.abs(pt[hit.ax] - nb[hit.ax]) <= SLIDE_MAX ? {range: [-Infinity, Infinity]} : null;
+        ends.push({...hit, si, first, range: range?.range, grow: range?.grow});
+      } });
+      if(ends.length) out.push({obj: c, d: c.d, base: subs, ends, doors: doorsOn(floor, subs)});
+    }
+    for(const g of out.flatMap(l => l.ends.map(e => e.grow)).filter(g => g && ('lo' in g || 'hi' in g)))   // couloirs qui pourront s'allonger
+      if(!out.some(l => l.obj === g.path.c)) out.push({obj: g.path.c, d: g.path.c.d, base: g.path.subs, ends: [], doors: doorsOn(floor, g.path.subs)});
+    return {before: r, links: out};
+  }
+  function rememberRoom(net){ for(const l of net.links){ rememberDoors([{door: l.obj}]); rememberDoors(l.doors); } }
+  function followRoom(net, room){
+    const work = new Map(net.links.map(l => [l.obj, {subs: JSON.parse(JSON.stringify(l.base)), moved: false}]));
+    for(const l of net.links) for(const e of l.ends){
+      const mine = work.get(l.obj), sub = mine.subs[e.si], last = sub.length - 1, pt = sub[e.first ? 0 : last], nb = sub[e.first ? 1 : last - 1];
+      const delta = wallAt(room, e) - wallAt(net.before, e);
+      if(delta){                                   // la salle s'éloigne ou se rapproche : on étire, sans jamais retourner l'accès
+        pt[e.ax] = e.far ? Math.min(pt[e.ax] + delta, nb[e.ax] - 1) : Math.max(pt[e.ax] + delta, nb[e.ax] + 1);
+        mine.moved = true;
+      }
+      const [lo, hi] = wallSpan(room, e.al, l.obj.w), was = wallSpan(net.before, e.al, l.obj.w), at = pt[e.al];
+      // un accès déjà dans l'angle du mur garde sa marge d'origine
+      const want = Math.max(Math.min(lo, lo + at - was[0]), Math.min(Math.max(hi, hi + at - was[1]), at));
+      if(want === at || !e.range) continue;
+      const side = want < e.range[0] ? 'lo' : want > e.range[1] ? 'hi' : null;
+      if(side){
+        if(e.grow?.[side] === undefined) continue;                    // rien à quoi se raccrocher : l'analyse le signalera
+        const g = work.get(e.grow.path.c);
+        g.subs[e.grow.si][e.grow[side]][e.al] = want; g.moved = true;
+      }
+      pt[e.al] = nb[e.al] = want; mine.moved = true;
+    }
+    for(const l of net.links){
+      const {subs, moved} = work.get(l.obj);
+      l.obj.d = moved ? pathText(subs) : l.d;
+      followCorridor(l.doors, l.base, subs);
+      touch(l.obj);
     }
   }
   // Point le plus proche sur l'axe d'un couloir ; à distance voisine, on garde le sens actuel de la porte.
@@ -1221,7 +1319,9 @@
       }
     }
     const links = k === 'd' ? doorsOn(sel.floor, parsePath(o.d)) : [], before = k === 'd' ? parsePath(o.d) : null;
+    const net = sel.kind === 'room' && 'xywh'.includes(k) && v !== undefined ? linkRoom(sel.floor, o) : null;
     remember(o);
+    if(net) rememberRoom(net);
     if(k === 'cat' && Ed.added.has(o)){
       if(!o.clr || o.clr === CAT_DEFAULTS[o.cat]?.clr) o.clr = CAT_DEFAULTS[v]?.clr || o.clr;
       o.dim = `${o.w} × ${o.h} × ${CAT_DEFAULTS[v]?.height || 20}`;
@@ -1230,6 +1330,7 @@
     if(v === '' || v === undefined || v === false){ if(k === 'id') return; delete o[k]; }
     else o[k] = v;
     if(k === 'w' || k === 'h') syncDim(o);
+    if(net) followRoom(net, o);
     if(sel.kind === 'door' && (k === 'x' || k === 'y')) putDoor(sel.floor, o, {x: o.x ?? 0, y: o.y ?? 0}, false);
     if(k === 'd'){
       const after = parsePath(v);                // mêmes points déplacés : les portes suivent
