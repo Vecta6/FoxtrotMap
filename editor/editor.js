@@ -42,6 +42,7 @@
     if(me.preview) return mountPreviewBanner(me);
     if(me.canEdit){
       mountToolbar();
+      $('.site-nav')?.insertAdjacentHTML('beforeend', '<a class="site-tab" href="membre.html" title="La carte enregistrée, telle que les membres la voient">👁 Vue membre</a>');
       if(me.draft) $('[data-ed="toggle"]', Ed.bar).textContent = DRAFT_LABEL;
     }
   }).catch(() => {});
@@ -1617,6 +1618,14 @@
     return `<label>${label}<input type="${type}" data-ed-field="${key}" value="${esc(value)}" ${type === 'number' ? 'step="1"' : ''} ${key === 'clr' ? 'list="ed-clr"' : ''} autocomplete="off"></label>`;
   }
 
+  // Ce que voient les membres (membre.html) : visibilité, et texte pour une salle
+  function memberFields(o, room){
+    const auto = {oui: 'visible', classe: 'classifiée', non: 'cachée'}[visibiliteMembres({...o, membres: undefined})];
+    return field('Visibilité', 'membres', o.membres || '', null, [['', `Automatique (${auto})`], ['oui', 'Visible'], ['classe', 'Classifiée : emplacement seul'], ['non', 'Cachée']])
+      + (room ? `<label class="ed-wide">Texte pour les membres<textarea rows="4" maxlength="1500" data-ed-field="public" placeholder="${esc(TEXTES_MEMBRES[o.id] || 'Aucun texte : la fiche dira « aucune note ».')}">${esc(o.public)}</textarea></label>
+        <p class="ed-hint">${TEXTES_MEMBRES[o.id] && !o.public ? 'Vide : les membres lisent le texte proposé en gris.' : 'Écris ||mot|| pour le caviarder.'}</p>` : '');
+  }
+
   function showForm(){
     const insp = document.getElementById('inspector');
     if(!insp) return;
@@ -1625,7 +1634,7 @@
     const o = sel.obj, isNew = Ed.added.has(o);
     const what = {room: 'Salle', door: 'Porte', corr: 'Couloir', cam: 'Caméra'}[sel.kind];
     const title = {room: o.code && o.code !== o.id ? `${o.code} (${o.id})` : o.id, door: o.badge, cam: (o.label || '').split(' ')[0]}[sel.kind] || '';
-    let main = '', adv = '';
+    let main = '', adv = '', mem = '';
     if(sel.kind === 'cam'){
       const seen = camTargets(sel.floor, o);
       main = field('Nom', 'label', o.label, 'textarea')
@@ -1651,6 +1660,7 @@
         + field('Nombre d’entrées max.', 'entrees', o.entrees ?? '', 'number')
         + (high ? '' : field('Dimensions (texte)', 'dim', o.dim))
         + field('Un couloir traverse la salle', 'passage', o.passage, 'checkbox');
+      mem = memberFields(o, true);
     } else {
       main = field('Nom court', 'badge', o.badge) + field('Accès requis', 'clr', o.clr)
         + `<div class="ed-wide">${field('Type', 'type', o.type, null, Object.entries(DOOR_TYPES).map(([k, t]) => [k, t.label]))}</div>`
@@ -1659,9 +1669,11 @@
       adv = field('Position X', 'x', o.x, 'number') + field('Position Y', 'y', o.y, 'number')
         + field('Place de l’étiquette', 'pos', o.pos, null, POS)
         + field('En travers d’un couloir horizontal', 'v', o.v, 'checkbox');
+      mem = memberFields(o);
     }
     const html = `<div class="ed-form" data-kind="${sel.kind}"><h4><span>${what}</span> ${esc(title)}</h4><div class="ed-grid2">${main}</div>
       <details ${Ed.adv ? 'open' : ''}><summary>Réglages avancés</summary><div class="ed-grid2">${adv}</div></details>
+      ${mem ? `<details class="ed-mem" ${Ed.mem ? 'open' : ''}><summary>Vue des membres</summary><div class="ed-grid2">${mem}</div></details>` : ''}
       <datalist id="ed-clr">${Object.entries(CLR).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</datalist>
       <div class="ed-actions">
       <button class="ed-btn" data-ed-act="dup" title="Ctrl+D">Dupliquer</button>
@@ -1669,7 +1681,7 @@
     insp.insertAdjacentHTML('afterbegin', html);
     refreshTool();
   }
-  document.addEventListener('toggle', e => { if(e.target.matches?.('.ed-form details')) Ed.adv = e.target.open; }, true);
+  document.addEventListener('toggle', e => { if(e.target.matches?.('.ed-form details')) Ed[e.target.matches('.ed-mem') ? 'mem' : 'adv'] = e.target.open; }, true);
 
   // Met à jour les champs X/Y/L/P pendant un glisser, sans reconstruire le formulaire.
   function syncForm(all = false){

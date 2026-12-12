@@ -88,3 +88,12 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
 - **🕘 Historique** : liste des versions (auteur, date, message, lignes changées, salles/portes concernées),
   « Aperçu » pour voir la carte telle qu'elle était, « Restaurer » (admin, double clic de confirmation).
 - `editor/literal.js` réécrit uniquement les objets modifiés dans `data/*.js` : commentaires et mise en forme conservés.
+
+## Vue des membres
+
+Sans droit de modification, le serveur ne donne que `membre.html` (+ `.js`, `.css`) et `/api/plan` ; pages de travail, données brutes et versions répondent 404.
+L'équipe l'ouvre avec « 👁 Vue membre » (version enregistrée, pas le brouillon).
+
+- `tools/plan-membres.js` fabrique ce plan : liste blanche, sans conduits, caméras, couvertures, scénarios, notes ni cotes.
+- `editor/textes-membres.js` : textes proposés par salle, et règle de visibilité automatique (secteur « hook » caché, accès L5 classifié).
+- Dans l'éditeur, « Vue des membres » règle la clé `membres` (`oui`, `classe`, `non`) et la clé `public` (texte ; `||mot||` est caviardé par le serveur).

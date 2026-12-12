@@ -9,3 +9,4 @@ jobs:
         with:
           node-version: 20
       - run: node tools/validate.js
+      - run: node tools/plan-membres.js > /dev/null

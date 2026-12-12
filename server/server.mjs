@@ -106,6 +106,26 @@ async function runValidate(files) {
   }
 }
 
+// ---------- Plan des membres ----------
+// Ce que reçoit quelqu'un qui n'a pas le droit d'édition : tools/plan-membres.js, un calcul par version.
+let plan = null;
+function memberPlan() {
+  if (plan?.id === current.id) return plan.p;
+  const { id, files } = current;
+  const p = (async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'foxtrot-'));
+    try {
+      for (const f of DATA_FILES) writeFileSync(join(dir, f), files[f]);
+      const { stdout } = await run(process.execPath, [join(SITE, 'tools', 'plan-membres.js')],
+        { env: { PATH: env.PATH, FOXTROT_DATA_DIR: dir }, timeout: 60e3, maxBuffer: 8 << 20 });
+      return { version: id, ...JSON.parse(stdout) };
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  })();
+  plan = { id, p };
+  p.catch(() => { if (plan?.p === p) plan = null; });
+  return p;
+}
+
 // ---------- Résumé des changements d'une version (par rapport à la précédente) ----------
 const changeCache = new Map();
 function changesOf(id) {
@@ -199,6 +219,16 @@ async function route(req, res) {
 
   const user = fromPortail(req);
   if (!user) return send(res, 401, 'Accès uniquement via le portail');
+
+  // Vue des membres : la seule chose que le serveur donne à qui n'a pas le droit d'édition.
+  const team = canEdit(user), get = req.method === 'GET' || req.method === 'HEAD';
+  if (path === '/api/plan' && get) return json(res, 200, { agent: user.name, canEdit: team, ...await memberPlan() });
+  if (!team) {
+    if (!get) return json(res, 403, { error: "droit d'édition requis" });
+    if (path === '/' || /^\/[\w-]+\.html$/.test(path)) return serveStatic(res, '/membre.html');
+    if (path === '/membre.js' || path === '/membre.css') return serveStatic(res, path);
+    return send(res, 404, 'Introuvable');
+  }
 
   // Aperçu d'une ancienne version : /v/<id>/… sert les mêmes pages avec les données de cette version
   // (lecture seule).
