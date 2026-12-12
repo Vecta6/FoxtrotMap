@@ -60,8 +60,8 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
 - **Portes fixées aux couloirs** : déplacer un couloir (ou un segment) emmène ses portes ; glisser une porte la fait
   coulisser dans l'axe du couloir, ou sauter sur un autre couloir, et elle se tourne toute seule. Couper ou supprimer
   un couloir ne supprime pas ses portes : l'éditeur signale celles qui n'ont plus de couloir.
-- **Accès des salles** : déplacer ou redimensionner une salle étire les bouts de couloir qui arrivent sur ses murs ; si elle
-  glisse de côté, ils se décalent quand leur porte sortirait du mur (dans la limite du couloir qu'ils rejoignent).
+- **Accès des salles** : déplacer ou redimensionner une salle étire les bouts de couloir qui arrivent sur ses murs, tant
+  qu'elle reste en face d'eux. Si elle sort de leur axe, les couloirs restent à leur place et l'analyse le signale.
 - **Branches reliées** : quand un couloir se décale, les branches qui s'y raccordent s'allongent ou raccourcissent pour
   rester connectées (avec leurs portes) ; un couloir qui le prolongeait tout droit reçoit un coude.
 - **Couloirs indépendants** : un objet du fichier peut regrouper des morceaux qui ne se touchent pas ; l'éditeur les
