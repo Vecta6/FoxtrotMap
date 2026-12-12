@@ -93,17 +93,17 @@ function renderSVG(floor){
   let out = `<svg class="blueprint" id="svg-${floor.level}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <pattern id="grid-${floor.level}" width="16" height="16" patternUnits="userSpaceOnUse">
-        <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#162230" stroke-width="0.6"/>
+        <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#131a1c" stroke-width="0.6"/>
       </pattern>
       <pattern id="gridM-${floor.level}" width="64" height="64" patternUnits="userSpaceOnUse">
         <rect width="64" height="64" fill="url(#grid-${floor.level})"/>
-        <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#1f3144" stroke-width="1"/>
+        <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#1b2426" stroke-width="1"/>
       </pattern>
       <marker id="arr-sc-${floor.level}" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
         <path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8"/>
       </marker>
     </defs>
-    <rect width="${W}" height="${H}" fill="#0b131d"/>
+    <rect width="${W}" height="${H}" fill="#0b0f10"/>
     <rect width="${W}" height="${H}" fill="url(#gridM-${floor.level})"/>
   `;
 
@@ -114,17 +114,17 @@ function renderSVG(floor){
 
   if(floor.yard){
     const y = floor.yard;
-    out += `<rect x="${y.x}" y="${y.y}" width="${y.w}" height="${y.h}" rx="8" fill="#131e2b" stroke="#2a3f55" stroke-width="1.5" stroke-dasharray="6 4"/>
+    out += `<rect x="${y.x}" y="${y.y}" width="${y.w}" height="${y.h}" rx="8" fill="#121819" stroke="#333d40" stroke-width="1.5" stroke-dasharray="6 4"/>
             <text x="${y.x+16}" y="${y.y+18}" text-anchor="start" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1">COUR TACTIQUE CENTRALE</text>
             <text x="${y.x+y.w-16}" y="${y.y+18}" text-anchor="end" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1">CONVOIS · BUNKER · COUVERTURES</text>`;
   }
 
   for(const c of floor.corridors){
-    const wallColor = c.kind==='road' ? '#334155' : '#3a5068';
+    const wallColor = c.kind==='road' ? '#343d40' : '#3c474b';
     out += `<path d="${c.d}" fill="none" stroke="${wallColor}" stroke-width="${c.w+4}" stroke-linejoin="round" stroke-linecap="square"/>`;
   }
   for(const c of floor.corridors){
-    const floorColor = c.kind==='road' ? '#17222f' : '#1b2836';
+    const floorColor = c.kind==='road' ? '#191f21' : '#1f2729';
     out += `<path d="${c.d}" fill="none" stroke="${floorColor}" stroke-width="${c.w}" stroke-linejoin="round" stroke-linecap="square"/>`;
   }
   for(const c of floor.corridors){
@@ -204,7 +204,7 @@ function renderSVG(floor){
       // Petit seuil de sol entre le mur et le couloir quand ils ne se touchent pas
       if(d.gap > 0){
         const x = vertical ? Math.min(d.x, d.corr) : d.x - W/2, y = vertical ? d.y - W/2 : Math.min(d.y, d.corr);
-        out += `<rect x="${x}" y="${y}" width="${vertical ? Math.abs(d.corr - d.x) : W}" height="${vertical ? W : Math.abs(d.corr - d.y)}" fill="#1b2836"/>`;
+        out += `<rect x="${x}" y="${y}" width="${vertical ? Math.abs(d.corr - d.x) : W}" height="${vertical ? W : Math.abs(d.corr - d.y)}" fill="#1f2729"/>`;
       }
       // battant de la couleur du type + trait central (fermeture), zone cliquable élargie
       out += `<g class="room-door-group ${selectedRoomId === rid ? 'selected' : ''}" data-rdoor="${rid}">
@@ -298,7 +298,7 @@ function renderSVG(floor){
   }
 
   out += `<g transform="translate(18,18)">
-    <rect width="208" height="22" rx="4" fill="rgba(9,14,20,0.85)" stroke="#243649"/>
+    <rect width="208" height="22" rx="4" fill="rgba(9,14,20,0.85)" stroke="#2a3235"/>
     <text x="8" y="14.5" fill="#94a3b8" font-size="9.5" font-weight="700">N ↑ · GRILLE 16/64 STUDS · ${W}×${H}</text>
   </g></svg>`;
   return out;
@@ -313,7 +313,7 @@ function renderVerticalGuide(){
     </div>
     <div class="svg-wrap">
       <svg class="blueprint" viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
-        <rect width="1100" height="470" fill="#0b131d"/>
+        <rect width="1100" height="470" fill="#0b0f10"/>
         <rect x="40" y="35" width="1020" height="78" rx="6" fill="#13202e" stroke="#38bdf8" stroke-width="1.5"/>
         <text x="56" y="58" fill="#7dd3fc" font-size="12" font-weight="800">NIVEAU 0 · SURFACE FORTIFIÉE (1960×1200 st · Y = 0 · Centrée sur les 4 Noyaux)</text>
         <text x="56" y="78" fill="#94a3b8" font-size="11">Barrage · Gate A/B · 4 Miradors · Garnison+Armurerie+Médical · Aire Convois · Double Héliport · Bunker Évac · Hooks IC/MS</text>
@@ -376,7 +376,7 @@ function renderVerticalGuide(){
       ${Object.values(DOOR_TYPES).map(dt=>`
         <div class="metric-row" style="flex-direction:column;gap:3px;align-items:flex-start">
           <div><span class="pill" style="background:${dt.bg};color:${dt.color};border-color:${dt.color};margin-right:6px">${dt.short}</span><strong>${dt.label}</strong></div>
-          <span style="font-size:12px;color:#cbd5e1">${dt.dim} — ${dt.spec}</span>
+          <span style="font-size:12px;color:#d3d8d9">${dt.dim} — ${dt.spec}</span>
         </div>
       `).join('')}
     </div>
@@ -391,7 +391,7 @@ function renderStudioSpecs(){
       <h2>AUDIT DIMENSIONS ROBLOX STUDIO · RIG 4 × 5.187 × 1 STUDS &amp; SERVEUR 50 JOUEURS</h2>
       <span>Validation gabarit personnage, flux simultanés, portes, vents (accroupi) &amp; capacité des salles</span>
     </div>
-    <p style="margin:4px 0 0;font-size:13px;color:#cbd5e1">
+    <p style="margin:4px 0 0;font-size:13px;color:#d3d8d9">
       Base de calcul (valable pour le <strong>Complexe Principal</strong> et le <strong>Complexe MTF &amp; O5</strong>) : un Rig Roblox standard mesure <strong>4 studs de large × 5.187 studs de haut × 1 stud de profondeur</strong>. Toutes les cotes ci-dessous représentent les <strong>dimensions utiles intérieures</strong> recommandées pour éviter tout blocage à 50 joueurs.
     </p>
   </div>
@@ -582,7 +582,7 @@ function renderScenarioPanel(){
   el.innerHTML = `
     <div class="card scenario-banner">
       <h3>${sc.title}</h3>
-      <p style="margin:0 0 10px;font-size:12.5px;color:#cbd5e1">${sc.summary}</p>
+      <p style="margin:0 0 10px;font-size:12.5px;color:#d3d8d9">${sc.summary}</p>
       ${sc.steps.map((s,i)=>`<div class="step-item"><span class="step-num">${i+1}</span><span>${s}</span></div>`).join('')}
     </div>`;
 }
@@ -924,7 +924,7 @@ function selectItem(id, kind){
           <li><strong>Dimensions :</strong> ${dt.dim}</li>
         </ul>
         <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Spécifications &amp; Mécaniques</h4>
-        <p style="margin:0;font-size:12.5px;color:#cbd5e1">${dt.spec}</p>
+        <p style="margin:0;font-size:12.5px;color:#d3d8d9">${dt.spec}</p>
         <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">Cliquer sur la salle pour sa fiche complète.</p>
       `;
     }
@@ -942,14 +942,14 @@ function selectItem(id, kind){
           <span class="pill" style="background:${dt.bg};color:${dt.color};border-color:${dt.color}">${dt.label}</span>
           <span class="pill pill-clr">Badge : ${d.clr}</span>
         </div>
-        <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(14,165,233,0.09);border:1px solid rgba(56,189,248,0.25)">
-          <h4 style="margin:0 0 4px;font-size:11.5px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.4px">Type de porte recommandé (Roblox Studio)</h4>
-          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e2e8f0"><strong>${dt.label}</strong> (${dt.dim})</p>
+        <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(189,152,58,0.09);border:1px solid rgba(210,177,94,0.25)">
+          <h4 style="margin:0 0 4px;font-size:11.5px;color:#d8b35a;text-transform:uppercase;letter-spacing:0.4px">Type de porte recommandé (Roblox Studio)</h4>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e7eaeb"><strong>${dt.label}</strong> (${dt.dim})</p>
         </div>
-        <h4 style="margin:10px 0 4px;font-size:12px;color:#7dd3fc;text-transform:uppercase">Rôle à cet emplacement</h4>
-        <p style="margin:0 0 8px;font-size:12.5px;color:#cbd5e1">${d.note || 'Contrôle de passage sécurisé.'}</p>
+        <h4 style="margin:10px 0 4px;font-size:12px;color:#e3cd96;text-transform:uppercase">Rôle à cet emplacement</h4>
+        <p style="margin:0 0 8px;font-size:12.5px;color:#d3d8d9">${d.note || 'Contrôle de passage sécurisé.'}</p>
         <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Spécifications &amp; Mécaniques</h4>
-        <p style="margin:0;font-size:12.5px;color:#cbd5e1">${dt.spec}</p>
+        <p style="margin:0;font-size:12.5px;color:#d3d8d9">${dt.spec}</p>
       `;
     }
   } else if(kind === 'core'){
@@ -961,7 +961,7 @@ function selectItem(id, kind){
         <span class="pill pill-lvl">Surface · −1 · −2 · −3</span>
         <span class="pill pill-dim">Coords unifiées : X=${c.x}, Y=${c.y}</span>
       </div>
-      <p style="margin:8px 0;font-size:13px;color:#cbd5e1">${c.desc}</p>
+      <p style="margin:8px 0;font-size:13px;color:#d3d8d9">${c.desc}</p>
       <ul class="detail-list"><li><strong>Intérêt Game Design :</strong> ${c.rp}</li></ul>
       <div class="brief-box">
         <div class="brief-head"><h4>Fiche de construction</h4><button type="button" class="brief-copy">Copier</button></div>
@@ -985,11 +985,11 @@ function selectItem(id, kind){
         </div>
         <div style="font-size:12px;color:var(--muted);margin-top:6px"><strong>Factions :</strong> ${found.factions.join(' · ')}</div>
         <div style="font-size:12px;color:var(--muted);margin-top:4px"><strong>${(roomDoorsOf(fl)[found.id] || []).length > 1 ? 'Portes' : 'Porte'} :</strong> ${(() => { const ds = roomDoorsOf(fl)[found.id] || []; return ds.length ? ds.map(d => `mur ${d.side}`).join(', ') : (found.passage ? 'traversée par le couloir (checkpoint / sas)' : 'aucune'); })()}</div>
-        <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(14,165,233,0.09);border:1px solid rgba(56,189,248,0.25)">
-          <h4 style="margin:0 0 4px;font-size:11.5px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.4px">À quoi sert cette salle ?</h4>
-          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e2e8f0">${getRoomPurpose(found, fl)}</p>
+        <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(189,152,58,0.09);border:1px solid rgba(210,177,94,0.25)">
+          <h4 style="margin:0 0 4px;font-size:11.5px;color:#d8b35a;text-transform:uppercase;letter-spacing:0.4px">À quoi sert cette salle ?</h4>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e7eaeb">${getRoomPurpose(found, fl)}</p>
         </div>
-        <h4 style="margin:10px 0 4px;font-size:12px;color:#7dd3fc;text-transform:uppercase">Aménagement & RP</h4>
+        <h4 style="margin:10px 0 4px;font-size:12px;color:#e3cd96;text-transform:uppercase">Aménagement & RP</h4>
         <ul class="detail-list">${found.rp.map(x=>`<li>${x}</li>`).join('')}</ul>
         <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Combat & Infiltration</h4>
         <ul class="detail-list">${found.combat.map(x=>`<li>${x}</li>`).join('')}</ul>
