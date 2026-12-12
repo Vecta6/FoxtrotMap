@@ -38,24 +38,30 @@ La carte est servie par un service Node (sans dépendance), joignable uniquement
 
 ## Éditeur de carte (`editor/`)
 Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouton **✎ Éditer la carte** en bas de la page.
-- Glisser une salle ou une porte de checkpoint pour la déplacer ; coins de la salle sélectionnée pour la redimensionner
-  (aimantation réglable : 1, 5, 10 ou 20 studs). Flèches du clavier : déplacer d'un pas (Maj : 4 pas). Suppr : supprimer.
-- Formulaire en haut de l'inspecteur : nom, code, position, taille, catégorie, accès, porte forcée, entrées…
-  Dupliquer / Supprimer. Ctrl+Z : annuler.
+- **Espace de travail** : en édition, la page devient barre (étages, recherche, annuler / rétablir, enregistrer), outils à
+  gauche, plan ajusté à l'écran, réglages à droite, gestes utiles en bas. « Affichage » rouvre les calques et filtres.
+- **Une seule sélection** : salles, portes, couloirs et caméras se cliquent et se glissent sans changer de mode. Les outils
+  (Salle `S`, Couloir `C`, Porte `P`, Caméra `K`) ajoutent un élément puis reviennent à la sélection (`V`). Clic droit :
+  ajouter à cet endroit, ou actions sur l'élément. `?` affiche tous les raccourcis.
+- Salle : glisser pour déplacer, bords ou coins pour redimensionner. Grille de 1, 5, 10 ou 20 studs, et alignement sur les
+  bords des autres salles (traits roses ; Alt le désactive). Flèches : un pas (Maj : 4 pas).
+- Molette : zoom sous la souris ; Espace + glisser : déplacer la vue ; `0` : étage entier ; `/` : chercher une salle.
+- Ctrl+Z / Ctrl+Maj+Z : annuler / rétablir. Ctrl+D : dupliquer. Suppr. Ctrl+S : enregistrer (description proposée).
+- Réglages : l'essentiel d'abord (nom, secteur, accès, taille), le reste sous « Réglages avancés ».
 - **Analyse** : après chaque modification, la carte passe `tools/validate.js` sur le serveur, sans être enregistrée.
   Le bouton affiche le nombre d'erreurs (✖, elles bloquent l'enregistrement) et d'avertissements (⚠) ; les problèmes sont
   entourés sur la carte (rouge / jaune), et un clic dans la liste y mène. « Sur la carte » masque le calque.
   `validate.js` donne les positions avec `FOXTROT_ISSUES=1` (ligne `@issues`).
 - **Enregistrer** : message obligatoire ; refusé si la validation échoue ou si quelqu'un a enregistré entre-temps.
-- **Couloirs** (bouton « Couloirs » de la barre) : cliquer un couloir pour le sélectionner, glisser un segment pour le décaler
+- **Couloirs** : glisser un segment pour le décaler
   (les segments voisins restent droits), glisser une extrémité ronde pour l'allonger, « + » au milieu d'un segment pour
   ajouter un point (puis glisser une moitié pour faire un décalage), Alt+clic sur un point pour le supprimer, Maj+clic sur
   un segment pour le retirer. Largeur, type (route, tunnel) et tracé SVG modifiables dans l'inspecteur.
-  « + Couloir » : cliquer le départ puis chaque coude (angles droits automatiques, aimantation sur l'axe des couloirs
+  Outil Couloir : cliquer le départ puis chaque coude (angles droits automatiques, aimantation sur l'axe des couloirs
   voisins) ; commencer sur une extrémité du couloir sélectionné le prolonge. Double-clic ou Entrée : terminer, Échap : annuler.
-- **+ Salle** (mode Salles & portes) : clique-glisse un rectangle ; la salle est créée vierge (`NOUV-1`…), à renommer
+- **Outil Salle** : clique-glisse un rectangle ; la salle est créée vierge (`NOUV-1`…), à renommer
   dans l'inspecteur (le code suit l'identifiant ; accès et hauteur suivent la catégorie). Elle doit longer un couloir.
-- **+ Porte** : choisis le type (checkpoint, portail, sas, anti-souffle, fret, porte à badge) puis clique sur un couloir,
+- **Outil Porte** : choisis le type (checkpoint, portail, sas, anti-souffle, fret, porte à badge) puis clique sur un couloir,
   la porte se pose en travers ; règle son nom et son accès.
 - **Portes fixées aux couloirs** : déplacer un couloir (ou un segment) emmène ses portes ; glisser une porte la fait
   coulisser dans l'axe du couloir, ou sauter sur un autre couloir, et elle se tourne toute seule. Couper ou supprimer
@@ -66,9 +72,9 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
   rester connectées (avec leurs portes) ; un couloir qui le prolongeait tout droit reçoit un coude.
 - **Couloirs indépendants** : un objet du fichier peut regrouper des morceaux qui ne se touchent pas ; l'éditeur les
   sépare, et n'écrit cette séparation que si l'un des morceaux est modifié. Maj+clic coupe un couloir en deux.
-- **Caméras** (bouton « Caméras ») : glisser une caméra pour la déplacer, la poignée jaune pour l'orienter (pas de 5°) ;
+- **Caméras** : glisser une caméra pour la déplacer, la poignée jaune pour l'orienter (pas de 5°) ;
   le champ réellement pris en compte par la validation (130 studs, ±20°) est dessiné en jaune. Les checkpoints sont
-  entourés en vert s'ils sont filmés, en rouge sinon. « + Caméra » puis un clic : la caméra est numérotée et tournée
+  entourés en vert s'ils sont filmés, en rouge sinon (caméra sélectionnée). Outil Caméra puis un clic : la caméra est numérotée et tournée
   vers le checkpoint le plus proche.
 - **🕘 Historique** : liste des versions (auteur, date, message, lignes changées, salles/portes concernées),
   « Aperçu » pour voir la carte telle qu'elle était, « Restaurer » (admin, double clic de confirmation).

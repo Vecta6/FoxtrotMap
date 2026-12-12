@@ -16,8 +16,9 @@
     meta: new Map(),        // objet → {file, floor, arr, idx} (idx = position dans le texte chargé)
     touched: new Set(), added: new Set(), removed: new Set(),
     history: [], grid: 5, issues: null, analysis: null, layer: true,   // dernière analyse ; calque affiché sur la carte
-    drag: null, blockClick: false,
-    mode: 'rooms', drawing: null, hover: null,   // mode : 'rooms' (salles & portes) | 'corr' (couloirs)
+    redo: [], drag: null, blockClick: false,
+    tool: 'select', doorType: 'CHK',             // outil : 'select' | 'room' | 'door' | 'corr' | 'cam'
+    drawing: null, hover: null, guides: null, adv: false, space: false,
   };
   window.FoxEditor = Ed;
 
@@ -94,61 +95,118 @@
   }
 
   // ---------------------------------------------------------------- Barre d'outils
+  const TOOLS = [
+    ['select', 'V', 'Sélection', 'Sélectionner, déplacer, redimensionner', '<path d="M6 3l12 10-6 .6 3.4 6.4-2.4 1.3-3.4-6.5L6 18.5z"/>'],
+    ['room', 'S', 'Salle', 'Dessiner une nouvelle salle', '<rect x="4" y="6" width="16" height="12" rx="1.5"/>'],
+    ['corr', 'C', 'Couloir', 'Tracer un couloir', '<path d="M4 8h9v12M4 4h13v16"/>'],
+    ['door', 'P', 'Porte', 'Poser une porte ou un checkpoint sur un couloir', '<path d="M7 21V4h10v17M4 21h16M14 12v1.5"/>'],
+    ['cam', 'K', 'Caméra', 'Poser une caméra', '<rect x="3" y="8" width="12" height="8" rx="1.5"/><path d="M15 12l6-3.5v7z"/>'],
+  ];
   function mountToolbar(){
     const bar = document.createElement('div');
     bar.className = 'ed-bar';
     bar.innerHTML = `
       <button class="ed-btn ed-primary" data-ed="toggle">✎ Éditer la carte</button>
-      <button class="ed-btn" data-ed="history" title="Versions enregistrées de la carte">🕘 Historique</button>
+      <span class="ed-only ed-tabs"></span>
       <span class="ed-only">
-        <span class="ed-modes" role="group" aria-label="Que modifier">
-          <button class="ed-btn active" data-ed="mode-rooms">Salles &amp; portes</button>
-          <button class="ed-btn" data-ed="mode-corr">Couloirs</button>
-          <button class="ed-btn" data-ed="mode-cam">Caméras</button>
-        </span>
-        <button class="ed-btn ed-rooms-only" data-ed="new-room" title="Puis dessine un rectangle sur la carte">+ Salle</button>
-        <button class="ed-btn ed-rooms-only" data-ed="new-door" title="Puis clique sur un couloir">+ Porte</button>
-        <select class="ed-rooms-only ed-door-type" data-ed="door-type" aria-label="Type de porte" title="Type de la prochaine porte">${
-          Object.entries(DOOR_TYPES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join('')}</select>
-        <button class="ed-btn ed-cam-only" data-ed="new-cam" title="Puis clique sur la carte pour la placer">+ Caméra</button>
-        <button class="ed-btn ed-corr-only" data-ed="new-corr" title="Cliquer les points du tracé, double-clic ou Entrée pour finir">+ Couloir</button>
-        <button class="ed-btn" data-ed="undo" title="Annuler (Ctrl+Z)">↶</button>
-        <label class="ed-grid" title="Aimantation">Grille
-          <select data-ed="grid"><option>1</option><option selected>5</option><option>10</option><option>20</option></select>
-        </label>
+        <input class="ed-find" list="ed-find-list" placeholder="Chercher une salle…" aria-label="Chercher une salle" title="Raccourci : /">
+        <datalist id="ed-find-list"></datalist>
+      </span>
+      <span class="ed-only ed-right">
+        <button class="ed-btn" data-ed="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button>
+        <button class="ed-btn" data-ed="redo" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir">↷</button>
+        <button class="ed-btn" data-ed="layers" title="Choisir ce qui est affiché sur la carte">Affichage</button>
+      </span>
+      <button class="ed-btn" data-ed="history" title="Versions enregistrées de la carte">Historique</button>
+      <span class="ed-only">
+        <button class="ed-btn" data-ed="help" title="Gestes et raccourcis (?)">Aide</button>
         <button class="ed-btn ed-analyse" data-ed="check" title="Problèmes de la carte, mis à jour à chaque modification">Analyse…</button>
-        <button class="ed-btn ed-primary" data-ed="save" disabled>Enregistrer</button>
+        <button class="ed-btn ed-primary" data-ed="save" title="Enregistrer (Ctrl+S)" disabled>Enregistrer</button>
       </span>
       <span class="ed-status" aria-live="polite"></span>
       <form class="ed-save" hidden>
-        <input name="msg" maxlength="200" placeholder="Décris ta modification (ex. : agrandit CDC-VIE)" required>
-        <button class="ed-btn ed-primary" type="submit">Confirmer</button>
-        <button class="ed-btn" type="button" data-ed="cancel-save">Annuler</button>
+        <strong>Enregistrer une nouvelle version</strong>
+        <ul class="ed-changes"></ul>
+        <label>Description, visible dans l’historique<input name="msg" maxlength="200" required autocomplete="off"></label>
+        <div class="ed-actions"><button class="ed-btn ed-primary" type="submit">Enregistrer</button>
+        <button class="ed-btn" type="button" data-ed="cancel-save">Continuer à modifier</button></div>
       </form>`;
     document.body.append(bar);
-    Ed.bar = bar;
+    Ed.bar = bar; Ed.status = $('.ed-status', bar);
+
+    const rail = Ed.rail = document.createElement('nav');
+    rail.className = 'ed-rail'; rail.setAttribute('aria-label', 'Outils');
+    rail.innerHTML = TOOLS.map(([id, key, label, title, icon]) => `<button class="ed-tool" data-ed-tool="${id}" title="${title} (${key})">
+        <svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${label}</span></button>`).join('')
+      + `<label class="ed-grid" title="Les éléments se calent sur cette grille (en studs)">Grille
+          <select data-ed="grid"><option>1</option><option selected>5</option><option>10</option><option>20</option></select></label>`;
+    const types = Ed.types = document.createElement('div');
+    types.className = 'ed-types';
+    types.innerHTML = '<strong>Quelle porte ?</strong>' + Object.entries(DOOR_TYPES).map(([k, t]) =>
+      `<button data-ed-type="${k}"><i style="background:${t.bg};border-color:${t.color}"></i>${esc(t.label)}</button>`).join('');
+    const work = document.querySelector('.workspace');
+    work.prepend(rail); work.append(types);
+    const foot = Ed.foot = document.createElement('div');
+    foot.className = 'ed-foot'; foot.innerHTML = '<span class="ed-keys"></span>';
+    document.body.append(foot);
 
     bar.addEventListener('click', e => {
       const b = e.target.closest('[data-ed]'); if(!b) return;
       const act = b.dataset.ed;
       if(act === 'toggle') toggle();
       else if(act === 'undo') undo();
+      else if(act === 'redo') redo();
       else if(act === 'history') toggleHistory();
-      else if(act.startsWith('mode-')) setMode(act.slice(5));
-      else if(act === 'new-cam') startPlacingCam();
-      else if(act === 'new-room' || act === 'new-door') startPlacing(act === 'new-room' ? 'room' : 'door');
-      else if(act === 'new-corr') startDrawing();
+      else if(act === 'help') toggleHelp();
+      else if(act === 'layers') b.classList.toggle('active', document.body.classList.toggle('ed-show-layers'));
       else if(act === 'check') toggleIssues();
-      else if(act === 'save'){ $('.ed-save', bar).hidden = false; $('.ed-save input', bar).focus(); }
+      else if(act === 'save') openSave();
       else if(act === 'cancel-save') $('.ed-save', bar).hidden = true;
     });
-    $('[data-ed="grid"]', bar).addEventListener('change', e => { Ed.grid = +e.target.value; });
+    rail.addEventListener('click', e => { const b = e.target.closest('[data-ed-tool]'); if(b){ setTool(b.dataset.edTool); b.blur(); } });
+    types.addEventListener('click', e => { const b = e.target.closest('[data-ed-type]'); if(b){ Ed.doorType = b.dataset.edType; b.blur(); refreshTool(); } });
+    $('[data-ed="grid"]', rail).addEventListener('change', e => { Ed.grid = +e.target.value; e.target.blur(); });
     $('.ed-save', bar).addEventListener('submit', e => { e.preventDefault(); save(e.target.msg.value); });
+    const find = $('.ed-find', bar);
+    find.addEventListener('change', () => { if(findRoom(find.value)){ find.value = ''; find.blur(); } });
+    find.addEventListener('keydown', e => { if(e.key === 'Escape'){ find.value = ''; find.blur(); } });
+  }
+
+  // ---------------------------------------------------------------- Outils
+  function setTool(t){
+    cancelDrawing(); cancelPlacing(); cancelPlacingCam(); closeMenu();
+    if(Ed.types) status('');
+    if(t === 'room' || t === 'door') startPlacing(t);
+    else if(t === 'corr') startDrawing();
+    else if(t === 'cam') startPlacingCam();
+    refreshTool();
+  }
+  // L'outil actif se déduit de ce qui est en cours : poser un élément ramène tout seul à la sélection.
+  function refreshTool(){
+    Ed.tool = Ed.drawing ? 'corr' : Ed.placingCam ? 'cam' : Ed.placing || 'select';
+    Ed.rail.querySelectorAll('[data-ed-tool]').forEach(b => b.classList.toggle('active', b.dataset.edTool === Ed.tool));
+    Ed.types.classList.toggle('open', Ed.on && Ed.tool === 'door');
+    Ed.types.querySelectorAll('[data-ed-type]').forEach(b => b.classList.toggle('active', b.dataset.edType === Ed.doorType));
+    $('.ed-keys', Ed.foot).innerHTML = hint();
+  }
+  function hint(){
+    const k = (key, what) => `<span><kbd>${key}</kbd> ${what}</span>`;
+    if(Ed.tool === 'room') return '<b>Clique-glisse un rectangle pour dessiner la salle</b>' + k('Échap', 'annuler');
+    if(Ed.tool === 'door') return '<b>Clique sur un couloir pour y poser la porte</b>' + k('Échap', 'annuler');
+    if(Ed.tool === 'cam') return '<b>Clique pour poser la caméra</b><span>elle se tourne vers le checkpoint le plus proche</span>' + k('Échap', 'annuler');
+    if(Ed.tool === 'corr') return (Ed.drawing.pts.length ? '<b>Clique chaque coude</b>' + k('Entrée', 'ou double-clic : terminer') : '<b>Clique le départ du couloir</b>') + k('Échap', 'annuler');
+    const common = k('Flèches', 'déplacer') + k('Ctrl+D', 'dupliquer') + k('Suppr', 'supprimer') + k('Clic droit', 'plus d’actions');
+    return {
+      room: '<b>Glisse pour déplacer, tire un bord ou un coin pour agrandir</b>' + k('Alt', 'sans alignement'),
+      door: '<b>Glisse la porte le long du couloir ou vers un autre</b>',
+      corr: '<b>Glisse un côté pour le décaler, un rond blanc pour allonger, « + » pour un coude</b>',
+      cam: '<b>Glisse pour déplacer, la poignée jaune pour orienter</b>',
+    }[selected()?.kind]?.concat(common) || '<b>Clique un élément pour le modifier</b>' + k('Molette', 'zoomer') + k('Glisser le fond', 'se déplacer') + k('Clic droit', 'ajouter ici') + k('?', 'aide');
   }
 
   function status(text, kind = ''){
-    const s = $('.ed-status', Ed.bar);
-    s.textContent = text; s.dataset.kind = kind;
+    const el = Ed.status;
+    el.textContent = text; el.dataset.kind = kind;
   }
   function refreshBar(){
     scheduleAnalysis();
@@ -156,29 +214,118 @@
     const save = $('[data-ed="save"]', Ed.bar);
     save.disabled = n === 0;
     save.textContent = n ? `Enregistrer (${n})` : 'Enregistrer';
+    if(!n) $('.ed-save', Ed.bar).hidden = true;
     $('[data-ed="undo"]', Ed.bar).disabled = !Ed.history.length;
+    $('[data-ed="redo"]', Ed.bar).disabled = !Ed.redo.length;
   }
 
+  // Le récapitulatif sert aussi de description proposée : enregistrer ne demande plus d'écrire.
+  const nameOf = (o, arr) => arr === 'rooms' ? `salle ${o.code || o.id}` : arr === 'doors' ? `porte ${o.badge}` : arr === 'cameras' ? `caméra ${o.label}` : 'couloir';
+  function changeList(){
+    const out = [], arrOf = o => Ed.meta.get(o)?.arr;
+    const put = (verb, list) => {
+      const names = list.map(o => nameOf(o, arrOf(o))), corr = names.filter(n => n === 'couloir').length;
+      for(const n of names) if(n !== 'couloir') out.push(`${verb} ${n}`);
+      if(corr) out.push(`${verb} ${corr} couloir${corr > 1 ? 's' : ''}`);
+    };
+    put('Ajout', [...Ed.added]); put('Modif.', changedTouched()); put('Suppression', [...Ed.removed]);
+    return out;
+  }
+  function openSave(){
+    if(!changes()) return;
+    const f = $('.ed-save', Ed.bar), list = changeList();
+    $('.ed-changes', f).innerHTML = list.slice(0, 8).map(t => `<li>${esc(t)}</li>`).join('') + (list.length > 8 ? `<li>… et ${list.length - 8} autres</li>` : '');
+    let msg = ''; for(const t of list){ if((msg + t).length > 150){ msg += '…'; break; } msg += (msg ? ', ' : '') + t; }
+    f.msg.value = msg; f.hidden = false; f.msg.focus(); f.msg.select();
+  }
+
+  // ---------------------------------------------------------------- Niveau affiché, recherche
+  function showLevel(lvl){
+    if(String(activeView) === String(lvl)) return true;
+    const tab = document.querySelector(`#view-tabs [data-view="${lvl}"]`);
+    tab?.click(); return !!tab;
+  }
+  function focusOn(floor, x, y){
+    const wrap = getWrap(floor.level), st = zoomState[floor.level]; if(!wrap || !st) return;
+    const W = wrap.clientWidth, H = wrap.clientHeight, k = Math.min(W / floor.w, H / floor.h);
+    st.s = Math.max(st.s, 1.8);
+    st.x = W / 2 - ((W - floor.w * k) / 2 + x * k) * st.s;
+    st.y = H / 2 - ((H - floor.h * k) / 2 + y * k) * st.s;
+    applyZoom(floor.level); rerender();
+  }
+  const pageFloors = () => ALL_FLOORS.filter(f => document.querySelector(`#view-tabs [data-view="${f.level}"]`));
+  function fillFind(){
+    $('#ed-find-list').innerHTML = pageFloors().flatMap(f => f.rooms.map(r => `<option value="${esc(r.id)}">${esc(r.name.replace(/\n/g, ' '))}</option>`)).join('');
+  }
+  function findRoom(q){
+    q = q.trim().toLowerCase(); if(!q) return false;
+    const all = pageFloors().flatMap(floor => floor.rooms.map(r => ({floor, r, t: `${r.id} ${r.code || ''} ${r.name.replace(/\n/g, ' ')}`.toLowerCase()})));
+    const hit = all.find(a => a.r.id.toLowerCase() === q) || all.find(a => a.t.includes(q));
+    if(!hit){ status('Aucune salle de ce nom sur cette page.', 'warn'); return false; }
+    status(''); showLevel(hit.floor.level); selectItem(hit.r.id, 'room');
+    focusOn(hit.floor, hit.r.x + hit.r.w / 2, hit.r.y + hit.r.h / 2);
+    return true;
+  }
+
+  // Étage qui occupe le plus l'écran : on commence à éditer là où l'on regardait.
+  function visibleLevel(){
+    let best = null, most = -1;
+    area.querySelectorAll('.svg-wrap[data-wrap]').forEach(w => {
+      const b = w.getBoundingClientRect(), h = Math.min(b.bottom, innerHeight) - Math.max(b.top, 0);
+      if(h > most){ most = h; best = w.dataset.wrap; }
+    });
+    return best ?? String(pageFloors()[0]?.level);
+  }
   async function toggle(){
+    const tabs = document.getElementById('view-tabs'), insp = document.getElementById('inspector');
     if(Ed.on){
       if(changes() && !confirmLeave()) return;
-      Ed.on = false; document.querySelector('.ed-issues')?.remove();
-      document.body.classList.remove('ed-on');
+      setTool('select');
+      Ed.on = false; document.querySelector('.ed-issues')?.remove(); document.querySelector('.ed-help')?.remove();
+      document.body.classList.remove('ed-on', 'ed-show-layers');
+      $('[data-ed="layers"]', Ed.bar).classList.remove('active');
       $('[data-ed="toggle"]', Ed.bar).textContent = '✎ Éditer la carte';
+      $('.ed-save', Ed.bar).hidden = true;
+      Ed.tabsHome.append(tabs); Ed.bar.append(Ed.status); refreshTool();
       status('');
-      if(changes()) location.reload();   // abandon des modifications : on repart des données serveur
-      else rerender();
+      if(changes()) return location.reload();   // abandon des modifications : on repart des données serveur
+      selectedRoomId = null; insp.innerHTML = Ed.inspHome;
+      rerender();
       return;
     }
+    const lvl = visibleLevel();
     try { status('Chargement…'); await loadSources(); }
     catch(e){ status(`${e.message} — recharge la page.`, 'err'); return; }
-    Ed.on = true;
+    Ed.on = true; Ed.tabsHome = tabs.parentElement; Ed.inspHome ||= insp.innerHTML;
+    fullscreenLevel = null; fsInspectorOpen = false;
+    $('.ed-tabs', Ed.bar).append(tabs); Ed.foot.prepend(Ed.status);
     document.body.classList.add('ed-on');
-    $('[data-ed="toggle"]', Ed.bar).textContent = 'Quitter l’édition';
-    status(`Version ${Ed.base} · glisse une salle ou une porte pour la déplacer, coins pour redimensionner.`);
-    refreshBar();
+    $('[data-ed="toggle"]', Ed.bar).textContent = '← Quitter';
+    status(''); fillFind(); showLevel(lvl);
+    selectedRoomId = null; emptyInspector();
+    refreshBar(); refreshTool();
     rerender();
   }
+  function emptyInspector(){
+    const insp = document.getElementById('inspector'); if(!insp) return;
+    insp.innerHTML = `<div class="ed-empty"><h3>Rien de sélectionné</h3>
+      <p>Clique une salle, une porte, un couloir ou une caméra : ses réglages s’affichent ici.</p>
+      <p>Pour ajouter quelque chose, choisis un outil à gauche, ou fais un clic droit sur la carte.</p></div>`;
+  }
+  function deselect(){ selectedRoomId = null; refreshSelection(); emptyInspector(); refreshTool(); rerender(); }
+  function toggleHelp(){
+    const old = document.querySelector('.ed-help'); if(old) return old.remove();
+    const row = (k, t) => `<dt>${k.split(' ').map(x => x === 'ou' ? 'ou' : `<kbd>${x}</kbd>`).join(' ')}</dt><dd>${t}</dd>`;
+    const box = document.createElement('aside'); box.className = 'ed-help';
+    box.innerHTML = `<header><strong>Gestes et raccourcis</strong><button class="ed-x" data-ed-hlpclose title="Fermer">✕</button></header><div>
+      <h5>Outils</h5><dl>${TOOLS.map(t => row(t[1], t[2])).join('')}${row('Échap', 'Revenir à la sélection, puis tout désélectionner')}</dl>
+      <h5>Se déplacer</h5><dl>${row('Molette', 'Zoomer sous la souris')}${row('Espace', '+ glisser : déplacer la vue, même sur une salle')}${row('+ ou -', 'Zoomer, dézoomer')}${row('0', 'Voir tout l’étage')}${row('/', 'Chercher une salle')}</dl>
+      <h5>Modifier</h5><dl>${row('Flèches', 'Déplacer d’un pas de grille (Maj : 4 pas)')}${row('Double-clic', 'Renommer l’élément')}${row('Alt', 'En glissant une salle : sans alignement')}${row('Ctrl+D', 'Dupliquer')}${row('Suppr', 'Supprimer')}${row('Ctrl+Z', 'Annuler')}${row('Ctrl+Maj+Z', 'Rétablir')}${row('Ctrl+S', 'Enregistrer')}</dl>
+      <h5>Couloirs</h5><dl>${row('Clic-droit', 'Poser une porte, ajouter un coude, retirer un côté')}${row('Alt+clic', 'sur un coude : le supprimer')}${row('Maj+clic', 'sur un côté : le retirer')}</dl></div>`;
+    document.body.append(box);
+  }
+  document.addEventListener('click', e => { if(e.target.closest?.('[data-ed-hlpclose]')) document.querySelector('.ed-help')?.remove(); });
+
   // Pas de boîte de dialogue du navigateur : on demande une seconde confirmation dans la barre.
   function confirmLeave(){
     if(Ed.leaveArmed){ Ed.leaveArmed = false; return true; }
@@ -197,37 +344,46 @@
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => { roomDoorsCache.clear(); window.renderAll(); });
   }
-  window.renderAll = function(){ baseRender(); if(Ed.on) decorate(); };
+  window.renderAll = function(){ baseRender(); if(Ed.on){ decorate(); refreshTool(); } };
   window.selectItem = function(id, kind){ baseSelect(id, kind); if(Ed.on){ showForm(); rerender(); } };
 
-  // Poignées de redimensionnement + salles en erreur.
+  const NS = 'http://www.w3.org/2000/svg';
+  function layer(svg, cls, html, before = null){
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', cls); g.innerHTML = html; svg.insertBefore(g, before);
+    return g;
+  }
+  // Tout est modifiable en même temps : couloirs sous les salles, poignées et caméras par-dessus.
   function decorate(){
+    decorateCorridors();
+    decorateCameras();
     decorateIssues();
-    if(Ed.mode === 'corr') return decorateCorridors();
-    if(Ed.mode === 'cam') return decorateCameras();
     if(Ed.newRect){
       const n = Ed.newRect, svg = document.getElementById(`svg-${n.floor.level}`);
-      if(svg){
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('class', 'ed-handles');
-        g.innerHTML = `<rect class="ed-newrect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}"/>
-          <text class="ed-newrect-txt" x="${n.x + n.w / 2}" y="${n.y + n.h / 2 + 4}" text-anchor="middle">${n.w} × ${n.h}</text>`;
-        svg.append(g);
-      }
+      if(svg) layer(svg, 'ed-handles', `<rect class="ed-newrect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}"/>
+          <text class="ed-newrect-txt" x="${n.x + n.w / 2}" y="${n.y + n.h / 2 + 4}" text-anchor="middle">${n.w} × ${n.h}</text>`);
     }
     const sel = selected();
     if(!sel || sel.kind !== 'room') return;
     const svg = document.getElementById(`svg-${sel.floor.level}`);
     if(!svg) return;
-    const r = sel.obj, s = 7 / (zoomState[sel.floor.level]?.s || 1);
+    const r = sel.obj, u = unit(svg), s = 9 * u, b = 10 * u;   // tailles en pixels écran, quel que soit le zoom
     const corners = {nw: [r.x, r.y], ne: [r.x + r.w, r.y], sw: [r.x, r.y + r.h], se: [r.x + r.w, r.y + r.h]};
-    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.setAttribute('class', 'ed-handles');
-    g.innerHTML = `<rect class="ed-outline" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>` +
-      Object.entries(corners).map(([k, [x, y]]) =>
+    const edges = {n: [r.x, r.y - b / 2, r.w, b], s: [r.x, r.y + r.h - b / 2, r.w, b], w: [r.x - b / 2, r.y, b, r.h], e: [r.x + r.w - b / 2, r.y, b, r.h]};
+    let h = `<rect class="ed-outline" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>`
+      + Object.entries(edges).map(([k, [x, y, w, hh]]) => `<rect class="ed-edge" data-ed-handle="${k}" x="${x}" y="${y}" width="${w}" height="${hh}"/>`).join('')
+      + Object.entries(corners).map(([k, [x, y]]) =>
         `<rect class="ed-handle" data-ed-handle="${k}" x="${x - s/2}" y="${y - s/2}" width="${s}" height="${s}"/>`).join('');
-    svg.append(g);
+    if(Ed.drag?.moved && Ed.drag.obj === r){
+      for(const g of Ed.guides || []) h += `<line class="ed-guide" x1="${g[0]}" y1="${g[1]}" x2="${g[2]}" y2="${g[3]}"/>`;
+      const txt = Ed.drag.mode === 'move' ? `${r.x} , ${r.y}` : `${r.w} × ${r.h}`, w = (txt.length * 7 + 14) * u, cx = r.x + r.w / 2, y = r.y + r.h + 8 * u;
+      h += `<rect class="ed-size-bg" x="${cx - w / 2}" y="${y}" width="${w}" height="${20 * u}" rx="${4 * u}"/>
+        <text class="ed-size" x="${cx}" y="${y + 14 * u}" font-size="${12 * u}" text-anchor="middle">${txt}</text>`;
+    }
+    layer(svg, 'ed-handles', h);
   }
+  // Nombre de studs pour un pixel écran.
+  const unit = svg => 1 / (svg.getScreenCTM()?.a || 1);
 
   // ---------------------------------------------------------------- Sélection
   function selected(){
@@ -257,33 +413,80 @@
 
   // ---------------------------------------------------------------- Modifications + annulation
   const snapshot = o => JSON.parse(JSON.stringify(o));
-  function remember(obj){ Ed.history.push({type: 'edit', obj, before: snapshot(obj)}); if(Ed.history.length > 200) Ed.history.shift(); }
+  // Toute nouvelle modification passe par ici : elle efface ce qui pouvait être rétabli.
+  function push(h){ Ed.history.push(h); Ed.redo = []; if(Ed.history.length > 2000) Ed.history.shift(); }
+  function remember(obj){ push({type: 'edit', obj, before: snapshot(obj)}); }
   function touch(obj){ if(!Ed.added.has(obj)) Ed.touched.add(obj); refreshBar(); }
 
-  function undo(){
-    const h = Ed.history.pop();
-    if(!h) return;
+  // Applique une étape et renvoie son inverse. « new » dans meta : absent du fichier chargé.
+  function applyStep(h){
     if(h.type === 'edit'){
+      const back = {type: 'edit', obj: h.obj, before: snapshot(h.obj)};
       for(const k of Object.keys(h.obj)) if(!(k in h.before)) delete h.obj[k];
       Object.assign(h.obj, h.before);
-    } else if(h.type === 'add'){
-      const list = h.floor[h.arr]; list.splice(list.indexOf(h.obj), 1);
-      Ed.added.delete(h.obj);
-      if(selectedRoomId === idOf(h.floor, h.arr, h.obj)) selectedRoomId = null;
-    } else if(h.type === 'remove'){
-      h.floor[h.arr].splice(h.index, 0, h.obj);
-      Ed.removed.delete(h.obj);
+      if(!Ed.added.has(h.obj)) Ed.touched.add(h.obj);
+      return back;
     }
-    if(h.chain) return undo();                   // étape liée à la précédente (couloir coupé en deux)
-    refreshBar(); rerender(); showForm();
+    const list = h.floor[h.arr], isNew = !!Ed.meta.get(h.obj)?.added;
+    if(h.type === 'add'){
+      const index = list.indexOf(h.obj);
+      if(selectedRoomId === idOf(h.floor, h.arr, h.obj)) selectedRoomId = null;
+      list.splice(index, 1);
+      if(isNew) Ed.added.delete(h.obj); else { Ed.removed.add(h.obj); Ed.touched.delete(h.obj); }
+      return {type: 'remove', obj: h.obj, floor: h.floor, arr: h.arr, index};
+    }
+    list.splice(h.index, 0, h.obj);
+    if(isNew) Ed.added.add(h.obj); else { Ed.removed.delete(h.obj); Ed.touched.add(h.obj); }
+    return {type: 'add', obj: h.obj, floor: h.floor, arr: h.arr};
   }
+  // Les étapes liées (chain : portes, accès, morceaux) sont défaites ou refaites d'un seul coup.
+  function step(from, to){
+    if(!from.length || Ed.drag) return;
+    const keep = selected(), done = [];
+    let h;
+    do { h = from.pop(); if(!h) break; done.push({...applyStep(h), chain: done.length > 0}); } while(h.chain);
+    to.push(...done);
+    if(keep && keep.floor[ARR[keep.kind]].includes(keep.obj)) selectedRoomId = idOf(keep.floor, ARR[keep.kind], keep.obj);
+    else selectedRoomId = null;
+    status('');
+    refreshBar(); rerender();
+    if(selected()) showForm(); else emptyInspector();
+  }
+  const undo = () => step(Ed.history, Ed.redo), redo = () => step(Ed.redo, Ed.history);
+
   document.addEventListener('keydown', e => {
     if(!Ed.on) return;
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
-    if((e.ctrlKey || e.metaKey) && e.key === 'z' && !typing){ e.preventDefault(); undo(); }
-    if(Ed.drawing && e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); cancelDrawing(); return; }
+    const field = document.activeElement, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(field?.tagName);
+    const ctrl = e.ctrlKey || e.metaKey, key = e.key.toLowerCase();
+    // champ de réglage intact (il prend le focus à la création) : Ctrl+Z annule sur la carte, pas dans le champ
+    if(ctrl && (key === 'z' || key === 'y') && field?.matches?.('[data-ed-field]') && (field.tagName === 'SELECT' || field.type === 'checkbox' || field.value === field.defaultValue)){
+      e.preventDefault(); field.blur(); if(key === 'y' || e.shiftKey) redo(); else undo(); return;
+    }
+    if(ctrl && key === 's'){ e.preventDefault(); document.activeElement?.blur?.(); openSave(); return; }
+    if(ctrl && !typing && (key === 'y' || key === 'z')){ e.preventDefault(); if(key === 'y' || e.shiftKey) redo(); else undo(); return; }
+    if(ctrl && !typing && key === 'd'){ e.preventDefault(); if(selected()) duplicateSelected(); return; }
+    if(e.key === 'Escape'){
+      const open = document.querySelector('.ed-menu') || document.querySelector('.ed-help') || ($('.ed-save', Ed.bar).hidden ? null : $('.ed-save', Ed.bar));
+      if(open?.classList.contains('ed-save')) open.hidden = true;
+      else if(open) open.remove();
+      else if(typing) document.activeElement.blur();
+      else if(Ed.tool !== 'select') setTool('select');
+      else if(selectedRoomId) deselect();
+      return;
+    }
     if(Ed.drawing && e.key === 'Enter'){ e.preventDefault(); finishDrawing(); return; }
-    if(!typing && (e.key === 'Delete') && selected()){ e.preventDefault(); removeSelected(); }
+    if(typing || ctrl || e.altKey) return;
+    const tool = TOOLS.find(t => t[1].toLowerCase() === key);
+    if(tool){ e.preventDefault(); setTool(tool[0]); return; }
+    if(key === '/'){ e.preventDefault(); $('.ed-find', Ed.bar).focus(); return; }
+    if(key === '?'){ toggleHelp(); return; }
+    if(key === ' ' && !/^(BUTTON|A|SUMMARY)$/.test(document.activeElement?.tagName)){ e.preventDefault(); Ed.space = true; document.body.classList.add('ed-space'); return; }
+    if('+=-0'.includes(key) && zoomState[activeView]){
+      if(key === '0') Object.assign(zoomState[activeView], {s: 1, x: 0, y: 0}), applyZoom(activeView);
+      else zoomAtCenter(activeView, zoomState[activeView].s * (key === '-' ? 1 / 1.3 : 1.3));
+      rerender(); return;
+    }
+    if((e.key === 'Delete' || e.key === 'Backspace') && selected()){ e.preventDefault(); removeSelected(); return; }
     const arrows = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
     if(!typing && arrows[e.key] && selected()){
       e.preventDefault();
@@ -305,6 +508,10 @@
       touch(obj); rerender(); syncForm();
     }
   });
+
+  const endSpace = () => { Ed.space = false; document.body.classList.remove('ed-space'); };
+  document.addEventListener('keyup', e => { if(e.key === ' ') endSpace(); });
+  window.addEventListener('blur', endSpace);
 
   const ARR = {room: 'rooms', door: 'doors', corr: 'corridors', cam: 'cameras'};
   function idOf(floor, arr, obj){
@@ -330,7 +537,7 @@
     (sel.floor[arr] ||= []).push(copy);
     Ed.meta.set(copy, {file: fileOfFloor(sel.floor), floor: sel.floor, arr, added: true});
     Ed.added.add(copy);
-    Ed.history.push({type: 'add', obj: copy, floor: sel.floor, arr});
+    push({type: 'add', obj: copy, floor: sel.floor, arr});
     refreshBar();
     select(idOf(sel.floor, arr, copy), sel.kind);
     rerender();
@@ -344,9 +551,8 @@
     list.splice(index, 1);
     if(Ed.added.has(sel.obj)) Ed.added.delete(sel.obj);
     else { Ed.removed.add(sel.obj); Ed.touched.delete(sel.obj); }
-    Ed.history.push({type: 'remove', obj: sel.obj, floor: sel.floor, arr, index});
-    selectedRoomId = null;
-    $('#inspector .ed-form')?.remove();
+    push({type: 'remove', obj: sel.obj, floor: sel.floor, arr, index});
+    selectedRoomId = null; emptyInspector();
     refreshBar(); rerender();
     warnOrphans(links, sel.floor);
   }
@@ -360,9 +566,18 @@
   area.addEventListener('pointerdown', e => {
     if(!Ed.on || e.button !== 0) return;
     const svg = e.target.closest('svg.blueprint'); if(!svg) return;
-    if(Ed.mode === 'corr') return corrPointerDown(e, svg);
-    if(Ed.mode === 'cam') return camPointerDown(e, svg);
+    if(document.activeElement !== document.body) document.activeElement?.blur?.();   // valide le champ en cours de saisie
+    Ed.idle = null;
+    if(Ed.space) return;                       // Espace : on déplace la vue
+    if(Ed.drawing) return corrPointerDown(e, svg);
+    if(Ed.placingCam) return camPointerDown(e, svg);
     if(Ed.placing) return placePointerDown(e, svg);
+    const on = q => e.target.closest(q);
+    if(on('[data-ed-issue]')) return;
+    status('');
+    if(on('[data-ed-rot],[data-ed-cam]')) return camPointerDown(e, svg);
+    if(on('[data-ed-corr],[data-ed-seg],[data-ed-end],[data-ed-mid],[data-ed-pt]')) return corrPointerDown(e, svg);
+    if(!on('[data-ed-handle],.room-group,.door-group,.core-group')) Ed.idle = {x: e.clientX, y: e.clientY};   // clic dans le vide
     const handle = e.target.closest('[data-ed-handle]');
     const roomG = e.target.closest('.room-group'), doorG = e.target.closest('.door-group');
     let sel;
@@ -385,18 +600,20 @@
     if(d.type === 'cam') return camDragMove(d, svgPoint(svg, e));
     if(d.type === 'newroom') return newRoomMove(d, svgPoint(svg, e));
     const p = svgPoint(svg, e), dx = p.x - d.start.x, dy = p.y - d.start.y;
+    d.dx = dx; d.dy = dy;
     if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true;
       d.net = d.room ? linkRoom(d.floor, d.obj) : null;
       remember(d.obj); if(d.net) rememberRoom(d.net);
     }
     const o = d.orig, r = d.obj, MIN = 10;
     if(d.door) putDoor(d.floor, r, {x: o.x + dx, y: o.y + dy});
-    else if(d.mode === 'move'){ r.x = snap(o.x + dx); r.y = snap(o.y + dy); }
+    else if(d.mode === 'move'){ r.x = snap(o.x + dx); r.y = snap(o.y + dy); align(d, e, svg); }
     else {
       if(d.mode.includes('w')){ const x = Math.min(snap(o.x + dx), o.x + o.w - MIN); r.w = o.x + o.w - x; r.x = x; }
       if(d.mode.includes('e')) r.w = Math.max(MIN, snap(o.x + o.w + dx) - o.x);
       if(d.mode.includes('n')){ const y = Math.min(snap(o.y + dy), o.y + o.h - MIN); r.h = o.y + o.h - y; r.y = y; }
       if(d.mode.includes('s')) r.h = Math.max(MIN, snap(o.y + o.h + dy) - o.y);
+      align(d, e, svg);
       syncDim(r);
     }
     if(d.net) followRoom(d.net, r);
@@ -405,12 +622,61 @@
   const endDrag = () => {
     if(Ed.drag?.type === 'corr' && Ed.drag.moved) corrDragEnd(Ed.drag);
     if(Ed.drag?.type === 'newroom'){ const d = Ed.drag; Ed.drag = null; return newRoomEnd(d); }
-    if(Ed.drag?.moved){ Ed.blockClick = true; setTimeout(() => { Ed.blockClick = false; }, 0); }
+    const moved = Ed.drag?.moved;
+    if(moved){ Ed.blockClick = true; setTimeout(() => { Ed.blockClick = false; }, 0); }
     Ed.drag = null;
+    Ed.guides = null;
+    if(!Ed.on || !moved) return;
+    const sel = selected();                     // la fiche affichée à droite reprend les nouvelles cotes
+    if(sel && (sel.kind === 'room' || sel.kind === 'door')) selectItem(selectedRoomId, sel.kind); else rerender();
   };
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
   area.addEventListener('click', e => { if(Ed.blockClick){ e.stopPropagation(); Ed.blockClick = false; } }, true);
+
+  area.addEventListener('click', e => {         // clic dans le vide : plus rien de sélectionné
+    const i = Ed.idle; Ed.idle = null;
+    if(Ed.on && i && selectedRoomId && Math.hypot(e.clientX - i.x, e.clientY - i.y) < 5) deselect();
+  });
+  // La molette zoome sans touche : à l'édition, le plan tient dans l'écran et ne défile pas.
+  area.addEventListener('wheel', e => {
+    const wrap = e.target.closest('.svg-wrap'), st = zoomState[wrap?.dataset.wrap];
+    if(!Ed.on || !st) return;
+    e.preventDefault(); e.stopPropagation(); closeMenu();
+    const p = wrapPoint(wrap, e.clientX, e.clientY), dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+    zoomAt(wrap.dataset.wrap, st.s * Math.exp(-dy * 0.0016), p.x, p.y);
+    rerender();                                 // les poignées gardent leur taille à l'écran
+  }, {passive: false, capture: true});
+
+  // Alignement : le bord (ou le coin) déplacé se cale sur les bords des autres salles, à 7 px près.
+  function align(d, e, svg){
+    Ed.guides = null;
+    if(e.altKey) return;
+    const r = d.obj, tol = 7 * unit(svg), out = [], MIN = 10;
+    for(const [p, l, q, m] of [['x', 'w', 'y', 'h'], ['y', 'h', 'x', 'w']]){
+      const low = p === 'x' ? 'w' : 'n', high = p === 'x' ? 'e' : 's', move = d.mode === 'move';
+      const raw = d.orig[p] + (p === 'x' ? d.dx : d.dy), mine = [];
+      if(move) mine.push([raw, 0], [raw + r[l], r[l]]);
+      else if(d.mode.includes(low)) mine.push([raw, 0]);
+      else if(d.mode.includes(high)) mine.push([raw + d.orig[l], 1]);
+      let best = null;
+      for(const [v, off] of mine) for(const o of d.floor.rooms){ if(o === r) continue;
+        for(const at of [o[p], o[p] + o[l]]){
+          const gap = Math.abs(at - v), far = Math.hypot(o.x + o.w / 2 - r.x - r.w / 2, o.y + o.h / 2 - r.y - r.h / 2);
+          if(gap <= tol && far < 600 && (!best || gap < best.gap - .01 || (gap < best.gap + .01 && far < best.far))) best = {gap, far, at, off, o};
+        }
+      }
+      if(!best) continue;
+      if(move) r[p] = best.at - best.off;
+      else if(best.off === 0){ const end = d.orig[p] + d.orig[l]; if(end - best.at < MIN) continue; r[p] = best.at; r[l] = end - best.at; }
+      else { if(best.at - d.orig[p] < MIN) continue; r[l] = best.at - d.orig[p]; }
+      out.push([p, best, q, m]);
+    }
+    if(out.length) Ed.guides = out.map(([p, {at, o}, q, m]) => {
+      const a = Math.min(r[q], o[q]), b = Math.max(r[q] + r[m], o[q] + o[m]);
+      return p === 'x' ? [at, a, at, b] : [a, at, b, at];
+    });
+  }
 
   // « dim » (ex. '325 × 170 × 20') suit la largeur et la profondeur ; la hauteur est gardée.
   function syncDim(r){
@@ -668,23 +934,7 @@
   function warnOrphans(links, floor){
     const all = (floor.corridors || []).flatMap(c => parsePath(c.d)), ok = new Set(doorsOn(floor, all).map(l => l.door));
     const lost = links.filter(l => !ok.has(l.door)).map(l => l.door.badge);
-    if(lost.length) status(`Plus de couloir sous : ${lost.join(', ')}. Déplace ou supprime ces portes (mode Salles & portes).`, 'warn');
-  }
-
-  function setMode(m){
-    if(m === Ed.mode) return;
-    cancelDrawing(); cancelPlacingCam(); cancelPlacing();
-    Ed.mode = m;
-    document.body.classList.toggle('ed-corr', m === 'corr');
-    document.body.classList.toggle('ed-cam', m === 'cam');
-    Ed.bar.querySelectorAll('[data-ed^="mode-"]').forEach(b => b.classList.toggle('active', b.dataset.ed === `mode-${m}`));
-    selectedRoomId = null;
-    document.querySelectorAll('.ed-form').forEach(f => f.remove());
-    status({
-      corr: 'Couloirs : clique un couloir pour le modifier, ou « + Couloir » pour en tracer un.',
-      cam: 'Caméras : glisse une caméra pour la déplacer, la poignée jaune pour l’orienter. Checkpoints : vert = filmé, rouge = non filmé.',
-    }[m] || 'Salles & portes : glisse pour déplacer, coins pour redimensionner.');
-    rerender();
+    if(lost.length) status(`Plus de couloir sous : ${lost.join(', ')}. Déplace ou supprime ces portes.`, 'warn');
   }
 
   function selectCorr(id){
@@ -718,10 +968,10 @@
       sel.floor.corridors.push(obj);
       Ed.meta.set(obj, {file: fileOfFloor(sel.floor), floor: sel.floor, arr: 'corridors', added: true});
       Ed.added.add(obj);
-      Ed.history.push({type: 'add', obj, floor: sel.floor, arr: 'corridors', chain: true});
+      push({type: 'add', obj, floor: sel.floor, arr: 'corridors', chain: true});
     }
     refreshBar(); rerender(); showForm();
-    if($('.ed-status', Ed.bar).dataset.kind !== 'warn') status('Couloir coupé : les morceaux sont maintenant indépendants.', 'ok');
+    if(Ed.status.dataset.kind !== 'warn') status('Couloir coupé : les morceaux sont maintenant indépendants.', 'ok');
   }
 
   function corrPointerDown(e, svg){
@@ -733,8 +983,12 @@
       addDrawPoint(p, t);
       return;
     }
+    // un couloir réagit du premier coup : le toucher le sélectionne et saisit le côté sous la souris
+    const hit = t.closest('[data-ed-corr]');
+    if(hit && hit.getAttribute('data-ed-corr') !== selectedRoomId) selectCorr(hit.getAttribute('data-ed-corr'));
     const sel = selected();
     if(sel?.kind === 'corr' && sel.floor === floor){
+      const near = hit && nearestSeg(parsePath(sel.obj.d), p);
       const end = t.closest('[data-ed-end]'), seg = t.closest('[data-ed-seg]'), mid = t.closest('[data-ed-mid]'), pt = t.closest('[data-ed-pt]');
       const ids = el => el.getAttribute(el.hasAttribute('data-ed-end') ? 'data-ed-end' : el.hasAttribute('data-ed-pt') ? 'data-ed-pt' : el.hasAttribute('data-ed-seg') ? 'data-ed-seg' : 'data-ed-mid').split(':').map(Number);
       if((pt || end) && e.altKey){ e.stopPropagation(); const [si, pi] = ids(pt || end); editCorr(sel.obj, subs => subs[si].splice(pi, 1)); return; }
@@ -743,13 +997,13 @@
         e.stopPropagation(); const [si, k] = ids(mid);
         // pas de nettoyage ici : le point ajouté est sur une ligne droite, il serait aussitôt retiré
         remember(sel.obj);
-        const subs = parsePath(sel.obj.d), a = subs[si][k], b = subs[si][k+1];
-        subs[si].splice(k + 1, 0, {x: snap((a.x + b.x) / 2), y: snap((a.y + b.y) / 2)});
+        const subs = parsePath(sel.obj.d), a = subs[si][k], b = subs[si][k+1], m = midOf(floor, a, b);
+        subs[si].splice(k + 1, 0, a.y === b.y ? {x: snap(m.x), y: a.y} : a.x === b.x ? {x: a.x, y: snap(m.y)} : {x: snap(m.x), y: snap(m.y)});
         sel.obj.d = pathText(subs); touch(sel.obj); rerender(); showForm();
         status('Point ajouté : glisse une des deux moitiés du segment pour faire un décalage.', 'ok');
         return;
       }
-      if(end || seg){
+      if(end || seg || near){
         e.stopPropagation();
         const subs = parsePath(sel.obj.d);
         if(end){
@@ -757,7 +1011,7 @@
           Ed.drag = {type: 'corr', kind: 'end', svgId: svg.id, obj: sel.obj, floor, si, pi, subs, start: p, moved: false,
             horiz: sub[pi].y === sub[n].y && sub[pi].x !== sub[n].x, vert: sub[pi].x === sub[n].x && sub[pi].y !== sub[n].y};
         } else {
-          let [si, k] = ids(seg); const sub = subs[si], a = sub[k], b = sub[k+1];
+          let [si, k] = seg ? ids(seg) : near; const sub = subs[si], a = sub[k], b = sub[k+1];
           const horiz = a.y === b.y && a.x !== b.x, vert = a.x === b.x && a.y !== b.y;
           if(horiz || vert){
             const par = (u, v) => horiz ? u.y === v.y : u.x === v.x;
@@ -770,9 +1024,22 @@
         return;
       }
     }
-    const hit = t.closest('[data-ed-corr]');
-    if(hit){ e.stopPropagation(); selectCorr(hit.getAttribute('data-ed-corr')); }
-    // sinon : clic dans le vide, le plan se déplace normalement
+  }
+  // Côté du tracé le plus proche d'un point : [tronçon, segment].
+  function nearestSeg(subs, p){
+    let best = null, min = Infinity;
+    subs.forEach((sub, si) => { for(let k = 0; k < sub.length - 1; k++){
+      const a = sub[k], b = sub[k+1], L = (b.x - a.x) ** 2 + (b.y - a.y) ** 2 || 1;
+      const t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / L));
+      const dist = Math.hypot(p.x - a.x - t * (b.x - a.x), p.y - a.y - t * (b.y - a.y));
+      if(dist < min){ min = dist; best = [si, k]; }
+    } });
+    return best;
+  }
+  // Place du « + » d'un segment : au milieu, ou décalé si une porte s'y trouve.
+  function midOf(floor, a, b){
+    const at = f => ({x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f});
+    return [.5, .35, .65, .2, .8].map(at).find(m => !(floor.doors || []).some(d => Math.hypot(d.x - m.x, d.y - m.y) < 20)) || at(.5);
   }
 
   function corrDragMove(d, p){
@@ -809,13 +1076,10 @@
 
   // Tracé d'un nouveau couloir (ou prolongement depuis une extrémité du couloir sélectionné).
   function startDrawing(){
-    if(Ed.mode !== 'corr') setMode('corr');
     const sel = selected();
     const floor = sel?.kind === 'corr' ? sel.floor : (activeView !== 'all' ? floorOf(activeView) : null);
     Ed.drawing = {floor, pts: [], extend: null};
     document.body.classList.add('ed-drawing');
-    status('Clique le départ puis chaque coude (angles droits automatiques). Double-clic ou Entrée : terminer · Échap : annuler.'
-      + (sel?.kind === 'corr' ? ' Commence sur une extrémité ronde pour prolonger ce couloir.' : ''));
     rerender();
   }
   function cancelDrawing(){
@@ -864,42 +1128,51 @@
     (dr.floor.corridors ||= []).push(obj);
     Ed.meta.set(obj, {file: fileOfFloor(dr.floor), floor: dr.floor, arr: 'corridors', added: true});
     Ed.added.add(obj);
-    Ed.history.push({type: 'add', obj, floor: dr.floor, arr: 'corridors'});
+    push({type: 'add', obj, floor: dr.floor, arr: 'corridors'});
     refreshBar();
     selectCorr(idOf(dr.floor, 'corridors', obj));
     status('Couloir créé (24 studs). Ajuste sa largeur et son type dans l’inspecteur.', 'ok');
   }
   area.addEventListener('dblclick', e => {
-    if(!Ed.on || Ed.mode !== 'corr') return;
+    if(!Ed.on || !e.target.closest('.canvas-area')) return;
     e.stopPropagation();                         // pas de retour au zoom 100 %
     if(Ed.drawing) finishDrawing();
   }, true);
+  // Double-clic sur un élément : le renommer. Compté ici, car le plan est redessiné entre les deux clics
+  // et le navigateur n'envoie alors pas « dblclick ».
+  let lastTap = null;
+  area.addEventListener('pointerup', e => {
+    const sel = Ed.on && Ed.tool === 'select' && !Ed.space && e.button === 0 && e.target.closest('.svg-wrap') && selected();
+    const tap = sel && {obj: sel.obj, t: e.timeStamp, x: e.clientX, y: e.clientY}, was = lastTap;
+    lastTap = tap || null;
+    if(!tap || !was || was.obj !== tap.obj || tap.t - was.t > 400 || Math.hypot(tap.x - was.x, tap.y - was.y) > 5) return;
+    lastTap = null;
+    focusField({room: 'name', door: 'badge', corr: 'w', cam: 'label'}[sel.kind]);
+  });
 
   function decorateCorridors(){
-    const NS = 'http://www.w3.org/2000/svg', sel = selected();
+    const sel = selected();
     area.querySelectorAll('svg.blueprint[id^="svg-"]').forEach(svg => {
       const floor = floorOf(svg.id.slice(4)); if(!floor) return;
-      const z = zoomState[floor.level]?.s || 1, hs = 5 / z;
-      let h = '';
+      const u = unit(svg), hs = 9 * u;
+      let low = '', h = '';                      // low : sous les salles et les portes ; h : poignées
       (floor.corridors || []).forEach((c, i) => {
-        h += `<path class="ed-corr-hit" data-ed-corr="corr:${floor.level}:${i}" d="${c.d}" stroke-width="${Math.max(c.w, 10)}"/>`;
+        low += `<path class="ed-corr-hit" data-ed-corr="corr:${floor.level}:${i}" d="${c.d}" stroke-width="${Math.max(c.w, 10)}"/>`;
       });
       if(sel?.kind === 'corr' && sel.floor === floor){
         const c = sel.obj, subs = parsePath(c.d);
-        h += `<path class="ed-corr-sel" d="${c.d}" stroke-width="${c.w}"/>`;
+        low += `<path class="ed-corr-sel" d="${c.d}" stroke-width="${c.w}"/>`;
         subs.forEach((sub, si) => {
           for(let k = 0; k < sub.length - 1; k++){
             const a = sub[k], b = sub[k+1], cur = a.y === b.y ? 'ns-resize' : a.x === b.x ? 'ew-resize' : 'move';
-            h += `<line class="ed-seg" data-ed-seg="${si}:${k}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke-width="${Math.max(c.w, 10)}" style="cursor:${cur}"/>`;
-          }
-          for(let k = 0; k < sub.length - 1; k++){
-            const a = sub[k], b = sub[k+1];
-            if(Math.hypot(b.x - a.x, b.y - a.y) > 4 * hs) h += `<g class="ed-mid" data-ed-mid="${si}:${k}" transform="translate(${(a.x + b.x) / 2} ${(a.y + b.y) / 2}) scale(${1 / z})"><circle r="5"/><path d="M -3 0 H 3 M 0 -3 V 3"/></g>`;
+            low += `<line class="ed-seg" data-ed-seg="${si}:${k}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke-width="${Math.max(c.w, 10)}" style="cursor:${cur}"/>`;
+            const m = midOf(floor, a, b);
+            if(Math.hypot(b.x - a.x, b.y - a.y) > 6 * hs) h += `<g class="ed-mid" data-ed-mid="${si}:${k}" transform="translate(${m.x} ${m.y}) scale(${u})"><title>Ajouter un coude</title><circle r="8"/><path d="M -4 0 H 4 M 0 -4 V 4"/></g>`;
           }
           sub.forEach((pt, pi) => {
             const isEnd = pi === 0 || pi === sub.length - 1;
             h += isEnd
-              ? `<circle class="ed-end" data-ed-end="${si}:${pi}" cx="${pt.x}" cy="${pt.y}" r="${hs * 1.1}"/>`
+              ? `<circle class="ed-end" data-ed-end="${si}:${pi}" cx="${pt.x}" cy="${pt.y}" r="${7 * u}"/>`
               : `<rect class="ed-pt" data-ed-pt="${si}:${pi}" x="${pt.x - hs / 2}" y="${pt.y - hs / 2}" width="${hs}" height="${hs}"/>`;
           });
         });
@@ -908,12 +1181,10 @@
       if(dr && dr.floor === floor && dr.pts.length){
         const pts = Ed.hover ? [...dr.pts, Ed.hover] : dr.pts;
         h += `<path class="ed-preview" id="ed-preview-${floor.level}" d="${pathText([pts])}" stroke-width="24"/>`
-          + dr.pts.map(p => `<circle class="ed-end" cx="${p.x}" cy="${p.y}" r="${hs}"/>`).join('');
+          + dr.pts.map(p => `<circle class="ed-end" cx="${p.x}" cy="${p.y}" r="${6 * u}"/>`).join('');
       }
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'ed-corr-layer');
-      g.innerHTML = h;
-      svg.append(g);
+      layer(svg, 'ed-corr-layer', low, svg.querySelector(':scope > .room-group, :scope > .layer-room-doors, :scope > .layer-security'));
+      if(h) layer(svg, 'ed-corr-layer', h);
     });
   }
 
@@ -925,19 +1196,13 @@
     heavy: {clr: 'L4', height: 28}, tech: {clr: 'ING', height: 22}, surf: {clr: 'L1', height: 20}, hook: {clr: 'L1', height: 20},
   };
   function startPlacing(kind){
-    if(Ed.mode !== 'rooms') setMode('rooms');
     Ed.placing = kind;
     document.body.classList.add('ed-drawing');
-    status(kind === 'room'
-      ? 'Dessine la salle : clique-glisse un rectangle sur la carte (Échap : annuler).'
-      : `Clique sur un couloir pour y poser : ${DOOR_TYPES[$('[data-ed="door-type"]', Ed.bar).value].label} (Échap : annuler).`);
   }
   function cancelPlacing(){
     if(!Ed.placing && !Ed.newRect) return;
     Ed.placing = null; Ed.newRect = null; document.body.classList.remove('ed-drawing'); rerender();
   }
-  document.addEventListener('keydown', e => { if((Ed.placing || Ed.newRect) && e.key === 'Escape'){ e.stopImmediatePropagation(); cancelPlacing(); status(''); } }, true);
-
   function freeId(base){
     const ids = new Set(ALL_FLOORS.flatMap(f => f.rooms.map(r => r.id)));
     let n = 1; while(ids.has(`${base}-${n}`)) n++;
@@ -953,11 +1218,14 @@
       Ed.drag = {type: 'newroom', svgId: svg.id, floor, x0: x, y0: y, moved: false};
       return;
     }
-    // porte : posée en travers du couloir le plus proche
+    createDoor(floor, p);
+  }
+  // porte : posée en travers du couloir le plus proche
+  function createDoor(floor, p){
     const best = nearestOnCorridor(floor, p, {max: c => Math.max(c.w, 16)});
     if(!best){ status('Clique sur un couloir : une porte se pose toujours en travers d’un couloir.', 'warn'); return; }
     const used = new Set((floor.doors || []).map(d => d.badge));
-    const type = $('[data-ed="door-type"]', Ed.bar).value, dt = DOOR_TYPES[type];
+    const type = Ed.doorType, dt = DOOR_TYPES[type];
     let n = 1; while(used.has(`${dt.short}-${n}`)) n++;
     const obj = {x: best.x, y: best.y, v: best.horiz,
       badge: `${dt.short}-${n}`, clr: 'L1', pos: best.horiz ? 'top' : 'right', type, name: dt.label, note: ''};
@@ -965,10 +1233,10 @@
     (floor.doors ||= []).push(obj);
     Ed.meta.set(obj, {file: fileOfFloor(floor), floor, arr: 'doors', added: true});
     Ed.added.add(obj);
-    Ed.history.push({type: 'add', obj, floor, arr: 'doors'});
+    push({type: 'add', obj, floor, arr: 'doors'});
     refreshBar();
     selectItem(idOf(floor, 'doors', obj), 'door');
-    status(`${dt.label} « ${obj.badge} » : posé. Règle le nom et le niveau d’accès dans l’inspecteur ; pense à une caméra.`, 'ok');
+    status(`${dt.label} « ${obj.badge} » en place. Règle son nom et son accès à droite, et pense à une caméra.`, 'ok');
     focusField('badge');
   }
 
@@ -981,22 +1249,25 @@
   function newRoomEnd(d){
     const n = Ed.newRect;
     Ed.newRect = null; Ed.placing = null; document.body.classList.remove('ed-drawing');
-    if(!n || n.w < 20 || n.h < 20){ status('Salle trop petite (20 × 20 studs minimum) : recommence avec « + Salle ».', 'warn'); rerender(); return; }
-    const cat = 'admin', id = freeId('NOUV');
+    if(!n || n.w < 20 || n.h < 20){ status('Salle trop petite (20 × 20 studs minimum) : recommence avec l’outil Salle.', 'warn'); rerender(); return; }
+    createRoom(d.floor, n);
+  }
+  function createRoom(floor, n){
+    const cat = Ed.lastCat || 'admin', id = freeId('NOUV');
     const obj = {id, code: id, name: 'Nouvelle salle', x: n.x, y: n.y, w: n.w, h: n.h, cat, clr: CAT_DEFAULTS[cat].clr,
       dim: `${n.w} × ${n.h} × ${CAT_DEFAULTS[cat].height}`, interior: 'none', factions: [], rp: [], combat: []};
-    d.floor.rooms.push(obj);
-    Ed.meta.set(obj, {file: fileOfFloor(d.floor), floor: d.floor, arr: 'rooms', added: true});
+    floor.rooms.push(obj);
+    Ed.meta.set(obj, {file: fileOfFloor(floor), floor: floor, arr: 'rooms', added: true});
     Ed.added.add(obj);
-    Ed.history.push({type: 'add', obj, floor: d.floor, arr: 'rooms'});
+    push({type: 'add', obj, floor: floor, arr: 'rooms'});
     refreshBar();
     selectItem(id, 'room');
     roomDoorsCache.clear();
-    const doors = roomDoorsOf(d.floor)[id] || [];
+    const doors = roomDoorsOf(floor)[id] || [];
     status(doors.length
-      ? `Salle ${id} créée (${n.w} × ${n.h}). Donne-lui un identifiant, un nom et une catégorie.`
+      ? `Salle ${id} créée (${n.w} × ${n.h}). Donne-lui un nom et un secteur.`
       : `Salle ${id} créée, mais aucun couloir ne longe ses murs : rapproche-la d’un couloir ou traces-en un.`, doors.length ? 'ok' : 'warn');
-    focusField('id');
+    focusField('name');
   }
   function focusField(k){
     setTimeout(() => { const i = document.querySelector(`#inspector [data-ed-field="${k}"]`); i?.focus(); i?.select?.(); }, 50);
@@ -1025,34 +1296,19 @@
   }
 
   function startPlacingCam(){
-    if(Ed.mode !== 'cam') setMode('cam');
     Ed.placingCam = true;
     document.body.classList.add('ed-drawing');
-    status('Clique sur la carte pour poser la caméra (Échap : annuler).');
+    rerender();
   }
   function cancelPlacingCam(){
     if(!Ed.placingCam) return;
     Ed.placingCam = false; document.body.classList.remove('ed-drawing');
   }
-  document.addEventListener('keydown', e => { if(Ed.placingCam && e.key === 'Escape'){ e.stopImmediatePropagation(); cancelPlacingCam(); status(''); } }, true);
-
   function camPointerDown(e, svg){
     const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e), t = e.target;
     if(Ed.placingCam){
       e.stopPropagation(); cancelPlacingCam();
-      // orientée par défaut vers le checkpoint le plus proche
-      const near = (floor.doors || []).filter(d => !d.vehicule).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
-      const deg = near ? Math.round(Math.atan2(near.y - p.y, near.x - p.x) * 180 / Math.PI / 5) * 5 : 0;
-      const label = `${nextCamLabel(floor === MTF_FLOOR ? 'CAM-M' : '')}${near ? ` (${near.badge})` : ''}`;
-      const obj = {x: snap(p.x), y: snap(p.y), deg: (deg + 360) % 360, label};
-      (floor.cameras ||= []).push(obj);
-      Ed.meta.set(obj, {file: fileOfFloor(floor), floor, arr: 'cameras', added: true});
-      Ed.added.add(obj);
-      Ed.history.push({type: 'add', obj, floor, arr: 'cameras'});
-      refreshBar();
-      selectCam(idOf(floor, 'cameras', obj));
-      status(`${label} posée${near ? `, tournée vers ${near.badge}` : ''}.`, 'ok');
-      return;
+      return createCam(floor, p);
     }
     const rot = t.closest('[data-ed-rot]'), cam = t.closest('[data-ed-cam]');
     if(!rot && !cam) return;
@@ -1060,6 +1316,20 @@
     if(cam && cam.getAttribute('data-ed-cam') !== selectedRoomId) selectCam(cam.getAttribute('data-ed-cam'));
     const sel = selected(); if(sel?.kind !== 'cam') return;
     Ed.drag = {type: 'cam', kind: rot ? 'rot' : 'move', svgId: svg.id, obj: sel.obj, start: p, orig: {x: sel.obj.x, y: sel.obj.y}, moved: false};
+  }
+  function createCam(floor, p){
+    // orientée par défaut vers le checkpoint le plus proche
+    const near = (floor.doors || []).filter(d => !d.vehicule).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+    const deg = near ? Math.round(Math.atan2(near.y - p.y, near.x - p.x) * 180 / Math.PI / 5) * 5 : 0;
+    const label = `${nextCamLabel(floor === MTF_FLOOR ? 'CAM-M' : '')}${near ? ` (${near.badge})` : ''}`;
+    const obj = {x: snap(p.x), y: snap(p.y), deg: (deg + 360) % 360, label};
+    (floor.cameras ||= []).push(obj);
+    Ed.meta.set(obj, {file: fileOfFloor(floor), floor, arr: 'cameras', added: true});
+    Ed.added.add(obj);
+    push({type: 'add', obj, floor, arr: 'cameras'});
+    refreshBar();
+    selectCam(idOf(floor, 'cameras', obj));
+    status(`${label} posée${near ? `, tournée vers ${near.badge}` : ''}.`, 'ok');
   }
   function camDragMove(d, p){
     const dx = p.x - d.start.x, dy = p.y - d.start.y;
@@ -1077,32 +1347,29 @@
     const sel = selected();
     area.querySelectorAll('svg.blueprint[id^="svg-"]').forEach(svg => {
       const floor = floorOf(svg.id.slice(4)); if(!floor) return;
-      const z = zoomState[floor.level]?.s || 1;
+      const u = unit(svg);
       let h = '';
       // portée réelle de la règle de validation, pour la caméra sélectionnée
       if(sel?.kind === 'cam' && sel.floor === floor){
         const k = sel.obj, R = CAM_RANGE, a1 = (k.deg - CAM_HALF) * Math.PI / 180, a2 = (k.deg + CAM_HALF) * Math.PI / 180;
         h += `<path class="ed-cam-range" d="M${k.x} ${k.y} L${k.x + R * Math.cos(a1)} ${k.y + R * Math.sin(a1)} A${R} ${R} 0 0 1 ${k.x + R * Math.cos(a2)} ${k.y + R * Math.sin(a2)} Z"/>`;
       }
-      // checkpoints : vert = filmé, rouge = non filmé
-      for(const d of floor.doors || []){
+      // checkpoints : vert = filmé, rouge = non filmé (seulement quand on s'occupe des caméras)
+      if(sel?.kind === 'cam' || Ed.placingCam) for(const d of floor.doors || []){
         if(d.vehicule) continue;
         const ok = (floor.cameras || []).some(k => films(k, d));
-        h += `<circle class="ed-cov ${ok ? 'ok' : 'ko'}" cx="${d.x}" cy="${d.y}" r="${14 / Math.sqrt(z)}"><title>${esc(d.badge)} : ${ok ? 'filmé' : 'non filmé'}</title></circle>`;
+        h += `<circle class="ed-cov ${ok ? 'ok' : 'ko'}" cx="${d.x}" cy="${d.y}" r="${Math.max(14, 11 * u)}"><title>${esc(d.badge)} : ${ok ? 'filmé' : 'non filmé'}</title></circle>`;
       }
       (floor.cameras || []).forEach((k, i) => {
         const id = `cam:${floor.level}:${i}`, isSel = id === selectedRoomId;
-        h += `<g class="ed-cam ${isSel ? 'sel' : ''}" data-ed-cam="${id}"><circle cx="${k.x}" cy="${k.y}" r="${7 / Math.sqrt(z)}"/></g>`;
+        h += `<g class="ed-cam ${isSel ? 'sel' : ''}" data-ed-cam="${id}"><title>${esc(k.label || 'Caméra')}</title><circle cx="${k.x}" cy="${k.y}" r="${8 * u}"/></g>`;
         if(isSel){
-          const L = 46, hx = k.x + L * Math.cos(k.deg * Math.PI / 180), hy = k.y + L * Math.sin(k.deg * Math.PI / 180);
+          const L = 46 * u, hx = k.x + L * Math.cos(k.deg * Math.PI / 180), hy = k.y + L * Math.sin(k.deg * Math.PI / 180);
           h += `<line class="ed-rot-line" x1="${k.x}" y1="${k.y}" x2="${hx}" y2="${hy}"/>
-                <circle class="ed-rot" data-ed-rot="1" cx="${hx}" cy="${hy}" r="${5.5 / Math.sqrt(z)}"/>`;
+                <circle class="ed-rot" data-ed-rot="1" cx="${hx}" cy="${hy}" r="${7 * u}"/>`;
         }
       });
-      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.setAttribute('class', 'ed-cam-layer');
-      g.innerHTML = h;
-      svg.append(g);
+      layer(svg, 'ed-cam-layer', h);
     });
   }
 
@@ -1188,14 +1455,19 @@
   }
 
   // ---------------------------------------------------------------- Formulaire de propriétés
-  const SIDES = ['', 'nord', 'sud', 'est', 'ouest'];
-  const POS = ['top', 'bottom', 'left', 'right'];
+  const SIDES = [['', 'Automatique'], ['nord', 'Nord'], ['sud', 'Sud'], ['est', 'Est'], ['ouest', 'Ouest']];
+  const POS = [['top', 'Au-dessus'], ['bottom', 'En dessous'], ['left', 'À gauche'], ['right', 'À droite']];
+  const CATS = {admin: 'Administration', cdc: 'Zone carcérale (CDC)', sec: 'Sécurité / MTF', log: 'Logistique', med: 'Médical', lab: 'Laboratoires',
+    light: 'Confinement léger', medium: 'Confinement moyen', heavy: 'Confinement lourd', tech: 'Technique / Ingénierie', surf: 'Surface', hook: 'Futur (hooks)'};
+  const CLR = {L1: 'Personnel', L2: 'Niveau 2', L3: 'Niveau 3', L4: 'Niveau 4', L5: 'Niveau 5 (O5)', CD: 'Classe-D', MED: 'Médical', LOG: 'Logistique', ING: 'Ingénierie',
+    'MED-L3': 'Médical niveau 3', 'LOG-L3': 'Logistique niveau 3', 'ING-L3': 'Ingénierie niveau 3'};
+  const height = o => /^\s*[\d.]+\s*×\s*[\d.]+\s*×\s*([\d.]+)\s*$/.exec(o.dim || '')?.[1];
 
   function field(label, key, value, type = 'text', opts = null){
-    if(opts) return `<label>${label}<select data-ed-field="${key}">${opts.map(o => `<option value="${esc(o)}" ${String(o) === String(value ?? '') ? 'selected' : ''}>${esc(o || '—')}</option>`).join('')}</select></label>`;
+    if(opts) return `<label>${label}<select data-ed-field="${key}">${opts.map(([o, t]) => `<option value="${esc(o)}" ${String(o) === String(value ?? '') ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
     if(type === 'checkbox') return `<label class="ed-check"><input type="checkbox" data-ed-field="${key}" ${value ? 'checked' : ''}> ${label}</label>`;
     if(type === 'textarea') return `<label class="ed-wide">${label}<textarea rows="2" data-ed-field="${key}">${esc(value)}</textarea></label>`;
-    return `<label>${label}<input type="${type}" data-ed-field="${key}" value="${esc(value)}" ${type === 'number' ? 'step="1"' : ''}></label>`;
+    return `<label>${label}<input type="${type}" data-ed-field="${key}" value="${esc(value)}" ${type === 'number' ? 'step="1"' : ''} ${key === 'clr' ? 'list="ed-clr"' : ''} autocomplete="off"></label>`;
   }
 
   function showForm(){
@@ -1204,57 +1476,71 @@
     insp.querySelector('.ed-form')?.remove();
     const sel = selected(); if(!sel) return;
     const o = sel.obj, isNew = Ed.added.has(o);
-    const what = {room: 'la salle', door: 'la porte', corr: 'le couloir', cam: 'la caméra'}[sel.kind];
-    let html = `<div class="ed-form" data-kind="${sel.kind}"><h4>✎ Modifier ${what}</h4><div class="ed-grid2">`;
+    const what = {room: 'Salle', door: 'Porte', corr: 'Couloir', cam: 'Caméra'}[sel.kind];
+    const title = {room: o.code && o.code !== o.id ? `${o.code} (${o.id})` : o.id, door: o.badge, cam: (o.label || '').split(' ')[0]}[sel.kind] || '';
+    let main = '', adv = '';
     if(sel.kind === 'cam'){
       const seen = camTargets(sel.floor, o);
-      html += field('Nom', 'label', o.label, 'textarea')
-        + field('X', 'x', o.x, 'number') + field('Y', 'y', o.y, 'number')
+      main = field('Nom', 'label', o.label, 'textarea')
         + field('Orientation (°)', 'deg', o.deg, 'number')
-        + `<p class="ed-hint">0° = est, 90° = sud, 180° = ouest, 270° = nord. Filme les checkpoints à moins de ${CAM_RANGE} studs et à ±${CAM_HALF}° :
-           ${seen.length ? seen.map(d => `<b>${esc(d.badge)}</b>`).join(', ') : 'aucun'}.</p>`;
+        + `<p class="ed-hint">${seen.length ? `Filme ${seen.map(d => `<b>${esc(d.badge)}</b>`).join(', ')}.` : '<b>Ne filme aucun checkpoint.</b>'}
+           Une caméra couvre ${CAM_RANGE} studs devant elle (zone jaune sur la carte).</p>`;
+      adv = field('Position X', 'x', o.x, 'number') + field('Position Y', 'y', o.y, 'number');
     } else if(sel.kind === 'corr'){
-      const subs = parsePath(o.d), segs = subs.reduce((n, sub) => n + sub.length - 1, 0);
-      html += field('Largeur', 'w', o.w, 'number')
-        + field('Type', 'kind', o.kind || '', null, ['', 'road', 'tunnel'])
-        + field('Tracé (SVG : M, H, V, L)', 'd', o.d, 'textarea')
-        + `<p class="ed-hint">${subs.length} tronçon(s), ${segs} segment(s). Glisse un segment pour le décaler, une extrémité pour l'allonger ;
-           « + » au milieu d'un segment ajoute un coude ; Alt+clic sur un point le supprime ; Maj+clic sur un segment le retire.</p>`;
+      main = field('Largeur (studs)', 'w', o.w, 'number')
+        + field('Type', 'kind', o.kind || '', null, [['', 'Couloir piéton'], ['road', 'Route'], ['tunnel', 'Tunnel']]);
+      adv = field('Tracé SVG (M, H, V, L)', 'd', o.d, 'textarea');
     } else if(sel.kind === 'room'){
-      html += (isNew ? field('Identifiant', 'id', o.id) : `<label>Identifiant<input value="${esc(o.id)}" disabled></label>`)
-        + field('Code', 'code', o.code)
+      const high = height(o);
+      main = (isNew ? field('Identifiant (unique)', 'id', o.id) + field('Code affiché', 'code', o.code) : '')
         + field('Nom', 'name', o.name, 'textarea')
-        + field('X', 'x', o.x, 'number') + field('Y', 'y', o.y, 'number')
+        + field('Secteur', 'cat', o.cat, null, Object.keys(PALETTE).map(c => [c, CATS[c] || c]))
+        + field('Accès requis', 'clr', o.clr)
         + field('Largeur', 'w', o.w, 'number') + field('Profondeur', 'h', o.h, 'number')
-        + field('Catégorie', 'cat', o.cat, null, Object.keys(PALETTE))
-        + field('Accès (clr)', 'clr', o.clr)
-        + field('Porte forcée', 'porte', o.porte || '', null, SIDES)
-        + field('Entrées max', 'entrees', o.entrees ?? '', 'number')
-        + field('Dimensions', 'dim', o.dim)
-        + field('Traversée par le couloir', 'passage', o.passage, 'checkbox');
+        + (high ? field('Hauteur', 'haut', high, 'number') : '');
+      adv = (isNew ? '' : field('Code affiché', 'code', o.code))
+        + field('Position X', 'x', o.x, 'number') + field('Position Y', 'y', o.y, 'number')
+        + field('Mur de la porte', 'porte', o.porte || '', null, SIDES)
+        + field('Nombre d’entrées max.', 'entrees', o.entrees ?? '', 'number')
+        + (high ? '' : field('Dimensions (texte)', 'dim', o.dim))
+        + field('Un couloir traverse la salle', 'passage', o.passage, 'checkbox');
     } else {
-      html += field('Badge', 'badge', o.badge) + field('Accès (clr)', 'clr', o.clr)
-        + field('Nom', 'name', o.name, 'textarea')
-        + field('X', 'x', o.x, 'number') + field('Y', 'y', o.y, 'number')
-        + field('Type', 'type', o.type, null, Object.keys(DOOR_TYPES))
-        + field('Étiquette', 'pos', o.pos, null, POS)
-        + field('Mur vertical', 'v', o.v, 'checkbox')
+      main = field('Nom court', 'badge', o.badge) + field('Accès requis', 'clr', o.clr)
+        + `<div class="ed-wide">${field('Type', 'type', o.type, null, Object.entries(DOOR_TYPES).map(([k, t]) => [k, t.label]))}</div>`
+        + field('Nom complet', 'name', o.name, 'textarea')
         + field('Note', 'note', o.note, 'textarea');
+      adv = field('Position X', 'x', o.x, 'number') + field('Position Y', 'y', o.y, 'number')
+        + field('Place de l’étiquette', 'pos', o.pos, null, POS)
+        + field('En travers d’un couloir horizontal', 'v', o.v, 'checkbox');
     }
-    html += `</div><div class="ed-actions">
-      <button class="ed-btn" data-ed-act="dup">Dupliquer</button>
-      <button class="ed-btn ed-danger" data-ed-act="del">Supprimer</button></div></div>`;
+    const html = `<div class="ed-form" data-kind="${sel.kind}"><h4><span>${what}</span> ${esc(title)}</h4><div class="ed-grid2">${main}</div>
+      <details ${Ed.adv ? 'open' : ''}><summary>Réglages avancés</summary><div class="ed-grid2">${adv}</div></details>
+      <datalist id="ed-clr">${Object.entries(CLR).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</datalist>
+      <div class="ed-actions">
+      <button class="ed-btn" data-ed-act="dup" title="Ctrl+D">Dupliquer</button>
+      <button class="ed-btn ed-danger" data-ed-act="del" title="Suppr">Supprimer</button></div></div>`;
     insp.insertAdjacentHTML('afterbegin', html);
-    document.querySelector('.fs-inspector .fs-insp-close')?.insertAdjacentHTML('afterend', html);
+    refreshTool();
   }
+  document.addEventListener('toggle', e => { if(e.target.matches?.('.ed-form details')) Ed.adv = e.target.open; }, true);
 
   // Met à jour les champs X/Y/L/P pendant un glisser, sans reconstruire le formulaire.
   function syncForm(){
     const sel = selected(); if(!sel) return;
     document.querySelectorAll('.ed-form [data-ed-field]').forEach(inp => {
       const k = inp.dataset.edField;
-      if(['x', 'y', 'w', 'h', 'dim', 'd'].includes(k) && document.activeElement !== inp) inp.value = sel.obj[k] ?? '';
+      if(['x', 'y', 'w', 'h', 'dim', 'd', 'deg'].includes(k) && document.activeElement !== inp) inp.value = sel.obj[k] ?? '';
     });
+  }
+
+  // Remet toute la fiche à jour après une saisie, sans perdre le champ où l'on vient d'arriver (Tab).
+  function refreshPanel(){
+    setTimeout(() => {
+      const sel = selected(); if(!sel || !Ed.on) return;
+      const key = document.activeElement?.dataset?.edField;
+      select(selectedRoomId, sel.kind);
+      if(key){ const i = document.querySelector(`#inspector [data-ed-field="${key}"]`); i?.focus(); if(i?.tagName === 'INPUT') i.select(); }
+    }, 0);
   }
 
   // Délégation : marche aussi pour la copie du formulaire dans l'inspecteur plein écran.
@@ -1264,6 +1550,11 @@
     const o = sel.obj, k = inp.dataset.edField;
     let v = inp.type === 'checkbox' ? inp.checked : inp.value;
     if(inp.type === 'number') v = v === '' ? undefined : Number(v);
+    // une taille ou une position ne peut pas être vide : on remet l'ancienne valeur
+    if(['x', 'y', 'w', 'h', 'deg', 'haut'].includes(k) && (v === undefined || ((k === 'w' || k === 'h') && sel.kind === 'room' && v < 10) || (k === 'w' && v < 1) || (k === 'haut' && v < 1))){
+      inp.value = k === 'haut' ? height(o) : o[k] ?? 0; status('Valeur trop petite ou vide : l’ancienne est gardée.', 'warn'); return;
+    }
+    if(k === 'haut'){ remember(o); o.dim = `${o.w} × ${o.h} × ${v}`; touch(o); refreshPanel(); return; }
     if(k === 'd'){
       v = String(v).trim();
       if(!parsePath(v).some(sub => sub.length >= 2)){ status('Tracé invalide : il faut au moins « M x y » puis H, V ou L.', 'err'); inp.value = o.d; return; }
@@ -1278,6 +1569,7 @@
     const net = sel.kind === 'room' && 'xywh'.includes(k) && v !== undefined ? linkRoom(sel.floor, o) : null;
     remember(o);
     if(net) rememberRoom(net);
+    if(k === 'cat') Ed.lastCat = v;
     if(k === 'cat' && Ed.added.has(o)){
       if(!o.clr || o.clr === CAT_DEFAULTS[o.cat]?.clr) o.clr = CAT_DEFAULTS[v]?.clr || o.clr;
       o.dim = `${o.w} × ${o.h} × ${CAT_DEFAULTS[v]?.height || 20}`;
@@ -1300,13 +1592,65 @@
     }
     touch(o);
     if(k === 'id') selectedRoomId = o.id;
+    if(k === 'id' || k === 'name') fillFind();
     rerender(); syncForm();
+    refreshPanel();
   });
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-ed-act]'); if(!b || !Ed.on) return;
     if(b.dataset.edAct === 'dup') duplicateSelected();
     if(b.dataset.edAct === 'del') removeSelected();
   });
+
+  // ---------------------------------------------------------------- Menu du clic droit
+  const closeMenu = () => document.querySelector('.ed-menu')?.remove();
+  area.addEventListener('contextmenu', e => {
+    const svg = Ed.on && e.target.closest('svg.blueprint'); if(!svg) return;
+    e.preventDefault(); closeMenu();
+    if(Ed.tool !== 'select'){ setTool('select'); return; }
+    const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e), on = q => e.target.closest(q);
+    const cam = on('[data-ed-cam]'), door = on('.door-group'), room = on('.room-group'), corr = on('[data-ed-corr],[data-ed-seg],[data-ed-end],[data-ed-mid],[data-ed-pt]');
+    const items = [];
+    if(cam) selectCam(cam.getAttribute('data-ed-cam'));
+    else if(door) selectItem(door.dataset.door, 'door');
+    else if(room || on('[data-ed-handle]')){ if(room) selectItem(room.dataset.room, 'room'); }
+    else if(corr){
+      if(corr.hasAttribute('data-ed-corr')) selectCorr(corr.getAttribute('data-ed-corr'));
+      const obj = selected().obj, subs = parsePath(obj.d), [si, k] = nearestSeg(subs, p), a = subs[si][k], b = subs[si][k+1], reach = 12 * unit(svg);
+      const pi = subs[si].findIndex((q, n) => n > 0 && n < subs[si].length - 1 && Math.hypot(q.x - p.x, q.y - p.y) < Math.max(reach, obj.w / 2));
+      items.push(['Poser une porte ici', () => createDoor(floor, p)]);
+      if(pi > 0) items.push(['Supprimer ce coude', () => editCorr(obj, s => s[si].splice(pi, 1))]);
+      items.push(['Ajouter un coude ici', () => {
+        remember(obj);
+        const s = parsePath(obj.d); s[si].splice(k + 1, 0, a.y === b.y ? {x: snap(p.x), y: a.y} : a.x === b.x ? {x: a.x, y: snap(p.y)} : {x: snap(p.x), y: snap(p.y)});
+        obj.d = pathText(s); touch(obj); rerender(); showForm();
+      }]);
+      if(subs.length > 1 || subs[si].length > 2) items.push(['Retirer ce côté du couloir', () => {
+        const sel = selected(); editCorr(obj, s => { const sub = s[si]; s.splice(si, 1, sub.slice(0, k + 1), sub.slice(k + 1)); }); detachParts(sel);
+      }]);
+    } else {
+      deselect();
+      items.push(['Nouvelle salle ici', () => createRoom(floor, {x: snap(p.x), y: snap(p.y), w: 120, h: 80})],
+        ['Tracer un couloir d’ici', () => { startDrawing(); Ed.drawing.floor = floor; Ed.drawing.pts.push(nextPoint(p)); refreshTool(); rerender(); }],
+        ['Poser une caméra ici', () => createCam(floor, p)]);
+    }
+    const sel = selected();
+    if(sel){
+      if(sel.kind !== 'corr') items.push([sel.kind === 'cam' ? 'Renommer la caméra' : sel.kind === 'door' ? 'Renommer la porte' : 'Renommer la salle', () => focusField({room: 'name', door: 'badge', cam: 'label'}[sel.kind])]);
+      items.push(['Dupliquer', duplicateSelected, 'Ctrl+D'], ['Supprimer', removeSelected, 'Suppr', true]);
+    }
+    const m = document.createElement('div'); m.className = 'ed-menu'; m.setAttribute('role', 'menu');
+    for(const [label, run, key, danger] of items){
+      const b = document.createElement('button'); b.setAttribute('role', 'menuitem'); b.className = danger ? 'danger' : '';
+      b.innerHTML = `<span>${esc(label)}</span>${key ? `<kbd>${key}</kbd>` : ''}`;
+      b.addEventListener('click', () => { closeMenu(); run(); });
+      m.append(b);
+    }
+    document.body.append(m);
+    m.style.left = `${Math.min(e.clientX, innerWidth - m.offsetWidth - 8)}px`;
+    m.style.top = `${Math.min(e.clientY, innerHeight - m.offsetHeight - 8)}px`;
+  });
+  document.addEventListener('pointerdown', e => { if(!e.target.closest?.('.ed-menu')) closeMenu(); }, true);
 
   // ---------------------------------------------------------------- Écriture des fichiers
   function buildFiles(){
@@ -1410,7 +1754,7 @@
     if(st === 200){
       $('.ed-save', Ed.bar).hidden = true; $('.ed-save input', Ed.bar).value = '';
       Ed.base = data.version; Ed.src = {...Ed.src, ...files};
-      Ed.touched.clear(); Ed.added.clear(); Ed.removed.clear(); Ed.history = [];
+      Ed.touched.clear(); Ed.added.clear(); Ed.removed.clear(); Ed.history = []; Ed.redo = [];
       const keepSel = selected();
       buildMeta();
       if(keepSel?.kind === 'corr'){             // les numéros de couloir ont pu changer
@@ -1443,7 +1787,6 @@
       <button class="ed-x" data-ed-close title="Fermer">✕</button></header>
       ${A.failed ? `<p class="ed-hint">${esc(A.failed)}</p>` : ''}${A.errs ? '<p class="ed-hint">Les erreurs empêchent d’enregistrer, pas les avertissements.</p>' : ''}
       <ul>${A.issues.map((it, i) => `<li class="${it.kind}${i === focus ? ' ed-focus' : ''}" ${onPage(it.at) ? `data-ed-goto="${i}"` : ''}>${esc(it.text)}</li>`).join('')}</ul>`;
-    box.style.bottom = `${innerHeight - Ed.bar.getBoundingClientRect().top + 8}px`;   // juste au-dessus de la barre
     const ul = box.querySelector('ul');
     if(focus >= 0) ul.children[focus]?.scrollIntoView({block: 'nearest'}); else ul.scrollTop = top;
   }
@@ -1457,7 +1800,7 @@
     });
     for(const [lvl, list] of byFloor){
       const svg = document.getElementById(`svg-${lvl}`), floor = floorOf(lvl); if(!svg || !floor) continue;
-      const k = 1 / Math.sqrt(zoomState[floor.level]?.s || 1), badges = new Map();
+      const k = unit(svg) * 1.15, badges = new Map();
       let h = '';
       const badge = (x, y, it) => { const key = `${x}:${y}`, b = badges.get(key) || {x, y, its: []}; b.its.push(it); badges.set(key, b); };
       for(const it of list){
@@ -1469,7 +1812,7 @@
         }
         for(const n of it.at.doors || []){
           const d = floor.doors?.[n]; if(!d) continue;
-          h += `<circle class="ed-iss ${it.kind}" cx="${d.x}" cy="${d.y}" r="${15 * k}"/>`;
+          h += `<circle class="ed-iss ${it.kind}" cx="${d.x}" cy="${d.y}" r="${Math.max(15, 13 * k)}"/>`;
           badge(d.x + 11 * k, d.y - 11 * k, it);
         }
       }
@@ -1489,15 +1832,11 @@
   // Clic dans la liste : on va sur le bon niveau et on sélectionne la salle ou la porte.
   function gotoIssue(it){
     const lvl = String(it.at.lvl), floor = floorOf(lvl);
-    if(activeView !== 'all' && String(activeView) !== lvl) document.querySelector(`#view-tabs [data-view="${lvl}"]`)?.click();
-    const room = floor.rooms.find(r => r.id === it.at.rooms?.[0]), door = floor.doors?.[it.at.doors?.[0]];
-    if((room || door) && Ed.mode !== 'rooms' && !(door && Ed.mode === 'cam')) setMode('rooms');
-    if(Ed.mode === 'rooms'){ if(room) selectItem(room.id, 'room'); else if(door) selectItem(idOf(floor, 'doors', door), 'door'); }
-    rerender();
-    setTimeout(() => {
-      const i = Ed.analysis?.issues.findIndex(x => x.text === it.text);
-      (document.querySelector(`[data-ed-issue="${i}"]`) || document.getElementById(`svg-${lvl}`))?.scrollIntoView({block: 'center', behavior: 'smooth'});
-    }, 120);
+    showLevel(lvl);
+    const room = floor.rooms.find(r => r.id === it.at.rooms?.[0]), door = floor.doors?.[it.at.doors?.[0]], seg = it.at.segs?.[0];
+    if(room) selectItem(room.id, 'room'); else if(door) selectItem(idOf(floor, 'doors', door), 'door');
+    const at = door ? [door.x, door.y] : seg ? [(seg[0] + seg[2]) / 2, (seg[1] + seg[3]) / 2] : room && [room.x + room.w / 2, room.y + room.h / 2];
+    if(at) focusOn(floor, ...at);
   }
   document.addEventListener('change', e => { if(e.target.matches?.('[data-ed-layer]')){ Ed.layer = e.target.checked; rerender(); } });
   document.addEventListener('click', e => {
