@@ -803,6 +803,10 @@ function mountPhoneUi(){
 }
 if(typeof document !== 'undefined' && document.querySelector) mountPhoneUi();
 
+// Retour au portail : seulement quand la carte est ouverte à travers lui (/t/<outil>/…).
+if(typeof location !== 'undefined' && location.pathname.startsWith('/t/'))
+  document.querySelector('.site-bar')?.insertAdjacentHTML('afterbegin', '<a class="site-tab portal-link" href="/" title="Retour au portail">← Portail</a>');
+
 function renderAll(){
   document.body?.classList?.toggle('has-sel', !!selectedRoomId);
   keepSelectionInView();
