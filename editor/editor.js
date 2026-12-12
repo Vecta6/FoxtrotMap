@@ -1432,11 +1432,25 @@
     if(Ed.on) rerender();
   }
 
+  // Ne reste jamais bloqué sur « Enregistrement… » : 30 s maximum, et toute panne est affichée.
+  let saving = false;
   async function save(message){
+    if(saving) return;
+    saving = true;
+    try { await sendSave(message); }
+    catch(e){
+      console.error(e);
+      status(e.name === 'TimeoutError'
+        ? 'Le serveur ne répond pas. Tes modifications sont toujours là : regarde l’Historique, puis réessaie.'
+        : `Enregistrement interrompu (${e.message}). Tes modifications sont toujours là : regarde l’Historique, puis réessaie.`, 'err');
+    }
+    finally { saving = false; }
+  }
+  async function sendSave(message){
     let files;
     try { files = buildFiles(); } catch(e){ status(e.message, 'err'); return; }
     status('Enregistrement…');
-    const {status: st, data} = await post('api/map', {base: Ed.base, message, files});
+    const {status: st, data} = await post('api/map', {base: Ed.base, message, files}, 30000);
     if(st === 200){
       $('.ed-save', Ed.bar).hidden = true; $('.ed-save input', Ed.bar).value = '';
       Ed.base = data.version; Ed.src = {...Ed.src, ...files};
