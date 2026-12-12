@@ -122,7 +122,7 @@ body.ed-on:not(.ed-corr):not(.ed-cam) .ed-bar .ed-rooms-only{display:inline-bloc
 .ed-issues>.ed-hint{margin:8px 14px 0}
 .ed-issues .ed-check{display:inline-flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
 .ed-issues li.ed-focus{background:var(--panel-2);outline:1px solid var(--border)}
-.ed-iss{fill:none;pointer-events:none;stroke-width:2.2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.ed-iss{fill:none;pointer-events:none;stroke-width:var(--iss-w,2.2);stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
 .ed-iss.err{stroke:#ef4444}.ed-iss.warn{stroke:#facc15}
 .ed-iss-badge{cursor:pointer}
 .ed-iss-badge circle{fill:#facc15;stroke:#0b1118;stroke-width:1.5}

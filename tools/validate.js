@@ -76,6 +76,11 @@ const distToSeg = (p, s) => {
 const DOOR_TOL = 6;    // une porte peut déborder de 6 px du bord du couloir
 const ROOM_TOL = 8;    // une salle doit être à moins de 8 px d'un couloir (ou avoir une porte à < 20 px)
 const CROSS_INSET = 4; // l'axe d'un couloir ne doit pas entrer à plus de 4 px dans une salle
+const STUB_IN = 8;     // … sauf un bout de couloir qui s'arrête à la porte : jusqu'à 8 px (STUB_GAP de access-graph.js)
+// Le segment vient buter dans un mur de la salle : un bout dehors, l'autre à moins de STUB_IN px derrière le mur.
+const isStub = (s, r) => [[s.x1, s.y1, s.x2, s.y2], [s.x2, s.y2, s.x1, s.y1]].some(([ex, ey, ox, oy]) =>
+  s.x1 === s.x2 ? (oy <= r.y && ey - r.y <= STUB_IN) || (oy >= r.y + r.h && r.y + r.h - ey <= STUB_IN)
+    : s.y1 === s.y2 && ((ox <= r.x && ex - r.x <= STUB_IN) || (ox >= r.x + r.w && r.x + r.w - ex <= STUB_IN)));
 
 for (const fl of floors) {
   const L = `Niv. ${fl.level}`;
@@ -95,11 +100,12 @@ for (const fl of floors) {
     if ((fl.doors || []).some(d => d.x >= r.x - 6 && d.x <= r.x + r.w + 6 && d.y >= r.y - 6 && d.y <= r.y + r.h + 6)) continue;
     const inner = { x: r.x + CROSS_INSET, y: r.y + CROSS_INSET, w: r.w - 2 * CROSS_INSET, h: r.h - 2 * CROSS_INSET };
     const crossing = segs.find(s => {
+      if (isStub(s, r)) return false;
       const b = segBox(s, 0);
       return Math.min(b.x + b.w, inner.x + inner.w) >= Math.max(b.x, inner.x)
           && Math.min(b.y + b.h, inner.y + inner.h) >= Math.max(b.y, inner.y);
     });
-    if (crossing) warn(`${L} : un couloir traverse ${r.id} (segment ${crossing.x1},${crossing.y1} → ${crossing.x2},${crossing.y2}). Si c'est voulu, ajouter passage:true à la salle.`,
+    if (crossing) warn(`${L} : un couloir entre trop loin dans ${r.id} (segment ${crossing.x1},${crossing.y1} → ${crossing.x2},${crossing.y2}). Raccourcis-le jusqu'au mur, ou coche « Traversée par le couloir » dans la salle si c'est voulu.`,
       { lvl: fl.level, rooms: [r.id], segs: [[crossing.x1, crossing.y1, crossing.x2, crossing.y2]] });
   }
 }

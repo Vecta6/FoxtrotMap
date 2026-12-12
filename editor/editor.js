@@ -1409,6 +1409,7 @@
       }
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('class', 'ed-iss-layer');
+      g.style.setProperty('--iss-w', 2.2 / (zoomState[floor.level]?.s || 1));   // trait fin même en zoomant
       g.innerHTML = h;
       svg.append(g);
     }
