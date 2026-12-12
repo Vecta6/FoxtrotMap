@@ -58,12 +58,39 @@
       floors.forEach((fl, i) => {
         for(const arr of ['rooms', 'doors', 'corridors', 'cameras']){
           const node = L.prop(nodes[i], arr);
+          if(arr === 'corridors' && node){ loadCorridors(Ed.src[file], node, {file, floor: fl, floorIdx: i, arr}); continue; }
           const list = fl[arr] || [];
           if((node?.items.length || 0) !== list.length) throw new Error('carte modifiée depuis le chargement de la page');
           list.forEach((obj, idx) => Ed.meta.set(obj, {file, floor: fl, floorIdx: i, arr, idx, orig: JSON.stringify(obj)}));
         }
       });
     }
+  }
+
+  // Dans le fichier, un même couloir {d, w} peut regrouper des morceaux qui ne se touchent pas
+  // (« M … M … »). Dans l'éditeur, chaque morceau devient un couloir indépendant. Les morceaux d'un
+  // même objet partagent leur "groupe" : le fichier n'est réécrit que si l'un d'eux change.
+  function loadCorridors(src, node, base){
+    const mem = base.floor.corridors || [], out = [], metas = [];
+    const stale = () => { throw new Error('carte modifiée depuis le chargement de la page'); };
+    let ptr = 0;
+    node.items.forEach((item, idx) => {
+      const dn = L.prop(item, 'd'), d = dn && src.slice(dn.start + 1, dn.end - 1);
+      const wn = L.prop(item, 'w'), parts = splitPath(d, +src.slice(wn.start, wn.end));
+      let pieces;
+      if(mem[ptr]?.d === d){
+        const o = mem[ptr++];
+        pieces = parts.length < 2 ? [o] : parts.map(part => ({...o, d: part}));
+      } else {                                   // déjà séparé (retour en mode édition)
+        pieces = mem.slice(ptr, ptr += parts.length);
+        if(pieces.length !== parts.length || pieces.some((o, k) => o.d !== parts[k])) stale();
+      }
+      const group = {pieces};
+      pieces.forEach(o => { out.push(o); metas.push([o, {...base, idx, group, orig: JSON.stringify(o)}]); });
+    });
+    if(ptr !== mem.length) stale();
+    if(out.length !== mem.length) mem.splice(0, mem.length, ...out);
+    metas.forEach(([o, m]) => Ed.meta.set(o, m));
   }
 
   // ---------------------------------------------------------------- Barre d'outils
@@ -80,7 +107,9 @@
           <button class="ed-btn" data-ed="mode-cam">Caméras</button>
         </span>
         <button class="ed-btn ed-rooms-only" data-ed="new-room" title="Puis dessine un rectangle sur la carte">+ Salle</button>
-        <button class="ed-btn ed-rooms-only" data-ed="new-door" title="Puis clique sur un couloir">+ Checkpoint</button>
+        <button class="ed-btn ed-rooms-only" data-ed="new-door" title="Puis clique sur un couloir">+ Porte</button>
+        <select class="ed-rooms-only ed-door-type" data-ed="door-type" aria-label="Type de porte" title="Type de la prochaine porte">${
+          Object.entries(DOOR_TYPES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join('')}</select>
         <button class="ed-btn ed-cam-only" data-ed="new-cam" title="Puis clique sur la carte pour la placer">+ Caméra</button>
         <button class="ed-btn ed-corr-only" data-ed="new-corr" title="Cliquer les points du tracé, double-clic ou Entrée pour finir">+ Couloir</button>
         <button class="ed-btn" data-ed="undo" title="Annuler (Ctrl+Z)">↶</button>
@@ -245,6 +274,7 @@
       h.floor[h.arr].splice(h.index, 0, h.obj);
       Ed.removed.delete(h.obj);
     }
+    if(h.chain) return undo();                   // étape liée à la précédente (couloir coupé en deux)
     refreshBar(); rerender(); showForm();
   }
   document.addEventListener('keydown', e => {
@@ -407,6 +437,25 @@
   }
   const cleanSubs = subs => subs.map(simplify).filter(sub => sub.length >= 2);
 
+  // Regroupe les tronçons qui se touchent (sols qui se recouvrent) ; un texte de tracé par morceau.
+  function splitPath(d, w){
+    const subs = parsePath(d);
+    if(subs.length < 2) return [d];
+    const boxes = subs.map(sub => sub.slice(1).map((b, k) => {
+      const a = sub[k];
+      return [Math.min(a.x, b.x) - w / 2, Math.min(a.y, b.y) - w / 2, Math.max(a.x, b.x) + w / 2, Math.max(a.y, b.y) + w / 2];
+    }));
+    const touch = (p, q) => p.some(a => q.some(b => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3]));
+    const left = new Set(subs.keys()), parts = [];
+    while(left.size){
+      const first = left.values().next().value, comp = [first];
+      left.delete(first);
+      for(const i of comp) for(const j of [...left]) if(touch(boxes[i], boxes[j])){ comp.push(j); left.delete(j); }
+      parts.push(comp.sort((a, b) => a - b));
+    }
+    return parts.length < 2 ? [d] : parts.map(comp => pathText(comp.map(i => subs[i])));
+  }
+
   // Aimante une coordonnée libre sur l'axe d'un couloir proche (jonctions propres).
   function snapToCorridors(floor, pt, axes, skip){
     let best = {x: 11, y: 11};
@@ -460,6 +509,22 @@
     obj.d = pathText(clean); touch(obj); rerender(); showForm();
   }
 
+  // Un couloir coupé en deux donne deux couloirs indépendants.
+  function detachParts(sel){
+    const parts = splitPath(sel.obj.d, sel.obj.w);
+    if(parts.length < 2) return;
+    sel.obj.d = parts[0];
+    for(const d of parts.slice(1)){
+      const obj = {...sel.obj, d};
+      sel.floor.corridors.push(obj);
+      Ed.meta.set(obj, {file: fileOfFloor(sel.floor), floor: sel.floor, arr: 'corridors', added: true});
+      Ed.added.add(obj);
+      Ed.history.push({type: 'add', obj, floor: sel.floor, arr: 'corridors', chain: true});
+    }
+    refreshBar(); rerender(); showForm();
+    status('Couloir coupé : les morceaux sont maintenant indépendants.', 'ok');
+  }
+
   function corrPointerDown(e, svg){
     const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e), t = e.target;
     if(Ed.drawing){
@@ -474,7 +539,7 @@
       const end = t.closest('[data-ed-end]'), seg = t.closest('[data-ed-seg]'), mid = t.closest('[data-ed-mid]'), pt = t.closest('[data-ed-pt]');
       const ids = el => el.getAttribute(el.hasAttribute('data-ed-end') ? 'data-ed-end' : el.hasAttribute('data-ed-pt') ? 'data-ed-pt' : el.hasAttribute('data-ed-seg') ? 'data-ed-seg' : 'data-ed-mid').split(':').map(Number);
       if((pt || end) && e.altKey){ e.stopPropagation(); const [si, pi] = ids(pt || end); editCorr(sel.obj, subs => subs[si].splice(pi, 1)); return; }
-      if(seg && e.shiftKey){ e.stopPropagation(); const [si, k] = ids(seg); editCorr(sel.obj, subs => { const sub = subs[si]; subs.splice(si, 1, sub.slice(0, k + 1), sub.slice(k + 1)); }); return; }
+      if(seg && e.shiftKey){ e.stopPropagation(); const [si, k] = ids(seg); editCorr(sel.obj, subs => { const sub = subs[si]; subs.splice(si, 1, sub.slice(0, k + 1), sub.slice(k + 1)); }); detachParts(sel); return; }
       if(mid){
         e.stopPropagation(); const [si, k] = ids(mid);
         // pas de nettoyage ici : le point ajouté est sur une ligne droite, il serait aussitôt retiré
@@ -645,7 +710,7 @@
     });
   }
 
-  // ---------------------------------------------------------------- Nouvelle salle / nouveau checkpoint
+  // ---------------------------------------------------------------- Nouvelle salle / nouvelle porte
   // Accès et hauteur sous plafond proposés selon la catégorie (modifiables ensuite).
   const CAT_DEFAULTS = {
     admin: {clr: 'L1', height: 20}, cdc: {clr: 'CD', height: 20}, sec: {clr: 'L2', height: 20}, log: {clr: 'LOG', height: 22},
@@ -658,7 +723,7 @@
     document.body.classList.add('ed-drawing');
     status(kind === 'room'
       ? 'Dessine la salle : clique-glisse un rectangle sur la carte (Échap : annuler).'
-      : 'Clique sur un couloir pour y poser le checkpoint (Échap : annuler).');
+      : `Clique sur un couloir pour y poser : ${DOOR_TYPES[$('[data-ed="door-type"]', Ed.bar).value].label} (Échap : annuler).`);
   }
   function cancelPlacing(){
     if(!Ed.placing && !Ed.newRect) return;
@@ -681,7 +746,7 @@
       Ed.drag = {type: 'newroom', svgId: svg.id, floor, x0: x, y0: y, moved: false};
       return;
     }
-    // checkpoint : posé en travers du couloir le plus proche
+    // porte : posée en travers du couloir le plus proche
     let best = null;
     for(const c of floor.corridors || []) for(const sub of parsePath(c.d)) for(let k = 1; k < sub.length; k++){
       const a = sub[k-1], b = sub[k];
@@ -689,11 +754,12 @@
       const q = {x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y)}, dist = Math.hypot(p.x - q.x, p.y - q.y);
       if(dist <= Math.max(c.w, 16) && (!best || dist < best.dist)) best = {dist, q, horiz: a.y === b.y, c};
     }
-    if(!best){ status('Clique sur un couloir : un checkpoint se pose toujours en travers d’un couloir.', 'warn'); return; }
+    if(!best){ status('Clique sur un couloir : une porte se pose toujours en travers d’un couloir.', 'warn'); return; }
     const used = new Set((floor.doors || []).map(d => d.badge));
-    let n = 1; while(used.has(`CHK-${n}`)) n++;
+    const type = $('[data-ed="door-type"]', Ed.bar).value, dt = DOOR_TYPES[type];
+    let n = 1; while(used.has(`${dt.short}-${n}`)) n++;
     const obj = {x: best.horiz ? snap(best.q.x) : best.q.x, y: best.horiz ? best.q.y : snap(best.q.y), v: best.horiz,
-      badge: `CHK-${n}`, clr: 'L1', pos: best.horiz ? 'top' : 'right', type: 'CHK', name: 'Nouveau checkpoint', note: ''};
+      badge: `${dt.short}-${n}`, clr: 'L1', pos: best.horiz ? 'top' : 'right', type, name: dt.label, note: ''};
     cancelPlacing();
     (floor.doors ||= []).push(obj);
     Ed.meta.set(obj, {file: fileOfFloor(floor), floor, arr: 'doors', added: true});
@@ -701,7 +767,7 @@
     Ed.history.push({type: 'add', obj, floor, arr: 'doors'});
     refreshBar();
     selectItem(idOf(floor, 'doors', obj), 'door');
-    status(`Checkpoint ${obj.badge} posé. Règle son nom, son niveau d’accès et son type dans l’inspecteur ; pense à une caméra.`, 'ok');
+    status(`${dt.label} « ${obj.badge} » : posé. Règle le nom et le niveau d’accès dans l’inspecteur ; pense à une caméra.`, 'ok');
     focusField('badge');
   }
 
@@ -1035,13 +1101,23 @@
       const edits = [], inserts = new Map();
       const arrNode = m => L.prop(floorsNodes[m.floorIdx ?? (file === FILES.mtf ? 0 : FLOORS.indexOf(m.floor))], m.arr);
 
+      // couloirs issus d'un même objet du fichier : on réécrit l'objet en autant de couloirs qu'il reste de morceaux
+      const grouped = obj => Ed.meta.get(obj).group?.pieces.length > 1;
+      const groups = new Map();
+      for(const obj of [...changedTouched(), ...Ed.removed]){ const m = Ed.meta.get(obj); if(m.file === file && grouped(obj)) groups.set(m.group, m); }
+      for(const [group, m] of groups){
+        const node = arrNode(m).items[m.idx], keep = group.pieces.filter(o => !Ed.removed.has(o));
+        const indent = /^[ \t]*/.exec(src.slice(src.lastIndexOf('\n', node.start - 1) + 1))[0];
+        edits.push(keep.length ? {start: node.start, end: node.end, text: keep.map(o => L.serialize(o)).join(`,\n${indent}`)}
+          : L.removalEdit(src, arrNode(m), m.idx));
+      }
       for(const obj of changedTouched()){
-        const m = Ed.meta.get(obj); if(m.file !== file) continue;
+        const m = Ed.meta.get(obj); if(m.file !== file || grouped(obj)) continue;
         const node = arrNode(m).items[m.idx];
         edits.push({start: node.start, end: node.end, text: L.serialize(obj)});
       }
       for(const obj of Ed.removed){
-        const m = Ed.meta.get(obj); if(m.file !== file) continue;
+        const m = Ed.meta.get(obj); if(m.file !== file || grouped(obj)) continue;
         edits.push(L.removalEdit(src, arrNode(m), m.idx));
       }
       for(const obj of Ed.added){
@@ -1080,7 +1156,12 @@
       $('.ed-save', Ed.bar).hidden = true; $('.ed-save input', Ed.bar).value = '';
       Ed.base = data.version; Ed.src = {...Ed.src, ...files};
       Ed.touched.clear(); Ed.added.clear(); Ed.removed.clear(); Ed.history = [];
+      const keepSel = selected();
       buildMeta();
+      if(keepSel?.kind === 'corr'){             // les numéros de couloir ont pu changer
+        selectedRoomId = keepSel.floor.corridors.includes(keepSel.obj) ? idOf(keepSel.floor, 'corridors', keepSel.obj) : null;
+        showForm();
+      }
       showIssues(data.output || '', true);
       status(`Enregistré : version ${data.version}.`, 'ok');
       refreshBar(); return;

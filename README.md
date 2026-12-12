@@ -53,7 +53,10 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
   voisins) ; commencer sur une extrémité du couloir sélectionné le prolonge. Double-clic ou Entrée : terminer, Échap : annuler.
 - **+ Salle** (mode Salles & portes) : clique-glisse un rectangle ; la salle est créée vierge (`NOUV-1`…), à renommer
   dans l'inspecteur (le code suit l'identifiant ; accès et hauteur suivent la catégorie). Elle doit longer un couloir.
-- **+ Checkpoint** : clique sur un couloir, le checkpoint se pose en travers (`CHK-1`…) ; règle nom, accès et type.
+- **+ Porte** : choisis le type (checkpoint, portail, sas, anti-souffle, fret, porte à badge) puis clique sur un couloir,
+  la porte se pose en travers ; règle son nom et son accès.
+- **Couloirs indépendants** : un objet du fichier peut regrouper des morceaux qui ne se touchent pas ; l'éditeur les
+  sépare, et n'écrit cette séparation que si l'un des morceaux est modifié. Maj+clic coupe un couloir en deux.
 - **Caméras** (bouton « Caméras ») : glisser une caméra pour la déplacer, la poignée jaune pour l'orienter (pas de 5°) ;
   le champ réellement pris en compte par la validation (130 studs, ±20°) est dessiné en jaune. Les checkpoints sont
   entourés en vert s'ils sont filmés, en rouge sinon. « + Caméra » puis un clic : la caméra est numérotée et tournée
