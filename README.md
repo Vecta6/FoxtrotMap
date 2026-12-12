@@ -52,7 +52,14 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
   Le bouton affiche le nombre d'erreurs (✖, elles bloquent l'enregistrement) et d'avertissements (⚠) ; les problèmes sont
   entourés sur la carte (rouge / jaune), et un clic dans la liste y mène. « Sur la carte » masque le calque.
   `validate.js` donne les positions avec `FOXTROT_ISSUES=1` (ligne `@issues`).
-- **Enregistrer** : message obligatoire ; refusé si la validation échoue ou si quelqu'un a enregistré entre-temps.
+- **À plusieurs** (`server/collab.mjs`, `editor/collab.js`) : tous les éditeurs travaillent sur un même brouillon, en direct
+  (curseurs, sélections, pastilles avec le nom ; cliquer une pastille mène à la personne). Les changements se fusionnent
+  propriété par propriété (la dernière valeur reçue l'emporte) ; Ctrl+Z n'annule que ses propres gestes. Le brouillon est
+  gardé en base (table `draft`) : il survit aux départs, aux coupures et aux redéploiements. Descente par flux SSE
+  (`api/collab/stream`), montée par `POST api/collab/push` ; aucune dépendance.
+  Une seule instance du MapManager doit tourner (les connexions sont en mémoire).
+- **Enregistrer** : crée une version avec le brouillon de tout le monde ; message obligatoire, refusé si la validation échoue.
+  « Abandonner tout le brouillon » revient à la dernière version, pour tous. Restaurer une version demande un brouillon vide.
 - **Couloirs** : glisser un segment pour le décaler
   (les segments voisins restent droits), glisser une extrémité ronde pour l'allonger, « + » au milieu d'un segment pour
   ajouter un point (puis glisser une moitié pour faire un décalage), Alt+clic sur un point pour le supprimer, Maj+clic sur

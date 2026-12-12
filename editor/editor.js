@@ -27,72 +27,52 @@
   const snap = v => Math.round(v / Ed.grid) * Ed.grid;
   const floorOf = lvl => ALL_FLOORS.find(f => String(f.level) === String(lvl));
   const fileOfFloor = f => f === MTF_FLOOR ? FILES.mtf : FILES.principal;
-  const isChanged = o => JSON.stringify(o) !== Ed.meta.get(o)?.orig;
+  const canon = o => JSON.stringify(Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1)));
+  const isChanged = o => canon(o) !== Ed.meta.get(o)?.orig;
+  const isHere = o => { const m = Ed.meta.get(o); return !!m && (m.floor[m.arr] || []).includes(o); };   // pas supprimé entre-temps
   const changedTouched = () => [...Ed.touched].filter(isChanged);
   const changes = () => changedTouched().length + Ed.added.size + Ed.removed.size;
+
+  const DRAFT_LABEL = '✎ Éditer la carte (brouillon en cours)';
 
   // ---------------------------------------------------------------- Démarrage
   fetch('api/me').then(r => r.ok ? r.json() : null).then(me => {
     if(!me) return;
     Ed.me = me; Ed.user = me.user;
     if(me.preview) return mountPreviewBanner(me);
-    if(me.canEdit) mountToolbar();
+    if(me.canEdit){
+      mountToolbar();
+      if(me.draft) $('[data-ed="toggle"]', Ed.bar).textContent = DRAFT_LABEL;
+    }
   }).catch(() => {});
 
-  async function loadSources(){
-    const r = await fetch('api/map', {cache: 'no-store'});
-    if(!r.ok) throw new Error('impossible de charger la carte');
-    const {version, files} = await r.json();
-    Ed.base = version; Ed.src = files;
-    buildMeta();
-  }
-
-  // Associe chaque salle / porte en mémoire à sa position dans le texte source.
-  function buildMeta(){
-    Ed.meta.clear();
-    const pairs = [
-      [FILES.principal, L.locate(Ed.src[FILES.principal], 'FLOORS').items, FLOORS],
-      [FILES.mtf, [L.locate(Ed.src[FILES.mtf], 'MTF_FLOOR')], [MTF_FLOOR]],
-    ];
-    for(const [file, nodes, floors] of pairs){
-      if(nodes.length !== floors.length) throw new Error('carte modifiée depuis le chargement de la page');
-      floors.forEach((fl, i) => {
-        for(const arr of ['rooms', 'doors', 'corridors', 'cameras']){
-          const node = L.prop(nodes[i], arr);
-          if(arr === 'corridors' && node){ loadCorridors(Ed.src[file], node, {file, floor: fl, floorIdx: i, arr}); continue; }
-          const list = fl[arr] || [];
-          if((node?.items.length || 0) !== list.length) throw new Error('carte modifiée depuis le chargement de la page');
-          list.forEach((obj, idx) => Ed.meta.set(obj, {file, floor: fl, floorIdx: i, arr, idx, orig: JSON.stringify(obj)}));
-        }
-      });
-    }
-  }
-
-  // Dans le fichier, un même couloir {d, w} peut regrouper des morceaux qui ne se touchent pas
-  // (« M … M … »). Dans l'éditeur, chaque morceau devient un couloir indépendant. Les morceaux d'un
-  // même objet partagent leur "groupe" : le fichier n'est réécrit que si l'un d'eux change.
-  function loadCorridors(src, node, base){
-    const mem = base.floor.corridors || [], out = [], metas = [];
-    const stale = () => { throw new Error('carte modifiée depuis le chargement de la page'); };
-    let ptr = 0;
-    node.items.forEach((item, idx) => {
-      const dn = L.prop(item, 'd'), d = dn && src.slice(dn.start + 1, dn.end - 1);
-      const wn = L.prop(item, 'w'), parts = splitPath(d, +src.slice(wn.start, wn.end));
-      let pieces;
-      if(mem[ptr]?.d === d){
-        const o = mem[ptr++];
-        pieces = parts.length < 2 ? [o] : parts.map(part => ({...o, d: part}));
-      } else {                                   // déjà séparé (retour en mode édition)
-        pieces = mem.slice(ptr, ptr += parts.length);
-        if(pieces.length !== parts.length || pieces.some((o, k) => o.d !== parts[k])) stale();
-      }
-      const group = {pieces};
-      pieces.forEach(o => { out.push(o); metas.push([o, {...base, idx, group, orig: JSON.stringify(o)}]); });
-    });
-    if(ptr !== mem.length) stale();
-    if(out.length !== mem.length) mem.splice(0, mem.length, ...out);
-    metas.forEach(([o, m]) => Ed.meta.set(o, m));
-  }
+  // ---------------------------------------------------------------- À plusieurs (editor/collab.js)
+  let remoteTimer = 0;
+  const Co = FoxCollab({
+    Ed, L, FILES, canon, isChanged, isHere, floorOf,
+    splitPath: (d, w) => splitPath(d, w), selected: () => selected(), freeId: b => freeId(b),
+    post: (...a) => post(...a), status: (...a) => status(...a),
+    // les numéros de porte, couloir et caméra changent quand un autre en ajoute ou en retire
+    keepSelection(obj){ const m = obj && Ed.meta.get(obj); selectedRoomId = obj && isHere(obj) ? idOf(m.floor, m.arr, obj) : null; },
+    onState(s){
+      if(!Ed.on) return;
+      const who = s.by || 'Quelqu’un';
+      if(s.why === 'saved' && s.by !== Ed.user?.name) status(`${who} a enregistré la version ${s.version}.`, 'ok');
+      if(s.why === 'restored') status(`${who} a restauré une ancienne version.`, 'warn');
+      if(s.why === 'discarded') status(`${who} a abandonné le brouillon : retour à la version ${s.version}.`, 'warn');
+      fillFind(); refreshBar(); rerender();
+      if(selected()) showForm(); else emptyInspector();
+    },
+    onRemote(m, keep, lost, hit){
+      if(!Ed.on) return;
+      const who = Co.peers().find(p => p.c === m.c)?.name || 'Quelqu’un';
+      this.keepSelection(keep);
+      if(lost){ emptyInspector(); refreshTool(); status(`${who} a supprimé l’élément que tu avais sélectionné.`, 'warn'); }
+      else if(hit) syncForm(true);
+      refreshBar(true); rerender();
+    },
+    onPeers(){ if(Ed.on){ refreshPeers(); rerender(); } },
+  });
 
   // ---------------------------------------------------------------- Barre d'outils
   const TOOLS = [
@@ -113,6 +93,8 @@
         <datalist id="ed-find-list"></datalist>
       </span>
       <span class="ed-only ed-right">
+        <span class="ed-off" title="Tes modifications sont gardées ici et partiront dès le retour de la connexion. Ne ferme pas cet onglet.">Hors ligne</span>
+        <span class="ed-peers" aria-label="Autres personnes en train d’éditer"></span>
         <button class="ed-btn" data-ed="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button>
         <button class="ed-btn" data-ed="redo" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir">↷</button>
         <button class="ed-btn" data-ed="layers" title="Choisir ce qui est affiché sur la carte">Affichage</button>
@@ -130,6 +112,7 @@
         <label>Description, visible dans l’historique<input name="msg" maxlength="200" required autocomplete="off"></label>
         <div class="ed-actions"><button class="ed-btn ed-primary" type="submit">Enregistrer</button>
         <button class="ed-btn" type="button" data-ed="cancel-save">Continuer à modifier</button></div>
+        <button class="ed-btn ed-danger" type="button" data-ed="discard">Abandonner tout le brouillon</button>
       </form>`;
     document.body.append(bar);
     Ed.bar = bar; Ed.status = $('.ed-status', bar);
@@ -161,6 +144,8 @@
       else if(act === 'layers') b.classList.toggle('active', document.body.classList.toggle('ed-show-layers'));
       else if(act === 'check') toggleIssues();
       else if(act === 'save') openSave();
+      else if(act === 'discard') discard(b);
+      else if(act === 'peer') gotoPeer(b.dataset.peer);
       else if(act === 'cancel-save') $('.ed-save', bar).hidden = true;
     });
     rail.addEventListener('click', e => { const b = e.target.closest('[data-ed-tool]'); if(b){ setTool(b.dataset.edTool); b.blur(); } });
@@ -208,8 +193,9 @@
     const el = Ed.status;
     el.textContent = text; el.dataset.kind = kind;
   }
-  function refreshBar(){
-    scheduleAnalysis();
+  function refreshBar(remote = false){
+    if(!remote) Co.changed();
+    scheduleAnalysis(remote ? 1500 : 300);
     const n = changes();
     const save = $('[data-ed="save"]', Ed.bar);
     save.disabled = n === 0;
@@ -279,32 +265,128 @@
   async function toggle(){
     const tabs = document.getElementById('view-tabs'), insp = document.getElementById('inspector');
     if(Ed.on){
-      if(changes() && !confirmLeave()) return;
       setTool('select');
+      if(!await Co.flush(3000) && !confirmLeave()) return;
+      Co.leave();
       Ed.on = false; document.querySelector('.ed-issues')?.remove(); document.querySelector('.ed-help')?.remove();
       document.body.classList.remove('ed-on', 'ed-show-layers');
+      const n = changes();
       $('[data-ed="layers"]', Ed.bar).classList.remove('active');
-      $('[data-ed="toggle"]', Ed.bar).textContent = '✎ Éditer la carte';
+      $('[data-ed="toggle"]', Ed.bar).textContent = n ? DRAFT_LABEL : '✎ Éditer la carte';
       $('.ed-save', Ed.bar).hidden = true;
-      Ed.tabsHome.append(tabs); Ed.bar.append(Ed.status); refreshTool();
+      Ed.tabsHome.append(tabs); Ed.bar.append(Ed.status); refreshTool(); refreshPeers();
       status('');
-      if(changes()) return location.reload();   // abandon des modifications : on repart des données serveur
+      if(n) return location.reload();          // hors édition, on voit la version enregistrée, pas le brouillon
       selectedRoomId = null; insp.innerHTML = Ed.inspHome;
       rerender();
       return;
     }
-    const lvl = visibleLevel();
-    try { status('Chargement…'); await loadSources(); }
-    catch(e){ status(`${e.message} — recharge la page.`, 'err'); return; }
+    const lvl = visibleLevel(), btn = $('[data-ed="toggle"]', Ed.bar);
+    if(btn.disabled) return;
+    let state;
+    btn.disabled = true;
+    try { status('Chargement…'); state = await Co.join(); }
+    catch(e){ Co.leave(); status(`${e.message} — recharge la page.`, 'err'); return; }
+    finally { btn.disabled = false; }
     Ed.on = true; Ed.tabsHome = tabs.parentElement; Ed.inspHome ||= insp.innerHTML;
     fullscreenLevel = null; fsInspectorOpen = false;
     $('.ed-tabs', Ed.bar).append(tabs); Ed.foot.prepend(Ed.status);
     document.body.classList.add('ed-on');
-    $('[data-ed="toggle"]', Ed.bar).textContent = '← Quitter';
-    status(''); fillFind(); showLevel(lvl);
+    btn.textContent = '← Quitter';
+    const by = [...new Set(state.draft.map(d => d.by).filter(Boolean))], n = changes();
+    status(n ? `Brouillon en cours : ${n} modification(s) pas encore enregistrée(s)${by.length ? ` (${by.join(', ')})` : ''}.` : '');
+    fillFind(); showLevel(lvl);
     selectedRoomId = null; emptyInspector();
-    refreshBar(); refreshTool();
+    refreshBar(); refreshTool(); refreshPeers();
     rerender();
+    animatePeers();
+  }
+
+  // ---------------------------------------------------------------- Les autres : pastilles, curseurs, sélections
+  const initials = n => n.trim().split(/\s+/).map(w => [...w][0]).slice(0, 2).join('').toUpperCase() || '?';
+  const peerFloor = p => p.p && floorOf(p.p.l);
+  function refreshPeers(){
+    const list = Ed.on ? Co.peers() : [];
+    $('.ed-peers', Ed.bar).innerHTML = list.map(p => {
+      const f = peerFloor(p), where = !f ? '' : f === MTF_FLOOR ? ' · complexe MTF' : ` · niveau ${f.level}`;
+      return `<button data-ed="peer" data-peer="${esc(p.c)}" style="--c:${p.color}" title="${esc(p.name)}${where} — cliquer pour y aller">${esc(initials(p.name))}</button>`;
+    }).join('');
+    document.querySelectorAll('#view-tabs [data-view]').forEach(b => {
+      const here = list.filter(p => p.p?.l === b.dataset.view);
+      b.querySelector('.ed-dots')?.remove();
+      if(here.length) b.insertAdjacentHTML('beforeend', `<span class="ed-dots">${here.map(p => `<i style="background:${p.color}"></i>`).join('')}</span>`);
+    });
+  }
+  function gotoPeer(c){
+    const p = Co.peers().find(q => q.c === c), f = p && peerFloor(p); if(!f) return;
+    if(!showLevel(f.level)){ status(`${p.name} est sur la page ${f === MTF_FLOOR ? 'Complexe MTF & O5' : 'Complexe Principal'}.`); return; }
+    focusOn(f, p.p.x, p.p.y);
+  }
+  // Contour coloré de ce que chacun a sélectionné.
+  function decoratePeers(){
+    for(const p of Co.peers()){
+      const o = p.p?.s && Co.objOf(p.p.s), m = o && Ed.meta.get(o), svg = m && document.getElementById(`svg-${m.floor.level}`);
+      if(!svg) continue;
+      const u = unit(svg), tag = (x, y) => `<g transform="translate(${x} ${y}) scale(${u})"><rect x="0" y="-17" width="${p.name.length * 6.6 + 12}" height="16" rx="3" fill="${p.color}"/><text x="6" y="-5" font-size="11">${esc(p.name)}</text></g>`;
+      let h = '';
+      if(m.arr === 'rooms') h = `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="4"/>${tag(o.x, o.y)}`;
+      else if(m.arr === 'corridors'){ const s = parsePath(o.d)[0]?.[0]; h = `<path class="wide" d="${esc(o.d)}" stroke-width="${+o.w || 10}"/>${s ? tag(s.x, s.y) : ''}`; }
+      else { const r = Math.max(13, 11 * u); h = `<circle cx="${o.x}" cy="${o.y}" r="${r}"/>${tag(o.x + r, o.y - r / 2)}`; }
+      layer(svg, 'ed-peer-sel', h).style.setProperty('--c', p.color);
+    }
+  }
+  // Curseurs : posés par-dessus la page, et lissés entre deux positions reçues.
+  const cursors = new Map();
+  function animatePeers(){
+    if(!Ed.on){ for(const el of cursors.values()) el.remove(); cursors.clear(); return; }
+    requestAnimationFrame(animatePeers);
+    const live = new Set();
+    for(const p of Co.peers()){
+      const f = p.p?.on ? peerFloor(p) : null, svg = f ? document.getElementById(`svg-${f.level}`) : null, wrap = svg?.closest('.svg-wrap');
+      if(!wrap) continue;
+      p.at ||= {x: p.p.x, y: p.p.y, l: p.p.l};
+      if(p.at.l !== p.p.l) Object.assign(p.at, p.p);
+      p.at.x += (p.p.x - p.at.x) * .35; p.at.y += (p.p.y - p.at.y) * .35;
+      const ctm = svg.getScreenCTM(), b = wrap.getBoundingClientRect(); if(!ctm) continue;
+      const X = p.at.x * ctm.a + ctm.e, Y = p.at.y * ctm.d + ctm.f;
+      if(X < b.left || X > b.right || Y < b.top || Y > b.bottom) continue;
+      let el = cursors.get(p.c);
+      if(!el){
+        el = document.createElement('div'); el.className = 'ed-cursor'; el.style.setProperty('--c', p.color);
+        el.innerHTML = `<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l15 8.5-6.6 1.4L6 17z"/></svg><span></span>`;
+        el.lastChild.textContent = p.name;
+        document.body.append(el); cursors.set(p.c, el);
+      }
+      el.style.transform = `translate(${X}px,${Y}px)`; live.add(p.c);
+    }
+    for(const [c, el] of cursors) if(!live.has(c)){ el.remove(); cursors.delete(c); }
+    sendPresence();
+  }
+  let pointer = {x: 0, y: 0, on: false};
+  window.addEventListener('pointermove', e => {
+    if(!Ed.on) return;
+    const svg = document.getElementById(`svg-${activeView}`), b = svg?.closest('.svg-wrap').getBoundingClientRect();
+    if(!b || e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom){ pointer.on = false; return; }
+    const p = svgPoint(svg, e);
+    pointer = {x: Math.round(p.x), y: Math.round(p.y), on: true};
+  }, true);
+  document.addEventListener('pointerleave', () => { pointer.on = false; });
+  function sendPresence(){
+    const s = selected();
+    Co.setPresence({l: String(activeView), ...pointer, s: s ? Co.uidOf(s.obj) : null});
+  }
+
+  // Le brouillon est commun : l'abandonner concerne tout le monde, d'où la seconde confirmation.
+  async function discard(b){
+    if(b.dataset.armed !== '1'){
+      const n = Co.peers().length;
+      b.dataset.armed = '1'; b.textContent = n ? `Tout perdre, pour toi et ${n} autre${n > 1 ? 's' : ''} ? Clique pour confirmer` : 'Tout perdre ? Clique pour confirmer';
+      setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Abandonner tout le brouillon'; }, 5000);
+      return;
+    }
+    const {status: st, data} = await post('api/collab/discard', {}).catch(e => ({status: 0, data: {error: e.message}}));
+    $('.ed-save', Ed.bar).hidden = true;
+    if(st !== 200) status(data.error || `Erreur ${st}`, 'err');
   }
   function emptyInspector(){
     const insp = document.getElementById('inspector'); if(!insp) return;
@@ -330,11 +412,11 @@
   function confirmLeave(){
     if(Ed.leaveArmed){ Ed.leaveArmed = false; return true; }
     Ed.leaveArmed = true;
-    status(`${changes()} modification(s) non enregistrée(s) : clique encore pour tout abandonner.`, 'warn');
+    status('Tes dernières modifications ne sont pas encore parties au serveur : clique encore pour quitter sans elles.', 'warn');
     setTimeout(() => { Ed.leaveArmed = false; }, 4000);
     return false;
   }
-  window.addEventListener('beforeunload', e => { if(Ed.on && changes()){ e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('beforeunload', e => { if(Ed.on && Co.pending()){ e.preventDefault(); e.returnValue = ''; } });
 
   // ---------------------------------------------------------------- Rendu
   const baseRender = window.renderAll;
@@ -357,6 +439,7 @@
   function decorate(){
     decorateCorridors();
     decorateCameras();
+    decoratePeers();
     decorateIssues();
     if(Ed.newRect){
       const n = Ed.newRect, svg = document.getElementById(`svg-${n.floor.level}`);
@@ -416,18 +499,24 @@
   // Toute nouvelle modification passe par ici : elle efface ce qui pouvait être rétabli.
   function push(h){ Ed.history.push(h); Ed.redo = []; if(Ed.history.length > 2000) Ed.history.shift(); }
   function remember(obj){ push({type: 'edit', obj, before: snapshot(obj)}); }
-  function touch(obj){ if(!Ed.added.has(obj)) Ed.touched.add(obj); refreshBar(); }
+  function touch(obj){ if(!isHere(obj)) return; if(!Ed.added.has(obj)) Ed.touched.add(obj); refreshBar(); }
 
   // Applique une étape et renvoie son inverse. « new » dans meta : absent du fichier chargé.
   function applyStep(h){
+    if(h.type === 'none') return h;
     if(h.type === 'edit'){
+      if(!isHere(h.obj)) return {type: 'none'};   // supprimé par quelqu'un d'autre
       const back = {type: 'edit', obj: h.obj, before: snapshot(h.obj)};
       for(const k of Object.keys(h.obj)) if(!(k in h.before)) delete h.obj[k];
       Object.assign(h.obj, h.before);
       if(!Ed.added.has(h.obj)) Ed.touched.add(h.obj);
       return back;
     }
-    const list = h.floor[h.arr], isNew = !!Ed.meta.get(h.obj)?.added;
+    const list = h.floor[h.arr];
+    if(list.includes(h.obj) !== (h.type === 'add')) return {type: 'none'};
+    // effacé du fichier par un enregistrement : le remettre, c'est l'ajouter
+    if(!Ed.meta.has(h.obj)) Ed.meta.set(h.obj, {file: fileOfFloor(h.floor), floor: h.floor, arr: h.arr, added: true});
+    const isNew = !!Ed.meta.get(h.obj).added;
     if(h.type === 'add'){
       const index = list.indexOf(h.obj);
       if(selectedRoomId === idOf(h.floor, h.arr, h.obj)) selectedRoomId = null;
@@ -444,7 +533,10 @@
     if(!from.length || Ed.drag) return;
     const keep = selected(), done = [];
     let h;
-    do { h = from.pop(); if(!h) break; done.push({...applyStep(h), chain: done.length > 0}); } while(h.chain);
+    do {                                         // un geste devenu sans objet est sauté
+      done.length = 0;
+      do { h = from.pop(); if(!h) break; done.push({...applyStep(h), chain: done.length > 0}); } while(h.chain);
+    } while(from.length && done.every(d => d.type === 'none'));
     to.push(...done);
     if(keep && keep.floor[ARR[keep.kind]].includes(keep.obj)) selectedRoomId = idOf(keep.floor, ARR[keep.kind], keep.obj);
     else selectedRoomId = null;
@@ -1415,7 +1507,7 @@
   }
 
   async function restore(id, btn){
-    if(Ed.on && changes()){ status('Enregistre ou abandonne tes modifications avant de restaurer une version.', 'err'); return; }
+    if(Ed.on && changes()){ status('Enregistrez ou abandonnez le brouillon avant de restaurer une version.', 'err'); return; }
     if(btn.dataset.armed !== '1'){
       btn.dataset.armed = '1'; btn.textContent = 'Confirmer ?';
       setTimeout(() => { btn.dataset.armed = ''; btn.textContent = 'Restaurer'; }, 4000);
@@ -1525,8 +1617,9 @@
   document.addEventListener('toggle', e => { if(e.target.matches?.('.ed-form details')) Ed.adv = e.target.open; }, true);
 
   // Met à jour les champs X/Y/L/P pendant un glisser, sans reconstruire le formulaire.
-  function syncForm(){
+  function syncForm(all = false){
     const sel = selected(); if(!sel) return;
+    if(all && !document.activeElement?.matches?.('[data-ed-field]')) return showForm();
     document.querySelectorAll('.ed-form [data-ed-field]').forEach(inp => {
       const k = inp.dataset.edField;
       if(['x', 'y', 'w', 'h', 'dim', 'd', 'deg'].includes(k) && document.activeElement !== inp) inp.value = sel.obj[k] ?? '';
@@ -1702,8 +1795,11 @@
   // Après chaque modification, la carte (non enregistrée) passe la même validation que l'enregistrement.
   let analysisTimer = 0, analysisBusy = false, analysisAgain = false;
   // Cadence fixe (pas de remise à zéro) : l'analyse tourne aussi pendant qu'on glisse un élément.
+  let analysisAt = 0;
   function scheduleAnalysis(delay = 300){
-    if(!Ed.on || analysisTimer) return;
+    const at = Date.now() + delay;
+    if(!Ed.on || (analysisTimer && analysisAt <= at)) return;
+    clearTimeout(analysisTimer); analysisAt = at;   // les gestes des autres attendent plus longtemps que les nôtres
     analysisTimer = setTimeout(() => { analysisTimer = 0; analyse(); }, delay);
   }
   async function analyse(){
@@ -1747,26 +1843,19 @@
     finally { saving = false; }
   }
   async function sendSave(message){
-    let files;
-    try { files = buildFiles(); } catch(e){ status(e.message, 'err'); return; }
     status('Enregistrement…');
-    const {status: st, data} = await post('api/map', {base: Ed.base, message, files}, 30000);
-    if(st === 200){
+    if(!await Co.flush()){ status('Connexion perdue : rien n’est enregistré pour l’instant. Réessaie au retour.', 'err'); return; }
+    let files, uids;
+    try { files = buildFiles(); uids = Co.layout(); } catch(e){ status(e.message, 'err'); return; }
+    const {status: st, data} = await post('api/map', {base: Ed.base, seq: Co.seq(), message, files, uids}, 30000);
+    if(st === 200){                             // la nouvelle base arrive par le flux, comme chez les autres
       $('.ed-save', Ed.bar).hidden = true; $('.ed-save input', Ed.bar).value = '';
-      Ed.base = data.version; Ed.src = {...Ed.src, ...files};
-      Ed.touched.clear(); Ed.added.clear(); Ed.removed.clear(); Ed.history = []; Ed.redo = [];
-      const keepSel = selected();
-      buildMeta();
-      if(keepSel?.kind === 'corr'){             // les numéros de couloir ont pu changer
-        selectedRoomId = keepSel.floor.corridors.includes(keepSel.obj) ? idOf(keepSel.floor, 'corridors', keepSel.obj) : null;
-        showForm();
-      }
       setAnalysis({...data, ok: true});
-      status(`Enregistré : version ${data.version}.`, 'ok');
-      refreshBar(); return;
+      status(data.unchanged ? 'Rien de nouveau à enregistrer.' : `Enregistré : version ${data.version}.`, 'ok');
+      return;
     }
     if(st === 422){ setAnalysis({...data, ok: false}); renderIssues(); status('Refusé : la validation a trouvé des erreurs (voir la liste).', 'err'); return; }
-    if(st === 409){ status('Quelqu’un a enregistré entre-temps. Recharge la page (tes modifications seront perdues).', 'err'); return; }
+    if(st === 409){ status('Quelqu’un vient d’enregistrer au même moment. Rien n’est perdu : réessaie.', 'warn'); return; }
     status(data.error || `Erreur ${st}`, 'err');
   }
 

@@ -211,3 +211,21 @@ body.ed-on .ed-history{top:60px;bottom:46px}
   .ed-types.open{top:auto;height:36vh;width:100%;overflow:auto}
   body.ed-on .sidebar{grid-column:1/-1;border-left:0;border-top:1px solid var(--border)}
 }
+
+/* ------------------------------------------------ À plusieurs */
+.ed-peers{display:inline-flex}
+.ed-peers button{width:30px;height:30px;margin-left:-6px;padding:0;border-radius:50%;border:2px solid var(--panel);background:var(--c);color:#0b1118;font:700 11px system-ui,sans-serif;cursor:pointer}
+.ed-peers button:first-child{margin-left:0}
+.ed-peers button:hover,.ed-peers button:focus-visible{outline:2px solid var(--c);z-index:1}
+.ed-dots{display:inline-flex;gap:3px;margin-left:6px}
+.ed-dots i{width:7px;height:7px;border-radius:50%}
+.ed-cursor{position:fixed;left:0;top:0;z-index:900;pointer-events:none;will-change:transform}
+.ed-cursor path{fill:var(--c);stroke:#0b1118;stroke-width:1.2;stroke-linejoin:round}
+.ed-cursor span{position:absolute;left:14px;top:15px;padding:2px 7px;border-radius:4px;background:var(--c);color:#0b1118;font:600 11.5px system-ui,sans-serif;white-space:nowrap}
+.ed-peer-sel{pointer-events:none}
+.ed-peer-sel>rect,.ed-peer-sel>circle{fill:none;stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke}
+.ed-peer-sel>path{fill:none;stroke:var(--c);opacity:.35}
+.ed-peer-sel text{fill:#0b1118;font:600 11px system-ui,sans-serif}
+.ed-off{display:none;padding:5px 10px;border-radius:8px;background:#422006;color:#fde68a;font-weight:600}
+body.ed-offline .ed-off{display:inline}
+.ed-save>.ed-danger{align-self:flex-start;font-size:12px;padding:5px 10px}

@@ -11,9 +11,10 @@ import { execFile } from 'node:child_process';
 import { createReadStream, statSync, readFileSync, mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join, resolve, extname, sep, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
-import { timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { createCollab } from './collab.mjs';
 
 const run = promisify(execFile);
 const SITE = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -65,6 +66,8 @@ if (!current) {
   console.log('Base vide : carte importée depuis data/.');
 }
 
+const collab = createCollab({ db, getCurrent: () => current });
+
 // ---------- Validation ----------
 let queue = Promise.resolve();
 function serialized(fn) { const p = queue.then(fn, fn); queue = p.catch(() => {}); return p; }
@@ -77,7 +80,19 @@ function readOutput(ok, text) {
   return { ok, output: text.replace(/^@issues .*\n?/m, ''), issues };
 }
 
-async function validate(files) {
+// À plusieurs, chaque navigateur fait analyser le même brouillon : un seul calcul par contenu.
+const checks = new Map();
+function validate(files) {
+  const h = createHash('sha1');
+  for (const f of DATA_FILES) h.update(files[f]).update('\0');
+  const key = h.digest('hex');
+  if (!checks.has(key)) {
+    checks.set(key, runValidate(files));
+    if (checks.size > 40) checks.delete(checks.keys().next().value);
+  }
+  return checks.get(key);
+}
+async function runValidate(files) {
   const dir = mkdtempSync(join(tmpdir(), 'foxtrot-'));
   try {
     for (const f of DATA_FILES) writeFileSync(join(dir, f), files[f]);
@@ -206,7 +221,7 @@ async function route(req, res) {
   }
 
   if (path === '/api/me') return json(res, 200, {
-    user, canEdit: !preview && canEdit(user), canRestore: user.roles.includes('admin'), version: current.id,
+    user, canEdit: !preview && canEdit(user), canRestore: user.roles.includes('admin'), version: current.id, draft: collab.count(),
     preview: preview && { id: preview.id, at: preview.at, user_name: preview.user_name, message: preview.message },
   });
 
@@ -218,6 +233,7 @@ async function route(req, res) {
     return serialized(async () => {
       if (body.base !== current.id)
         return json(res, 409, { error: "la carte a été modifiée entre-temps : recharge avant d'enregistrer", version: current.id });
+      if (!collab.covers(body.seq)) return json(res, 409, { error: 'brouillon trop ancien : réessaie' });
       const files = { ...current.files };
       for (const [f, content] of Object.entries(body.files ?? {})) {
         if (!DATA_FILES.includes(f) || typeof content !== 'string') return json(res, 400, { error: `fichier invalide : ${f}` });
@@ -228,9 +244,23 @@ async function route(req, res) {
       if (!v.ok) return json(res, 422, { error: 'validation refusée', output: v.output.slice(-20000), issues: v.issues });
       const message = (String(body.message || '').trim() || 'Modification de la carte').slice(0, 200);
       const id = addVersion(user, message, files);
+      collab.rebased('saved', user.name, body.uids, body.seq);
       console.log(`[v${id}] ${user.name} : ${message}`);
       return json(res, 200, { version: id, output: v.output, issues: v.issues });
     });
+  }
+
+  // Édition à plusieurs (server/collab.mjs).
+  if (path.startsWith('/api/collab/')) {
+    if (preview || !canEdit(user)) return json(res, 403, { error: "droit d'édition requis" });
+    if (path === '/api/collab/stream' && req.method === 'GET') return collab.stream(req, res, user, url.searchParams.get('cid'));
+    if (path === '/api/collab/push' && req.method === 'POST') return json(res, 200, collab.push(user, await readJson(req)));
+    if (path === '/api/collab/discard' && req.method === 'POST') return serialized(async () => {
+      console.log(`Brouillon abandonné par ${user.name} (${collab.count()} élément(s)).`);
+      collab.discard(user.name);
+      return json(res, 200, { ok: true });
+    });
+    return json(res, 404, { error: 'inconnu' });
   }
 
   // Vérification sans enregistrer (bouton « Vérifier » de l'éditeur).
@@ -258,7 +288,9 @@ async function route(req, res) {
     if (vm[2] && req.method === 'POST') {
       if (!user.roles.includes('admin')) return json(res, 403, { error: 'admin requis' });
       return serialized(async () => {
+        if (collab.count()) return json(res, 409, { error: 'Un brouillon est en cours : enregistrez-le ou abandonnez-le avant de restaurer une version.' });
         const id = addVersion(user, `Retour à la version ${row.id}`, JSON.parse(row.files), row.id);
+        collab.rebased('restored', user.name);
         console.log(`[v${id}] ${user.name} : retour à v${row.id}`);
         return json(res, 200, { version: id });
       });
@@ -270,10 +302,15 @@ async function route(req, res) {
   return serveStatic(res, path);
 }
 
-http.createServer((req, res) => {
+const server = http.createServer((req, res) => {
   route(req, res).catch(e => {
     if (e.status) return json(res, e.status, { error: e.message });
     console.error(e);
     if (!res.headersSent) send(res, 500, 'Erreur interne');
   });
 }).listen(cfg.port, () => console.log(`MapManager sur le port ${cfg.port}, version v${current.id}${cfg.dev ? ' — DEV' : ''}`));
+
+// Redéploiement : le brouillon est écrit avant l'arrêt, les navigateurs se reconnectent tout seuls.
+for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => {
+  collab.close(); server.close(); setTimeout(() => process.exit(0), 300);
+});
