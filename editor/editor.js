@@ -374,6 +374,7 @@
   window.addEventListener('pointermove', e => {
     if(Ed.drawing){ drawingHover(e); }
     const d = Ed.drag; if(!d) return;
+    if(e.isTrusted && !(e.buttons & 1)) return endDrag();   // bouton relâché hors de la fenêtre
     const svg = document.getElementById(d.svgId); if(!svg) return;
     if(d.type === 'corr') return corrDragMove(d, svgPoint(svg, e));
     if(d.type === 'cam') return camDragMove(d, svgPoint(svg, e));
@@ -392,12 +393,14 @@
     }
     touch(r); rerender(); syncForm();
   });
-  window.addEventListener('pointerup', () => {
+  const endDrag = () => {
     if(Ed.drag?.type === 'corr' && Ed.drag.moved) corrDragEnd(Ed.drag);
     if(Ed.drag?.type === 'newroom'){ const d = Ed.drag; Ed.drag = null; return newRoomEnd(d); }
     if(Ed.drag?.moved){ Ed.blockClick = true; setTimeout(() => { Ed.blockClick = false; }, 0); }
     Ed.drag = null;
-  });
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
   area.addEventListener('click', e => { if(Ed.blockClick){ e.stopPropagation(); Ed.blockClick = false; } }, true);
 
   // « dim » (ex. '325 × 170 × 20') suit la largeur et la profondeur ; la hauteur est gardée.
@@ -1289,30 +1292,29 @@
     return out;
   }
 
-  async function post(url, body){
-    const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  async function post(url, body, timeout = 120000){
+    const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: AbortSignal.timeout(timeout)});
     return {status: r.status, data: await r.json().catch(() => ({}))};
   }
 
   // ---------------------------------------------------------------- Analyse en direct
   // Après chaque modification, la carte (non enregistrée) passe la même validation que l'enregistrement.
   let analysisTimer = 0, analysisBusy = false, analysisAgain = false;
-  function scheduleAnalysis(delay = 450){
-    if(!Ed.on) return;
-    clearTimeout(analysisTimer);
-    analysisTimer = setTimeout(analyse, delay);
+  // Cadence fixe (pas de remise à zéro) : l'analyse tourne aussi pendant qu'on glisse un élément.
+  function scheduleAnalysis(delay = 300){
+    if(!Ed.on || analysisTimer) return;
+    analysisTimer = setTimeout(() => { analysisTimer = 0; analyse(); }, delay);
   }
   async function analyse(){
     if(!Ed.on) return;
-    if(Ed.drag?.moved) return scheduleAnalysis();          // on attend la fin du glisser
     if(analysisBusy){ analysisAgain = true; return; }
     analysisBusy = true;
     try {
-      const {status: st, data} = await post('api/validate', {files: buildFiles()});
+      const {status: st, data} = await post('api/validate', {files: buildFiles()}, 15000);
       if(st !== 200) throw new Error(data.error || `erreur ${st}`);
       setAnalysis(data);
     } catch(e){ setAnalysis({ok: null, output: '', issues: null, failed: e.message}); }
-    analysisBusy = false;
+    finally { analysisBusy = false; }
     if(analysisAgain){ analysisAgain = false; scheduleAnalysis(0); }
   }
   function setAnalysis(data){
@@ -1326,7 +1328,7 @@
       ? ['Analyse', errs && `✖ ${errs}`, warns && `⚠ ${warns}`].filter(Boolean).join(' ') : 'Analyse ✔';
     b.dataset.kind = failed ? 'warn' : errs ? 'err' : warns ? 'warn' : 'ok';
     if(document.querySelector('.ed-issues')) renderIssues();
-    if(Ed.on && !Ed.drag) rerender();
+    if(Ed.on) rerender();
   }
 
   async function save(message){
