@@ -228,4 +228,6 @@ body.ed-on .ed-history{top:60px;bottom:46px}
 .ed-peer-sel text{fill:#0b1118;font:600 11px system-ui,sans-serif}
 .ed-off{display:none;padding:5px 10px;border-radius:8px;background:#422006;color:#fde68a;font-weight:600}
 body.ed-offline .ed-off{display:inline}
-.ed-save>.ed-danger{align-self:flex-start;font-size:12px;padding:5px 10px}
+.ed-leave:not([hidden]){position:absolute;left:10px;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:8px;width:min(320px,calc(100vw - 20px));padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--border);box-shadow:0 20px 50px -10px rgba(0,0,0,.85)}
+.ed-leave .ed-hint{margin:0 0 4px}
+.ed-leave .ed-btn{white-space:normal}

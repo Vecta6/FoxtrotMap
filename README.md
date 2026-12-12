@@ -59,7 +59,7 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
   (`api/collab/stream`), montée par `POST api/collab/push` ; aucune dépendance.
   Une seule instance du MapManager doit tourner (les connexions sont en mémoire).
 - **Enregistrer** : crée une version avec le brouillon de tout le monde ; message obligatoire, refusé si la validation échoue.
-  « Abandonner tout le brouillon » revient à la dernière version, pour tous. Restaurer une version demande un brouillon vide.
+  « ← Quitter » propose d'enregistrer, de garder le brouillon ou de tout abandonner (retour à la dernière version, pour tous). Restaurer une version demande un brouillon vide.
 - **Couloirs** : glisser un segment pour le décaler
   (les segments voisins restent droits), glisser une extrémité ronde pour l'allonger, « + » au milieu d'un segment pour
   ajouter un point (puis glisser une moitié pour faire un décalage), Alt+clic sur un point pour le supprimer, Maj+clic sur

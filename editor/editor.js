@@ -112,8 +112,15 @@
         <label>Description, visible dans l’historique<input name="msg" maxlength="200" required autocomplete="off"></label>
         <div class="ed-actions"><button class="ed-btn ed-primary" type="submit">Enregistrer</button>
         <button class="ed-btn" type="button" data-ed="cancel-save">Continuer à modifier</button></div>
-        <button class="ed-btn ed-danger" type="button" data-ed="discard">Abandonner tout le brouillon</button>
-      </form>`;
+      </form>
+      <div class="ed-leave" role="dialog" aria-label="Quitter l’édition" hidden>
+        <strong>Quitter l’édition</strong>
+        <p class="ed-hint"></p>
+        <button class="ed-btn ed-primary" data-ed="leave-save">Enregistrer et quitter</button>
+        <button class="ed-btn" data-ed="leave-keep">Quitter en gardant le brouillon</button>
+        <button class="ed-btn ed-danger" data-ed="discard">Tout abandonner et quitter</button>
+        <button class="ed-btn" data-ed="leave-cancel">Continuer à modifier</button>
+      </div>`;
     document.body.append(bar);
     Ed.bar = bar; Ed.status = $('.ed-status', bar);
 
@@ -137,6 +144,9 @@
       const b = e.target.closest('[data-ed]'); if(!b) return;
       const act = b.dataset.ed;
       if(act === 'toggle') toggle();
+      else if(act === 'leave-save'){ openSave(); Ed.quitAfter = true; $('.ed-save [type=submit]', bar).textContent = 'Enregistrer et quitter'; }
+      else if(act === 'leave-keep') toggle(true);
+      else if(act === 'leave-cancel') $('.ed-leave', bar).hidden = true;
       else if(act === 'undo') undo();
       else if(act === 'redo') redo();
       else if(act === 'history') toggleHistory();
@@ -200,7 +210,7 @@
     const save = $('[data-ed="save"]', Ed.bar);
     save.disabled = n === 0;
     save.textContent = n ? `Enregistrer (${n})` : 'Enregistrer';
-    if(!n) $('.ed-save', Ed.bar).hidden = true;
+    if(!n) $('.ed-save', Ed.bar).hidden = $('.ed-leave', Ed.bar).hidden = true;
     $('[data-ed="undo"]', Ed.bar).disabled = !Ed.history.length;
     $('[data-ed="redo"]', Ed.bar).disabled = !Ed.redo.length;
   }
@@ -219,6 +229,8 @@
   }
   function openSave(){
     if(!changes()) return;
+    $('.ed-leave', Ed.bar).hidden = true;
+    Ed.quitAfter = false; $('.ed-save [type=submit]', Ed.bar).textContent = 'Enregistrer';
     const f = $('.ed-save', Ed.bar), list = changeList();
     $('.ed-changes', f).innerHTML = list.slice(0, 8).map(t => `<li>${esc(t)}</li>`).join('') + (list.length > 8 ? `<li>… et ${list.length - 8} autres</li>` : '');
     let msg = ''; for(const t of list){ if((msg + t).length > 150){ msg += '…'; break; } msg += (msg ? ', ' : '') + t; }
@@ -262,10 +274,23 @@
     });
     return best ?? String(pageFloors()[0]?.level);
   }
-  async function toggle(){
+  // Des modifications pas encore enregistrées : on demande quoi en faire.
+  function askLeave(){
+    const box = $('.ed-leave', Ed.bar), n = changes(), others = Co.peers().length;
+    if(!box.hidden){ box.hidden = true; return; }
+    $('.ed-save', Ed.bar).hidden = true;
+    $('.ed-hint', box).textContent = `${n} modification${n > 1 ? 's' : ''} pas encore enregistrée${n > 1 ? 's' : ''}. `
+      + 'Le brouillon est commun : enregistrer ou abandonner vaut pour tout le monde'
+      + (others ? `, y compris ${Co.peers().map(p => p.name).join(', ')}.` : '.');
+    const d = $('[data-ed="discard"]', box); d.dataset.armed = ''; d.textContent = DISCARD_LABEL;
+    box.hidden = false; $('[data-ed="leave-save"]', box).focus();
+  }
+  const DISCARD_LABEL = 'Tout abandonner et quitter';
+  async function toggle(sure = false){
     const tabs = document.getElementById('view-tabs'), insp = document.getElementById('inspector');
     if(Ed.on){
       setTool('select');
+      if(!sure && changes()) return askLeave();
       if(!await Co.flush(3000) && !confirmLeave()) return;
       Co.leave();
       Ed.on = false; document.querySelector('.ed-issues')?.remove(); document.querySelector('.ed-help')?.remove();
@@ -273,7 +298,7 @@
       const n = changes();
       $('[data-ed="layers"]', Ed.bar).classList.remove('active');
       $('[data-ed="toggle"]', Ed.bar).textContent = n ? DRAFT_LABEL : '✎ Éditer la carte';
-      $('.ed-save', Ed.bar).hidden = true;
+      $('.ed-save', Ed.bar).hidden = $('.ed-leave', Ed.bar).hidden = true;
       Ed.tabsHome.append(tabs); Ed.bar.append(Ed.status); refreshTool(); refreshPeers();
       status('');
       if(n) return location.reload();          // hors édition, on voit la version enregistrée, pas le brouillon
@@ -381,12 +406,12 @@
     if(b.dataset.armed !== '1'){
       const n = Co.peers().length;
       b.dataset.armed = '1'; b.textContent = n ? `Tout perdre, pour toi et ${n} autre${n > 1 ? 's' : ''} ? Clique pour confirmer` : 'Tout perdre ? Clique pour confirmer';
-      setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Abandonner tout le brouillon'; }, 5000);
+      setTimeout(() => { b.dataset.armed = ''; b.textContent = DISCARD_LABEL; }, 5000);
       return;
     }
     const {status: st, data} = await post('api/collab/discard', {}).catch(e => ({status: 0, data: {error: e.message}}));
-    $('.ed-save', Ed.bar).hidden = true;
-    if(st !== 200) status(data.error || `Erreur ${st}`, 'err');
+    if(st !== 200){ $('.ed-leave', Ed.bar).hidden = true; status(data.error || 'Connexion perdue : rien n’a été abandonné.', 'err'); return; }
+    toggle(true);
   }
   function emptyInspector(){
     const insp = document.getElementById('inspector'); if(!insp) return;
@@ -558,8 +583,8 @@
     if(ctrl && !typing && (key === 'y' || key === 'z')){ e.preventDefault(); if(key === 'y' || e.shiftKey) redo(); else undo(); return; }
     if(ctrl && !typing && key === 'd'){ e.preventDefault(); if(selected()) duplicateSelected(); return; }
     if(e.key === 'Escape'){
-      const open = document.querySelector('.ed-menu') || document.querySelector('.ed-help') || ($('.ed-save', Ed.bar).hidden ? null : $('.ed-save', Ed.bar));
-      if(open?.classList.contains('ed-save')) open.hidden = true;
+      const open = document.querySelector('.ed-menu') || document.querySelector('.ed-help') || Ed.bar.querySelector('.ed-save:not([hidden]), .ed-leave:not([hidden])');
+      if(open?.matches('.ed-save, .ed-leave')) open.hidden = true;
       else if(open) open.remove();
       else if(typing) document.activeElement.blur();
       else if(Ed.tool !== 'select') setTool('select');
@@ -1851,6 +1876,7 @@
     if(st === 200){                             // la nouvelle base arrive par le flux, comme chez les autres
       $('.ed-save', Ed.bar).hidden = true; $('.ed-save input', Ed.bar).value = '';
       setAnalysis({...data, ok: true});
+      if(Ed.quitAfter){ Ed.quitAfter = false; return toggle(true); }
       status(data.unchanged ? 'Rien de nouveau à enregistrer.' : `Enregistré : version ${data.version}.`, 'ok');
       return;
     }
