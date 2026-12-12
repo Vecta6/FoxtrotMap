@@ -42,8 +42,10 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
   (aimantation réglable : 1, 5, 10 ou 20 studs). Flèches du clavier : déplacer d'un pas (Maj : 4 pas). Suppr : supprimer.
 - Formulaire en haut de l'inspecteur : nom, code, position, taille, catégorie, accès, porte forcée, entrées…
   Dupliquer / Supprimer. Ctrl+Z : annuler.
-- **Vérifier** lance `tools/validate.js` sur le serveur sans enregistrer ; les salles en erreur sont entourées en rouge,
-  cliquer une ligne sélectionne la salle.
+- **Analyse** : après chaque modification, la carte passe `tools/validate.js` sur le serveur, sans être enregistrée.
+  Le bouton affiche le nombre d'erreurs (✖, elles bloquent l'enregistrement) et d'avertissements (⚠) ; les problèmes sont
+  entourés sur la carte (rouge / jaune), et un clic dans la liste y mène. « Sur la carte » masque le calque.
+  `validate.js` donne les positions avec `FOXTROT_ISSUES=1` (ligne `@issues`).
 - **Enregistrer** : message obligatoire ; refusé si la validation échoue ou si quelqu'un a enregistré entre-temps.
 - **Couloirs** (bouton « Couloirs » de la barre) : cliquer un couloir pour le sélectionner, glisser un segment pour le décaler
   (les segments voisins restent droits), glisser une extrémité ronde pour l'allonger, « + » au milieu d'un segment pour

@@ -15,7 +15,7 @@
     on: false, user: null, base: null, src: null,
     meta: new Map(),        // objet → {file, floor, arr, idx} (idx = position dans le texte chargé)
     touched: new Set(), added: new Set(), removed: new Set(),
-    history: [], grid: 5, issues: null, errIds: new Set(),
+    history: [], grid: 5, issues: null, analysis: null, layer: true,   // dernière analyse ; calque affiché sur la carte
     drag: null, blockClick: false,
     mode: 'rooms', drawing: null, hover: null,   // mode : 'rooms' (salles & portes) | 'corr' (couloirs)
   };
@@ -116,7 +116,7 @@
         <label class="ed-grid" title="Aimantation">Grille
           <select data-ed="grid"><option>1</option><option selected>5</option><option>10</option><option>20</option></select>
         </label>
-        <button class="ed-btn" data-ed="check">Vérifier</button>
+        <button class="ed-btn ed-analyse" data-ed="check" title="Problèmes de la carte, mis à jour à chaque modification">Analyse…</button>
         <button class="ed-btn ed-primary" data-ed="save" disabled>Enregistrer</button>
       </span>
       <span class="ed-status" aria-live="polite"></span>
@@ -138,7 +138,7 @@
       else if(act === 'new-cam') startPlacingCam();
       else if(act === 'new-room' || act === 'new-door') startPlacing(act === 'new-room' ? 'room' : 'door');
       else if(act === 'new-corr') startDrawing();
-      else if(act === 'check') check();
+      else if(act === 'check') toggleIssues();
       else if(act === 'save'){ $('.ed-save', bar).hidden = false; $('.ed-save input', bar).focus(); }
       else if(act === 'cancel-save') $('.ed-save', bar).hidden = true;
     });
@@ -151,6 +151,7 @@
     s.textContent = text; s.dataset.kind = kind;
   }
   function refreshBar(){
+    scheduleAnalysis();
     const n = changes();
     const save = $('[data-ed="save"]', Ed.bar);
     save.disabled = n === 0;
@@ -161,7 +162,7 @@
   async function toggle(){
     if(Ed.on){
       if(changes() && !confirmLeave()) return;
-      Ed.on = false;
+      Ed.on = false; document.querySelector('.ed-issues')?.remove();
       document.body.classList.remove('ed-on');
       $('[data-ed="toggle"]', Ed.bar).textContent = '✎ Éditer la carte';
       status('');
@@ -201,8 +202,7 @@
 
   // Poignées de redimensionnement + salles en erreur.
   function decorate(){
-    for(const id of Ed.errIds)
-      area.querySelectorAll(`[data-room="${CSS.escape(id)}"]`).forEach(g => g.classList.add('ed-err'));
+    decorateIssues();
     if(Ed.mode === 'corr') return decorateCorridors();
     if(Ed.mode === 'cam') return decorateCameras();
     if(Ed.newRect){
@@ -1294,13 +1294,39 @@
     return {status: r.status, data: await r.json().catch(() => ({}))};
   }
 
-  async function check(){
-    let files;
-    try { files = buildFiles(); } catch(e){ status(e.message, 'err'); return; }
-    status('Vérification…');
-    const {status: st, data} = await post('api/validate', {files});
-    if(st !== 200){ status(data.error || `erreur ${st}`, 'err'); return; }
-    showIssues(data.output, data.ok);
+  // ---------------------------------------------------------------- Analyse en direct
+  // Après chaque modification, la carte (non enregistrée) passe la même validation que l'enregistrement.
+  let analysisTimer = 0, analysisBusy = false, analysisAgain = false;
+  function scheduleAnalysis(delay = 450){
+    if(!Ed.on) return;
+    clearTimeout(analysisTimer);
+    analysisTimer = setTimeout(analyse, delay);
+  }
+  async function analyse(){
+    if(!Ed.on) return;
+    if(Ed.drag?.moved) return scheduleAnalysis();          // on attend la fin du glisser
+    if(analysisBusy){ analysisAgain = true; return; }
+    analysisBusy = true;
+    try {
+      const {status: st, data} = await post('api/validate', {files: buildFiles()});
+      if(st !== 200) throw new Error(data.error || `erreur ${st}`);
+      setAnalysis(data);
+    } catch(e){ setAnalysis({ok: null, output: '', issues: null, failed: e.message}); }
+    analysisBusy = false;
+    if(analysisAgain){ analysisAgain = false; scheduleAnalysis(0); }
+  }
+  function setAnalysis(data){
+    const lines = String(data.output || '').split('\n');
+    let issues = data.issues;
+    if(!issues && data.ok === false) issues = [{kind: 'err', text: lines.filter(Boolean).slice(0, 6).join('\n')}];   // la carte ne se lit pas
+    issues ||= [];
+    Ed.analysis = {failed: data.failed, issues, errs: issues.filter(i => i.kind === 'err').length, warns: issues.filter(i => i.kind === 'warn').length};
+    const {failed, errs, warns} = Ed.analysis, b = $('[data-ed="check"]', Ed.bar);
+    b.textContent = failed ? 'Analyse indisponible' : errs || warns
+      ? ['Analyse', errs && `✖ ${errs}`, warns && `⚠ ${warns}`].filter(Boolean).join(' ') : 'Analyse ✔';
+    b.dataset.kind = failed ? 'warn' : errs ? 'err' : warns ? 'warn' : 'ok';
+    if(document.querySelector('.ed-issues')) renderIssues();
+    if(Ed.on && !Ed.drag) rerender();
   }
 
   async function save(message){
@@ -1318,35 +1344,93 @@
         selectedRoomId = keepSel.floor.corridors.includes(keepSel.obj) ? idOf(keepSel.floor, 'corridors', keepSel.obj) : null;
         showForm();
       }
-      showIssues(data.output || '', true);
+      setAnalysis({...data, ok: true});
       status(`Enregistré : version ${data.version}.`, 'ok');
       refreshBar(); return;
     }
-    if(st === 422){ showIssues(data.output, false); status('Refusé : la validation a trouvé des erreurs (voir la liste).', 'err'); return; }
+    if(st === 422){ setAnalysis({...data, ok: false}); renderIssues(); status('Refusé : la validation a trouvé des erreurs (voir la liste).', 'err'); return; }
     if(st === 409){ status('Quelqu’un a enregistré entre-temps. Recharge la page (tes modifications seront perdues).', 'err'); return; }
     status(data.error || `Erreur ${st}`, 'err');
   }
 
-  // ---------------------------------------------------------------- Résultat de validation
-  function showIssues(output, ok){
-    const lines = String(output).split('\n');
-    const errs = lines.filter(l => l.startsWith('✖')), warns = lines.filter(l => l.startsWith('⚠'));
-    const ids = new Set(ALL_FLOORS.flatMap(f => f.rooms.map(r => r.id)));
-    const idsIn = l => (l.match(/[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+/g) || []).filter(x => ids.has(x));
-    Ed.errIds = new Set(errs.flatMap(idsIn));
-    let box = document.querySelector('.ed-issues');
-    if(!box){ box = document.createElement('div'); box.className = 'ed-issues'; document.body.append(box); }
-    const item = (l, cls) => { const id = idsIn(l)[0]; return `<li class="${cls}" ${id ? `data-ed-goto="${esc(id)}"` : ''}>${esc(l.slice(2))}</li>`; };
-    const syntax = !errs.length && !ok ? `<li class="err">${esc(lines.filter(Boolean).slice(0, 6).join('\n'))}</li>` : '';
-    box.innerHTML = `<header><strong>${ok ? '✔ Carte valide' : `✖ ${errs.length || 1} erreur(s)`}</strong>
-      <span>${warns.length} avertissement(s)</span><button class="ed-x" data-ed-close>✕</button></header>
-      <ul>${syntax}${errs.map(l => item(l, 'err')).join('')}${warns.map(l => item(l, 'warn')).join('')}</ul>`;
-    status(ok ? 'Validation OK.' : 'La validation a trouvé des erreurs.', ok ? 'ok' : 'err');
-    rerender();
+  // ---------------------------------------------------------------- Liste des problèmes + calque sur la carte
+  function toggleIssues(){
+    const box = document.querySelector('.ed-issues');
+    if(box) box.remove(); else renderIssues();
   }
+  const onPage = at => !!at && !!document.getElementById('view-tabs')?.querySelector(`[data-view="${at.lvl}"]`) || !!at && !!document.getElementById(`svg-${at.lvl}`);
+  function renderIssues(focus = -1){
+    const A = Ed.analysis || {issues: [], errs: 0, warns: 0};
+    let box = document.querySelector('.ed-issues');
+    const top = box?.querySelector('ul')?.scrollTop || 0;
+    if(!box){ box = document.createElement('div'); box.className = 'ed-issues'; document.body.append(box); }
+    const title = A.failed ? 'Analyse indisponible' : A.errs ? `✖ ${A.errs} erreur(s)` : A.warns ? `⚠ ${A.warns} avertissement(s)` : '✔ Aucun problème';
+    box.innerHTML = `<header><strong>${title}</strong><span>${A.errs && A.warns ? `${A.warns} avertissement(s)` : ''}</span>
+      <label class="ed-check"><input type="checkbox" data-ed-layer ${Ed.layer ? 'checked' : ''}> Sur la carte</label>
+      <button class="ed-x" data-ed-close title="Fermer">✕</button></header>
+      ${A.failed ? `<p class="ed-hint">${esc(A.failed)}</p>` : ''}${A.errs ? '<p class="ed-hint">Les erreurs empêchent d’enregistrer, pas les avertissements.</p>' : ''}
+      <ul>${A.issues.map((it, i) => `<li class="${it.kind}${i === focus ? ' ed-focus' : ''}" ${onPage(it.at) ? `data-ed-goto="${i}"` : ''}>${esc(it.text)}</li>`).join('')}</ul>`;
+    box.style.bottom = `${innerHeight - Ed.bar.getBoundingClientRect().top + 8}px`;   // juste au-dessus de la barre
+    const ul = box.querySelector('ul');
+    if(focus >= 0) ul.children[focus]?.scrollIntoView({block: 'nearest'}); else ul.scrollTop = top;
+  }
+
+  function decorateIssues(){
+    if(!Ed.layer || !Ed.analysis) return;
+    const byFloor = new Map();
+    // avertissements d'abord : les erreurs sont dessinées par-dessus
+    Ed.analysis.issues.map((it, i) => ({...it, i})).filter(it => it.at).reverse().forEach(it => {
+      const k = String(it.at.lvl); if(!byFloor.has(k)) byFloor.set(k, []); byFloor.get(k).push(it);
+    });
+    for(const [lvl, list] of byFloor){
+      const svg = document.getElementById(`svg-${lvl}`), floor = floorOf(lvl); if(!svg || !floor) continue;
+      const k = 1 / Math.sqrt(zoomState[floor.level]?.s || 1), badges = new Map();
+      let h = '';
+      const badge = (x, y, it) => { const key = `${x}:${y}`, b = badges.get(key) || {x, y, its: []}; b.its.push(it); badges.set(key, b); };
+      for(const it of list){
+        for(const [x1, y1, x2, y2] of it.at.segs || []) h += `<line class="ed-iss ${it.kind}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+        for(const id of it.at.rooms || []){
+          const r = floor.rooms.find(r => r.id === id); if(!r) continue;
+          h += `<rect class="ed-iss ${it.kind}" x="${r.x - 2}" y="${r.y - 2}" width="${r.w + 4}" height="${r.h + 4}" rx="5"/>`;
+          badge(r.x + r.w, r.y, it);
+        }
+        for(const n of it.at.doors || []){
+          const d = floor.doors?.[n]; if(!d) continue;
+          h += `<circle class="ed-iss ${it.kind}" cx="${d.x}" cy="${d.y}" r="${15 * k}"/>`;
+          badge(d.x + 11 * k, d.y - 11 * k, it);
+        }
+      }
+      for(const {x, y, its} of badges.values()){
+        const worst = its.find(i => i.kind === 'err') || its[0];
+        h += `<g class="ed-iss-badge ${worst.kind}" data-ed-issue="${worst.i}" transform="translate(${x} ${y}) scale(${k})"><title>${esc(its.map(i => i.text).join('\n'))}</title>
+          <circle r="8"/><text y="4" text-anchor="middle">${its.length > 1 ? its.length : '!'}</text></g>`;
+      }
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'ed-iss-layer');
+      g.innerHTML = h;
+      svg.append(g);
+    }
+  }
+
+  // Clic dans la liste : on va sur le bon niveau et on sélectionne la salle ou la porte.
+  function gotoIssue(it){
+    const lvl = String(it.at.lvl), floor = floorOf(lvl);
+    if(activeView !== 'all' && String(activeView) !== lvl) document.querySelector(`#view-tabs [data-view="${lvl}"]`)?.click();
+    const room = floor.rooms.find(r => r.id === it.at.rooms?.[0]), door = floor.doors?.[it.at.doors?.[0]];
+    if((room || door) && Ed.mode !== 'rooms' && !(door && Ed.mode === 'cam')) setMode('rooms');
+    if(Ed.mode === 'rooms'){ if(room) selectItem(room.id, 'room'); else if(door) selectItem(idOf(floor, 'doors', door), 'door'); }
+    rerender();
+    setTimeout(() => {
+      const i = Ed.analysis?.issues.findIndex(x => x.text === it.text);
+      (document.querySelector(`[data-ed-issue="${i}"]`) || document.getElementById(`svg-${lvl}`))?.scrollIntoView({block: 'center', behavior: 'smooth'});
+    }, 120);
+  }
+  document.addEventListener('change', e => { if(e.target.matches?.('[data-ed-layer]')){ Ed.layer = e.target.checked; rerender(); } });
   document.addEventListener('click', e => {
-    if(e.target.closest?.('[data-ed-close]')){ document.querySelector('.ed-issues')?.remove(); Ed.errIds.clear(); rerender(); return; }
-    const g = e.target.closest?.('[data-ed-goto]');
-    if(g) selectItem(g.dataset.edGoto, 'room'), rerender();
+    if(e.target.closest?.('[data-ed-close]')){ document.querySelector('.ed-issues')?.remove(); return; }
+    const b = Ed.on && e.target.closest?.('[data-ed-issue]');
+    if(b){ renderIssues(+b.dataset.edIssue); return; }
+    const g = e.target.closest?.('[data-ed-goto]'), it = g && Ed.analysis?.issues[+g.dataset.edGoto];
+    if(it) gotoIssue(it);
   });
 })();

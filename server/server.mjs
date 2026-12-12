@@ -69,15 +69,23 @@ if (!current) {
 let queue = Promise.resolve();
 function serialized(fn) { const p = queue.then(fn, fn); queue = p.catch(() => {}); return p; }
 
+// Sépare la ligne « @issues [...] » (problèmes avec leur position) du texte de validate.js.
+function readOutput(ok, text) {
+  const m = /^@issues (.*)$/m.exec(text);
+  let issues = null;
+  try { if (m) issues = JSON.parse(m[1]); } catch { /* sortie tronquée : on garde le texte */ }
+  return { ok, output: text.replace(/^@issues .*\n?/m, ''), issues };
+}
+
 async function validate(files) {
   const dir = mkdtempSync(join(tmpdir(), 'foxtrot-'));
   try {
     for (const f of DATA_FILES) writeFileSync(join(dir, f), files[f]);
     const { stdout } = await run(process.execPath, [join(SITE, 'tools', 'validate.js')],
-      { env: { PATH: env.PATH, FOXTROT_DATA_DIR: dir }, timeout: 120e3, maxBuffer: 8 << 20 });
-    return { ok: true, output: stdout };
+      { env: { PATH: env.PATH, FOXTROT_DATA_DIR: dir, FOXTROT_ISSUES: '1' }, timeout: 120e3, maxBuffer: 8 << 20 });
+    return readOutput(true, stdout);
   } catch (e) {
-    return { ok: false, output: `${e.stdout ?? ''}${e.stderr ?? ''}` || e.message };
+    return readOutput(false, `${e.stdout ?? ''}${e.stderr ?? ''}` || e.message);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -217,11 +225,11 @@ async function route(req, res) {
       }
       if (DATA_FILES.every(f => files[f] === current.files[f])) return json(res, 200, { version: current.id, unchanged: true });
       const v = await validate(files);
-      if (!v.ok) return json(res, 422, { error: 'validation refusée', output: v.output.slice(-20000) });
+      if (!v.ok) return json(res, 422, { error: 'validation refusée', output: v.output.slice(-20000), issues: v.issues });
       const message = (String(body.message || '').trim() || 'Modification de la carte').slice(0, 200);
       const id = addVersion(user, message, files);
       console.log(`[v${id}] ${user.name} : ${message}`);
-      return json(res, 200, { version: id, output: v.output });
+      return json(res, 200, { version: id, output: v.output, issues: v.issues });
     });
   }
 
@@ -235,7 +243,7 @@ async function route(req, res) {
       files[f] = content;
     }
     const v = await validate(files);
-    return json(res, 200, { ok: v.ok, output: v.output.slice(-20000) });
+    return json(res, 200, { ok: v.ok, output: v.output.slice(-20000), issues: v.issues });
   }
 
   if (path === '/api/versions' && req.method === 'GET') {

@@ -25,7 +25,6 @@ body.ed-on .svg-wrap{outline:1px dashed rgba(56,189,248,.35);outline-offset:-1px
 .ed-outline{fill:none;stroke:#38bdf8;stroke-width:1.2;stroke-dasharray:4 3}
 .ed-handle{fill:#fff;stroke:#0284c7;stroke-width:1;pointer-events:all;cursor:nwse-resize}
 .ed-handle[data-ed-handle="ne"],.ed-handle[data-ed-handle="sw"]{cursor:nesw-resize}
-.room-group.ed-err rect.room-box{stroke:#ef4444;stroke-width:3;stroke-dasharray:5 3}
 
 /* Formulaire dans l'inspecteur */
 .ed-form{margin:0 0 14px;padding:12px;border:1px dashed #0369a1;border-radius:10px;background:rgba(56,189,248,.05)}
@@ -115,3 +114,18 @@ body.ed-on:not(.ed-corr):not(.ed-cam) .ed-bar .ed-rooms-only{display:inline-bloc
 .ed-newrect{fill:rgba(56,189,248,.12);stroke:#38bdf8;stroke-width:1.5;stroke-dasharray:5 3;pointer-events:none;vector-effect:non-scaling-stroke}
 .ed-newrect-txt{fill:#e0f2fe;font-size:11px;font-weight:700;pointer-events:none}
 .ed-door-type{font:inherit;color:var(--text);background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;max-width:210px}
+
+/* Analyse en direct */
+.ed-analyse[data-kind="err"]{color:#fecaca;border-color:#b91c1c;background:#2a1215}
+.ed-analyse[data-kind="warn"]{color:#fde68a;border-color:#a16207}
+.ed-analyse[data-kind="ok"]{color:#86efac}
+.ed-issues>.ed-hint{margin:8px 14px 0}
+.ed-issues .ed-check{display:inline-flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
+.ed-issues li.ed-focus{background:var(--panel-2);outline:1px solid var(--border)}
+.ed-iss{fill:none;pointer-events:none;stroke-width:2.2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.ed-iss.err{stroke:#ef4444}.ed-iss.warn{stroke:#facc15}
+.ed-iss-badge{cursor:pointer}
+.ed-iss-badge circle{fill:#facc15;stroke:#0b1118;stroke-width:1.5}
+.ed-iss-badge.err circle{fill:#ef4444}
+.ed-iss-badge text{font-size:11px;font-weight:800;fill:#0b1118}
+.ed-iss-badge.err text{fill:#fff}
