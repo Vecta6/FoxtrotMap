@@ -292,8 +292,8 @@
       const {kind, floor} = selected();
       if(kind === 'corr'){
         const before = parsePath(obj.d), after = before.map(sub => sub.map(p => ({x: p.x + dx * step, y: p.y + dy * step})));
-        const links = doorsOn(floor, before);
-        rememberDoors(links); obj.d = pathText(after); followCorridor(links, before, after);
+        const net = linkCorridor(floor, obj, before, allSegs(before));
+        rememberLinks(net); obj.d = pathText(after); followLinks(net, after);
       }
       else if(kind === 'door') putDoor(floor, obj, {x: obj.x + dx * step, y: obj.y + dy * step}, false);
       else { obj.x += dx * step; obj.y += dy * step; }
@@ -514,6 +514,78 @@
       touch(door);
     }
   }
+  // Branches reliées à des segments (segs = [[tronçon, segment]…]) du couloir « trunk », avant déplacement.
+  // Trois liens : « follow » (la branche finit sur l'axe : son bout suit), « keep » (elle traverse l'axe :
+  // prolongée seulement si elle ne l'atteint plus), « bend » (même axe, bout à bout : un coude la garde reliée).
+  // Les tronçons « subs » reçoivent le point de coude en double : même structure avant et après.
+  function linkBranches(subs, trunk, w, segs, skip){
+    const links = [];
+    subs.forEach((sub, si) => {
+      if(si === skip) return;
+      for(const first of [true, false]){
+        const last = sub.length - 1, pi = first ? 0 : last, pt = sub[pi], nb = sub[first ? 1 : last - 1];
+        const bh = pt.y === nb.y && pt.x !== nb.x, bv = pt.x === nb.x && pt.y !== nb.y;
+        if(!bh && !bv) continue;
+        let link = null;
+        for(const [ti, tk] of segs){
+          const a = trunk[ti][tk], b = trunk[ti][tk+1], horiz = a.y === b.y;
+          if(horiz === (a.x === b.x)) continue;                        // oblique ou vide
+          const ax = horiz ? 'y' : 'x', al = horiz ? 'x' : 'y', half = w / 2 + 1;
+          if(pt[al] < Math.min(a[al], b[al]) - half || pt[al] > Math.max(a[al], b[al]) + half) continue;
+          const off = pt[ax] - a[ax];
+          if(horiz === bh){ if(!link && Math.abs(off) <= 1) link = {mode: 'bend', ti, tk, ax}; continue; }
+          if(Math.abs(off) <= half){ link = {mode: 'follow', ti, tk, ax}; break; }
+          // l'axe passe entre ce bout et le point voisin, et ce bout est le plus proche
+          if(off * (nb[ax] - a[ax]) < 0 && Math.abs(off) <= Math.abs(nb[ax] - a[ax])) link = {mode: 'keep', ti, tk, ax, dir: Math.sign(off)};
+        }
+        if(!link) continue;
+        if(link.mode === 'bend'){ if(first) sub.unshift({...pt}); else sub.push({...pt}); }
+        links.push({...link, si, first});
+      }
+    });
+    return links;
+  }
+  // Déplace les bouts de branches dans « subs » (copie modifiable) ; renvoie vrai si quelque chose a bougé.
+  function moveBranches(links, subs, before, after){
+    let moved = false;
+    for(const {mode, ti, tk, ax, dir, si, first} of links){
+      const to = after[ti][tk][ax], delta = to - before[ti][tk][ax]; if(!delta) continue;
+      const sub = subs[si], pt = sub[first ? 0 : sub.length - 1], nb = sub[first ? 1 : sub.length - 2];
+      if(mode === 'keep'){ if((to - pt[ax]) * dir <= 0) continue; pt[ax] = to; }
+      else {
+        const side = Math.sign(pt[ax] - nb[ax]) || 1;
+        pt[ax] += delta;
+        if(mode === 'follow' && pt[ax] === nb[ax]) pt[ax] += side;     // jamais de branche de longueur nulle
+      }
+      moved = true;
+    }
+    return moved;
+  }
+  // Prépare le déplacement d'un couloir : ses portes, les branches des autres couloirs et leurs portes.
+  function linkCorridor(floor, obj, subs, segs){
+    const doors = doorsOn(floor, subs), taken = new Set(doors.map(l => l.door)), branches = [];
+    for(const c of floor.corridors){
+      if(c === obj) continue;
+      const base = parsePath(c.d).filter(sub => sub.length >= 2), links = linkBranches(base, subs, obj.w, segs);
+      if(links.length) branches.push({obj: c, d: c.d, base, links, doors: doorsOn(floor, base).filter(l => !taken.has(l.door))});
+    }
+    return {before: subs, doors, branches};
+  }
+  const allSegs = subs => subs.flatMap((sub, si) => sub.slice(1).map((_, k) => [si, k]));
+  function rememberLinks(net){
+    rememberDoors(net.doors);
+    for(const b of net.branches){ rememberDoors([{door: b.obj}]); rememberDoors(b.doors); }
+  }
+  function followLinks(net, after){
+    followCorridor(net.doors, net.before, after);
+    for(const b of net.branches){
+      const subs = JSON.parse(JSON.stringify(b.base));
+      const moved = moveBranches(b.links, subs, net.before, after);
+      b.obj.d = moved ? pathText(subs.map(simplify)) : b.d;
+      followCorridor(b.doors, b.base, subs);
+      touch(b.obj);
+    }
+  }
   // Point le plus proche sur l'axe d'un couloir ; à distance voisine, on garde le sens actuel de la porte.
   function nearestOnCorridor(floor, p, {max = () => Infinity, v = null, grid = true} = {}){
     let best = null;
@@ -648,7 +720,13 @@
 
   function corrDragMove(d, p){
     const dx = p.x - d.start.x, dy = p.y - d.start.y;
-    if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true; d.links = doorsOn(d.floor, d.subs); remember(d.obj); rememberDoors(d.links); }
+    if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; 
+      d.moved = true;
+      const segs = d.kind === 'seg' ? [[d.si, d.k]] : [];
+      d.own = linkBranches(d.subs, d.subs, d.obj.w, segs, d.si);   // autres tronçons du même couloir
+      d.net = linkCorridor(d.floor, d.obj, d.subs, segs);
+      remember(d.obj); rememberLinks(d.net);
+    }
     const subs = JSON.parse(JSON.stringify(d.subs)), sub = subs[d.si], orig = d.subs[d.si];
     if(d.kind === 'seg'){
       for(const i of [d.k, d.k + 1]){
@@ -661,8 +739,9 @@
       if(!d.horiz) pt.y = snap(orig[d.pi].y + dy);
       snapToCorridors(d.floor, pt, {x: !d.vert, y: !d.horiz}, d.obj);
     }
+    moveBranches(d.own, subs, d.subs, subs);
     d.obj.d = pathText(subs);
-    followCorridor(d.links, d.subs, subs);
+    followLinks(d.net, subs);
     touch(d.obj); rerender(); syncForm();
   }
   function corrDragEnd(d){
@@ -1154,7 +1233,10 @@
       const axis = (p, q) => p.y === q.y ? 'H' : p.x === q.x ? 'V' : 'L';
       const same = after.length === before.length && after.every((sub, i) => sub.length === before[i].length
         && sub.every((pt, n) => !n || axis(sub[n-1], pt) === axis(before[i][n-1], before[i][n])));
-      if(same){ rememberDoors(links); followCorridor(links, before, after); } else warnOrphans(links, sel.floor);
+      if(same){
+        const net = linkCorridor(sel.floor, o, before, allSegs(before));
+        rememberLinks(net); followLinks(net, after);
+      } else warnOrphans(links, sel.floor);
     }
     touch(o);
     if(k === 'id') selectedRoomId = o.id;
