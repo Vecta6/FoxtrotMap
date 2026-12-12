@@ -231,3 +231,49 @@ body.ed-offline .ed-off{display:inline}
 .ed-leave:not([hidden]){position:absolute;left:10px;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:8px;width:min(320px,calc(100vw - 20px));padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--border);box-shadow:0 20px 50px -10px rgba(0,0,0,.85)}
 .ed-leave .ed-hint{margin:0 0 4px}
 .ed-leave .ed-btn{white-space:normal}
+
+/* ------------------------------------------------ Tactile et téléphone */
+body.ed-on .svg-wrap{-webkit-touch-callout:none;-webkit-user-select:none}
+@media(pointer:coarse){
+  .ed-btn{min-height:38px}
+  .ed-handle{stroke:rgba(2,132,199,.45);stroke-width:14}
+  .ed-edge{stroke:transparent;stroke-width:10;vector-effect:non-scaling-stroke}
+  .ed-menu button{min-height:42px}
+}
+@media(max-width:760px){
+  .ed-bar{bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}
+  body:not(.ed-on) .ed-bar{flex-wrap:nowrap}
+  body:not(.ed-on) .ed-bar .ed-status:empty{display:none}
+  body.ed-on{height:100dvh}
+  body.ed-on .ed-bar{gap:6px;padding:6px 8px}
+  body.ed-on .ed-tabs{flex:1 1 calc(100% - 100px);min-width:0}
+  body.ed-on .ed-tabs .tabs{margin:0;padding:0;min-width:0}
+  body.ed-on .ed-bar>.ed-only:has(.ed-find),body.ed-on [data-ed="help"],body.ed-on [data-ed="history"]{display:none}
+  body.ed-on.ed-show-layers .ed-bar>.ed-only:has(.ed-find){display:flex;order:9;flex:1 1 100%}
+  .ed-find{width:100%}
+  body.ed-on.ed-show-layers .toolbar{max-height:34vh;overflow:auto}
+  body.ed-on.ed-show-layers .toolbar>.control-group{display:flex}
+  body.ed-on .filters-btn{display:none}
+  body.ed-on .ed-right{margin-left:0}
+  body.ed-on .ed-bar .ed-only{gap:6px}
+  body.ed-on .ed-bar .ed-btn{padding:6px 9px;font-size:12.5px}
+  body.ed-on .ed-bar>.ed-only:has([data-ed="save"]){flex:1}
+  body.ed-on [data-ed="save"]{flex:1}
+  body.ed-on .ed-off{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);z-index:5}
+  body.ed-on:not(.ed-offline) .ed-off{display:none}
+  body.ed-on .workspace{display:flex;flex-direction:column}
+  body.ed-on .canvas-area{order:1;flex:1;min-height:0;padding:4px}
+  body.ed-on .floor-card{padding:4px 6px 6px}
+  body.ed-on .floor-card:only-child .svg-wrap{height:auto}
+  body.ed-on .ed-rail{order:2;flex-direction:row;padding:4px 6px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--border)}
+  .ed-tool{flex:1;min-width:52px;padding:5px 2px}
+  .ed-rail .ed-grid{margin:0 0 0 4px;justify-content:center}
+  body.ed-on .sidebar{order:3;display:none;flex:none;height:40dvh;padding:0 12px 16px}
+  body.ed-on.has-sel .sidebar{display:block}
+  .ed-form input:not([type=checkbox]),.ed-form select,.ed-form textarea,.ed-save input,.ed-grid select{font-size:16px}
+  .ed-types.open{order:1;position:static;flex:none;flex-direction:row;height:auto;width:100%;padding:8px;overflow-x:auto;border-top:1px solid var(--border)}
+  .ed-types strong{display:none}.ed-types button{flex:none;min-height:40px}
+  body.ed-on .ed-foot{order:-1;min-height:0;padding:5px 12px;border:0;font-size:12px}
+  .ed-keys>:not(b){display:none}                            /* la consigne de l'outil, sans les raccourcis clavier */
+  body.ed-on .ed-issues{left:8px;bottom:80px;width:calc(100vw - 16px)}
+}

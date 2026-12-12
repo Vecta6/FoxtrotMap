@@ -45,6 +45,8 @@ Visible seulement via le MapManager, pour les rôles `builder` / `admin` : bouto
   ajouter à cet endroit, ou actions sur l'élément. `?` affiche tous les raccourcis.
 - Salle : glisser pour déplacer, bords ou coins pour redimensionner. Grille de 1, 5, 10 ou 20 studs, et alignement sur les
   bords des autres salles (traits roses ; Alt le désactive). Flèches : un pas (Maj : 4 pas).
+- Téléphone (moins de 760 px) : outils en bas, réglages sous le plan. Un doigt déplace la vue, deux doigts zooment, un appui
+  sélectionne ; seul l'élément déjà sélectionné se déplace au doigt. Appui long : menu du clic droit (selon le navigateur).
 - Molette : zoom sous la souris ; Espace + glisser : déplacer la vue ; `0` : étage entier ; `/` : chercher une salle.
 - Ctrl+Z / Ctrl+Maj+Z : annuler / rétablir. Ctrl+D : dupliquer. Suppr. Ctrl+S : enregistrer (description proposée).
 - Réglages : l'essentiel d'abord (nom, secteur, accès, taille), le reste sous « Réglages avancés ».

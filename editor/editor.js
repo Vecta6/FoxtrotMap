@@ -417,7 +417,7 @@
     const insp = document.getElementById('inspector'); if(!insp) return;
     insp.innerHTML = `<div class="ed-empty"><h3>Rien de sélectionné</h3>
       <p>Clique une salle, une porte, un couloir ou une caméra : ses réglages s’affichent ici.</p>
-      <p>Pour ajouter quelque chose, choisis un outil à gauche, ou fais un clic droit sur la carte.</p></div>`;
+      <p>Pour ajouter quelque chose, choisis un outil, ou fais un clic droit (appui long au doigt) sur la carte.</p></div>`;
   }
   function deselect(){ selectedRoomId = null; refreshSelection(); emptyInspector(); refreshTool(); rerender(); }
   function toggleHelp(){
@@ -442,6 +442,9 @@
     return false;
   }
   window.addEventListener('beforeunload', e => { if(Ed.on && Co.pending()){ e.preventDefault(); e.returnValue = ''; } });
+  // page quittée mais gardée en mémoire par le navigateur : on disparaît pour les autres, et on recharge au retour
+  window.addEventListener('pagehide', () => { if(Ed.on) Co.close(); });
+  window.addEventListener('pageshow', e => { if(e.persisted && Ed.on) location.reload(); });
 
   // ---------------------------------------------------------------- Rendu
   const baseRender = window.renderAll;
@@ -683,6 +686,16 @@
   area.addEventListener('pointerdown', e => {
     if(!Ed.on || e.button !== 0) return;
     const svg = e.target.closest('svg.blueprint'); if(!svg) return;
+    const touch = e.pointerType === 'touch';
+    Ed.tap = null;
+    if(touch){
+      if(pointers.size) return;                // deuxième doigt pendant un déplacement de la vue : pincement
+      if(Ed.drag){                             // deuxième doigt, le premier tenait un élément
+        if(Ed.drag.moved || Ed.drag.type === 'newroom') return e.stopPropagation();
+        Ed.drag = null; return startGesture(svg.closest('.svg-wrap'), Ed.finger);
+      }
+      Ed.finger = {pointerId: e.pointerId, clientX: e.clientX, clientY: e.clientY, still: true};
+    } else Ed.finger = null;
     if(document.activeElement !== document.body) document.activeElement?.blur?.();   // valide le champ en cours de saisie
     Ed.idle = null;
     if(Ed.space) return;                       // Espace : on déplace la vue
@@ -692,6 +705,13 @@
     const on = q => e.target.closest(q);
     if(on('[data-ed-issue]')) return;
     status('');
+    if(touch){                                 // au doigt, on ne déplace que ce qui est déjà sélectionné ; sinon on déplace la vue
+      const cam = on('[data-ed-cam]')?.getAttribute('data-ed-cam'), corr = on('[data-ed-corr]')?.getAttribute('data-ed-corr');
+      const other = on('.door-group')?.dataset.door ?? on('.room-group')?.dataset.room;
+      if(cam && cam !== selectedRoomId){ Ed.tap = () => selectCam(cam); return; }
+      if(!cam && corr && corr !== selectedRoomId){ Ed.tap = () => selectCorr(corr); return; }
+      if(!cam && !corr && other && other !== selectedRoomId && !on('[data-ed-handle],[data-ed-rot]')) return;
+    }
     if(on('[data-ed-rot],[data-ed-cam]')) return camPointerDown(e, svg);
     if(on('[data-ed-corr],[data-ed-seg],[data-ed-end],[data-ed-mid],[data-ed-pt]')) return corrPointerDown(e, svg);
     if(!on('[data-ed-handle],.room-group,.door-group,.core-group')) Ed.idle = {x: e.clientX, y: e.clientY};   // clic dans le vide
@@ -711,6 +731,11 @@
   window.addEventListener('pointermove', e => {
     if(Ed.drawing){ drawingHover(e); }
     const d = Ed.drag; if(!d) return;
+    if(Ed.finger){                             // un doigt tremble toujours un peu
+      if(e.pointerId !== Ed.finger.pointerId) return;
+      if(Ed.finger.still && Math.hypot(e.clientX - Ed.finger.clientX, e.clientY - Ed.finger.clientY) < 8) return;
+      Ed.finger.still = false;
+    }
     if(e.isTrusted && !(e.buttons & 1)) return endDrag();   // bouton relâché hors de la fenêtre
     const svg = document.getElementById(d.svgId); if(!svg) return;
     if(d.type === 'corr') return corrDragMove(d, svgPoint(svg, e));
@@ -749,6 +774,11 @@
   };
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
+  area.addEventListener('click', e => {         // couloir ou caméra touché du doigt
+    const tap = Ed.tap; Ed.tap = null;
+    if(Ed.on && tap && !suppressClick){ e.stopPropagation(); tap(); }
+  }, true);
+  document.querySelector('.sheet-x')?.addEventListener('click', () => { if(Ed.on) deselect(); });
   area.addEventListener('click', e => { if(Ed.blockClick){ e.stopPropagation(); Ed.blockClick = false; } }, true);
 
   area.addEventListener('click', e => {         // clic dans le vide : plus rien de sélectionné
@@ -1725,6 +1755,7 @@
   area.addEventListener('contextmenu', e => {
     const svg = Ed.on && e.target.closest('svg.blueprint'); if(!svg) return;
     e.preventDefault(); closeMenu();
+    if(Ed.finger){ if(Ed.drag?.moved) return; Ed.drag = null; Ed.tap = null; }   // appui long
     if(Ed.tool !== 'select'){ setTool('select'); return; }
     const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e), on = q => e.target.closest(q);
     const cam = on('[data-ed-cam]'), door = on('.door-group'), room = on('.room-group'), corr = on('[data-ed-corr],[data-ed-seg],[data-ed-end],[data-ed-mid],[data-ed-pt]');

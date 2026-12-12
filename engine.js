@@ -711,6 +711,8 @@ function bindCanvasEvents(area){
 // Met à jour la sélection sans reconstruire les plans.
 function refreshSelection(){
   const area = document.getElementById('canvas-area');
+  document.body.classList.toggle('has-sel', !!selectedRoomId);
+  keepSelectionInView();
   area.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
   if(selectedRoomId){
     const esc = CSS.escape(selectedRoomId);
@@ -760,7 +762,50 @@ window.addEventListener('keydown', e=>{
   }
 });
 
+// Téléphone : la fiche prend le bas de l'écran, on garde la sélection visible au-dessus.
+let shownId = null;
+function keepSelectionInView(){
+  if(selectedRoomId === shownId) return;
+  shownId = selectedRoomId;
+  if(!selectedRoomId || !window.matchMedia?.('(max-width:760px)').matches) return;
+  setTimeout(() => {
+    const id = CSS.escape(selectedRoomId || ''), area = document.getElementById('canvas-area');
+    const el = area.querySelector(`[data-room="${id}"],[data-core="${id}"],[data-door="${id}"],[data-rdoor="${id}"],[data-ed-cam="${id}"],[data-ed-corr="${id}"]`);
+    const wrap = el?.closest('.svg-wrap'); if(!wrap) return;
+    const lvl = wrap.dataset.wrap, st = zoomState[lvl];
+    const pan = () => {                         // ramène le centre de l'élément dans le cadre du plan
+      const r = el.getBoundingClientRect(), w = wrap.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
+      if(cx < w.left + 30 || cx > w.right - 30) st.x += w.left + w.width / 2 - cx;
+      if(cy < w.top + 30 || cy > w.bottom - 30) st.y += w.top + w.height / 2 - cy;
+      applyZoom(lvl);
+    };
+    pan();
+    if(document.body.classList.contains('ed-on') || fullscreenLevel !== null) return;
+    const r = el.getBoundingClientRect(), y = r.y + r.height / 2;
+    if(y < 40 || y > innerHeight * .44) window.scrollBy({top: y - innerHeight * .25, behavior: 'smooth'});
+  }, 0);
+}
+// Téléphone (voir la fin de blueprint.css) : fiche de la sélection en bas d'écran, filtres repliés.
+function mountPhoneUi(){
+  const insp = document.getElementById('inspector'), bar = document.querySelector('.toolbar');
+  if(insp){
+    const sheet = document.createElement('div'), x = document.createElement('button');
+    sheet.className = 'insp-sheet'; x.className = 'sheet-x'; x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Fermer la fiche');
+    insp.before(sheet); sheet.append(x, insp);
+    x.addEventListener('click', () => { selectedRoomId = null; refreshSelection(); });
+  }
+  if(bar){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab-btn filters-btn'; b.textContent = 'Calques, scénario et faction'; b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => b.setAttribute('aria-expanded', bar.classList.toggle('open')));
+    bar.prepend(b);
+  }
+}
+if(typeof document !== 'undefined' && document.querySelector) mountPhoneUi();
+
 function renderAll(){
+  document.body?.classList?.toggle('has-sel', !!selectedRoomId);
+  keepSelectionInView();
   renderScenarioPanel();
   const area = document.getElementById('canvas-area');
   if(typeof document !== 'undefined' && document.body && document.body.classList){
@@ -957,6 +1002,7 @@ function selectItem(id, kind){
 document.querySelectorAll('#view-tabs .tab-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('#view-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.scrollIntoView({inline: 'center', block: 'nearest'});     // barre défilante sur téléphone
     btn.classList.add('active');
     activeView = btn.dataset.view;
     fullscreenLevel = null;

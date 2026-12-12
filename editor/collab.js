@@ -229,6 +229,7 @@
       });
     }
     function reconnect(){ es?.close(); join().catch(() => {}); }
+    function close(){ es?.close(); }
     function leave(){ clearTimeout(timer); timer = 0; es?.close(); es = null; online = false; peers = []; presence = null; document.body.classList.remove('ed-offline'); }
     setInterval(() => { if(es && online){ presenceDirty = true; pumpSoon(); } }, 30000);   // « toujours là »
 
@@ -261,7 +262,7 @@
     }
 
     return {
-      join, leave, flush, layout, changed: () => pumpSoon(),
+      join, leave, close, flush, layout, changed: () => pumpSoon(),
       seq: () => seq, peers: () => peers, online: () => online,
       pending: () => outbox.length > 0,
       objOf: uid => { const o = byUid.get(uid); return o && x.isHere(o) ? o : null; },
