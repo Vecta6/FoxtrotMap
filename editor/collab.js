@@ -4,7 +4,7 @@
 // celles des autres.
 (function(root){
   'use strict';
-  const ARRS = ['rooms', 'doors', 'corridors', 'cameras'];
+  const ARRS = ['rooms', 'doors', 'corridors', 'vents', 'cameras'];
   const clone = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
 
   root.FoxCollab = function(x){

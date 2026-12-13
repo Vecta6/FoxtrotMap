@@ -80,6 +80,7 @@
     ['select', 'V', 'Sélection', 'Sélectionner, déplacer, redimensionner', '<path d="M6 3l12 10-6 .6 3.4 6.4-2.4 1.3-3.4-6.5L6 18.5z"/>'],
     ['room', 'S', 'Salle', 'Dessiner une nouvelle salle', '<rect x="4" y="6" width="16" height="12" rx="1.5"/>'],
     ['corr', 'C', 'Couloir', 'Tracer un couloir', '<path d="M4 8h9v12M4 4h13v16"/>'],
+    ['vent', 'A', 'Conduit', 'Tracer un conduit d’aération', '<path d="M4 7h11v10H8" stroke-dasharray="3 2.5"/>'],
     ['door', 'P', 'Porte', 'Poser une porte ou un checkpoint sur un couloir', '<path d="M7 21V4h10v17M4 21h16M14 12v1.5"/>'],
     ['cam', 'K', 'Caméra', 'Poser une caméra', '<rect x="3" y="8" width="12" height="8" rx="1.5"/><path d="M15 12l6-3.5v7z"/>'],
   ];
@@ -173,13 +174,13 @@
     cancelDrawing(); cancelPlacing(); cancelPlacingCam(); closeMenu();
     if(Ed.types) status('');
     if(t === 'room' || t === 'door') startPlacing(t);
-    else if(t === 'corr') startDrawing();
+    else if(t === 'corr' || t === 'vent') startDrawing(t === 'vent' ? 'vents' : 'corridors');
     else if(t === 'cam') startPlacingCam();
     refreshTool();
   }
   // L'outil actif se déduit de ce qui est en cours : poser un élément ramène tout seul à la sélection.
   function refreshTool(){
-    Ed.tool = Ed.drawing ? 'corr' : Ed.placingCam ? 'cam' : Ed.placing || 'select';
+    Ed.tool = Ed.drawing ? (Ed.drawing.arr === 'vents' ? 'vent' : 'corr') : Ed.placingCam ? 'cam' : Ed.placing || 'select';
     Ed.rail.querySelectorAll('[data-ed-tool]').forEach(b => b.classList.toggle('active', b.dataset.edTool === Ed.tool));
     Ed.types.classList.toggle('open', Ed.on && Ed.tool === 'door');
     Ed.types.querySelectorAll('[data-ed-type]').forEach(b => b.classList.toggle('active', b.dataset.edType === Ed.doorType));
@@ -190,12 +191,13 @@
     if(Ed.tool === 'room') return '<b>Clique-glisse un rectangle pour dessiner la salle</b>' + k('Échap', 'annuler');
     if(Ed.tool === 'door') return '<b>Clique sur un couloir pour y poser la porte</b>' + k('Échap', 'annuler');
     if(Ed.tool === 'cam') return '<b>Clique pour poser la caméra</b><span>elle se tourne vers le checkpoint le plus proche</span>' + k('Échap', 'annuler');
-    if(Ed.tool === 'corr') return (Ed.drawing.pts.length ? '<b>Clique chaque coude</b>' + k('Entrée', 'ou double-clic : terminer') : '<b>Clique le départ du couloir</b>') + k('Échap', 'annuler');
+    if(Ed.tool === 'corr' || Ed.tool === 'vent') return (Ed.drawing.pts.length ? '<b>Clique chaque coude</b>' + k('Entrée', 'ou double-clic : terminer') : `<b>Clique le départ du ${Ed.tool === 'vent' ? 'conduit' : 'couloir'}</b>`) + k('Échap', 'annuler');
     const common = k('Flèches', 'déplacer') + k('Ctrl+D', 'dupliquer') + k('Suppr', 'supprimer') + k('Clic droit', 'plus d’actions');
     return {
       room: '<b>Glisse pour déplacer, tire un bord ou un coin pour agrandir</b>' + k('Alt', 'sans alignement'),
       door: '<b>Glisse la porte le long du couloir ou vers un autre</b>',
       corr: '<b>Glisse un côté pour le décaler, un rond blanc pour allonger, « + » pour un coude</b>',
+      vent: '<b>Glisse un côté pour le décaler, un rond blanc pour allonger, « + » pour un coude</b>',
       cam: '<b>Glisse pour déplacer, la poignée jaune pour orienter</b>',
     }[selected()?.kind]?.concat(common) || '<b>Clique un élément pour le modifier</b>' + k('Molette', 'zoomer') + k('Glisser le fond', 'se déplacer') + k('Clic droit', 'ajouter ici') + k('?', 'aide');
   }
@@ -217,7 +219,7 @@
   }
 
   // Le récapitulatif sert aussi de description proposée : enregistrer ne demande plus d'écrire.
-  const nameOf = (o, arr) => arr === 'rooms' ? `salle ${o.code || o.id}` : arr === 'doors' ? `porte ${o.badge}` : arr === 'cameras' ? `caméra ${o.label}` : 'couloir';
+  const nameOf = (o, arr) => arr === 'rooms' ? `salle ${o.code || o.id}` : arr === 'doors' ? `porte ${o.badge}` : arr === 'cameras' ? `caméra ${o.label}` : arr === 'vents' ? 'conduit' : 'couloir';
   function changeList(){
     const out = [], arrOf = o => Ed.meta.get(o)?.arr;
     const put = (verb, list) => {
@@ -356,7 +358,7 @@
       const u = unit(svg), tag = (x, y) => `<g transform="translate(${x} ${y}) scale(${u})"><rect x="0" y="-17" width="${p.name.length * 6.6 + 12}" height="16" rx="3" fill="${p.color}"/><text x="6" y="-5" font-size="11">${esc(p.name)}</text></g>`;
       let h = '';
       if(m.arr === 'rooms') h = `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="4"/>${tag(o.x, o.y)}`;
-      else if(m.arr === 'corridors'){ const s = parsePath(o.d)[0]?.[0]; h = `<path class="wide" d="${esc(o.d)}" stroke-width="${+o.w || 10}"/>${s ? tag(s.x, s.y) : ''}`; }
+      else if(m.arr === 'corridors' || m.arr === 'vents'){ const s = parsePath(o.d)[0]?.[0]; h = `<path class="wide" d="${esc(o.d)}" stroke-width="${+o.w || 10}"/>${s ? tag(s.x, s.y) : ''}`; }
       else { const r = Math.max(13, 11 * u); h = `<circle cx="${o.x}" cy="${o.y}" r="${r}"/>${tag(o.x + r, o.y - r / 2)}`; }
       layer(svg, 'ed-peer-sel', h).style.setProperty('--c', p.color);
     }
@@ -511,6 +513,11 @@
       const floor = floorOf(lvl), obj = floor?.corridors?.[+idx];
       return obj ? {kind: 'corr', floor, obj} : null;
     }
+    if(id.startsWith('vent:')){
+      const [, lvl, idx] = id.split(':');
+      const floor = floorOf(lvl), obj = floor?.vents?.[+idx];
+      return obj ? {kind: 'vent', floor, obj} : null;
+    }
     if(id.startsWith('door:')){
       const [, lvl, idx] = id.split(':');
       const floor = floorOf(lvl), obj = floor?.doors?.[+idx];
@@ -614,7 +621,8 @@
       const {obj} = selected(), [dx, dy] = arrows[e.key], step = e.shiftKey ? Ed.grid * 4 : Ed.grid;
       remember(obj);
       const {kind, floor} = selected();
-      if(kind === 'corr'){
+      if(kind === 'vent') obj.d = pathText(parsePath(obj.d).map(sub => sub.map(p => ({x: p.x + dx * step, y: p.y + dy * step}))));
+      else if(kind === 'corr'){
         const before = parsePath(obj.d), after = before.map(sub => sub.map(p => ({x: p.x + dx * step, y: p.y + dy * step})));
         const net = linkCorridor(floor, obj, before, allSegs(before));
         rememberLinks(net); obj.d = pathText(after); followLinks(net, after);
@@ -634,18 +642,22 @@
   document.addEventListener('keyup', e => { if(e.key === ' ') endSpace(); });
   window.addEventListener('blur', endSpace);
 
-  const ARR = {room: 'rooms', door: 'doors', corr: 'corridors', cam: 'cameras'};
+  const ARR = {room: 'rooms', door: 'doors', corr: 'corridors', vent: 'vents', cam: 'cameras'};
+  const isPath = k => k === 'corr' || k === 'vent';
+  const VENT_W = 4;                              // épaisseur d'un conduit pour le tracé (les conduits n'ont pas de largeur)
+  const widthOf = o => +o.w || VENT_W;
   function idOf(floor, arr, obj){
     if(arr === 'corridors') return `corr:${floor.level}:${floor.corridors.indexOf(obj)}`;
+    if(arr === 'vents') return `vent:${floor.level}:${floor.vents.indexOf(obj)}`;
     if(arr === 'cameras') return `cam:${floor.level}:${floor.cameras.indexOf(obj)}`;
     return arr === 'doors' ? `door:${floor.level}:${floor.doors.indexOf(obj)}` : obj.id;
   }
-  function select(id, kind){ if(kind === 'corr') selectCorr(id); else if(kind === 'cam') selectCam(id); else selectItem(id, kind); }
+  function select(id, kind){ if(isPath(kind)) selectCorr(id); else if(kind === 'cam') selectCam(id); else selectItem(id, kind); }
 
   function duplicateSelected(){
     const sel = selected(); if(!sel) return;
     const copy = snapshot(sel.obj);
-    if(sel.kind === 'corr') copy.d = pathText(parsePath(copy.d).map(sub => sub.map(p => ({x: p.x + 20, y: p.y + 20}))));
+    if(isPath(sel.kind)) copy.d = pathText(parsePath(copy.d).map(sub => sub.map(p => ({x: p.x + 20, y: p.y + 20}))));
     else { copy.x += 20; copy.y += 20; }
     const arr = ARR[sel.kind];
     if(arr === 'cameras') copy.label = nextCamLabel(copy.label);
@@ -1088,7 +1100,8 @@
   function selectCorr(id){
     selectedRoomId = id;
     const sel = selected(), insp = document.getElementById('inspector');
-    if(sel && insp){
+    if(sel?.kind === 'vent' && insp) insp.innerHTML = `<h3>Conduit d’aération</h3><p class="ed-hint">Niveau ${esc(sel.floor.level)} · ${esc(sel.obj.label || '')}</p>`;
+    else if(sel && insp){
       const kind = {road: 'Route', tunnel: 'Tunnel'}[sel.obj.kind] || 'Couloir piéton';
       insp.innerHTML = `<h3>${kind}</h3><p class="ed-hint">Niveau ${esc(sel.floor.level)} · ${esc(sel.obj.w)} studs de large</p>`;
     }
@@ -1097,36 +1110,36 @@
 
   // Modification d'un couloir en une fois (avec annulation) : fn reçoit les tronçons.
   function editCorr(obj, fn){
-    const floor = Ed.meta.get(obj).floor, links = doorsOn(floor, parsePath(obj.d));
+    const m = Ed.meta.get(obj), floor = m.floor, links = m.arr === 'vents' ? [] : doorsOn(floor, parsePath(obj.d));
     remember(obj);
     const subs = parsePath(obj.d); fn(subs);
     const clean = cleanSubs(subs);
-    if(!clean.length){ Ed.history.pop(); status('Le couloir doit garder au moins un segment : utilise « Supprimer ».', 'err'); return; }
+    if(!clean.length){ Ed.history.pop(); status(m.arr === 'vents' ? 'Le conduit doit garder au moins un segment : utilise « Supprimer ».' : 'Le couloir doit garder au moins un segment : utilise « Supprimer ».', 'err'); return; }
     obj.d = pathText(clean); touch(obj); rerender(); showForm();
     warnOrphans(links, floor);
   }
 
   // Un couloir coupé en deux donne deux couloirs indépendants.
   function detachParts(sel){
-    const parts = splitPath(sel.obj.d, sel.obj.w);
+    const parts = splitPath(sel.obj.d, widthOf(sel.obj)), arr = ARR[sel.kind];
     if(parts.length < 2) return;
     sel.obj.d = parts[0];
     for(const d of parts.slice(1)){
       const obj = {...sel.obj, d};
-      sel.floor.corridors.push(obj);
-      Ed.meta.set(obj, {file: fileOfFloor(sel.floor), floor: sel.floor, arr: 'corridors', added: true});
+      sel.floor[arr].push(obj);
+      Ed.meta.set(obj, {file: fileOfFloor(sel.floor), floor: sel.floor, arr, added: true});
       Ed.added.add(obj);
-      push({type: 'add', obj, floor: sel.floor, arr: 'corridors', chain: true});
+      push({type: 'add', obj, floor: sel.floor, arr, chain: true});
     }
     refreshBar(); rerender(); showForm();
-    if(Ed.status.dataset.kind !== 'warn') status('Couloir coupé : les morceaux sont maintenant indépendants.', 'ok');
+    if(Ed.status.dataset.kind !== 'warn') status(arr === 'vents' ? 'Conduit coupé : les morceaux sont maintenant indépendants.' : 'Couloir coupé : les morceaux sont maintenant indépendants.', 'ok');
   }
 
   function corrPointerDown(e, svg){
     const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e), t = e.target;
     if(Ed.drawing){
       e.stopPropagation();
-      if(Ed.drawing.floor && Ed.drawing.floor !== floor){ status('Termine d’abord le couloir sur son niveau (Entrée) ou annule (Échap).', 'warn'); return; }
+      if(Ed.drawing.floor && Ed.drawing.floor !== floor){ status('Termine d’abord le tracé sur son niveau (Entrée) ou annule (Échap).', 'warn'); return; }
       Ed.drawing.floor = floor;
       addDrawPoint(p, t);
       return;
@@ -1135,7 +1148,7 @@
     const hit = t.closest('[data-ed-corr]');
     if(hit && hit.getAttribute('data-ed-corr') !== selectedRoomId) selectCorr(hit.getAttribute('data-ed-corr'));
     const sel = selected();
-    if(sel?.kind === 'corr' && sel.floor === floor){
+    if(isPath(sel?.kind) && sel.floor === floor){
       const near = hit && nearestSeg(parsePath(sel.obj.d), p);
       const end = t.closest('[data-ed-end]'), seg = t.closest('[data-ed-seg]'), mid = t.closest('[data-ed-mid]'), pt = t.closest('[data-ed-pt]');
       const ids = el => el.getAttribute(el.hasAttribute('data-ed-end') ? 'data-ed-end' : el.hasAttribute('data-ed-pt') ? 'data-ed-pt' : el.hasAttribute('data-ed-seg') ? 'data-ed-seg' : 'data-ed-mid').split(':').map(Number);
@@ -1195,8 +1208,8 @@
     if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; 
       d.moved = true;
       const segs = d.kind === 'seg' ? [[d.si, d.k]] : [];
-      d.own = linkBranches(d.subs, d.subs, d.obj.w, segs, d.si);   // autres tronçons du même couloir
-      d.net = linkCorridor(d.floor, d.obj, d.subs, segs);
+      d.own = linkBranches(d.subs, d.subs, widthOf(d.obj), segs, d.si);   // autres tronçons du même couloir
+      d.net = Ed.meta.get(d.obj)?.arr === 'vents' ? {before: d.subs, doors: [], branches: []} : linkCorridor(d.floor, d.obj, d.subs, segs);
       remember(d.obj); rememberLinks(d.net);
     }
     const subs = JSON.parse(JSON.stringify(d.subs)), sub = subs[d.si], orig = d.subs[d.si];
@@ -1223,10 +1236,10 @@
   }
 
   // Tracé d'un nouveau couloir (ou prolongement depuis une extrémité du couloir sélectionné).
-  function startDrawing(){
+  function startDrawing(arr = 'corridors'){
     const sel = selected();
-    const floor = sel?.kind === 'corr' ? sel.floor : (activeView !== 'all' ? floorOf(activeView) : null);
-    Ed.drawing = {floor, pts: [], extend: null};
+    const floor = isPath(sel?.kind) ? sel.floor : (activeView !== 'all' ? floorOf(activeView) : null);
+    Ed.drawing = {floor, pts: [], extend: null, arr};
     document.body.classList.add('ed-drawing');
     rerender();
   }
@@ -1247,7 +1260,7 @@
   function addDrawPoint(p, target){
     const dr = Ed.drawing, sel = selected();
     const end = target.closest?.('[data-ed-end]');
-    if(!dr.pts.length && end && sel?.kind === 'corr'){
+    if(!dr.pts.length && end && sel && ARR[sel.kind] === dr.arr){
       const [si, pi] = end.getAttribute('data-ed-end').split(':').map(Number);
       const pt = parsePath(sel.obj.d)[si][pi];
       dr.extend = {obj: sel.obj, si, pi};
@@ -1265,11 +1278,23 @@
     const dr = Ed.drawing; if(!dr) return;
     const pts = simplify(dr.pts);
     Ed.drawing = null; Ed.hover = null; document.body.classList.remove('ed-drawing');
-    if(pts.length < 2){ status('Couloir annulé : il faut au moins deux points.', 'warn'); rerender(); return; }
+    const vent = dr.arr === 'vents';
+    if(pts.length < 2){ status(`${vent ? 'Conduit' : 'Couloir'} annulé : il faut au moins deux points.`, 'warn'); rerender(); return; }
     if(dr.extend){
       const {obj, si, pi} = dr.extend;
       editCorr(obj, subs => { const add = pts.slice(1); if(pi === 0) subs[si].unshift(...add.reverse()); else subs[si].push(...add); });
-      status('Couloir prolongé.', 'ok');
+      status(vent ? 'Conduit prolongé.' : 'Couloir prolongé.', 'ok');
+      return;
+    }
+    if(vent){
+      const obj = {d: pathText([pts]), label: 'Conduit d’aération'};
+      (dr.floor.vents ||= []).push(obj);
+      Ed.meta.set(obj, {file: fileOfFloor(dr.floor), floor: dr.floor, arr: 'vents', added: true});
+      Ed.added.add(obj);
+      push({type: 'add', obj, floor: dr.floor, arr: 'vents'});
+      refreshBar();
+      selectCorr(idOf(dr.floor, 'vents', obj));
+      status('Conduit créé. Donne-lui un nom dans l’inspecteur.', 'ok');
       return;
     }
     const obj = {d: pathText([pts]), w: 24};
@@ -1295,7 +1320,7 @@
     lastTap = tap || null;
     if(!tap || !was || was.obj !== tap.obj || tap.t - was.t > 400 || Math.hypot(tap.x - was.x, tap.y - was.y) > 5) return;
     lastTap = null;
-    focusField({room: 'name', door: 'badge', corr: 'w', cam: 'label'}[sel.kind]);
+    focusField({room: 'name', door: 'badge', corr: 'w', vent: 'label', cam: 'label'}[sel.kind]);
   });
 
   function decorateCorridors(){
@@ -1307,13 +1332,16 @@
       (floor.corridors || []).forEach((c, i) => {
         low += `<path class="ed-corr-hit" data-ed-corr="corr:${floor.level}:${i}" d="${c.d}" stroke-width="${Math.max(c.w, 10)}"/>`;
       });
-      if(sel?.kind === 'corr' && sel.floor === floor){
-        const c = sel.obj, subs = parsePath(c.d);
-        low += `<path class="ed-corr-sel" d="${c.d}" stroke-width="${c.w}"/>`;
+      (floor.vents || []).forEach((c, i) => {
+        low += `<path class="ed-corr-hit" data-ed-corr="vent:${floor.level}:${i}" d="${c.d}" stroke-width="10"><title>${esc(c.label || 'Conduit')}</title></path>`;
+      });
+      if(isPath(sel?.kind) && sel.floor === floor){
+        const c = sel.obj, subs = parsePath(c.d), cw = sel.kind === 'vent' ? 10 : c.w;
+        low += `<path class="ed-corr-sel" d="${c.d}" stroke-width="${cw}"/>`;
         subs.forEach((sub, si) => {
           for(let k = 0; k < sub.length - 1; k++){
             const a = sub[k], b = sub[k+1], cur = a.y === b.y ? 'ns-resize' : a.x === b.x ? 'ew-resize' : 'move';
-            low += `<line class="ed-seg" data-ed-seg="${si}:${k}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke-width="${Math.max(c.w, 10)}" style="cursor:${cur}"/>`;
+            low += `<line class="ed-seg" data-ed-seg="${si}:${k}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke-width="${Math.max(cw, 10)}" style="cursor:${cur}"/>`;
             const m = midOf(floor, a, b);
             if(Math.hypot(b.x - a.x, b.y - a.y) > 6 * hs) h += `<g class="ed-mid" data-ed-mid="${si}:${k}" transform="translate(${m.x} ${m.y}) scale(${u})"><title>Ajouter un coude</title><circle r="8"/><path d="M -4 0 H 4 M 0 -4 V 4"/></g>`;
           }
@@ -1328,7 +1356,7 @@
       const dr = Ed.drawing;
       if(dr && dr.floor === floor && dr.pts.length){
         const pts = Ed.hover ? [...dr.pts, Ed.hover] : dr.pts;
-        h += `<path class="ed-preview" id="ed-preview-${floor.level}" d="${pathText([pts])}" stroke-width="24"/>`
+        h += `<path class="ed-preview" id="ed-preview-${floor.level}" d="${pathText([pts])}" stroke-width="${dr.arr === 'vents' ? VENT_W : 24}"/>`
           + dr.pts.map(p => `<circle class="ed-end" cx="${p.x}" cy="${p.y}" r="${6 * u}"/>`).join('');
       }
       layer(svg, 'ed-corr-layer', low, svg.querySelector(':scope > .room-group, :scope > .layer-room-doors, :scope > .layer-security'));
@@ -1632,7 +1660,7 @@
     insp.querySelector('.ed-form')?.remove();
     const sel = selected(); if(!sel) return;
     const o = sel.obj, isNew = Ed.added.has(o);
-    const what = {room: 'Salle', door: 'Porte', corr: 'Couloir', cam: 'Caméra'}[sel.kind];
+    const what = {room: 'Salle', door: 'Porte', corr: 'Couloir', vent: 'Conduit', cam: 'Caméra'}[sel.kind];
     const title = {room: o.code && o.code !== o.id ? `${o.code} (${o.id})` : o.id, door: o.badge, cam: (o.label || '').split(' ')[0]}[sel.kind] || '';
     let main = '', adv = '', mem = '';
     if(sel.kind === 'cam'){
@@ -1642,6 +1670,10 @@
         + `<p class="ed-hint">${seen.length ? `Filme ${seen.map(d => `<b>${esc(d.badge)}</b>`).join(', ')}.` : '<b>Ne filme aucun checkpoint.</b>'}
            Une caméra couvre ${CAM_RANGE} studs devant elle (zone jaune sur la carte).</p>`;
       adv = field('Position X', 'x', o.x, 'number') + field('Position Y', 'y', o.y, 'number');
+    } else if(sel.kind === 'vent'){
+      main = `<div class="ed-wide">${field('Nom', 'label', o.label, 'textarea')}</div>`
+        + '<p class="ed-hint">Conduit d’aération ou passage de flanc (trait orange en pointillés sur la carte).</p>';
+      adv = field('Tracé SVG (M, H, V, L)', 'd', o.d, 'textarea');
     } else if(sel.kind === 'corr'){
       main = field('Largeur (studs)', 'w', o.w, 'number')
         + field('Type', 'kind', o.kind || '', null, [['', 'Couloir piéton'], ['road', 'Route'], ['tunnel', 'Tunnel']]);
@@ -1725,7 +1757,7 @@
         status('Identifiant invalide ou déjà utilisé.', 'err'); inp.value = o.id; return;
       }
     }
-    const links = k === 'd' ? doorsOn(sel.floor, parsePath(o.d)) : [], before = k === 'd' ? parsePath(o.d) : null;
+    const links = k === 'd' && sel.kind === 'corr' ? doorsOn(sel.floor, parsePath(o.d)) : [], before = k === 'd' ? parsePath(o.d) : null;
     const net = sel.kind === 'room' && 'xywh'.includes(k) && v !== undefined ? linkRoom(sel.floor, o) : null;
     remember(o);
     if(net) rememberRoom(net);
@@ -1740,7 +1772,7 @@
     if(k === 'w' || k === 'h') syncDim(o);
     if(net) followRoom(net, o);
     if(sel.kind === 'door' && (k === 'x' || k === 'y')) putDoor(sel.floor, o, {x: o.x ?? 0, y: o.y ?? 0}, false);
-    if(k === 'd'){
+    if(k === 'd' && sel.kind === 'corr'){
       const after = parsePath(v);                // mêmes points déplacés : les portes suivent
       const axis = (p, q) => p.y === q.y ? 'H' : p.x === q.x ? 'V' : 'L';
       const same = after.length === before.length && after.every((sub, i) => sub.length === before[i].length
@@ -1778,26 +1810,28 @@
     else if(corr){
       if(corr.hasAttribute('data-ed-corr')) selectCorr(corr.getAttribute('data-ed-corr'));
       const obj = selected().obj, subs = parsePath(obj.d), [si, k] = nearestSeg(subs, p), a = subs[si][k], b = subs[si][k+1], reach = 12 * unit(svg);
-      const pi = subs[si].findIndex((q, n) => n > 0 && n < subs[si].length - 1 && Math.hypot(q.x - p.x, q.y - p.y) < Math.max(reach, obj.w / 2));
-      items.push(['Poser une porte ici', () => createDoor(floor, p)]);
+      const vent = selected().kind === 'vent';
+      const pi = subs[si].findIndex((q, n) => n > 0 && n < subs[si].length - 1 && Math.hypot(q.x - p.x, q.y - p.y) < Math.max(reach, widthOf(obj) / 2));
+      if(!vent) items.push(['Poser une porte ici', () => createDoor(floor, p)]);
       if(pi > 0) items.push(['Supprimer ce coude', () => editCorr(obj, s => s[si].splice(pi, 1))]);
       items.push(['Ajouter un coude ici', () => {
         remember(obj);
         const s = parsePath(obj.d); s[si].splice(k + 1, 0, a.y === b.y ? {x: snap(p.x), y: a.y} : a.x === b.x ? {x: a.x, y: snap(p.y)} : {x: snap(p.x), y: snap(p.y)});
         obj.d = pathText(s); touch(obj); rerender(); showForm();
       }]);
-      if(subs.length > 1 || subs[si].length > 2) items.push(['Retirer ce côté du couloir', () => {
+      if(subs.length > 1 || subs[si].length > 2) items.push([vent ? 'Retirer ce côté du conduit' : 'Retirer ce côté du couloir', () => {
         const sel = selected(); editCorr(obj, s => { const sub = s[si]; s.splice(si, 1, sub.slice(0, k + 1), sub.slice(k + 1)); }); detachParts(sel);
       }]);
     } else {
       deselect();
       items.push(['Nouvelle salle ici', () => createRoom(floor, {x: snap(p.x), y: snap(p.y), w: 120, h: 80})],
         ['Tracer un couloir d’ici', () => { startDrawing(); Ed.drawing.floor = floor; Ed.drawing.pts.push(nextPoint(p)); refreshTool(); rerender(); }],
+        ['Tracer un conduit d’ici', () => { startDrawing('vents'); Ed.drawing.floor = floor; Ed.drawing.pts.push(nextPoint(p)); refreshTool(); rerender(); }],
         ['Poser une caméra ici', () => createCam(floor, p)]);
     }
     const sel = selected();
     if(sel){
-      if(sel.kind !== 'corr') items.push([sel.kind === 'cam' ? 'Renommer la caméra' : sel.kind === 'door' ? 'Renommer la porte' : 'Renommer la salle', () => focusField({room: 'name', door: 'badge', cam: 'label'}[sel.kind])]);
+      if(sel.kind !== 'corr') items.push([sel.kind === 'vent' ? 'Renommer le conduit' : sel.kind === 'cam' ? 'Renommer la caméra' : sel.kind === 'door' ? 'Renommer la porte' : 'Renommer la salle', () => focusField({room: 'name', door: 'badge', vent: 'label', cam: 'label'}[sel.kind])]);
       items.push(['Dupliquer', duplicateSelected, 'Ctrl+D'], ['Supprimer', removeSelected, 'Suppr', true]);
     }
     const m = document.createElement('div'); m.className = 'ed-menu'; m.setAttribute('role', 'menu');
