@@ -69,3 +69,5 @@ main{flex:1;display:flex;min-height:0;position:relative}
   #fiche.ouvert{display:block}#fiche .x{float:right}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Logo sur papier clair : anneau foncé pour rester lisible */
+.paper .sceau path[fill="#a8a096"],.note .sceau path[fill="#a8a096"]{fill:#5f5850}
