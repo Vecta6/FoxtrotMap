@@ -15,24 +15,39 @@ const bad = (message, status = 400) => Object.assign(new Error(message), { statu
 export function createCollab({ db, getCurrent }) {
   db.exec('CREATE TABLE IF NOT EXISTS draft (id INTEGER PRIMARY KEY CHECK (id = 1), json TEXT NOT NULL)');
   const writeStmt = db.prepare('INSERT INTO draft (id, json) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET json = excluded.json');
+  const readStmt = db.prepare('SELECT json FROM draft WHERE id = 1');
 
   let seq = 0, uids = null, known = new Set(), entries = new Map();
   let tail = [], tailFrom = 0;          // dernières opérations : celles arrivées pendant un enregistrement sont rejouées
   const clients = new Map();            // cid → {cid, user, color, res, lastN, seen, p}
 
-  const row = db.prepare('SELECT json FROM draft WHERE id = 1').get();
-  if (row) {
-    const d = JSON.parse(row.json);
-    if (d.version === getCurrent().id) { seq = tailFrom = d.seq; setUids(d.uids); entries = new Map(d.entries); }
-    else console.log(`Brouillon de la v${d.version} ignoré (version actuelle : v${getCurrent().id}).`);
+  // Le brouillon tel qu'on l'a lu ou écrit en dernier : s'il change en base, un autre serveur l'a modifié.
+  let written = null;
+  function readDraft(row) {
+    written = row?.json ?? null;
+    const d = row && JSON.parse(row.json);
+    if (d && d.version === getCurrent().id) { seq = tailFrom = d.seq; setUids(d.uids); entries = new Map(d.entries); tail = []; return true; }
+    if (d) console.log(`Brouillon de la v${d.version} ignoré (version actuelle : v${getCurrent().id}).`);
+    setUids(null); entries = new Map(); tail = []; seq = tailFrom = 0;
+    return false;
+  }
+  readDraft(readStmt.get());
+
+  // Écrit tout de suite : un arrêt brutal ne perd rien de ce que le serveur a accepté.
+  function persist() {
+    written = JSON.stringify({ version: getCurrent().id, seq, uids, entries: [...entries] });
+    writeStmt.run(written);
   }
 
-  let timer = 0;
-  function persist() {
-    clearTimeout(timer); timer = 0;
-    writeStmt.run(JSON.stringify({ version: getCurrent().id, seq, uids, entries: [...entries] }));
+  // Redéploiement : pendant quelques secondes, l'ancien serveur et le nouveau tournent ensemble sur la même base.
+  // Avant chaque requête, on reprend le brouillon s'il a été modifié ailleurs, et on prévient les éditeurs.
+  function sync() {
+    const row = readStmt.get();
+    if ((row?.json ?? null) === written) return false;
+    readDraft(row);
+    for (const c of online()) sendState(c, 'join');
+    return true;
   }
-  const persistSoon = () => { timer ||= setTimeout(persist, 1000); };
 
   // uids : { niveau: { rooms: [[uid], …], corridors: [[uid, uid], …] } }, dans l'ordre du fichier enregistré.
   function setUids(u) {
@@ -126,7 +141,7 @@ export function createCollab({ db, getCurrent }) {
       for (const op of ops) merge(entries, op, user.name, true);
       tail.push({ at: c.seen, seq, ops, by: user.name });
       cast('ops', { seq, c: c.cid, n: b.n, ops });
-      persistSoon();
+      persist();
     }
     while (tail.length && tail[0].at < c.seen - TAIL_MS) tailFrom = tail.shift().seq;
     if (body.p !== undefined) {
@@ -149,6 +164,7 @@ export function createCollab({ db, getCurrent }) {
   }
 
   setInterval(() => {
+    sync();                                                        // même sans activité ici
     const now = Date.now();
     for (const c of clients.values()) {
       if (c.res && c.seen < now - GONE_MS) c.res.destroy();         // relais resté ouvert sans navigateur derrière
@@ -158,7 +174,7 @@ export function createCollab({ db, getCurrent }) {
   }, 15e3).unref();
 
   return {
-    stream, push, rebased, discard: by => rebased('discarded', by, uids), count: () => entries.size, covers: s => Number.isInteger(s) && s >= tailFrom && s <= seq,
-    close() { if (timer) persist(); for (const c of online()) c.res.end(); },
+    stream, push, rebased, sync, discard: by => rebased('discarded', by, uids), count: () => entries.size, covers: s => Number.isInteger(s) && s >= tailFrom && s <= seq,
+    close() { for (const c of online()) c.res.end(); },
   };
 }

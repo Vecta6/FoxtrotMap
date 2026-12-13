@@ -68,6 +68,13 @@ if (!current) {
 
 const collab = createCollab({ db, getCurrent: () => current });
 
+// Un autre serveur a pu écrire dans la même base (redéploiement) : nouvelle version, brouillon modifié.
+const lastIdStmt = db.prepare('SELECT MAX(id) AS id FROM versions');
+function catchUp() {
+  if (lastIdStmt.get().id !== current.id) loadCurrent();
+  collab.sync();
+}
+
 // ---------- Validation ----------
 let queue = Promise.resolve();
 function serialized(fn) { const p = queue.then(fn, fn); queue = p.catch(() => {}); return p; }
@@ -219,6 +226,7 @@ async function route(req, res) {
 
   const user = fromPortail(req);
   if (!user) return send(res, 401, 'Accès uniquement via le portail');
+  catchUp();
 
   // Vue des membres : la seule chose que le serveur donne à qui n'a pas le droit d'édition.
   const team = canEdit(user), get = req.method === 'GET' || req.method === 'HEAD';
@@ -340,7 +348,7 @@ const server = http.createServer((req, res) => {
   });
 }).listen(cfg.port, () => console.log(`MapManager sur le port ${cfg.port}, version v${current.id}${cfg.dev ? ' — DEV' : ''}`));
 
-// Redéploiement : le brouillon est écrit avant l'arrêt, les navigateurs se reconnectent tout seuls.
+// Redéploiement : le brouillon est déjà en base (écrit à chaque modification), les navigateurs se reconnectent tout seuls.
 for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => {
   collab.close(); server.close(); setTimeout(() => process.exit(0), 300);
 });
