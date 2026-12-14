@@ -24,8 +24,8 @@
   const WIN_TYPES = {vitre: 'Vitre simple', blindee: 'Vitre blindée', observation: 'Baie d’observation', meurtriere: 'Meurtrière'};
   const LIGHT_TYPES = {reglette: 'Réglette encastrée', spot: 'Spot', projecteur: 'Projecteur', alerte: 'Néon d’alerte'};
   const LIGHT_COLORS = {reglette: '#fff5e6', spot: '#fff1d6', projecteur: '#ffffff', alerte: '#ff3b30'};
-  const EL_TYPES = {objet: 'Objet / mobilier', escalier: 'Escalier', plateforme: 'Plateforme / estrade', comptoir: 'Comptoir', pilier: 'Pilier'};
-  const EL_HEIGHT = {objet: 3, escalier: 10, plateforme: 1, comptoir: 3.5, pilier: 0};
+  const EL_TYPES = {objet: 'Objet / mobilier', escalier: 'Escalier', plateforme: 'Plateforme / estrade', comptoir: 'Comptoir', pilier: 'Pilier', parking: 'Places de parking'};
+  const EL_HEIGHT = {objet: 3, escalier: 10, plateforme: 1, comptoir: 3.5, pilier: 0, parking: 0.1};
   const SIDE = {nord: 'N', sud: 'S', est: 'E', ouest: 'O'};
   const SIDE_NAME = {N: 'mur nord', S: 'mur sud', E: 'mur est', O: 'mur ouest'};
   const DIRS = [['N', 'vers le nord'], ['S', 'vers le sud'], ['E', 'vers l’est'], ['O', 'vers l’ouest']];
@@ -472,7 +472,7 @@
         say('Vide d’abord les étages : une salle à ciel ouvert n’en a qu’un.', 'warn'); render(); return;
       }
       edit(r);
-      if(on){ r.ciel = true; delete r.etages; delete r.sous; S.et = 0; } else delete r.ciel;
+      if(on){ r.ciel = true; delete r.etages; delete r.sous; S.et = 0; } else if(OPEN_AIR.has(r.interior)) r.ciel = false; else delete r.ciel;   // parking… couvert : à noter
       changed(r); api().refresh(); say(on ? 'Salle à ciel ouvert : pas de toit dans la fiche.' : 'Salle couverte.', 'ok'); return;
     }
     if(k === 'sh'){
@@ -731,6 +731,15 @@
       const peer = others.get(el), isSel = sel === el;
       if(peer) h += `<rect class="re-peer" x="${el.x - 2 * u}" y="${el.z - 2 * u}" width="${el.w + 4 * u}" height="${el.d + 4 * u}" fill="${peer.color}"/>` + tag(el.x, el.z - 2 * u, peer);
       h += elShape(el, `re-el ${el.type} ${isSel ? 'sel' : ''}`, ref(el));
+      if(el.type === 'parking' && el.forme !== 'rond' && el.forme !== 'arc'){
+        // une place tous les 10 studs le long du grand côté
+        const long = el.w >= el.d, n = Math.max(1, Math.round((long ? el.w : el.d) / 10));
+        for(let i = 1; i < n; i++){
+          const t = i / n;
+          h += long ? `<line class="re-step re-park" x1="${el.x + el.w * t}" x2="${el.x + el.w * t}" y1="${el.z}" y2="${el.z + el.d}" stroke-width="0.5"/>`
+                    : `<line class="re-step re-park" y1="${el.z + el.d * t}" y2="${el.z + el.d * t}" x1="${el.x}" x2="${el.x + el.w}" stroke-width="0.5"/>`;
+        }
+      }
       if(el.type === 'escalier'){
         const vert = el.dir === 'N' || el.dir === 'S', n = Math.max(2, Math.floor((vert ? el.d : el.w) / 1.5));
         for(let i = 1; i < n; i++){

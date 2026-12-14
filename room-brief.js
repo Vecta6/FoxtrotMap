@@ -171,7 +171,7 @@ function skyLines(r){
 const WALL_NAME = {N: 'mur nord', S: 'mur sud', E: 'mur est', O: 'mur ouest'};
 const WIN_NAME = {vitre: 'vitre simple', blindee: 'vitre blindée', observation: 'baie d’observation', meurtriere: 'meurtrière'};
 const LIGHT_NAME = {reglette: 'réglette encastrée', spot: 'spot', projecteur: 'projecteur', alerte: 'néon d’alerte'};
-const EL_NAME = {objet: 'Objet', escalier: 'Escalier', plateforme: 'Plateforme', comptoir: 'Comptoir', pilier: 'Pilier'};
+const EL_NAME = {objet: 'Objet', escalier: 'Escalier', plateforme: 'Plateforme', comptoir: 'Comptoir', pilier: 'Pilier', parking: 'Places de parking'};
 const DIR_NAME = {N: 'nord', S: 'sud', E: 'est', O: 'ouest'};
 // Ce qui est dessiné dans l'éditeur de salle, tous étages confondus
 function drawnCount(floor, r){
@@ -306,7 +306,9 @@ function drawnStorey(floor, r, et, suffix){
     L.push('', `ÉLÉMENTS DESSINÉS${suffix} (rectangle : coin nord-ouest et taille ; rond et arc : centre et rayon ; posé au sol)`);
     for(const e of a.elements){
       const what = e.nom ? `${EL_NAME[e.type] || e.type} « ${e.nom} »` : (EL_NAME[e.type] || e.type);
-      const extra = e.type === 'escalier' ? `, monte de ${e.h} studs vers le ${DIR_NAME[e.dir || 'N']}, marches de 1 stud de haut` : e.type === 'pilier' ? `, ${e.h ? 'hauteur ' + e.h : 'du sol au plafond'}` : `, hauteur ${e.h}`;
+      const pk = e.type === 'parking' && e.w && e.d, lg = pk && e.w >= e.d, np = pk ? Math.max(1, Math.round((lg ? e.w : e.d) / 10)) : 0;
+      const extra = pk ? ` : ${np} place(s) côte à côte de ${n((lg ? e.w : e.d) / np)} × ${n(lg ? e.d : e.w)} studs, alignées ${lg ? 'd’ouest en est' : 'du nord au sud'} ; marquage au sol seulement (lignes blanches de 0.5 stud, Material SmoothPlastic RGB 235, 235, 230, épaisseur 0.1), aucun volume`
+        : e.type === 'escalier' ? `, monte de ${e.h} studs vers le ${DIR_NAME[e.dir || 'N']}, marches de 1 stud de haut` : e.type === 'pilier' ? `, ${e.h ? 'hauteur ' + e.h : 'du sol au plafond'}` : `, hauteur ${e.h}`;
       if(e.forme === 'arc'){
         const g = arcGeom(e), circ = g.rx === g.ry, R = circ ? n(g.rx) : `${n(g.rx)} × ${n(g.ry)} (arc d’ovale)`;
         const seg = Math.max(3, Math.ceil(g.span / 10)), step = g.span / seg, mid = (g.rx + g.ry) / 2 - (g.ep ? g.ep / 2 : 0);
@@ -386,7 +388,8 @@ const MIN_HEIGHT = {light: 20, medium: 24, heavy: 28};
 // Étages d'une salle (éditeur de salle) : r.etages = hauteur de chaque étage, du bas vers le haut.
 // À ciel ouvert (r.ciel, en surface seulement) : un seul niveau, sans toit.
 const canOpenSky = level => String(level) === '0' || level === 'mtf';
-const isSky = (r, level) => !!r.ciel && canOpenSky(level);
+// parking, héliport, portail : à ciel ouvert par défaut, sauf si on choisit « Couverte » (ciel: false)
+const isSky = (r, level) => !!(r.ciel ?? OPEN_AIR.has(r.interior)) && canOpenSky(level);
 function storeys(r, level){
   if(isSky(r, level) || !Array.isArray(r.etages) || !r.etages.length) return [baseHeight(r, level)];
   return r.etages;
@@ -446,7 +449,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push('RÔLE');
   L.push(r.role || purpose || '');
   if(r.fiche){ L.push(''); L.push('CONSIGNES DE L’ÉQUIPE (prioritaires sur le reste de la fiche)'); L.push(r.fiche); }
-  const sky = isSky(r, floor.level), open = OPEN_AIR.has(r.interior) || sky, ST = storeys(r, floor.level);
+  const sky = isSky(r, floor.level), open = sky, ST = storeys(r, floor.level);
   L.push('');
   const DC = drawnCount(floor, r);
   if(DC.any){
@@ -473,7 +476,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push(`- Couleur du secteur : ${st.color} (${st.hex}) ; ${r.amb && Object.keys(r.amb).length ? 'matériaux et couleurs réglés par l’équipe : voir « FINITIONS DÉTAILLÉES », qui priment sur le style général' : `murs : ${st.walls} ; éclairage : ${st.light}`}`);
   L.push(`- Signalétique : code « ${r.code || r.id} » et accès « ${r.clr || 'libre'} » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur`);
   L.push('');
-  for(const x of OPEN_AIR.has(r.interior) ? openAirLines(r) : sky ? skyLines(r) : finishLines(r, ST.length + lowers(r, floor.level).length > 1 ? ST[0] : H)){
+  for(const x of sky && OPEN_AIR.has(r.interior) ? openAirLines(r) : sky ? skyLines(r) : finishLines(r, ST.length + lowers(r, floor.level).length > 1 ? ST[0] : H)){
     if(DC.lumieres && /^- Éclairage/.test(x)){ L.push('- Éclairage : uniquement les lumières dessinées (section « ÉCLAIRAGE DESSINÉ »), en réglettes encastrées sauf autre type indiqué'); continue; }
     L.push(x);
   }
