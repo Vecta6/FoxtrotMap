@@ -60,6 +60,23 @@
   // objets sortis de la salle après un changement de forme (point de référence de chacun)
   const ref0 = o => o.x1 !== undefined ? [(o.x1 + o.x2) / 2, (o.z1 + o.z2) / 2] : o.w !== undefined ? [o.x + o.w / 2, o.z + o.d / 2] : o.x !== undefined ? [o.x, o.z] : null;
   const isOut = o => { const c = ref0(o); return !!c && isShaped(S.room) && !insideRoom(S.room, c[0], c[1]); };
+  // dans la vraie forme (le contour compte comme dedans, à un demi-mur près)
+  const inPt = (x, z) => !isShaped(S.room) || insideRoom(S.room, x, z) || roomWalls({...S.room, x: 0, y: 0}).some(w => {
+    const vx = w.x2 - w.x1, vy = w.y2 - w.y1, L = vx * vx + vy * vy, t = L ? Math.max(0, Math.min(1, ((x - w.x1) * vx + (z - w.y1) * vy) / L)) : 0;
+    return Math.hypot(x - w.x1 - t * vx, z - w.y1 - t * vy) <= OUTER_EP / 2 + 1e-6; });
+  function fits(o){
+    if(!isShaped(S.room)) return true;
+    if(o.x1 !== undefined){ const n = Math.max(1, Math.ceil(Math.hypot(o.x2 - o.x1, o.z2 - o.z1))); for(let i = 0; i <= n; i++) if(!inPt(o.x1 + (o.x2 - o.x1) * i / n, o.z1 + (o.z2 - o.z1) * i / n)) return false; return true; }
+    if(o.w !== undefined){
+      const c = [[o.x, o.z], [o.x + o.w, o.z], [o.x, o.z + o.d], [o.x + o.w, o.z + o.d], [o.x + o.w / 2, o.z + o.d / 2]];
+      if(!c.every(([x, z]) => inPt(x, z))) return false;
+      // un coin rentrant de la salle à l'intérieur de l'élément : il déborde dans la partie retirée
+      return !roomPoly(S.room).some(([x, z]) => x > o.x + 0.01 && x < o.x + o.w - 0.01 && z > o.z + 0.01 && z < o.z + o.d - 0.01);
+    }
+    return o.x === undefined || inPt(o.x, o.z);
+  }
+  // annule un geste qui ferait sortir l'objet de la salle (un objet déjà dehors peut toujours y revenir)
+  function keepIn(o, prev){ if(fits(o) || !fits({...o, ...prev})) return true; Object.assign(o, prev); return false; }
   const outside = () => ['mur', 'lumiere', 'element'].flatMap(k => list(k)).filter(isOut);
   const alive = o => o && api().isHere(o) && o.salle === S.room.id;
   const add = (kind, o, chain = false) => api().addItem(S.floor, ARR[kind], o, chain);
@@ -317,6 +334,8 @@
       if(d.type === 'end'){ d.ops = [...portes(), ...fenetres()].filter(x => x.mur === d.obj.id); for(const x of d.ops) edit(x, true); }
     }
     const o = d.obj, r = S.room, g = d.orig;
+    const prev = {x: o.x, z: o.z, w: o.w, d: o.d, x1: o.x1, z1: o.z1, x2: o.x2, z2: o.z2};
+    for(const k in prev) if(prev[k] === undefined) delete prev[k];
     if(d.type === 'move'){
       let dx = snapV(p.x - d.p.x), dz = snapV(p.z - d.p.z);
       if(S.sel.kind === 'mur'){
@@ -327,10 +346,12 @@
         const w = g.w || 0, dd = g.d || 0;
         o.x = Math.max(0, Math.min(r.w - w, g.x + dx)); o.z = Math.max(0, Math.min(r.h - dd, g.z + dz));
       }
+      if(!keepIn(o, prev)) say('Hors de la salle : l’objet reste à l’intérieur des murs.', 'warn');
       changed(o); return;
     }
     if(d.type === 'end'){
       if(o.z1 === o.z2) o['x' + d.n] = q.x; else o['z' + d.n] = q.z;
+      if(!keepIn(o, prev)) say('Hors de la salle : la cloison s’arrête au mur.', 'warn');
       const w = wallOf(o.id);
       for(const x of d.ops) x.pos = Math.max(x.l / 2 + 0.5, Math.min(w.len - x.l / 2 - 0.5, x.pos));
       changed(o, ...d.ops); return;
@@ -339,6 +360,7 @@
       const W = d.c.includes('w') ? Math.min(q.x, g.x + g.w - 1) : g.x, E = d.c.includes('e') ? Math.max(q.x, g.x + 1) : g.x + g.w;
       const N = d.c.includes('n') ? Math.min(q.z, g.z + g.d - 1) : g.z, Sz = d.c.includes('s') ? Math.max(q.z, g.z + 1) : g.z + g.d;
       Object.assign(o, {x: W, z: N, w: round(E - W), d: round(Sz - N)});
+      if(!keepIn(o, prev)) say('Hors de la salle : l’élément reste à l’intérieur des murs.', 'warn');
       changed(o); return;
     }
     if(d.type === 'opening'){
@@ -357,12 +379,14 @@
       const len = Math.hypot(d.e.x - d.s.x, d.e.z - d.s.z);
       if(len < 2){ render(); say('Cloison trop courte : clique-glisse sur au moins 2 studs.', 'warn'); return; }
       const [s, t] = (d.s.x + d.s.z <= d.e.x + d.e.z) ? [d.s, d.e] : [d.e, d.s];   // début à l'ouest ou au nord
+      if(!fits({x1: s.x, z1: s.z, x2: t.x, z2: t.z})){ render(); say('Cloison hors de la salle : dessine-la entre les murs.', 'warn'); return; }
       const m = stamp({salle: S.room.id, id: newId('mur'), x1: round(s.x), z1: round(s.z), x2: round(t.x), z2: round(t.z), ep: 1});
       add('mur', m); S.sel = {kind: 'mur', obj: m};
       changed(); api().refresh(); say(`Cloison ${m.id} : ${round(len)} studs.`, 'ok'); return;
     }
     if(d.type === 'newlights'){
-      const pts = lightRow(d.s, d.e), made = [];
+      const pts = lightRow(d.s, d.e).filter(pt => inPt(pt.x, pt.z)), made = [];
+      if(!pts.length){ render(); say('Lumière hors de la salle : pose-la entre les murs.', 'warn'); return; }
       pts.forEach((pt, i) => {
         const t = sky() ? 'projecteur' : 'reglette';
         const l = stamp({salle: S.room.id, id: newId('lumiere'), x: round(pt.x), z: round(pt.z), type: t, coul: LIGHT_COLORS[t], int: 1.5, portee: Math.max(14, height() + 4)});
@@ -374,6 +398,7 @@
     if(d.type === 'newel'){
       let x = Math.min(d.s.x, d.e.x), z = Math.min(d.s.z, d.e.z), w = Math.abs(d.e.x - d.s.x), dd = Math.abs(d.e.z - d.s.z);
       if(w < 1 || dd < 1){ w = Math.max(w, 4); dd = Math.max(dd, 4); x = Math.min(x, S.room.w - w); z = Math.min(z, S.room.h - dd); }   // simple clic : 4 × 4
+      if(!fits({x, z, w, d: dd})){ render(); say('Élément hors de la salle : dessine-le entre les murs.', 'warn'); return; }
       const el = stamp({salle: S.room.id, id: newId('element'), x: round(x), z: round(z), w: round(w), d: round(dd), h: EL_HEIGHT.objet, type: 'objet'});
       add('element', el); S.sel = {kind: 'element', obj: el}; S.tool = 'select';
       changed(); api().refresh(); say(`Élément ${el.id} : ${round(w)} × ${round(dd)} studs. Choisis son type à droite.`, 'ok'); return;
