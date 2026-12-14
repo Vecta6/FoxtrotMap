@@ -129,11 +129,16 @@ function openAirLines(r){
 
 // Cloisons et portes dessinées dans l'éditeur de salle (r.amenag), coordonnées depuis le coin nord-ouest.
 const WALL_NAME = {N: 'mur nord', S: 'mur sud', E: 'mur est', O: 'mur ouest'};
+const WIN_NAME = {vitre: 'vitre simple', blindee: 'vitre blindée', observation: 'baie d’observation', meurtriere: 'meurtrière'};
+const LIGHT_NAME = {reglette: 'réglette encastrée', spot: 'spot', projecteur: 'projecteur', alerte: 'néon d’alerte'};
+const EL_NAME = {objet: 'Objet', escalier: 'Escalier', plateforme: 'Plateforme', comptoir: 'Comptoir', pilier: 'Pilier'};
+const DIR_NAME = {N: 'nord', S: 'sud', E: 'est', O: 'ouest'};
 function drawnLines(floor, r){
-  const a = {murs: (floor.cloisons || []).filter(m => m.salle === r.id), portes: (floor.ouvertures || []).filter(d => d.salle === r.id)};
-  if(!a.murs.length && !a.portes.length) return [];
+  const mine = k => (floor[k] || []).filter(o => o.salle === r.id);
+  const a = {murs: mine('cloisons'), portes: mine('ouvertures'), fenetres: mine('fenetres'), lumieres: mine('lumieres'), elements: mine('elements')};
+  if(!Object.values(a).some(x => x.length)) return [];
   const n = v => Math.round(v * 100) / 100;
-  const L = ['', 'CLOISONS ET PORTES DESSINÉES (prioritaires sur « pièces à cloisonner » ; X vers l’est et Z vers le sud depuis le coin nord-ouest intérieur, en studs)'];
+  const L = ['', 'CLOISONS, PORTES ET FENÊTRES DESSINÉES (prioritaires sur « pièces à cloisonner » ; X vers l’est et Z vers le sud depuis le coin nord-ouest intérieur, en studs)'];
   const wall = ref => {
     const outer = {N: [0, 0, r.w, 0], S: [0, r.h, r.w, r.h], O: [0, 0, 0, r.h], E: [r.w, 0, r.w, r.h]}[ref];
     const m = !outer && (a.murs || []).find(w => w.id === ref); if(!outer && !m) return null;
@@ -148,6 +153,23 @@ function drawnLines(floor, r){
     const w = wall(d.mur); if(!w) continue;
     const c = {x: n(w.x1 + w.ux * d.pos), z: n(w.z1 + w.uz * d.pos)};
     L.push(`- Porte ${d.id} : dans ${WALL_NAME[d.mur] || 'la cloison ' + d.mur}, centrée en (${c.x}, ${c.z}), ${d.l} de large × ${d.h} de haut, ${d.type}${d.acces ? `, accès ${d.acces}` : ''}`);
+  }
+  for(const f of a.fenetres){
+    const w = wall(f.mur); if(!w) continue;
+    const c = {x: n(w.x1 + w.ux * f.pos), z: n(w.z1 + w.uz * f.pos)};
+    L.push(`- Fenêtre ${f.id} (${WIN_NAME[f.type] || f.type}) : dans ${WALL_NAME[f.mur] || 'la cloison ' + f.mur}, centrée en (${c.x}, ${c.z}), ${f.l} de large × ${f.h} de haut, bas de la vitre à ${f.alt} du sol${f.type === 'blindee' || f.type === 'observation' ? ', vitre épaisse (Glass, Transparency 0.3) avec cadre métal' : ''}`);
+  }
+  if(a.lumieres.length){
+    L.push('', 'ÉCLAIRAGE DESSINÉ (chaque lumière est une source à cet endroit, au plafond sauf projecteurs : remplace l’éclairage générique)');
+    for(const l of a.lumieres) L.push(`- Lumière ${l.id} (${LIGHT_NAME[l.type] || l.type}) en (${n(l.x)}, ${n(l.z)}) : couleur ${l.coul}, Brightness ${l.int}, Range ${l.portee}${l.type === 'alerte' ? ' — éteinte par défaut, s’allume en alerte' : ''}`);
+  }
+  if(a.elements.length){
+    L.push('', 'ÉLÉMENTS DESSINÉS (rectangle donné par son coin nord-ouest et sa taille, posé au sol)');
+    for(const e of a.elements){
+      const what = e.nom ? `${EL_NAME[e.type] || e.type} « ${e.nom} »` : (EL_NAME[e.type] || e.type);
+      const extra = e.type === 'escalier' ? `, monte de ${e.h} studs vers le ${DIR_NAME[e.dir || 'N']}, marches de 1 stud de haut` : e.type === 'pilier' ? `, ${e.h ? 'hauteur ' + e.h : 'du sol au plafond'}` : `, hauteur ${e.h}`;
+      L.push(`- ${what} ${e.id} : coin (${n(e.x)}, ${n(e.z)}), ${n(e.w)} × ${n(e.d)} studs${extra}`);
+    }
   }
   return L;
 }

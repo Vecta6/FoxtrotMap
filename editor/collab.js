@@ -4,7 +4,9 @@
 // celles des autres.
 (function(root){
   'use strict';
-  const ARRS = ['rooms', 'doors', 'corridors', 'vents', 'cameras', 'cloisons', 'ouvertures'];
+  const ARRS = ['rooms', 'doors', 'corridors', 'vents', 'cameras', 'cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements'];
+  // Change avec ARRS : un onglet resté ouvert avec l'ancien code est refusé (il effacerait ce qu'il ne connaît pas).
+  const PROTO = 2;
   const clone = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
 
   root.FoxCollab = function(x){
@@ -132,7 +134,7 @@
           known.delete(op.uid); gone.push(obj); continue;
         }
         if(!here){
-          if(!op.add) continue;
+          if(!op.add || !ARRS.includes(op.add.arr)) continue;
           const floor = x.floorOf(op.add.lvl); if(!floor) continue;
           obj ||= {}; byUid.set(op.uid, obj); uidOfObj.set(obj, op.uid);
           overwrite(obj, op.set);
@@ -169,7 +171,7 @@
       collect();
       const batches = outbox.filter(b => b.n > postedN);
       if(!batches.length && !presenceDirty) return;
-      const body = {cid, batches};
+      const body = {cid, batches, proto: PROTO};
       if(presenceDirty){ body.p = presence; presenceDirty = false; }
       busy = true;
       let wait = 45;

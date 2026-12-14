@@ -5,7 +5,8 @@
 //
 // Opération : { uid, set?: {clé: valeur}, del?: [clés], o?: [clés revenues à la valeur enregistrée],
 //               add?: {lvl, arr} (l'élément (ré)apparaît, set est alors complet), rm?: true }
-const ARRS = new Set(['rooms', 'doors', 'corridors', 'vents', 'cameras', 'cloisons', 'ouvertures']);
+const ARRS = new Set(['rooms', 'doors', 'corridors', 'vents', 'cameras', 'cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements']);
+const PROTO = 2;   // même valeur que editor/collab.js : un onglet avec l'ancien code doit recharger la page
 const COLORS = ['#f472b6', '#facc15', '#4ade80', '#fb923c', '#c084fc', '#22d3ee', '#f87171', '#a3e635'];
 const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const TAIL_MS = 120e3, GONE_MS = 150e3;
@@ -130,6 +131,7 @@ export function createCollab({ db, getCurrent }) {
   }
 
   function push(user, body) {
+    if (body.proto !== PROTO) throw bad('nouvelle version de l’éditeur');
     const c = clients.get(body.cid);
     if (!c || !c.res || c.user.id !== user.id) throw bad('reconnexion nécessaire', 409);
     c.seen = Date.now();

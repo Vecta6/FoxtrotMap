@@ -219,7 +219,7 @@
   }
 
   // Le récapitulatif sert aussi de description proposée : enregistrer ne demande plus d'écrire.
-  const nameOf = (o, arr) => arr === 'rooms' ? `salle ${o.code || o.id}` : arr === 'doors' ? `porte ${o.badge}` : arr === 'cameras' ? `caméra ${o.label}` : arr === 'vents' ? 'conduit' : arr === 'cloisons' ? `cloison (${o.salle})` : arr === 'ouvertures' ? `porte intérieure (${o.salle})` : 'couloir';
+  const nameOf = (o, arr) => arr === 'rooms' ? `salle ${o.code || o.id}` : arr === 'doors' ? `porte ${o.badge}` : arr === 'cameras' ? `caméra ${o.label}` : arr === 'vents' ? 'conduit' : arr === 'cloisons' ? `cloison (${o.salle})` : arr === 'ouvertures' ? `porte intérieure (${o.salle})` : arr === 'fenetres' ? `fenêtre (${o.salle})` : arr === 'lumieres' ? `lumière (${o.salle})` : arr === 'elements' ? `élément (${o.salle})` : 'couloir';
   function changeList(){
     const out = [], arrOf = o => Ed.meta.get(o)?.arr;
     const put = (verb, list) => {
@@ -599,7 +599,7 @@
     push({type: 'remove', obj, floor, arr, index, ...(chain && {chain: true})});
   }
   // Intérieur d'une salle (éditeur de salle) : cloisons et ouvertures, rangées à l'étage avec le code de la salle.
-  const INSIDE = ['cloisons', 'ouvertures'];
+  const INSIDE = ['cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements'];
   const insideOf = (floor, id) => INSIDE.flatMap(arr => (floor[arr] || []).filter(o => o.salle === id).map(obj => ({arr, obj})));
   // Pour l'éditeur de salle (editor/room-editor.js) : mêmes modifications, même annulation, même enregistrement.
   Ed.api = {remember, touch, undo, redo, status, isHere, addItem, removeItem, co: () => Co,

@@ -26,6 +26,9 @@ const MTF_FLOOR =   {
     ],
     cloisons: [],
     ouvertures: [],
+    fenetres: [],
+    lumieres: [],
+    elements: [],
     vents: [
       {d:'M 244 700 H 335', label:'Câblage blindé & tunnel technique Générateur ↔ Mirador SO'},
       {d:'M 930 175 H 1230 V 215', label:'Conduit sécurisé liaison Garage FOB ↔ Poste Alpha-1 (Verrouillé L5)'}

@@ -37,6 +37,9 @@ const FLOORS = [
     ],
     cloisons: [],
     ouvertures: [],
+    fenetres: [],
+    lumieres: [],
+    elements: [],
     vents: [
       {d:'M 210 935 H 500 M 675 935 H 820 V 795 H 972', label:'Collecteur égouts DRAIN → Noyau D (vers EAUX-3)'},
       {d:'M 1755 135 H 1720 V 165 H 1660', label:'Sentier boisé Nord-Est (futur MS)'}
@@ -173,6 +176,9 @@ const FLOORS = [
     ],
     cloisons: [],
     ouvertures: [],
+    fenetres: [],
+    lumieres: [],
+    elements: [],
     vents: [
       {d:'M 1082 1005 V 1035 H 900 V 763', label:'Conduit Évasion Atelier CD (SE) → Noyau D'},
       {d:'M 900 763 V 1035 H 397 V 995', label:'Gaine Technique Profonde Sud (Noyau D ↔ Pompes/HVAC)'},
@@ -350,6 +356,9 @@ const FLOORS = [
     ],
     cloisons: [],
     ouvertures: [],
+    fenetres: [],
+    lumieres: [],
+    elements: [],
     vents: [
       {d:'M 425 142 H 700 M 900 142 H 1155', label:'Gaine Technique Nord (Contournement Poste Garde GAR-2)'},
       {d:'M 240 720 V 820 H 265 M 1325 720 V 820 H 1320', label:'Conduits de ventilation Sud −2'},
@@ -467,6 +476,9 @@ const FLOORS = [
     ],
     cloisons: [],
     ouvertures: [],
+    fenetres: [],
+    lumieres: [],
+    elements: [],
     vents: [
       {d:'M 265 820 H 95 V 480 H 432', label:'Collecteur Égouts Profonds (depuis Surface DRAIN / futur IC)'},
       {d:'M 800 703 V 915 H 1212 V 890', label:'Gaine blindée Câbles Haute Tension → Ogive Alpha'},

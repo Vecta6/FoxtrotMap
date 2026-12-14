@@ -23,8 +23,9 @@ const zoomState = {0:{s:1,x:0,y:0}, '-1':{s:1,x:0,y:0}, '-2':{s:1,x:0,y:0}, '-3'
 
 // Intérieur dessiné dans l'éditeur de salle : le vrai plan remplace le pictogramme.
 function drawDrawnInterior(r, floor){
-  const murs = (floor.cloisons || []).filter(m => m.salle === r.id), portes = (floor.ouvertures || []).filter(d => d.salle === r.id);
-  if(!murs.length && !portes.length) return null;
+  const mine = k => (floor[k] || []).filter(o => o.salle === r.id);
+  const murs = mine('cloisons'), portes = mine('ouvertures'), fens = mine('fenetres'), lums = mine('lumieres'), els = mine('elements');
+  if(!murs.length && !portes.length && !fens.length && !lums.length && !els.length) return null;
   const wall = ref => {
     const o = {N: [0, 0, r.w, 0], S: [0, r.h, r.w, r.h], O: [0, 0, 0, r.h], E: [r.w, 0, r.w, r.h]}[ref];
     const m = !o && murs.find(w => w.id === ref); if(!o && !m) return null;
@@ -33,6 +34,7 @@ function drawDrawnInterior(r, floor){
   };
   const pt = (w, t) => [w.x1 + w.ux * t, w.y1 + w.uy * t];
   let g = '<g class="drawn-interior" pointer-events="none">';
+  for(const e of els) g += `<rect x="${r.x + e.x}" y="${r.y + e.z}" width="${e.w}" height="${e.d}" fill="${e.type === 'escalier' ? '#6b5d44' : '#46505a'}" fill-opacity="0.55" stroke="#9aa3a8" stroke-width="0.4"/>`;
   for(const m of murs){
     const w = wall(m.id), cuts = portes.filter(d => d.mur === m.id).map(d => [d.pos - d.l / 2, d.pos + d.l / 2]).sort((a, b) => a[0] - b[0]);
     let s = 0, d = '';
@@ -44,6 +46,12 @@ function drawDrawnInterior(r, floor){
     const [cx, cy] = pt(w, dr.pos), horiz = w.uy === 0, t = w.ep + 2.5;
     g += `<rect x="${cx - (horiz ? dr.l / 2 : t / 2)}" y="${cy - (horiz ? t / 2 : dr.l / 2)}" width="${horiz ? dr.l : t}" height="${horiz ? t : dr.l}" fill="#3b82f6" opacity="0.9"/>`;
   }
+  for(const f of fens){
+    const w = wall(f.mur); if(!w) continue;
+    const [cx, cy] = pt(w, f.pos), horiz = w.uy === 0, t = w.ep + 1.5;
+    g += `<rect x="${cx - (horiz ? f.l / 2 : t / 2)}" y="${cy - (horiz ? t / 2 : f.l / 2)}" width="${horiz ? f.l : t}" height="${horiz ? t : f.l}" fill="#7dd3fc" opacity="0.85"/>`;
+  }
+  for(const l of lums) g += `<circle cx="${r.x + l.x}" cy="${r.y + l.z}" r="1.6" fill="${l.coul || '#fff5e6'}" opacity="0.9"/>`;
   return g + '</g>';
 }
 

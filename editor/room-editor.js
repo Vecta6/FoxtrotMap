@@ -1,11 +1,14 @@
 // Éditeur de salle : la salle s'ouvre en plein écran, vue de dessus, à l'échelle (1 unité = 1 stud).
-// On y dessine les cloisons intérieures et on pose des portes dans les murs.
+// On y dessine les cloisons, on pose portes et fenêtres dans les murs, des lumières et des éléments.
 //
 // Comme sur la carte, chaque élément est un objet à part, rangé à l'étage avec le code de sa salle :
 //   floor.cloisons   : {salle, id, x1, z1, x2, z2, ep, h?, mat?, coul?}   (toujours horizontale ou verticale)
-//   floor.ouvertures : {salle, id, mur: id d'une cloison | 'N' | 'S' | 'E' | 'O', pos, l, h, type, acces?}
-// Coordonnées depuis le coin nord-ouest de la salle (x vers l'est, z vers le sud). pos = distance entre
-// le début du mur (extrémité 1, ou coin ouest / nord) et le milieu de la porte.
+//   floor.ouvertures : {salle, id, mur, pos, l, h, type, acces?}          (portes)
+//   floor.fenetres   : {salle, id, mur, pos, l, h, alt, type}             (alt : hauteur de l'allège)
+//   floor.lumieres   : {salle, id, x, z, type, coul, int, portee}
+//   floor.elements   : {salle, id, x, z, w, d, h, type, nom?, dir?}      (rectangle ; dir : sens de montée d'un escalier)
+// Coordonnées depuis le coin nord-ouest de la salle (x vers l'est, z vers le sud). mur : id d'une cloison ou
+// 'N' | 'S' | 'E' | 'O' ; pos = distance entre le début du mur (extrémité 1, ou coin ouest / nord) et le milieu.
 // Tout passe par l'éditeur de carte (FoxEditor.api) : même annulation, même brouillon partagé élément par
 // élément, même enregistrement, et les autres éditeurs sont visibles ici aussi.
 (function(){
@@ -17,11 +20,21 @@
   const round = v => Math.round(v * 100) / 100;
   const OUTER_EP = 2;
   const MATS = ['Concrete', 'Brick', 'Metal', 'DiamondPlate', 'SmoothPlastic', 'Wood', 'Glass'];
-  const TYPES = {STD: 'Porte simple', BADGE: 'Porte à badge', SECURE: 'Porte sécurisée', MED: 'Porte médicale', CONT: 'Porte de confinement', CELL: 'Porte de cellule', TECH: 'Porte technique'};
+  const DOOR_TYPES = {STD: 'Porte simple', BADGE: 'Porte à badge', SECURE: 'Porte sécurisée', MED: 'Porte médicale', CONT: 'Porte de confinement', CELL: 'Porte de cellule', TECH: 'Porte technique'};
+  const WIN_TYPES = {vitre: 'Vitre simple', blindee: 'Vitre blindée', observation: 'Baie d’observation', meurtriere: 'Meurtrière'};
+  const LIGHT_TYPES = {reglette: 'Réglette encastrée', spot: 'Spot', projecteur: 'Projecteur', alerte: 'Néon d’alerte'};
+  const LIGHT_COLORS = {reglette: '#fff5e6', spot: '#fff1d6', projecteur: '#ffffff', alerte: '#ff3b30'};
+  const EL_TYPES = {objet: 'Objet / mobilier', escalier: 'Escalier', plateforme: 'Plateforme / estrade', comptoir: 'Comptoir', pilier: 'Pilier'};
+  const EL_HEIGHT = {objet: 3, escalier: 10, plateforme: 1, comptoir: 3.5, pilier: 0};
   const SIDE = {nord: 'N', sud: 'S', est: 'E', ouest: 'O'};
   const SIDE_NAME = {N: 'mur nord', S: 'mur sud', E: 'mur est', O: 'mur ouest'};
+  const DIRS = [['N', 'vers le nord'], ['S', 'vers le sud'], ['E', 'vers l’est'], ['O', 'vers l’ouest']];
+  // nature de chaque liste de l'étage
+  const ARR = {mur: 'cloisons', porte: 'ouvertures', fenetre: 'fenetres', lumiere: 'lumieres', element: 'elements'};
+  const KIND = Object.fromEntries(Object.entries(ARR).map(([k, a]) => [a, k]));
+  const PREFIX = {mur: 'm', porte: 'p', fenetre: 'f', lumiere: 'l', element: 'e'};
 
-  const S = {open: false, floor: null, room: null, tool: 'select', sel: null, grid: 1, view: null, drag: null, hover: null, root: null,
+  const S = {open: false, floor: null, room: null, tool: 'select', sel: null, grid: 1, lightGap: 12, view: null, drag: null, hover: null, root: null,
     pointer: {x: 0, z: 0, on: false}};
   const api = () => Ed.api;
   function say(text, kind = ''){
@@ -32,11 +45,13 @@
   }
 
   // ---------------------------------------------------------------- Données de la salle
-  const murs = () => (S.floor.cloisons || []).filter(m => m.salle === S.room.id);
-  const portes = () => (S.floor.ouvertures || []).filter(d => d.salle === S.room.id);
+  const list = kind => (S.floor[ARR[kind]] || []).filter(o => o.salle === S.room.id);
+  const murs = () => list('mur'), portes = () => list('porte'), fenetres = () => list('fenetre');
   const height = () => briefHeight(S.room, S.floor.level);
-  const kindOf = o => (S.floor.cloisons || []).includes(o) ? 'mur' : (S.floor.ouvertures || []).includes(o) ? 'porte' : null;
+  const kindOf = o => { for(const [k, a] of Object.entries(ARR)) if((S.floor[a] || []).includes(o)) return k; return null; };
   const alive = o => o && api().isHere(o) && o.salle === S.room.id;
+  const add = (kind, o, chain = false) => api().addItem(S.floor, ARR[kind], o, chain);
+  const del = (o, chain = false) => api().removeItem(S.floor, ARR[kindOf(o)], o, chain);
 
   // Un mur : début, fin, longueur, direction
   function wallOf(ref){
@@ -70,15 +85,16 @@
   const snapV = v => Math.round(v / S.grid) * S.grid;
   const clampIn = p => ({x: Math.max(0, Math.min(S.room.w, p.x)), z: Math.max(0, Math.min(S.room.h, p.z))});
   // identifiant court et unique dans la salle (deux personnes peuvent créer en même temps)
-  function newId(prefix, list){
-    let id;
-    do id = prefix + Math.random().toString(36).slice(2, 5); while(list.some(o => o.id === id));
+  function newId(kind){
+    const all = list(kind); let id;
+    do id = PREFIX[kind] + Math.random().toString(36).slice(2, 5); while(all.some(o => o.id === id));
     return id;
   }
-  function doorFits(w, pos, l, skip){
-    if(pos - l / 2 < 0.5 || pos + l / 2 > w.len - 0.5) return 'La porte dépasse du mur.';
-    const others = [...portes().filter(d => d !== skip && d.mur === w.ref), ...autoDoors().filter(d => d.ref === w.ref)];
-    if(others.some(d => Math.abs(d.pos - pos) < (d.l + l) / 2 + 0.5)) return 'Une autre porte est déjà là.';
+  // Portes et fenêtres partagent les murs : pas de débordement, pas de chevauchement.
+  function openingFits(w, pos, l, skip){
+    if(pos - l / 2 < 0.5 || pos + l / 2 > w.len - 0.5) return 'Ça dépasse du mur.';
+    const others = [...portes(), ...fenetres()].filter(o => o !== skip && o.mur === w.ref).concat(autoDoors().filter(d => d.ref === w.ref));
+    if(others.some(d => Math.abs(d.pos - pos) < (d.l + l) / 2 + 0.5)) return 'Une porte ou une fenêtre est déjà là.';
     return '';
   }
 
@@ -88,12 +104,9 @@
   function changed(...objs){ for(const o of objs) api().touch(o); render(); api().rerender(); }
   function removeSel(){
     const o = S.sel?.obj; if(!alive(o)) return;
-    if(S.sel.kind === 'mur'){
-      api().removeItem(S.floor, 'cloisons', o);
-      for(const d of portes().filter(d => d.mur === o.id)) api().removeItem(S.floor, 'ouvertures', d, true);   // ses portes partent avec elle
-    } else api().removeItem(S.floor, 'ouvertures', o);
-    S.sel = null; changed();
-    api().refresh();
+    del(o);
+    if(S.sel.kind === 'mur') for(const x of [...portes(), ...fenetres()].filter(x => x.mur === o.id)) del(x, true);   // ses ouvertures partent avec elle
+    S.sel = null; changed(); api().refresh();
   }
 
   // ---------------------------------------------------------------- Ouverture / fermeture
@@ -114,6 +127,14 @@
   window.addEventListener('popstate', () => { if(S.open && !location.hash.startsWith('#salle=')) close(true); });
 
   // ---------------------------------------------------------------- Interface
+  const TOOLS = [
+    ['select', 'V', 'Sélection', '<path d="M6 3l12 10-6 .6 3.4 6.4-2.4 1.3-3.4-6.5L6 18.5z"/>'],
+    ['mur', 'M', 'Cloison', '<path d="M4 6h16M12 6v13" stroke-width="3"/>'],
+    ['porte', 'P', 'Porte', '<path d="M7 21V4h10v17M4 21h16M14 12v1.5"/>'],
+    ['fenetre', 'F', 'Fenêtre', '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M12 5v14M4 12h16"/>'],
+    ['lumiere', 'L', 'Lumière', '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'],
+    ['element', 'E', 'Élément', '<rect x="4" y="7" width="16" height="10" rx="1"/><path d="M8 7v10M12 7v10M16 7v10"/>'],
+  ];
   function mount(){
     S.root.innerHTML = `
       <div class="re-top">
@@ -128,11 +149,7 @@
         <button class="ed-btn ed-primary" data-re="save" title="Ctrl+S">Enregistrer…</button>
       </div>
       <div class="re-body">
-        <div class="re-rail">
-          <button data-re-tool="select" title="Sélection (V)"><svg viewBox="0 0 24 24"><path d="M6 3l12 10-6 .6 3.4 6.4-2.4 1.3-3.4-6.5L6 18.5z"/></svg><span>Sélection</span></button>
-          <button data-re-tool="mur" title="Cloison (M)"><svg viewBox="0 0 24 24"><path d="M4 6h16M12 6v13" stroke-width="3"/></svg><span>Cloison</span></button>
-          <button data-re-tool="porte" title="Porte (P)"><svg viewBox="0 0 24 24"><path d="M7 21V4h10v17M4 21h16M14 12v1.5"/></svg><span>Porte</span></button>
-        </div>
+        <div class="re-rail">${TOOLS.map(([t, k, label, icon]) => `<button data-re-tool="${t}" title="${label} (${k})"><svg viewBox="0 0 24 24">${icon}</svg><span>${label}</span></button>`).join('')}</div>
         <div class="re-stage"><svg class="re-svg" xmlns="${NS}"></svg><div class="re-cursors"></div><div class="re-hint"></div></div>
         <aside class="re-panel"></aside>
       </div>`;
@@ -164,12 +181,18 @@
   function setTool(t){ S.tool = t; S.drag = null; S.hover = null; render(); }
 
   function hint(){
-    const k = (key, what) => `<span><kbd>${key}</kbd> ${what}</span>`;
-    if(S.tool === 'mur') return '<b>Clique-glisse pour tracer une cloison</b> (droite, alignée sur la grille)' + k('Échap', 'sélection');
-    if(S.tool === 'porte') return '<b>Clique sur un mur pour y poser une porte</b>' + k('Échap', 'sélection');
-    if(S.sel?.kind === 'mur') return '<b>Glisse la cloison pour la déplacer, ses bouts pour l’allonger</b>' + k('Suppr', 'supprimer') + k('Molette', 'zoom');
-    if(S.sel?.kind === 'porte') return '<b>Glisse la porte le long de son mur</b>' + k('Suppr', 'supprimer');
-    return '<b>Clique une cloison ou une porte pour la régler</b>' + k('M', 'cloison') + k('P', 'porte') + k('Molette', 'zoom') + k('Glisser le fond', 'se déplacer');
+    const k = (key, what) => `<span><kbd>${key}</kbd> ${what}</span>`, esc_ = k('Échap', 'sélection');
+    if(S.tool === 'mur') return '<b>Clique-glisse pour tracer une cloison</b> (droite, alignée sur la grille)' + esc_;
+    if(S.tool === 'porte') return '<b>Clique sur un mur pour y poser une porte</b>' + esc_;
+    if(S.tool === 'fenetre') return '<b>Clique sur un mur pour y poser une fenêtre</b>' + esc_;
+    if(S.tool === 'lumiere') return `<b>Clique pour poser une lumière, ou glisse pour une rangée</b> (une tous les ${S.lightGap} studs, réglable à droite)` + esc_;
+    if(S.tool === 'element') return '<b>Clique-glisse un rectangle pour poser un élément</b> (escalier, plateforme, comptoir, objet…)' + esc_;
+    const kind = S.sel?.kind, sup = k('Suppr', 'supprimer');
+    if(kind === 'mur') return '<b>Glisse la cloison pour la déplacer, ses bouts pour l’allonger</b>' + sup;
+    if(kind === 'porte' || kind === 'fenetre') return '<b>Glisse-la le long de son mur</b>' + sup;
+    if(kind === 'lumiere') return '<b>Glisse la lumière pour la déplacer</b>' + sup;
+    if(kind === 'element') return '<b>Glisse pour déplacer, tire un coin pour redimensionner</b>' + sup;
+    return '<b>Clique un élément pour le régler</b>' + TOOLS.slice(1).map(([, key, label]) => k(key, label.toLowerCase())).join('') + k('Molette', 'zoom');
   }
 
   // ---------------------------------------------------------------- Vue
@@ -184,8 +207,9 @@
     const box = svg.getBoundingClientRect(), vh = S.view.w * (box.height || 600) / (box.width || 800);
     return {x: S.view.x, y: S.view.y, w: S.view.w, h: vh, unit: S.view.w / (box.width || 800), box};
   }
+  const svgEl = () => S.root.querySelector('.re-svg');
   function point(e){
-    const v = viewBox(S.root.querySelector('.re-svg'));
+    const v = viewBox(svgEl());
     return {x: v.x + (e.clientX - v.box.left) * v.unit, z: v.y + (e.clientY - v.box.top) * v.unit};
   }
   function onWheel(e){
@@ -197,67 +221,83 @@
   }
 
   // ---------------------------------------------------------------- Souris
+  const HIT = '[data-re-obj],[data-re-end],[data-re-corner]';
+  const objAt = el => { const [arr, id] = el.dataset.reObj.split(':'); return (S.floor[arr] || []).find(o => o.salle === S.room.id && o.id === id); };
   function onDown(e){
     const svg = e.currentTarget;
-    if(e.button === 1 || e.button === 2 || (e.button === 0 && S.tool === 'select' && !e.target.closest('[data-re-mur],[data-re-porte],[data-re-end]'))){
+    if(e.button === 1 || e.button === 2 || (e.button === 0 && S.tool === 'select' && !e.target.closest(HIT))){
       S.drag = {type: 'pan', sx: e.clientX, sy: e.clientY, view: {...S.view}, moved: false};
       svg.setPointerCapture(e.pointerId); return;
     }
     if(e.button !== 0) return;
     svg.setPointerCapture(e.pointerId);
-    const p = point(e);
-    if(S.tool === 'mur'){ const s = clampIn({x: snapV(p.x), z: snapV(p.z)}); S.drag = {type: 'newwall', s, e: s}; render(); return; }
-    if(S.tool === 'porte'){ placeDoor(p); return; }
-    const end = e.target.closest('[data-re-end]'), mur = e.target.closest('[data-re-mur]'), porte = e.target.closest('[data-re-porte]');
-    if(end){ const [id, n] = end.dataset.reEnd.split(':'); const m = murs().find(w => w.id === id); if(m) S.drag = {type: 'end', obj: m, n: +n, p, moved: false}; return; }
-    if(porte){ const d = portes().find(x => x.id === porte.dataset.rePorte); if(!d) return; S.sel = {kind: 'porte', obj: d}; S.drag = {type: 'door', obj: d, p, moved: false}; render(); return; }
-    if(mur){
-      const m = murs().find(w => w.id === mur.dataset.reMur); if(!m) return;
-      S.sel = {kind: 'mur', obj: m}; S.drag = {type: 'wall', obj: m, p, orig: {...m}, moved: false}; render();
-    }
+    const p = point(e), q = clampIn({x: snapV(p.x), z: snapV(p.z)});
+    if(S.tool === 'mur'){ S.drag = {type: 'newwall', s: q, e: q}; render(); return; }
+    if(S.tool === 'porte' || S.tool === 'fenetre'){ placeOpening(S.tool, p); return; }
+    if(S.tool === 'lumiere'){ S.drag = {type: 'newlights', s: q, e: q}; render(); return; }
+    if(S.tool === 'element'){ S.drag = {type: 'newel', s: q, e: q}; render(); return; }
+    const end = e.target.closest('[data-re-end]'), corner = e.target.closest('[data-re-corner]'), hit = e.target.closest('[data-re-obj]');
+    if(end && S.sel?.kind === 'mur'){ S.drag = {type: 'end', obj: S.sel.obj, n: +end.dataset.reEnd, p, moved: false}; return; }
+    if(corner && S.sel?.kind === 'element'){ S.drag = {type: 'corner', obj: S.sel.obj, c: corner.dataset.reCorner, p, orig: {...S.sel.obj}, moved: false}; return; }
+    if(!hit) return;
+    const o = objAt(hit); if(!o) return;
+    const kind = kindOf(o);
+    S.sel = {kind, obj: o};
+    S.drag = {type: kind === 'porte' || kind === 'fenetre' ? 'opening' : 'move', obj: o, p, orig: {...o}, moved: false};
+    render();
   }
   function onMove(e){
     const p = point(e), d = S.drag;
     S.pointer = {x: p.x, z: p.z, on: true};
-    if(!d){ if(S.tool === 'porte'){ S.hover = doorPreview(p); render(); } return; }
+    if(!d){ if(S.tool === 'porte' || S.tool === 'fenetre'){ S.hover = openingPreview(S.tool, p); render(); } return; }
     if(d.type === 'pan'){
-      const v = viewBox(S.root.querySelector('.re-svg'));
+      const v = viewBox(svgEl());
       if(Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 3) d.moved = true;
       S.view = {...d.view, x: d.view.x - (e.clientX - d.sx) * v.unit, y: d.view.y - (e.clientY - d.sy) * v.unit};
       render(); return;
     }
-    if(d.type === 'newwall'){
-      const q = clampIn({x: snapV(p.x), z: snapV(p.z)});
+    const q = clampIn({x: snapV(p.x), z: snapV(p.z)});
+    if(d.type === 'newwall' || d.type === 'newlights'){
       d.e = Math.abs(q.x - d.s.x) >= Math.abs(q.z - d.s.z) ? {x: q.x, z: d.s.z} : {x: d.s.x, z: q.z};
       render(); return;
     }
+    if(d.type === 'newel'){ d.e = q; render(); return; }
     if(!alive(d.obj)){ S.drag = null; render(); return; }      // supprimé par quelqu'un d'autre
     if(!d.moved){
       if(Math.hypot(p.x - d.p.x, p.z - d.p.z) < 0.5) return;
       d.moved = true; edit(d.obj);
-      // les portes d'une cloison qu'on raccourcit peuvent devoir glisser : elles sont mémorisées avec elle
-      if(d.type === 'end'){ d.doors = portes().filter(x => x.mur === d.obj.id); for(const x of d.doors) edit(x, true); }
+      // les ouvertures d'une cloison qu'on raccourcit peuvent devoir glisser : elles sont mémorisées avec elle
+      if(d.type === 'end'){ d.ops = [...portes(), ...fenetres()].filter(x => x.mur === d.obj.id); for(const x of d.ops) edit(x, true); }
     }
-    const o = d.obj, r = S.room;
-    if(d.type === 'wall'){
-      const g = d.orig;
+    const o = d.obj, r = S.room, g = d.orig;
+    if(d.type === 'move'){
       let dx = snapV(p.x - d.p.x), dz = snapV(p.z - d.p.z);
-      dx = Math.max(-Math.min(g.x1, g.x2), Math.min(r.w - Math.max(g.x1, g.x2), dx));
-      dz = Math.max(-Math.min(g.z1, g.z2), Math.min(r.h - Math.max(g.z1, g.z2), dz));
-      Object.assign(o, {x1: g.x1 + dx, x2: g.x2 + dx, z1: g.z1 + dz, z2: g.z2 + dz});
+      if(S.sel.kind === 'mur'){
+        dx = Math.max(-Math.min(g.x1, g.x2), Math.min(r.w - Math.max(g.x1, g.x2), dx));
+        dz = Math.max(-Math.min(g.z1, g.z2), Math.min(r.h - Math.max(g.z1, g.z2), dz));
+        Object.assign(o, {x1: g.x1 + dx, x2: g.x2 + dx, z1: g.z1 + dz, z2: g.z2 + dz});
+      } else {
+        const w = g.w || 0, dd = g.d || 0;
+        o.x = Math.max(0, Math.min(r.w - w, g.x + dx)); o.z = Math.max(0, Math.min(r.h - dd, g.z + dz));
+      }
       changed(o); return;
     }
     if(d.type === 'end'){
-      const q = clampIn({x: snapV(p.x), z: snapV(p.z)});
       if(o.z1 === o.z2) o['x' + d.n] = q.x; else o['z' + d.n] = q.z;
       const w = wallOf(o.id);
-      for(const x of d.doors) x.pos = Math.max(x.l / 2 + 0.5, Math.min(w.len - x.l / 2 - 0.5, x.pos));
-      changed(o, ...d.doors); return;
+      for(const x of d.ops) x.pos = Math.max(x.l / 2 + 0.5, Math.min(w.len - x.l / 2 - 0.5, x.pos));
+      changed(o, ...d.ops); return;
     }
-    if(d.type === 'door'){
+    if(d.type === 'corner'){
+      const W = d.c.includes('w') ? Math.min(q.x, g.x + g.w - 1) : g.x, E = d.c.includes('e') ? Math.max(q.x, g.x + 1) : g.x + g.w;
+      const N = d.c.includes('n') ? Math.min(q.z, g.z + g.d - 1) : g.z, Sz = d.c.includes('s') ? Math.max(q.z, g.z + 1) : g.z + g.d;
+      Object.assign(o, {x: W, z: N, w: round(E - W), d: round(Sz - N)});
+      changed(o); return;
+    }
+    if(d.type === 'opening'){
       const w = wallOf(o.mur); if(!w) return;
       const pos = snapV(project(w, p).pos);
-      if(!doorFits(w, pos, o.l, o)) o.pos = pos;
+      if(!openingFits(w, pos, o.l, o)) o.pos = pos;
       changed(o);
     }
   }
@@ -269,81 +309,141 @@
       const len = Math.hypot(d.e.x - d.s.x, d.e.z - d.s.z);
       if(len < 2){ render(); say('Cloison trop courte : clique-glisse sur au moins 2 studs.', 'warn'); return; }
       const [s, t] = (d.s.x + d.s.z <= d.e.x + d.e.z) ? [d.s, d.e] : [d.e, d.s];   // début à l'ouest ou au nord
-      const m = {salle: S.room.id, id: newId('m', murs()), x1: round(s.x), z1: round(s.z), x2: round(t.x), z2: round(t.z), ep: 1};
-      api().addItem(S.floor, 'cloisons', m);
-      S.sel = {kind: 'mur', obj: m};
+      const m = {salle: S.room.id, id: newId('mur'), x1: round(s.x), z1: round(s.z), x2: round(t.x), z2: round(t.z), ep: 1};
+      add('mur', m); S.sel = {kind: 'mur', obj: m};
       changed(); api().refresh(); say(`Cloison ${m.id} : ${round(len)} studs.`, 'ok'); return;
+    }
+    if(d.type === 'newlights'){
+      const pts = lightRow(d.s, d.e), made = [];
+      pts.forEach((pt, i) => {
+        const l = {salle: S.room.id, id: newId('lumiere'), x: round(pt.x), z: round(pt.z), type: 'reglette', coul: LIGHT_COLORS.reglette, int: 1.5, portee: Math.max(14, height() + 4)};
+        add('lumiere', l, i > 0); made.push(l);
+      });
+      S.sel = {kind: 'lumiere', obj: made[made.length - 1]}; S.tool = 'select';
+      changed(); api().refresh(); say(made.length > 1 ? `${made.length} lumières posées (une seule annulation).` : 'Lumière posée.', 'ok'); return;
+    }
+    if(d.type === 'newel'){
+      let x = Math.min(d.s.x, d.e.x), z = Math.min(d.s.z, d.e.z), w = Math.abs(d.e.x - d.s.x), dd = Math.abs(d.e.z - d.s.z);
+      if(w < 1 || dd < 1){ w = Math.max(w, 4); dd = Math.max(dd, 4); x = Math.min(x, S.room.w - w); z = Math.min(z, S.room.h - dd); }   // simple clic : 4 × 4
+      const el = {salle: S.room.id, id: newId('element'), x: round(x), z: round(z), w: round(w), d: round(dd), h: EL_HEIGHT.objet, type: 'objet'};
+      add('element', el); S.sel = {kind: 'element', obj: el}; S.tool = 'select';
+      changed(); api().refresh(); say(`Élément ${el.id} : ${round(w)} × ${round(dd)} studs. Choisis son type à droite.`, 'ok'); return;
     }
     if(d.moved && d.type === 'end' && d.obj.x1 === d.obj.x2 && d.obj.z1 === d.obj.z2){ S.sel = {kind: 'mur', obj: d.obj}; removeSel(); return; }
     if(d.moved) api().refresh();
   }
-
-  function doorPreview(p){
-    const near = nearestWall(p, Math.max(3, 14 * viewBox(S.root.querySelector('.re-svg')).unit));
-    if(!near) return null;
-    const l = 6, pos = Math.max(l / 2 + 0.5, Math.min(near.w.len - l / 2 - 0.5, snapV(near.pos)));
-    return {w: near.w, pos, l, err: doorFits(near.w, pos, l)};
+  // Rangée de lumières entre deux points, espacées de S.lightGap (au moins une)
+  function lightRow(s, e){
+    const len = Math.hypot(e.x - s.x, e.z - s.z);
+    if(len < S.lightGap / 2) return [s];
+    const n = Math.max(1, Math.round(len / S.lightGap));
+    return Array.from({length: n + 1}, (_, i) => ({x: s.x + (e.x - s.x) * i / n, z: s.z + (e.z - s.z) * i / n}));
   }
-  function placeDoor(p){
-    const h = doorPreview(p);
+
+  function openingPreview(kind, p){
+    const near = nearestWall(p, Math.max(3, 14 * viewBox(svgEl()).unit));
+    if(!near) return null;
+    const l = kind === 'porte' ? 6 : 8, pos = Math.max(l / 2 + 0.5, Math.min(near.w.len - l / 2 - 0.5, snapV(near.pos)));
+    return {kind, w: near.w, pos, l, err: openingFits(near.w, pos, l)};
+  }
+  function placeOpening(kind, p){
+    const h = openingPreview(kind, p);
     if(!h){ say('Clique sur un mur (le contour de la salle ou une cloison).', 'warn'); return; }
     if(h.err){ say(h.err, 'warn'); return; }
-    const d = {salle: S.room.id, id: newId('p', portes()), mur: h.w.ref, pos: round(h.pos), l: h.l, h: 9, type: 'STD'};
-    api().addItem(S.floor, 'ouvertures', d);
-    S.sel = {kind: 'porte', obj: d}; S.tool = 'select'; S.hover = null;
-    changed(); api().refresh(); say(`Porte ${d.id} posée.`, 'ok');
+    const o = kind === 'porte'
+      ? {salle: S.room.id, id: newId('porte'), mur: h.w.ref, pos: round(h.pos), l: h.l, h: 9, type: 'STD'}
+      : {salle: S.room.id, id: newId('fenetre'), mur: h.w.ref, pos: round(h.pos), l: h.l, h: 4, alt: 4, type: 'vitre'};
+    add(kind, o);
+    S.sel = {kind, obj: o}; S.tool = 'select'; S.hover = null;
+    changed(); api().refresh(); say(`${kind === 'porte' ? 'Porte' : 'Fenêtre'} ${o.id} posée.`, 'ok');
   }
 
   // ---------------------------------------------------------------- Réglages
+  const NUM_MIN = {ep: 0.2, h: 0, l: 0.5, pos: 0, alt: 0, int: 0, portee: 1, w: 0.5, d: 0.5, x: 0, z: 0};
   function onField(e){
-    const inp = e.target.closest('[data-re-f]'), o = S.sel?.obj; if(!inp || !alive(o)) return;
-    const k = inp.dataset.reF, door = S.sel.kind === 'porte';
+    const inp = e.target.closest('[data-re-f]'); if(!inp) return;
+    const k = inp.dataset.reF;
+    if(k === 'gap'){ S.lightGap = Math.max(2, +inp.value || 12); render(); return; }
+    const o = S.sel?.obj; if(!alive(o)) return;
+    const kind = S.sel.kind, wallOpen = kind === 'porte' || kind === 'fenetre';
     let v = inp.type === 'number' ? (inp.value === '' ? undefined : Number(inp.value)) : inp.value;
     const refuse = msg => { if(msg) say(msg, 'warn'); render(); };
-    if(door && (k === 'l' || k === 'pos')){
-      const err = v === undefined || v <= 0 ? 'Valeur invalide.' : doorFits(wallOf(o.mur), k === 'pos' ? v : o.pos, k === 'l' ? v : o.l, o);
+    if(wallOpen && (k === 'l' || k === 'pos')){
+      const err = v === undefined || v <= 0 ? 'Valeur invalide.' : openingFits(wallOf(o.mur), k === 'pos' ? v : o.pos, k === 'l' ? v : o.l, o);
       if(err) return refuse(err);
     }
-    if(!door && k === 'len' && !(v >= 1)) return refuse('Longueur invalide.');
-    if(['x1', 'z1', 'x2', 'z2'].includes(k) && v === undefined) return refuse();
+    if(kind === 'mur' && k === 'len' && !(v >= 1)) return refuse('Longueur invalide.');
+    if(['x1', 'z1', 'x2', 'z2', 'x', 'z', 'w', 'd'].includes(k) && v === undefined) return refuse();
     edit(o);
-    if(!door && k === 'len'){ if(o.z1 === o.z2) o.x2 = Math.min(S.room.w, o.x1 + v); else o.z2 = Math.min(S.room.h, o.z1 + v); }
+    if(kind === 'mur' && k === 'len'){ if(o.z1 === o.z2) o.x2 = Math.min(S.room.w, o.x1 + v); else o.z2 = Math.min(S.room.h, o.z1 + v); }
     else if(['x1', 'z1', 'x2', 'z2'].includes(k)){
       o[k] = Math.max(0, Math.min(k[0] === 'x' ? S.room.w : S.room.h, v));
       // reste droite : l'autre bout suit sur l'axe fixe
       if(o.x1 !== o.x2 && o.z1 !== o.z2){ if(k[0] === 'x') o[k === 'x1' ? 'z2' : 'z1'] = o[k === 'x1' ? 'z1' : 'z2']; else o[k === 'z1' ? 'x2' : 'x1'] = o[k === 'z1' ? 'x1' : 'x2']; }
     }
     else if(v === undefined || v === '') delete o[k];
-    else o[k] = ['ep', 'h', 'l', 'pos'].includes(k) ? Math.max(0.2, v) : v;
+    else if(typeof v === 'number') o[k] = Math.max(NUM_MIN[k] ?? 0, v);
+    else o[k] = v;
+    // nouveau type : réglages par défaut qui vont avec, tant qu'on n'y a pas touché
+    if(kind === 'lumiere' && k === 'type' && Object.values(LIGHT_COLORS).includes(inp.dataset.was)) o.coul = LIGHT_COLORS[v];
+    if(kind === 'element' && k === 'type'){ o.h = EL_HEIGHT[v] || o.h; if(v === 'escalier' && !o.dir) o.dir = 'N'; if(v !== 'escalier') delete o.dir; }
+    if(kind === 'element'){ o.w = Math.min(o.w, S.room.w - o.x); o.d = Math.min(o.d, S.room.h - o.z); }
     changed(o); api().refresh();
   }
-  function field(label, k, v, type = 'number', opts){
-    if(opts) return `<label>${label}<select data-re-f="${k}">${opts.map(([x, t]) => `<option value="${esc(x)}" ${String(x) === String(v ?? '') ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
-    return `<label>${label}<input type="${type}" ${type === 'number' ? 'step="0.5"' : ''} data-re-f="${k}" value="${esc(v ?? '')}"></label>`;
+  function field(label, k, v, type = 'number', opts, extra = ''){
+    if(opts) return `<label>${label}<select data-re-f="${k}" ${extra}>${opts.map(([x, t]) => `<option value="${esc(x)}" ${String(x) === String(v ?? '') ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+    return `<label>${label}<input type="${type}" ${type === 'number' ? 'step="0.5"' : ''} data-re-f="${k}" value="${esc(v ?? '')}" ${extra}></label>`;
   }
+  const delBtn = what => `<div class="ed-actions"><button class="ed-btn ed-danger" data-re="del" title="Suppr">Supprimer ${what}</button></div>`;
+  const wallName = ref => ref.length === 1 ? SIDE_NAME[ref] : 'la cloison ' + esc(ref);
   function panel(){
-    const r = S.room, H = height(), o = S.sel?.obj;
-    if(S.sel?.kind === 'mur'){
-      const w = wallOf(o.id), n = portes().filter(d => d.mur === o.id).length;
-      return `<h3>Cloison ${esc(o.id)}</h3><p class="ed-hint">${w.horiz ? 'Est-ouest' : 'Nord-sud'} · ${round(w.len)} studs${n ? ` · ${n} porte(s)` : ''}</p>
+    const r = S.room, H = height(), o = S.sel?.obj, kind = S.sel?.kind;
+    if(kind === 'mur'){
+      const w = wallOf(o.id), n = [...portes(), ...fenetres()].filter(d => d.mur === o.id).length;
+      return `<h3>Cloison ${esc(o.id)}</h3><p class="ed-hint">${w.horiz ? 'Est-ouest' : 'Nord-sud'} · ${round(w.len)} studs${n ? ` · ${n} ouverture(s)` : ''}</p>
         <div class="ed-grid2">${field('Longueur', 'len', round(w.len))}${field('Épaisseur', 'ep', o.ep ?? 1)}
         ${field(`Hauteur (vide : ${H})`, 'h', o.h)}${field('Matériau', 'mat', o.mat || 'Concrete', null, MATS.map(x => [x, x]))}
         <label>Couleur<input type="color" data-re-f="coul" value="${esc(o.coul || '#a39d91')}"></label><span></span>
         ${field('Début X', 'x1', o.x1)}${field('Début Z', 'z1', o.z1)}${field('Fin X', 'x2', o.x2)}${field('Fin Z', 'z2', o.z2)}</div>
-        <div class="ed-actions"><button class="ed-btn ed-danger" data-re="del" title="Suppr">Supprimer la cloison${n ? ' et ses portes' : ''}</button></div>`;
+        ${delBtn(`la cloison${n ? ' et ses ouvertures' : ''}`)}`;
     }
-    if(S.sel?.kind === 'porte'){
-      return `<h3>Porte ${esc(o.id)}</h3><p class="ed-hint">Dans ${o.mur.length === 1 ? SIDE_NAME[o.mur] : 'la cloison ' + esc(o.mur)}</p>
+    if(kind === 'porte'){
+      return `<h3>Porte ${esc(o.id)}</h3><p class="ed-hint">Dans ${wallName(o.mur)}</p>
         <div class="ed-grid2">${field('Largeur', 'l', o.l)}${field('Hauteur', 'h', o.h)}
-        ${field('Type', 'type', o.type, null, Object.entries(TYPES))}${field('Accès (badge)', 'acces', o.acces, 'text')}
+        ${field('Type', 'type', o.type, null, Object.entries(DOOR_TYPES))}${field('Accès (badge)', 'acces', o.acces, 'text')}
         ${field('Position sur le mur', 'pos', o.pos)}</div>
-        <p class="ed-hint">Position : distance entre le début du mur (${o.mur.length === 1 ? (o.mur === 'N' || o.mur === 'S' ? 'coin ouest' : 'coin nord') : 'extrémité « début »'}) et le milieu de la porte.</p>
-        <div class="ed-actions"><button class="ed-btn ed-danger" data-re="del" title="Suppr">Supprimer la porte</button></div>`;
+        <p class="ed-hint">Position : distance entre le début du mur et le milieu de la porte.</p>${delBtn('la porte')}`;
     }
+    if(kind === 'fenetre'){
+      return `<h3>Fenêtre ${esc(o.id)}</h3><p class="ed-hint">Dans ${wallName(o.mur)}</p>
+        <div class="ed-grid2">${field('Largeur', 'l', o.l)}${field('Hauteur', 'h', o.h)}
+        ${field('Allège (depuis le sol)', 'alt', o.alt)}${field('Type', 'type', o.type, null, Object.entries(WIN_TYPES))}
+        ${field('Position sur le mur', 'pos', o.pos)}</div>
+        <p class="ed-hint">La vitre va de ${o.alt} à ${round(o.alt + o.h)} studs du sol${o.alt + o.h > H ? ` : <b>plus haut que le plafond (${H})</b>` : ''}.</p>${delBtn('la fenêtre')}`;
+    }
+    if(kind === 'lumiere'){
+      return `<h3>Lumière ${esc(o.id)}</h3>
+        <div class="ed-grid2">${field('Type', 'type', o.type, null, Object.entries(LIGHT_TYPES), `data-was="${esc(o.coul)}"`)}
+        <label>Couleur<input type="color" data-re-f="coul" value="${esc(o.coul || '#fff5e6')}"></label>
+        ${field('Intensité', 'int', o.int)}${field('Portée (studs)', 'portee', o.portee)}
+        ${field('X', 'x', o.x)}${field('Z', 'z', o.z)}</div>
+        <p class="ed-hint">Le cercle pâle montre la portée.</p>${delBtn('la lumière')}`;
+    }
+    if(kind === 'element'){
+      return `<h3>Élément ${esc(o.id)}</h3>
+        <div class="ed-grid2">${field('Type', 'type', o.type, null, Object.entries(EL_TYPES))}${field('Nom', 'nom', o.nom, 'text', null, 'placeholder="ex. bureau, casier…"')}
+        ${field('Largeur (X)', 'w', o.w)}${field('Profondeur (Z)', 'd', o.d)}
+        ${field(o.type === 'escalier' ? 'Hauteur montée' : o.type === 'pilier' ? 'Hauteur (vide : plafond)' : 'Hauteur', 'h', o.h)}
+        ${o.type === 'escalier' ? field('Monte', 'dir', o.dir, null, DIRS) : '<span></span>'}
+        ${field('X', 'x', o.x)}${field('Z', 'z', o.z)}</div>${delBtn('l’élément')}`;
+    }
+    const n = k => list(k).length;
     return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>
-      <ul class="re-facts"><li>Emprise : <b>${r.w} × ${r.h}</b> studs</li><li>Hauteur : <b>${H}</b> studs</li>
-      <li>Cloisons : <b>${murs().length}</b></li><li>Portes ajoutées : <b>${portes().length}</b></li>
-      <li>Portes de la carte : <b>${autoDoors().length}</b> <span class="ed-hint">(en gris, posées là où un couloir arrive ; elles se déplacent depuis la carte)</span></li></ul>
+      <ul class="re-facts"><li>Emprise : <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li>
+      <li>Cloisons : <b>${n('mur')}</b> · portes : <b>${n('porte')}</b> · fenêtres : <b>${n('fenetre')}</b></li>
+      <li>Lumières : <b>${n('lumiere')}</b> · éléments : <b>${n('element')}</b></li>
+      <li>Portes de la carte : <b>${autoDoors().length}</b> <span class="ed-hint">(en gris, là où un couloir arrive ; elles se déplacent depuis la carte)</span></li></ul>
+      ${S.tool === 'lumiere' ? `<div class="ed-grid2">${field('Écart d’une rangée (studs)', 'gap', S.lightGap)}</div>` : ''}
       <p class="ed-hint">Ce que tu dessines ici est ajouté à la fiche de construction de la salle, avec les coordonnées exactes.</p>`;
   }
 
@@ -364,7 +464,7 @@
   function goToPeer(c){
     const p = api().co().peers().find(q => q.c === c); if(!p?.p) return;
     const x = p.p.x - S.room.x, z = p.p.y - S.room.y;
-    S.view = {...S.view, x: x - S.view.w / 2, y: z - viewBox(S.root.querySelector('.re-svg')).h / 2};
+    S.view = {...S.view, x: x - S.view.w / 2, y: z - viewBox(svgEl()).h / 2};
     render();
   }
   // Curseurs lissés, posés par-dessus le plan
@@ -372,7 +472,7 @@
   function animate(){
     if(!S.open){ for(const el of cursors.values()) el.remove(); cursors.clear(); return; }
     requestAnimationFrame(animate);
-    const layer = S.root.querySelector('.re-cursors'), v = viewBox(S.root.querySelector('.re-svg')), live = new Set();
+    const layer = S.root.querySelector('.re-cursors'), v = viewBox(svgEl()), live = new Set();
     for(const p of peersHere()){
       if(!p.p.on) continue;
       const tx = p.p.x - S.room.x, tz = p.p.y - S.room.y;
@@ -396,13 +496,37 @@
     if(!S.open) return;
     if(!api().isHere(S.room)){ close(); api().status('La salle a été supprimée.', 'warn'); return; }
     if(S.sel && !alive(S.sel.obj)) S.sel = null;
-    const r = S.room, svg = S.root.querySelector('.re-svg'), v = viewBox(svg), u = v.unit, others = peerSel();
+    const r = S.room, svg = svgEl(), v = viewBox(svg), u = v.unit, others = peerSel(), sel = S.sel?.obj;
     svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
     const g = S.grid, big = g * (g < 1 ? 10 : 5);
+    const ref = o => `data-re-obj="${ARR[kindOf(o)]}:${esc(o.id)}"`;
+    const tag = (x, y, p) => `<g transform="translate(${x} ${y}) scale(${u})"><rect x="0" y="-17" width="${p.name.length * 6.6 + 12}" height="16" rx="3" fill="${p.color}"/><text class="re-tag" x="6" y="-5" font-size="11">${esc(p.name)}</text></g>`;
     let h = `<defs><pattern id="re-g" width="${g}" height="${g}" patternUnits="userSpaceOnUse"><path d="M ${g} 0 H 0 V ${g}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="${u}"/></pattern>
       <pattern id="re-G" width="${big}" height="${big}" patternUnits="userSpaceOnUse"><rect width="${big}" height="${big}" fill="url(#re-g)"/><path d="M ${big} 0 H 0 V ${big}" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="${u}"/></pattern></defs>`;
     h += `<rect class="re-floor" x="0" y="0" width="${r.w}" height="${r.h}"/><rect x="0" y="0" width="${r.w}" height="${r.h}" fill="url(#re-G)"/>`;
-    const gaps = ref => [...autoDoors().filter(d => d.ref === ref), ...portes().filter(d => d.mur === ref)];
+
+    // éléments (sous les murs)
+    for(const el of list('element')){
+      const peer = others.get(el), isSel = sel === el;
+      if(peer) h += `<rect class="re-peer" x="${el.x - 2 * u}" y="${el.z - 2 * u}" width="${el.w + 4 * u}" height="${el.d + 4 * u}" fill="${peer.color}"/>` + tag(el.x, el.z - 2 * u, peer);
+      h += `<rect class="re-el ${el.type} ${isSel ? 'sel' : ''}" ${ref(el)} x="${el.x}" y="${el.z}" width="${el.w}" height="${el.d}"/>`;
+      if(el.type === 'escalier'){
+        const vert = el.dir === 'N' || el.dir === 'S', n = Math.max(2, Math.floor((vert ? el.d : el.w) / 1.5));
+        for(let i = 1; i < n; i++){
+          const t = i / n;
+          h += vert ? `<line class="re-step" x1="${el.x}" x2="${el.x + el.w}" y1="${el.z + el.d * t}" y2="${el.z + el.d * t}" stroke-width="${0.15}"/>`
+                    : `<line class="re-step" y1="${el.z}" y2="${el.z + el.d}" x1="${el.x + el.w * t}" x2="${el.x + el.w * t}" stroke-width="${0.15}"/>`;
+        }
+        const cx = el.x + el.w / 2, cz = el.z + el.d / 2, a = {N: [0, -1], S: [0, 1], E: [1, 0], O: [-1, 0]}[el.dir || 'N'], L = Math.min(el.w, el.d) * 0.35 + (vert ? el.d : el.w) * 0.15;
+        h += `<line class="re-arrow" x1="${cx - a[0] * L}" y1="${cz - a[1] * L}" x2="${cx + a[0] * L}" y2="${cz + a[1] * L}" stroke-width="${2 * u}" marker-end="url(#re-arr)"/>`;
+      }
+      const label = el.nom || EL_TYPES[el.type] || el.type, fs = Math.min(11 * u, el.d * 0.4, el.w / Math.max(4, label.length) * 1.6);
+      if(fs > 3 * u) h += `<text class="re-el-label" x="${el.x + el.w / 2}" y="${el.z + el.d / 2}" font-size="${fs}">${esc(label)}</text>`;
+    }
+    h = h.replace('</defs>', `<marker id="re-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#facc15"/></marker></defs>`);
+
+    // murs : extérieurs puis cloisons, coupés aux portes
+    const gaps = rf => [...autoDoors().filter(d => d.ref === rf), ...portes().filter(d => d.mur === rf)];
     const wallPath = w => {
       const cuts = gaps(w.ref).map(d => [d.pos - d.l / 2, d.pos + d.l / 2]).sort((p, q) => p[0] - q[0]);
       let s = 0, out = '';
@@ -412,38 +536,62 @@
       }
       return out;
     };
-    const tag = (x, y, p) => `<g transform="translate(${x} ${y}) scale(${u})"><rect x="0" y="-17" width="${p.name.length * 6.6 + 12}" height="16" rx="3" fill="${p.color}"/><text class="re-tag" x="6" y="-5" font-size="11">${esc(p.name)}</text></g>`;
-    for(const ref of ['N', 'S', 'O', 'E']){ const w = wallOf(ref); h += `<path class="re-outer" d="${wallPath(w)}" stroke-width="${w.ep}"/>`; }
+    for(const rf of ['N', 'S', 'O', 'E']){ const w = wallOf(rf); h += `<path class="re-outer" d="${wallPath(w)}" stroke-width="${w.ep}"/>`; }
     for(const m of murs()){
-      const w = wallOf(m.id), sel = S.sel?.obj === m, peer = others.get(m);
-      if(peer) h += `<line class="re-peer" x1="${m.x1}" y1="${m.z1}" x2="${m.x2}" y2="${m.z2}" stroke="${peer.color}" stroke-width="${w.ep + 3 * u * 2}"/>` + tag(m.x1, m.z1, peer);
-      h += `<line class="re-hit" data-re-mur="${m.id}" x1="${m.x1}" y1="${m.z1}" x2="${m.x2}" y2="${m.z2}" stroke-width="${Math.max(w.ep, 12 * u)}"/>`;
-      h += `<path class="re-wall ${sel ? 'sel' : ''}" d="${wallPath(w)}" stroke-width="${w.ep}" style="--c:${esc(m.coul || '#a39d91')}"/>`;
+      const w = wallOf(m.id), peer = others.get(m);
+      if(peer) h += `<line class="re-peer" x1="${m.x1}" y1="${m.z1}" x2="${m.x2}" y2="${m.z2}" stroke="${peer.color}" stroke-width="${w.ep + 6 * u}"/>` + tag(m.x1, m.z1, peer);
+      h += `<line class="re-hit" ${ref(m)} x1="${m.x1}" y1="${m.z1}" x2="${m.x2}" y2="${m.z2}" stroke-width="${Math.max(w.ep, 12 * u)}"/>`;
+      h += `<path class="re-wall ${sel === m ? 'sel' : ''}" d="${wallPath(w)}" stroke-width="${w.ep}" style="--c:${esc(m.coul || '#a39d91')}"/>`;
       const mid = at(w, w.len / 2), off = 9 * u + w.ep / 2;
       h += `<text class="re-dim" x="${mid.x + (w.horiz ? 0 : off)}" y="${mid.z + (w.horiz ? -off : 0)}" font-size="${11 * u}" ${w.horiz ? '' : `transform="rotate(-90 ${mid.x + off} ${mid.z})"`}>${round(w.len)}</text>`;
     }
-    const doorShape = (w, d, cls, attrs = '') => {
-      const c = at(w, d.pos), t = w.ep + 1.2, [rw, rh] = w.horiz ? [d.l, t] : [t, d.l];
-      return `<rect class="${cls}" ${attrs} x="${c.x - rw / 2}" y="${c.z - rh / 2}" width="${rw}" height="${rh}" rx="0.3"/>`;
+
+    // portes et fenêtres
+    const shape = (w, o, cls, attrs = '', grow = 0) => {
+      const c = at(w, o.pos), t = w.ep + 1.2 + grow, len = o.l + grow, [rw, rh] = w.horiz ? [len, t] : [t, len];
+      return {c, svg: `<rect class="${cls}" ${attrs} x="${c.x - rw / 2}" y="${c.z - rh / 2}" width="${rw}" height="${rh}" rx="0.3"/>`, rw, rh};
     };
-    for(const d of autoDoors()) h += doorShape(wallOf(d.ref), d, 're-door auto');
-    for(const d of portes()){
-      const w = wallOf(d.mur); if(!w) continue;
-      const c = at(w, d.pos), peer = others.get(d);
-      if(peer){ const t = w.ep + 1.2 + 4 * u, [rw, rh] = w.horiz ? [d.l + 4 * u, t] : [t, d.l + 4 * u]; h += `<rect class="re-peer" x="${c.x - rw / 2}" y="${c.z - rh / 2}" width="${rw}" height="${rh}" fill="${peer.color}"/>` + tag(c.x + rw / 2, c.z - rh / 2, peer); }
-      h += doorShape(w, d, `re-door ${S.sel?.obj === d ? 'sel' : ''}`, `data-re-porte="${d.id}"`);
-      h += `<text class="re-label" x="${c.x}" y="${c.z + (w.horiz ? -(w.ep / 2 + 7 * u) : 0)}" dx="${w.horiz ? 0 : (w.ep / 2 + 8 * u)}" font-size="${10 * u}" text-anchor="${w.horiz ? 'middle' : 'start'}">${esc(d.id)} · ${d.l}</text>`;
+    for(const d of autoDoors()) h += shape(wallOf(d.ref), d, 're-door auto').svg;
+    for(const [kind, items] of [['porte', portes()], ['fenetre', fenetres()]]){
+      for(const o of items){
+        const w = wallOf(o.mur); if(!w) continue;
+        const peer = others.get(o);
+        if(peer){ const s = shape(w, o, 're-peer', `fill="${peer.color}"`, 4 * u); h += s.svg + tag(s.c.x + s.rw / 2, s.c.z - s.rh / 2, peer); }
+        const s = shape(w, o, `${kind === 'porte' ? 're-door' : 're-win'} ${sel === o ? 'sel' : ''}`, ref(o));
+        h += s.svg + `<text class="re-label" x="${s.c.x}" y="${s.c.z + (w.horiz ? -(w.ep / 2 + 7 * u) : 0)}" dx="${w.horiz ? 0 : (w.ep / 2 + 8 * u)}" font-size="${10 * u}" text-anchor="${w.horiz ? 'middle' : 'start'}">${esc(o.id)} · ${o.l}</text>`;
+      }
     }
-    if(S.sel?.kind === 'mur'){
-      const m = S.sel.obj;
-      for(const n of [1, 2]) h += `<circle class="re-end" data-re-end="${m.id}:${n}" cx="${m['x' + n]}" cy="${m['z' + n]}" r="${6 * u}"/>`;
+
+    // lumières
+    for(const l of list('lumiere')){
+      const peer = others.get(l), isSel = sel === l;
+      if(isSel) h += `<circle class="re-range" cx="${l.x}" cy="${l.z}" r="${l.portee}" style="--c:${esc(l.coul)}"/>`;
+      if(peer) h += `<circle class="re-peer" cx="${l.x}" cy="${l.z}" r="${Math.max(2, 9 * u)}" fill="${peer.color}"/>` + tag(l.x + 6 * u, l.z, peer);
+      h += `<circle class="re-light ${l.type} ${isSel ? 'sel' : ''}" ${ref(l)} cx="${l.x}" cy="${l.z}" r="${Math.max(0.8, 5 * u)}" style="--c:${esc(l.coul)}"/>`;
     }
+
+    // poignées de l'élément sélectionné
+    if(S.sel?.kind === 'mur') for(const n of [1, 2]) h += `<circle class="re-end" data-re-end="${n}" cx="${sel['x' + n]}" cy="${sel['z' + n]}" r="${6 * u}"/>`;
+    if(S.sel?.kind === 'element') for(const [c, x, z] of [['nw', sel.x, sel.z], ['ne', sel.x + sel.w, sel.z], ['sw', sel.x, sel.z + sel.d], ['se', sel.x + sel.w, sel.z + sel.d]])
+      h += `<rect class="re-corner" data-re-corner="${c}" x="${x - 4 * u}" y="${z - 4 * u}" width="${8 * u}" height="${8 * u}" style="cursor:${c === 'nw' || c === 'se' ? 'nwse' : 'nesw'}-resize"/>`;
+
+    // aperçus pendant un geste
     const d = S.drag;
     if(d?.type === 'newwall'){
       h += `<line class="re-preview" x1="${d.s.x}" y1="${d.s.z}" x2="${d.e.x}" y2="${d.e.z}" stroke-width="1"/>`;
       h += `<text class="re-dim on" x="${(d.s.x + d.e.x) / 2}" y="${(d.s.z + d.e.z) / 2 - 8 * u}" font-size="${12 * u}">${round(Math.hypot(d.e.x - d.s.x, d.e.z - d.s.z))}</text>`;
     }
-    if(S.tool === 'porte' && S.hover) h += doorShape(S.hover.w, S.hover, `re-door ghost ${S.hover.err ? 'bad' : ''}`);
+    if(d?.type === 'newlights'){
+      const pts = lightRow(d.s, d.e);
+      h += `<line class="re-preview" x1="${d.s.x}" y1="${d.s.z}" x2="${d.e.x}" y2="${d.e.z}" stroke-width="${u}"/>` + pts.map(p => `<circle class="re-light ghost" cx="${p.x}" cy="${p.z}" r="${Math.max(0.8, 5 * u)}"/>`).join('');
+      h += `<text class="re-dim on" x="${(d.s.x + d.e.x) / 2}" y="${(d.s.z + d.e.z) / 2 - 10 * u}" font-size="${12 * u}">${pts.length} lumière${pts.length > 1 ? 's' : ''}</text>`;
+    }
+    if(d?.type === 'newel'){
+      const x = Math.min(d.s.x, d.e.x), z = Math.min(d.s.z, d.e.z), w = Math.abs(d.e.x - d.s.x), dd = Math.abs(d.e.z - d.s.z);
+      h += `<rect class="re-preview-box" x="${x}" y="${z}" width="${w}" height="${dd}"/><text class="re-dim on" x="${x + w / 2}" y="${z - 8 * u}" font-size="${12 * u}">${round(w)} × ${round(dd)}</text>`;
+    }
+    if((S.tool === 'porte' || S.tool === 'fenetre') && S.hover) h += shape(S.hover.w, S.hover, `${S.hover.kind === 'porte' ? 're-door' : 're-win'} ghost ${S.hover.err ? 'bad' : ''}`).svg;
+
     h += `<text class="re-dim big" x="${r.w / 2}" y="${-OUTER_EP - 8 * u}" font-size="${12 * u}">${r.w} studs</text>`;
     h += `<text class="re-dim big" x="${-OUTER_EP - 8 * u}" y="${r.h / 2}" font-size="${12 * u}" transform="rotate(-90 ${-OUTER_EP - 8 * u} ${r.h / 2})">${r.h} studs</text>`;
     h += `<text class="re-compass" x="${r.w / 2}" y="${r.h + OUTER_EP + 16 * u}" font-size="${10 * u}">↑ nord en haut</text>`;
@@ -469,9 +617,8 @@
     if(ctrl && (key === 'z' || key === 'y')){ e.preventDefault(); if(key === 'y' || e.shiftKey) api().redo(); else api().undo(); return; }
     if(e.key === 'Escape'){ if(S.drag){ S.drag = null; render(); } else if(S.tool !== 'select') setTool('select'); else if(S.sel){ S.sel = null; render(); } else close(); return; }
     if(e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); removeSel(); return; }
-    if(!ctrl && key === 'v') setTool('select');
-    if(!ctrl && key === 'm') setTool('mur');
-    if(!ctrl && key === 'p') setTool('porte');
+    const tool = !ctrl && TOOLS.find(t => t[1].toLowerCase() === key);
+    if(tool){ setTool(tool[0]); return; }
     if(!ctrl && key === '0'){ fit(); render(); }
   }, true);
 
