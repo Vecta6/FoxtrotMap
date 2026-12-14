@@ -134,6 +134,13 @@ function renderSVG(floor){
   }
 
   if(layers.rooms){
+    // Sous-sols d'une salle du niveau du dessus : leur emprise est réservée sur ce plan
+    const above = ALL_FLOORS.find(f => typeof LEVEL_BELOW !== 'undefined' && LEVEL_BELOW[String(f.level)] === String(floor.level));
+    for(const r of above ? above.rooms.filter(q => lowers(q, above.level).length) : []){
+      const n = lowers(r, above.level).length;
+      out += `<g class="reserved-below" pointer-events="none"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="rgba(216,179,90,0.06)" stroke="#d8b35a" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="${r.x + r.w / 2}" y="${r.y + r.h / 2}" text-anchor="middle" dominant-baseline="middle" fill="#d8b35a" font-size="9" opacity="0.85">Réservé : ${n > 1 ? n + ' sous-sols' : 'sous-sol'} de ${r.code || r.id}</text></g>`;
+    }
     for(const r of floor.rooms){
       if(r.cat==='hook' && !layers.hooks) continue;
       const pal = PALETTE[r.cat];

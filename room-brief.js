@@ -143,16 +143,16 @@ const LIGHT_NAME = {reglette: 'réglette encastrée', spot: 'spot', projecteur: 
 const EL_NAME = {objet: 'Objet', escalier: 'Escalier', plateforme: 'Plateforme', comptoir: 'Comptoir', pilier: 'Pilier'};
 const DIR_NAME = {N: 'nord', S: 'sud', E: 'est', O: 'ouest'};
 function drawnLines(floor, r){
-  const n = storeys(r, floor.level).length;
-  if(n < 2) return drawnStorey(floor, r, 0, '');
+  const n = storeys(r, floor.level).length, low = lowers(r, floor.level).length;
+  if(n + low < 2) return drawnStorey(floor, r, 0, '');
   const out = [];
-  for(let i = 0; i < n; i++){
+  for(let i = -low; i < n; i++){
     const part = drawnStorey(floor, r, i, ` — ${STOREY_NAME(i)}`);
     out.push(...part);
   }
   return out;
 }
-const STOREY_NAME = i => i === 0 ? 'rez-de-chaussée' : `étage ${i}`;
+const STOREY_NAME = i => i === 0 ? 'rez-de-chaussée' : i < 0 ? `sous-sol ${-i}` : `étage ${i}`;
 function drawnStorey(floor, r, et, suffix){
   const mine = k => (floor[k] || []).filter(o => o.salle === r.id && (o.et || 0) === et);
   const a = {murs: mine('cloisons'), portes: mine('ouvertures'), fenetres: mine('fenetres'), lumieres: mine('lumieres'), elements: mine('elements')};
@@ -262,6 +262,40 @@ function storeys(r, level){
   if(isSky(r, level) || !Array.isArray(r.etages) || !r.etages.length) return [baseHeight(r, level)];
   return r.etages;
 }
+// Sous-sols : r.sous = hauteur de chaque sous-sol, du haut vers le bas. Ils descendent dans l'espace du niveau
+// du dessous, qui doit être libre sous l'emprise de la salle (aucune salle, aucun couloir).
+function lowers(r, level){ return isSky(r, level) || !Array.isArray(r.sous) ? [] : r.sous; }
+const LEVEL_BELOW = {'0': '-1', '-1': '-2', '-2': '-3'};
+// Profondeur possible : jusqu'au sol du niveau du dessous (au −3 et au complexe MTF, rien en dessous)
+function maxDepth(level){
+  const b = LEVEL_BELOW[String(level)], L = LEVELS[String(level)];
+  return b && L ? L.floor - LEVELS[b].floor : 40;
+}
+// Ce qui se trouve sur le plan du dessous, sous l'emprise de la salle
+function blockersBelow(r, below){
+  if(!below) return [];
+  const hit = (x1, y1, x2, y2) => x1 < r.x + r.w && x2 > r.x && y1 < r.y + r.h && y2 > r.y;
+  const out = below.rooms.filter(q => hit(q.x, q.y, q.x + q.w, q.y + q.h)).map(q => 'la salle ' + (q.code || q.id));
+  for(const c of below.corridors || []){
+    const pts = [], re = /([MLHVZmlhvz])([^MLHVZmlhvz]*)/g; let m, x = 0, y = 0, sx = 0, sy = 0;
+    const segs = [];
+    while((m = re.exec(c.d || ''))){
+      const n = m[2].trim().split(/[\s,]+/).filter(Boolean).map(Number), cmd = m[1], rel = cmd === cmd.toLowerCase();
+      const C = cmd.toUpperCase();
+      if(C === 'Z'){ segs.push([x, y, sx, sy]); x = sx; y = sy; continue; }
+      if(C === 'H'){ for(const v of n){ const nx = rel ? x + v : v; segs.push([x, y, nx, y]); x = nx; } continue; }
+      if(C === 'V'){ for(const v of n){ const ny = rel ? y + v : v; segs.push([x, y, x, ny]); y = ny; } continue; }
+      for(let i = 0; i + 1 < n.length; i += 2){
+        const nx = rel ? x + n[i] : n[i], ny = rel ? y + n[i + 1] : n[i + 1];
+        if(C === 'M' && i === 0){ x = sx = nx; y = sy = ny; continue; }
+        segs.push([x, y, nx, ny]); x = nx; y = ny;
+      }
+    }
+    const w = (c.w || 10) / 2;
+    if(segs.some(([a, b, e, f]) => hit(Math.min(a, e) - w, Math.min(b, f) - w, Math.max(a, e) + w, Math.max(b, f) + w))){ out.push('un couloir'); }
+  }
+  return [...new Set(out)];
+}
 function briefHeight(r, level){ return storeys(r, level).reduce((a, b) => a + b, 0); }
 function baseHeight(r, level){
   const m = String(r.dim || '').match(/(\d+)\s*×\s*(\d+)\s*×\s*(\d+)/);
@@ -298,6 +332,12 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push('');
   L.push(open ? 'DIMENSIONS (en studs)' : 'DIMENSIONS (intérieures, en studs)');
   L.push(`- Emprise : ${r.w} (est-ouest) × ${r.h} (nord-sud), soit ${r.w * r.h} studs²${open ? ' : surface au sol à ciel ouvert, pas un bâtiment' : ''}`);
+  const LOW = lowers(r, floor.level);
+  if(LOW.length){
+    const below = LEVEL_BELOW[String(floor.level)];
+    L.push(`- ${LOW.length} sous-sol${LOW.length > 1 ? 's' : ''} sous la salle, même emprise : ${LOW.map((h, i) => `sous-sol ${i + 1} ${h}`).join(', ')} (${LOW.reduce((a, b) => a + b, 0)} studs)`);
+    if(below) L.push(`- Ils descendent dans l’espace du ${LEVELS[below].label} : rien d’autre n’y est construit sous l’emprise ; dalle pleine de 1 stud entre chaque sous-sol`);
+  }
   if(!open && ST.length > 1){
     L.push(`- ${ST.length} étages dans la salle, ${H} studs en tout : ${ST.map((h, i) => `${STOREY_NAME(i)} ${h}`).join(', ')}`);
     L.push('- Entre deux étages : un plancher plein de 1 stud, pris dans le haut de l’étage du dessous ; trémies seulement au-dessus des escaliers dessinés');
@@ -312,6 +352,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
     if(sky && !OPEN_AIR.has(r.interior)) L.push('- Pas de plafond : zone à ciel ouvert.');
     else if(open) L.push('- Pas de plafond : seuls les petits bâtiments listés ont un toit.');
     else {
+      { let y = LV.floor; LOW.forEach((h, i) => { y -= h; L.push(`- Sol du sous-sol ${i + 1} : Y = ${y}`); }); }
       if(ST.length > 1){ let y = LV.floor; ST.forEach((h, i) => { if(i) L.push(`- Sol de l’${STOREY_NAME(i)} : Y = ${y}`); y += h; }); }
       L.push(`- Plafond de la salle : Y = ${LV.floor + H}`);
     }
