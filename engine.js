@@ -150,14 +150,20 @@ function renderSVG(floor){
       const matchesFaction = factionFilter==='ALL' || r.factions.includes(factionFilter);
       const isSel = selectedRoomId === r.id;
       const lines = r.name.split('\n');
-      const cx = r.x + r.w/2, cy = r.y + r.h/2;
+      let cx = r.x + r.w/2, cy = r.y + r.h/2;
+      if(typeof creuxOf === 'function' && creuxOf(r).length && !insideRoom(r, r.w/2, r.h/2)){
+        const g = roomGrid(r); let best = 0;
+        for(let i = 0; i < g.xs.length - 1; i++) for(let j = 0; j < g.zs.length - 1; j++) if(g.inside(i, j)){
+          const a = (g.xs[i+1] - g.xs[i]) * (g.zs[j+1] - g.zs[j]); if(a > best){ best = a; cx = r.x + (g.xs[i] + g.xs[i+1]) / 2; cy = r.y + (g.zs[j] + g.zs[j+1]) / 2; }
+        }
+      }
       const fontSize = r.w < 75 ? 8.2 : (r.w < 98 ? 9 : 11);
       const dimmedClass = matchesFaction ? '' : 'dimmed';
       const selClass = isSel ? 'selected' : '';
       const dashAttr = pal.dashed ? 'stroke-dasharray="6 4"' : '';
 
       out += `<g class="room-group ${dimmedClass} ${selClass}" data-room="${r.id}">
-        <rect class="room-box" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.8" ${dashAttr}/>
+        ${roomBoxSvg(r, pal, dashAttr)}
         ${drawInterior(r, floor)}
         <rect x="${r.x+4}" y="${r.y+4}" width="${Math.min(50, r.w-8)}" height="14" rx="3" fill="rgba(0,0,0,0.55)"/>
         <text x="${r.x+8}" y="${r.y+13.5}" fill="${pal.stroke}" font-size="${r.w<70?7.2:8.2}" font-weight="700">${r.code}</text>
@@ -870,6 +876,14 @@ document.addEventListener('click', e => {
   navigator.clipboard?.writeText(txt).then(() => { copy.textContent = 'Copié ✓'; setTimeout(() => copy.textContent = 'Copier', 1500); });
 });
 function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+// Salle rectangulaire, ou en L / U… (zones retirées) : remplissage pair-impair + contour suivant les vrais murs
+function roomBoxSvg(r, pal, dashAttr){
+  const cx = typeof creuxOf === 'function' ? creuxOf(r) : [];
+  if(!cx.length) return `<rect class="room-box" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.8" ${dashAttr}/>`;
+  const fill = `M ${r.x} ${r.y} h ${r.w} v ${r.h} h ${-r.w} Z ` + cx.map(c => `M ${r.x + c.x} ${r.y + c.z} h ${c.w} v ${c.d} h ${-c.w} Z`).join(' ');
+  const line = roomOutline(r).segs.map(g => `M ${r.x + g.x1} ${r.y + g.z1} L ${r.x + g.x2} ${r.y + g.z2}`).join(' ');
+  return `<path class="room-fill" d="${fill}" fill-rule="evenodd" fill="${pal.fill}" stroke="none"/><path class="room-box" d="${line}" fill="none" stroke="${pal.stroke}" stroke-width="1.8" stroke-linecap="square" ${dashAttr}/>`;
+}
 function roomBriefOf(fl, r){
   return buildRoomBrief(fl, r, {purpose: getRoomPurpose(r, fl), doors: roomDoorsOf(fl)[r.id] || [], typeOf: roomDoorType, checkpoints: fl.doors || []});
 }

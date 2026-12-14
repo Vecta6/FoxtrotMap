@@ -156,8 +156,8 @@ svg.blueprint{display:block;width:100%;height:auto;transform-origin:0 0}
 .metric-row strong{color:#e3cd96}
 
 .room-group{cursor:pointer;transition:opacity .18s}
-.room-group:hover rect.room-box{filter:brightness(1.18);stroke:#fff;stroke-width:2.5}
-.room-group.selected rect.room-box{stroke:#38bdf8;stroke-width:3;filter:brightness(1.22)}
+.room-group:hover .room-box{filter:brightness(1.18);stroke:#fff;stroke-width:2.5}
+.room-group.selected .room-box{stroke:#38bdf8;stroke-width:3;filter:brightness(1.22)}
 .room-group.dimmed{opacity:.2}
 .core-group{cursor:pointer}
 .core-group:hover rect.core-box{stroke:#fff;stroke-width:2.5}

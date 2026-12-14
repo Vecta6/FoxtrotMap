@@ -377,8 +377,13 @@ body.re-open{overflow:hidden}
 .re-brief[hidden]{display:none}
 .re-arc-guide{fill:none;stroke:#d8b35a;stroke-dasharray:1 1;stroke-width:.2;pointer-events:none;opacity:.6}
 /* Zones retirées (salles en L, U…) */
-.re-creux{fill:#070909;stroke:#4a5356;stroke-width:.3;stroke-dasharray:1.5 1;cursor:pointer}
-.re-creux.sel{stroke:#d8b35a;stroke-width:.5}
-.re-creux.ghost{fill:rgba(7,9,9,.75);stroke:#d8b35a;pointer-events:none}
+.re-creux{fill:#070909;stroke:#4a5356;stroke-width:.3;stroke-dasharray:1.5 1;pointer-events:none}
 .re-outer-seg{stroke:#8f897d;stroke-linecap:square}
-.re-svg[data-tool="decoupe"]{cursor:crosshair}
+/* Forme de la salle (L, U…) */
+.ed-shape{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid #263033;font-size:12px;color:#aab4b6}
+.ed-cut{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.ed-cut label{display:flex;align-items:center;gap:2px}.ed-cut input{width:48px}
+.ed-form .ed-cut{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:4px;align-items:end}
+.ed-form .ed-cut>span{grid-column:1/-1}
+.ed-form .ed-cut label{display:flex;flex-direction:column;gap:2px;font-size:11px;margin:0}
+.ed-form .ed-cut input{width:100%;min-width:0;padding:3px 4px}

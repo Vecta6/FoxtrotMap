@@ -1399,6 +1399,23 @@
     med: {clr: 'MED', height: 20}, lab: {clr: 'L2', height: 22}, light: {clr: 'L2', height: 20}, medium: {clr: 'L3', height: 24},
     heavy: {clr: 'L4', height: 28}, tech: {clr: 'ING', height: 22}, surf: {clr: 'L1', height: 20}, hook: {clr: 'L1', height: 20},
   };
+  // ---------------------------------------------------------------- Forme des salles (L, U…)
+  function shapeBlock(o){
+    const cx = typeof creuxOf === 'function' ? creuxOf(o) : [];
+    return `<div class="ed-wide ed-shape"><span>Forme : <b>${esc(cx.length ? shapeName(o) : 'rectangle')}</b></span>
+      ${cx.map((c, i) => `<div class="ed-cut"><span>Zone retirée ${i + 1} (depuis le coin nord-ouest de la salle)</span>${['x', 'z', 'w', 'd'].map(k => `<label>${{x: 'X', z: 'Y', w: 'L', d: 'P'}[k]}<input type="number" step="1" data-ed-cut="${i}:${k}" value="${c[k]}"></label>`).join('')}<button class="ed-btn" data-ed-act="cut-rm" data-i="${i}" title="Rendre cette zone à la salle">✕</button></div>`).join('')}
+      <button class="ed-btn" data-ed-act="cut" title="Trace sur la carte un rectangle à retirer de la salle (un coin : L, le milieu d’un côté : U)">✂ Découper la salle</button></div>`;
+  }
+  function setCuts(floor, o, list, msg){
+    const t = roomOutline({...o, creux: list});
+    if(t.empty){ status('La salle ne peut pas être entièrement retirée.', 'warn'); refreshPanel(); return false; }
+    if(!t.connected){ status('Refusé : la salle serait coupée en deux morceaux.', 'warn'); refreshPanel(); return false; }
+    remember(o); if(list.length) o.creux = list; else delete o.creux; touch(o);
+    roomDoorsCache.clear(); rerender(); refreshPanel();
+    const doors = roomDoorsOf(floor)[o.id] || [];
+    status(msg + (doors.length ? '' : ' Attention : plus aucune porte ne donne sur un couloir.'), doors.length ? 'ok' : 'warn');
+    return true;
+  }
   function startPlacing(kind){
     Ed.placing = kind;
     document.body.classList.add('ed-drawing');
@@ -1416,6 +1433,12 @@
   function placePointerDown(e, svg){
     e.stopPropagation();
     const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e);
+    if(Ed.placing === 'cut'){
+      const x = snap(p.x), y = snap(p.y);
+      Ed.newRect = {floor, x, y, w: 0, h: 0};
+      Ed.drag = {type: 'newroom', cut: true, svgId: svg.id, floor, x0: x, y0: y, moved: false};
+      return;
+    }
     if(Ed.placing === 'room'){
       const x = snap(p.x), y = snap(p.y);
       Ed.newRect = {floor, x, y, w: 0, h: 0};
@@ -1453,6 +1476,15 @@
   function newRoomEnd(d){
     const n = Ed.newRect;
     Ed.newRect = null; Ed.placing = null; document.body.classList.remove('ed-drawing');
+    if(d.cut){
+      const sel = selected(), o = sel?.obj;
+      if(!o || sel.kind !== 'room' || sel.floor !== d.floor){ rerender(); return; }
+      const x1 = Math.max(0, n.x - o.x), z1 = Math.max(0, n.y - o.y), x2 = Math.min(o.w, n.x + n.w - o.x), z2 = Math.min(o.h, n.y + n.h - o.y);
+      if(!n || x2 - x1 < 2 || z2 - z1 < 2){ status('Trace le rectangle à retirer sur la salle sélectionnée (2 studs au moins).', 'warn'); rerender(); return; }
+      const list = [...creuxOf(o), {x: x1, z: z1, w: x2 - x1, d: z2 - z1}];
+      setCuts(d.floor, o, list, `Zone retirée : ${o.code || o.id} est maintenant ${shapeName({...o, creux: list})}.`);
+      return;
+    }
     if(!n || n.w < 20 || n.h < 20){ status('Salle trop petite (20 × 20 studs minimum) : recommence avec l’outil Salle.', 'warn'); rerender(); return; }
     createRoom(d.floor, n);
   }
@@ -1713,7 +1745,8 @@
         + field('Secteur', 'cat', o.cat, null, Object.keys(PALETTE).map(c => [c, CATS[c] || c]))
         + field('Accès requis', 'clr', o.clr)
         + field('Largeur', 'w', o.w, 'number') + field('Profondeur', 'h', o.h, 'number')
-        + (high ? field('Hauteur', 'haut', high, 'number') : '');
+        + (high ? field('Hauteur', 'haut', high, 'number') : '')
+        + shapeBlock(o);
       adv = (isNew ? '' : field('Code affiché', 'code', o.code))
         + field('Position X', 'x', o.x, 'number') + field('Position Y', 'y', o.y, 'number')
         + field('Mur de la porte', 'porte', o.porte || '', null, SIDES)
@@ -1767,6 +1800,13 @@
 
   // Délégation : marche aussi pour la copie du formulaire dans l'inspecteur plein écran.
   document.addEventListener('change', e => {
+    const ci = e.target.closest?.('[data-ed-cut]');
+    if(ci && Ed.on){
+      const sel = selected(); if(sel?.kind !== 'room') return;
+      const [i, k] = ci.dataset.edCut.split(':'), l = creuxOf(sel.obj), c = l[+i]; if(!c) return;
+      c[k] = Math.max(k === 'w' || k === 'd' ? 2 : 0, Math.round(Number(ci.value) || 0));
+      setCuts(sel.floor, sel.obj, creuxOf({...sel.obj, creux: l}), 'Zone retirée modifiée.'); return;
+    }
     const inp = e.target.closest?.('[data-ed-field]'); if(!inp || !Ed.on) return;
     const sel = selected(); if(!sel) return;
     const o = sel.obj, k = inp.dataset.edField;
@@ -1824,6 +1864,8 @@
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-ed-act]'); if(!b || !Ed.on) return;
     if(b.dataset.edAct === 'room-ed'){ const sel = selected(); if(sel?.kind === 'room') window.FoxRoomEditor?.open(sel.floor, sel.obj); }
+    if(b.dataset.edAct === 'cut'){ const sel = selected(); if(sel?.kind === 'room'){ startPlacing('cut'); status('Trace sur la salle le rectangle à retirer. Échap pour annuler.', 'ok'); } }
+    if(b.dataset.edAct === 'cut-rm'){ const sel = selected(); if(sel?.kind === 'room'){ const l = creuxOf(sel.obj); l.splice(+b.dataset.i, 1); setCuts(sel.floor, sel.obj, l, 'Zone rendue à la salle.'); } }
     if(b.dataset.edAct === 'dup') duplicateSelected();
     if(b.dataset.edAct === 'del') removeSelected();
   });

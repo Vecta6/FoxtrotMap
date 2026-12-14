@@ -68,7 +68,15 @@ function computeRoomDoor(room, segs, all = false){
       }
     }
   }
-  const ok = cands.filter(c => c.gap >= ROOM_DOOR.MIN_GAP
+  // Salle en L, U… : la porte doit tomber sur un vrai mur, pas devant une zone retirée
+  const cut = (Array.isArray(r.creux) ? r.creux : []);
+  const inCut = (lx, lz) => cut.some(c => lx > c.x && lx < c.x + c.w && lz > c.z && lz < c.z + c.d);
+  const onWall = c => {
+    const lx = c.x - r.x, lz = c.y - r.y, h = ROOM_DOOR.WIDTH / 2;
+    const probe = {nord: [[lx - h, 1], [lx + h, 1]], sud: [[lx - h, r.h - 1], [lx + h, r.h - 1]], ouest: [[1, lz - h], [1, lz + h]], est: [[r.w - 1, lz - h], [r.w - 1, lz + h]]}[c.side];
+    return !probe.some(([a, b]) => inCut(a, b));
+  };
+  const ok = cands.filter(c => (!cut.length || onWall(c)) && c.gap >= ROOM_DOOR.MIN_GAP
                             && c.gap <= (c.stub ? ROOM_DOOR.STUB_GAP : ROOM_DOOR.MAX_GAP)
                             && (!room.porte || all && c.stub || c.side === room.porte));
   if(!ok.length) return all ? [] : null;
