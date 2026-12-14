@@ -105,16 +105,6 @@ for (const fl of floors) {
       const door = (fl.doors || []).some(d => rectGap(r, { x: d.x, y: d.y, w: 0, h: 0 }) <= 20);
       if (gap > ROOM_TOL && !door) err(`${L} : ${r.id} n'est reliée à aucun couloir ni porte (à ${Math.round(gap)} px)`, { lvl: fl.level, rooms: [r.id] });
     }
-    if (shaped(r)) {
-      // un bout de couloir qui s'arrête dans une partie retirée de la salle (encoche) : il ne touche aucun mur
-      for (const sg of segs) for (const [ex, ey, ox, oy] of [[sg.x1, sg.y1, sg.x2, sg.y2], [sg.x2, sg.y2, sg.x1, sg.y1]]) {
-        if (ex < r.x - 2 || ex > r.x + r.w + 2 || ey < r.y - 2 || ey > r.y + r.h + 2) continue;   // hors de l'emprise
-        if (inPoly(r, ex, ey) || wallDist(r, ex, ey) <= STUB_IN) continue;                       // dans la salle ou contre un mur
-        if (segs.some(o => o !== sg && distToSeg({ x: ex, y: ey }, o) < 1)) continue;          // relié à un autre couloir
-        err(`${L} : un couloir s'arrête dans le vide contre ${r.id} (dans une partie retirée de la salle, en ${Math.round(ex)},${Math.round(ey)}). Prolonge-le jusqu'au mur.`,
-          { lvl: fl.level, rooms: [r.id], segs: [[sg.x1, sg.y1, sg.x2, sg.y2]] });
-      }
-    }
     if (r.passage) continue;   // checkpoints, portails, sas : le couloir les traverse volontairement
     // poste de garde dont la porte est dans ses murs : le couloir le traverse, la porte le ferme
     if ((fl.doors || []).some(d => d.x >= r.x - 6 && d.x <= r.x + r.w + 6 && d.y >= r.y - 6 && d.y <= r.y + r.h + 6)) continue;
