@@ -142,6 +142,13 @@ const WIN_NAME = {vitre: 'vitre simple', blindee: 'vitre blindée', observation:
 const LIGHT_NAME = {reglette: 'réglette encastrée', spot: 'spot', projecteur: 'projecteur', alerte: 'néon d’alerte'};
 const EL_NAME = {objet: 'Objet', escalier: 'Escalier', plateforme: 'Plateforme', comptoir: 'Comptoir', pilier: 'Pilier'};
 const DIR_NAME = {N: 'nord', S: 'sud', E: 'est', O: 'ouest'};
+// Ce qui est dessiné dans l'éditeur de salle, tous étages confondus
+function drawnCount(floor, r){
+  const c = {};
+  for(const k of ['cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements']) c[k] = (floor[k] || []).filter(o => o.salle === r.id).length;
+  c.any = c.cloisons + c.ouvertures + c.fenetres + c.lumieres + c.elements > 0;
+  return c;
+}
 function drawnLines(floor, r){
   const n = storeys(r, floor.level).length, low = lowers(r, floor.level).length;
   if(n + low < 2) return drawnStorey(floor, r, 0, '');
@@ -158,7 +165,7 @@ function drawnStorey(floor, r, et, suffix){
   const a = {murs: mine('cloisons'), portes: mine('ouvertures'), fenetres: mine('fenetres'), lumieres: mine('lumieres'), elements: mine('elements')};
   if(!Object.values(a).some(x => x.length)) return [];
   const n = v => Math.round(v * 100) / 100;
-  const L = a.murs.length + a.portes.length + a.fenetres.length === 0 ? [] : ['', `CLOISONS, PORTES ET FENÊTRES DESSINÉES${suffix} (prioritaires sur « pièces à cloisonner » ; X vers l’est et Z vers le sud depuis le coin nord-ouest intérieur, en studs)`];
+  const L = a.murs.length + a.portes.length + a.fenetres.length === 0 ? [] : ['', `CLOISONS, PORTES ET FENÊTRES DESSINÉES${suffix} (X vers l’est et Z vers le sud depuis le coin nord-ouest intérieur, en studs)`];
   const wall = ref => {
     const outer = {N: [0, 0, r.w, 0], S: [0, r.h, r.w, r.h], O: [0, 0, 0, r.h], E: [r.w, 0, r.w, r.h]}[ref];
     const m = !outer && (a.murs || []).find(w => w.id === ref); if(!outer && !m) return null;
@@ -319,16 +326,27 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   if(r.fiche){ L.push(''); L.push('CONSIGNES DE L’ÉQUIPE (prioritaires sur le reste de la fiche)'); L.push(r.fiche); }
   const sky = isSky(r, floor.level), open = OPEN_AIR.has(r.interior) || sky, ST = storeys(r, floor.level);
   L.push('');
-  L.push('CE QU’ON Y TROUVE (organisation, sans mobilier)');
-  L.push(INTERIOR_ZONES[r.interior] || INTERIOR_ZONES.none);
-  L.push(`Pièces à cloisonner : ${innerRooms(r)}.`);
+  const DC = drawnCount(floor, r);
+  if(DC.any){
+    L.push('AMÉNAGEMENT (dessiné dans l’éditeur de salle)');
+    L.push('Construire exactement ce qui est dessiné dans les sections « DESSINÉ » plus bas, aux coordonnées données, et rien d’autre : pas de cloison, pièce, escalier ou estrade en plus.');
+    L.push(`Dessiné : ${DC.cloisons} cloison(s), ${DC.ouvertures} porte(s) intérieure(s), ${DC.fenetres} fenêtre(s), ${DC.lumieres} lumière(s), ${DC.elements} élément(s).`);
+  } else {
+    L.push('CE QU’ON Y TROUVE (organisation, sans mobilier)');
+    L.push(INTERIOR_ZONES[r.interior] || INTERIOR_ZONES.none);
+    L.push(`Pièces à cloisonner : ${innerRooms(r)}.`);
+  }
   L.push('');
   const st = CAT_STYLE[r.cat] || CAT_STYLE.tech;
   L.push('AMBIANCE');
   L.push(`- Couleur du secteur : ${st.color} (${st.hex}) ; murs : ${st.walls} ; éclairage : ${st.light}`);
   L.push(`- Signalétique : code « ${r.code || r.id} » et accès « ${r.clr || 'libre'} » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur`);
   L.push('');
-  for(const x of OPEN_AIR.has(r.interior) ? openAirLines(r) : sky ? skyLines(r) : finishLines(r, H)) L.push(x);
+  for(const x of OPEN_AIR.has(r.interior) ? openAirLines(r) : sky ? skyLines(r) : finishLines(r, ST.length + lowers(r, floor.level).length > 1 ? ST[0] : H)){
+    if(DC.lumieres && /^- Éclairage/.test(x)){ L.push('- Éclairage : uniquement les lumières dessinées (section « ÉCLAIRAGE DESSINÉ »), en réglettes encastrées sauf autre type indiqué'); continue; }
+    L.push(x);
+  }
+  if(!open && ST.length + lowers(r, floor.level).length > 1) L.push('- Étages et sous-sols : mêmes finitions à chacun, mesures ci-dessus données pour le rez-de-chaussée ; corniche et réglettes sous chaque plafond, à la hauteur de l’étage');
   L.push('');
   L.push(open ? 'DIMENSIONS (en studs)' : 'DIMENSIONS (intérieures, en studs)');
   L.push(`- Emprise : ${r.w} (est-ouest) × ${r.h} (nord-sud), soit ${r.w * r.h} studs²${open ? ' : surface au sol à ciel ouvert, pas un bâtiment' : ''}`);
@@ -389,6 +407,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push('');
   L.push('CONSIGNE');
   if(open) L.push('Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.');
+  else if(DC.any) L.push('Construire la structure : sol, murs, plafond, puis exactement les cloisons, portes, fenêtres, lumières et éléments dessinés, aux positions et dimensions données, avec les matériaux et la couleur du secteur. Ne rien inventer en plus : pas d’autre mobilier que les éléments dessinés, le reste sera ajouté ensuite.');
   else L.push('Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.');
   return L.join('\n');
 }

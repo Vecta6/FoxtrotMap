@@ -54,8 +54,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
@@ -163,8 +161,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
@@ -220,8 +216,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
@@ -277,8 +271,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
@@ -826,8 +818,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
@@ -883,8 +873,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
@@ -939,8 +927,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
@@ -6404,8 +6390,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
@@ -6567,8 +6551,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
@@ -7000,8 +6982,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
@@ -7380,8 +7360,6 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
-- Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
