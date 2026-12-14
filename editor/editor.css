@@ -359,3 +359,12 @@ body.re-open{overflow:hidden}
 .re-texts summary{cursor:pointer;font-size:12.5px;color:#d8b35a;font-weight:600;margin-bottom:8px}
 .re-texts label{margin-bottom:8px}
 .re-panel textarea{box-sizing:border-box;width:100%;background:#161b1d;color:#e7eaeb;border:1px solid #2d383b;border-radius:5px;padding:6px;font:inherit;font-size:12.5px;line-height:1.4;resize:vertical}
+/* Fiche en direct dans l'éditeur de salle */
+.re-brief{width:min(440px,34vw);flex:none;display:flex;flex-direction:column;border-left:1px solid #263033;background:#0e1213;min-height:0}
+.re-brief header{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #263033;color:#d8b35a;font-size:13px}
+.re-brief .ed-hint{margin:6px 10px 0}
+.re-brief-text{flex:1;overflow:auto;margin:0;padding:8px 10px 16px;font:11.5px/1.45 ui-monospace,monospace;color:#cfd6d7;white-space:pre-wrap;overflow-wrap:anywhere}
+.re-brief-text .new{background:rgba(216,179,90,.28);animation:re-new 2.5s ease-out forwards}
+@keyframes re-new{to{background:transparent}}
+.re-brief-btn.active{border-color:#d8b35a;color:#f3e3b5;background:#2a2414}
+@media (prefers-reduced-motion:reduce){.re-brief-text .new{animation:none;background:rgba(216,179,90,.18)}}

@@ -121,7 +121,7 @@
   // ---------------------------------------------------------------- Ouverture / fermeture
   function open(floor, room){
     if(!Ed.on) return;
-    Object.assign(S, {open: true, floor, room, et: 0, sel: null, tool: 'select', drag: null, hover: null});
+    Object.assign(S, {open: true, floor, room, et: 0, sel: null, tool: 'select', drag: null, hover: null, briefText: null});
     if(!S.root){ S.root = document.createElement('div'); S.root.className = 're-root'; document.body.append(S.root); mount(); }
     S.root.hidden = false; document.body.classList.add('re-open');
     fit(); render(); animate();
@@ -152,6 +152,7 @@
         <span class="re-msg"></span><span class="re-grow"></span>
         <span class="re-peers" aria-label="Autres personnes dans cette salle"></span>
         <label class="re-grid">Grille <select data-re="grid"><option value="0.5">0,5</option><option value="1" selected>1</option><option value="2">2</option><option value="5">5</option></select> stud</label>
+        <button class="ed-btn re-brief-btn" data-re="brief" title="Voir la fiche de construction pendant que tu dessines">📄 Fiche</button>
         <button class="ed-btn" data-re="fit" title="Recadrer (0)">Recadrer</button>
         <button class="ed-btn" data-re="undo" title="Annuler (Ctrl+Z)">↶</button>
         <button class="ed-btn" data-re="redo" title="Rétablir (Ctrl+Maj+Z)">↷</button>
@@ -161,6 +162,8 @@
         <div class="re-rail">${TOOLS.map(([t, k, label, icon]) => `<button data-re-tool="${t}" title="${label} (${k})"><svg viewBox="0 0 24 24">${icon}</svg><span>${label}</span></button>`).join('')}</div>
         <div class="re-stage"><svg class="re-svg" xmlns="${NS}"></svg><div class="re-cursors"></div><div class="re-hint"></div></div>
         <aside class="re-panel"></aside>
+        <aside class="re-brief" hidden><header><b>Fiche de construction</b><span class="re-grow"></span><button class="ed-btn" data-re="brief-copy">Copier</button><button class="ed-btn" data-re="brief" title="Fermer">✕</button></header>
+          <p class="ed-hint">Mise à jour pendant que tu dessines. Les lignes qui changent s’allument un instant.</p><pre class="re-brief-text"></pre></aside>
       </div>`;
     const svg = S.root.querySelector('.re-svg');
     S.root.addEventListener('click', e => {
@@ -170,6 +173,8 @@
       if(!b) return;
       const k = b.dataset.re;
       if(k === 'close') close();
+      if(k === 'brief'){ S.brief = !S.brief; try { localStorage.setItem('re-brief', S.brief ? '1' : ''); } catch {} S.briefText = null; render(); requestAnimationFrame(() => { fit(); render(); }); }
+      if(k === 'brief-copy'){ navigator.clipboard?.writeText(S.briefText || '').then(() => { b.textContent = 'Copié ✓'; setTimeout(() => b.textContent = 'Copier', 1500); }); }
       if(k === 'fit'){ fit(); render(); }
       if(k === 'undo') api().undo();
       if(k === 'redo') api().redo();
@@ -555,6 +560,24 @@
       <p class="ed-hint">Ce que tu dessines ici est ajouté à la fiche de construction de la salle, avec les coordonnées exactes.</p>`;
   }
 
+  // ---------------------------------------------------------------- Fiche en direct
+  // Le texte exact que la carte donnera pour cette salle, recalculé à chaque changement.
+  function briefPanel(){
+    const box = S.root.querySelector('.re-brief'), btn = S.root.querySelector('.re-brief-btn');
+    if(S.brief === undefined){ try { S.brief = localStorage.getItem('re-brief') === '1'; } catch { S.brief = false; } }
+    box.hidden = !S.brief; btn.classList.toggle('active', !!S.brief);
+    if(!S.brief) return;
+    let text;
+    try { text = typeof roomBriefOf === 'function' ? roomBriefOf(S.floor, S.room) : 'Fiche indisponible sur cette page.'; }
+    catch(e){ text = 'Impossible de générer la fiche : ' + e.message; }
+    if(text === S.briefText) return;
+    const old = new Set((S.briefText ?? text).split('\n')), pre = box.querySelector('.re-brief-text'), y = pre.scrollTop;
+    pre.innerHTML = text.split('\n').map(l => `<span${old.has(l) ? '' : ' class="new"'}>${esc(l) || ' '}</span>`).join('\n');
+    pre.scrollTop = y;
+    const first = pre.querySelector('.new'); if(first && S.briefText !== null) first.scrollIntoView({block: 'nearest'});
+    S.briefText = text;
+  }
+
   // ---------------------------------------------------------------- Les autres éditeurs
   // Ceux qui sont dans cette salle (éditeur de salle) ou dont le curseur la survole sur la carte.
   function peersHere(){
@@ -718,6 +741,7 @@
     S.root.querySelector('.re-peers').innerHTML = peersHere().map(p => `<button data-re-peer="${esc(p.c)}" style="--c:${p.color}" title="${esc(p.name)}${p.p.r === r.id ? ' (dans cette salle)' : ' (sur la carte)'}">${esc(p.name.slice(0, 2).toUpperCase())}</button>`).join('');
     S.root.querySelectorAll('[data-re-tool]').forEach(b => b.classList.toggle('active', b.dataset.reTool === S.tool));
     S.root.querySelector('.re-hint').innerHTML = hint();
+    briefPanel();
     const pnl = S.root.querySelector('.re-panel');
     if(!pnl.contains(document.activeElement) || !document.activeElement.matches('input,select,textarea')){
       S.textsOpen = !!pnl.querySelector('.re-texts')?.open || (S.textsOpen && !pnl.querySelector('.re-texts'));
