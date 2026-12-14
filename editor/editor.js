@@ -1082,16 +1082,27 @@
   function wallEnd(r, pt, nb){
     const ax = pt.x === nb.x ? 'y' : pt.y === nb.y ? 'x' : null; if(!ax || pt[ax] === nb[ax]) return null;
     const al = ax === 'y' ? 'x' : 'y', size = {x: 'w', y: 'h'};
+    if(Array.isArray(r.contour)){
+      // salle découpée : on cherche le vrai mur en face du bout de couloir (même au fond d'une encoche)
+      for(const w of roomWalls(r)){
+        if(ax === 'y' ? w.y1 !== w.y2 : w.x1 !== w.x2) continue;
+        const line = ax === 'y' ? w.y1 : w.x1, lo = ax === 'y' ? w.x1 : w.y1, hi = ax === 'y' ? w.x2 : w.y2;
+        if(pt[al] <= lo + 2 || pt[al] >= hi - 2 || Math.abs(pt[ax] - line) > WALL_GAP) continue;
+        const far = w.side === 'sud' || w.side === 'est';
+        if(far ? nb[ax] > line : nb[ax] < line) return {ax, al, far, off: line - r[ax], lo: lo - r[al], hi: hi - r[al]};
+      }
+      return null;
+    }
     if(pt[al] <= r[al] + 2 || pt[al] >= r[al] + r[size[al]] - 2) return null;
     const lo = r[ax], hi = r[ax] + r[size[ax]];
     if(nb[ax] < lo && Math.abs(pt[ax] - lo) <= WALL_GAP) return {ax, al, far: false};
     if(nb[ax] > hi && Math.abs(pt[ax] - hi) <= WALL_GAP) return {ax, al, far: true};
     return null;
   }
-  const wallAt = (r, {ax, far}) => r[ax] + (far ? r[ax === 'x' ? 'w' : 'h'] : 0);
+  const wallAt = (r, {ax, far, off}) => r[ax] + (off !== undefined ? off : far ? r[ax === 'x' ? 'w' : 'h'] : 0);
 
   function linkRoom(floor, room){
-    const before = {x: room.x, y: room.y, w: room.w, h: room.h}, links = [];
+    const before = {x: room.x, y: room.y, w: room.w, h: room.h, contour: room.contour}, links = [];
     for(const c of floor.corridors || []){
       const base = parsePath(c.d).filter(sub => sub.length >= 2), ends = [];
       base.forEach((sub, si) => { for(const first of [true, false]){
@@ -1112,7 +1123,8 @@
       for(const e of l.ends){
         const sub = subs[e.si], last = sub.length - 1, pt = sub[e.first ? 0 : last], nb = sub[e.first ? 1 : last - 1];
         const delta = wallAt(room, e) - wallAt(net.before, e), to = pt[e.ax] + delta;
-        const facing = pt[e.al] > room[e.al] + 2 && pt[e.al] < room[e.al] + room[e.al === 'x' ? 'w' : 'h'] - 2;
+        const facing = e.lo !== undefined ? pt[e.al] > room[e.al] + e.lo + 2 && pt[e.al] < room[e.al] + e.hi - 2
+                                          : pt[e.al] > room[e.al] + 2 && pt[e.al] < room[e.al] + room[e.al === 'x' ? 'w' : 'h'] - 2;
         if(!delta || !facing || (e.far ? to >= nb[e.ax] : to <= nb[e.ax])) continue;
         pt[e.ax] = to; moved = true;
       }
