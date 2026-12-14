@@ -1477,12 +1477,27 @@
     touch(o); rerender(); refreshPanel();
     status('Mur coupé en deux : tire un des deux morceaux pour former un décrochement.', 'ok');
   }
+  // Sécurité : deux murs parallèles qui se font face restent à MIN_PART studs au moins
+  // (pas de bras de salle en fil de fer, pas d'encoche en fente).
+  const MIN_PART = 20;
+  function tooThin(p){
+    const n = p.length, E = p.map((q, i) => [q, p[(i + 1) % n]]);
+    for(let i = 0; i < n; i++) for(let j = i + 1; j < n; j++){
+      const [a, b] = E[i], [c, e] = E[j], h = a[1] === b[1];
+      if(h !== (c[1] === e[1])) continue;
+      const k = h ? 0 : 1, o = 1 - k;                                // k : axe le long du mur
+      const lo = Math.max(Math.min(a[k], b[k]), Math.min(c[k], e[k])), hi = Math.min(Math.max(a[k], b[k]), Math.max(c[k], e[k]));
+      if(hi - lo > 0 && Math.abs(a[o] - c[o]) < MIN_PART) return true;
+    }
+    return false;
+  }
   function wallDragMove(d, dx, dy){
     const r = d.obj, i = +d.mode.slice(5), abs = d.origAbs.map(q => [...q]), n = abs.length, a = abs[i], b = abs[(i + 1) % n];
     if(a[1] === b[1]){ const y = snap(a[1] + dy); a[1] = y; b[1] = y; } else { const x = snap(a[0] + dx); a[0] = x; b[0] = x; }
     if(!polyOk(abs)) return false;
     const xs = abs.map(q => q[0]), ys = abs.map(q => q[1]);
     if(Math.max(...xs) - Math.min(...xs) < 10 || Math.max(...ys) - Math.min(...ys) < 10) return false;
+    if(tooThin(cleanPoly(abs)) && !tooThin(cleanPoly(d.origAbs))) return false;   // une salle déjà trop fine peut toujours être réparée
     setContour(d.floor, r, abs, d.chainIn ||= new Set());
     return true;
   }
