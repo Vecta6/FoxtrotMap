@@ -375,3 +375,4 @@ body.re-open{overflow:hidden}
 .re-chks{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:8px 0}
 .re-panel label.re-chk{flex-direction:row;align-items:center;gap:6px;color:#cfd6d7}.re-chk input{width:auto}
 .re-brief[hidden]{display:none}
+.re-arc-guide{fill:none;stroke:#d8b35a;stroke-dasharray:1 1;stroke-width:.2;pointer-events:none;opacity:.6}

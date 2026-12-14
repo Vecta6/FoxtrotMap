@@ -475,7 +475,7 @@
   }
 
   // ---------------------------------------------------------------- Réglages
-  const NUM_MIN = {ep: 0.2, h: 0, l: 0.5, pos: 0, alt: 0, int: 0, portee: 1, w: 0.5, d: 0.5, x: 0, z: 0};
+  const NUM_MIN = {a0: -720, a1: -720, ep: 0.2, h: 0, l: 0.5, pos: 0, alt: 0, int: 0, portee: 1, w: 0.5, d: 0.5, x: 0, z: 0};
   function onField(e){
     const inp = e.target.closest('[data-re-f]'); if(!inp) return;
     const k = inp.dataset.reF;
@@ -505,7 +505,7 @@
     // nouveau type : réglages par défaut qui vont avec, tant qu'on n'y a pas touché
     if(kind === 'lumiere' && k === 'type' && Object.values(LIGHT_COLORS).includes(inp.dataset.was)) o.coul = LIGHT_COLORS[v];
     if(kind === 'element' && k === 'type' && v === 'escalier') delete o.forme;
-    if(kind === 'element' && k === 'forme' && v !== 'rond') delete o.forme;
+    if(kind === 'element' && k === 'forme'){ if(v === 'rect') delete o.forme; if(v === 'arc'){ o.a0 ??= -90; o.a1 ??= 90; } else { delete o.a0; delete o.a1; delete o.ep; } }
     if(kind === 'element' && k === 'type'){ o.h = v === 'escalier' ? height() : (EL_HEIGHT[v] || o.h); if(v === 'escalier' && !o.dir) o.dir = 'N'; if(v !== 'escalier') delete o.dir; }
     if(kind === 'element'){ o.w = Math.min(o.w, S.room.w - o.x); o.d = Math.min(o.d, S.room.h - o.z); }
     changed(o); api().refresh();
@@ -517,7 +517,8 @@
   const delBtn = what => `<div class="ed-actions"><button class="ed-btn ed-danger" data-re="del" title="Suppr">Supprimer ${what}</button></div>`;
   const wallName = ref => ref.length === 1 ? SIDE_NAME[ref] : 'la cloison ' + esc(ref);
   // Un élément rond est l'ellipse inscrite dans son rectangle
-  const elShape = (el, cls, extra = '') => el.forme === 'rond'
+  const elShape = (el, cls, extra = '') => el.forme === 'arc' ? `<path class="${cls}" ${extra} d="${arcPath(el)}"/>` + (cls.includes('sel') ? `<ellipse class="re-arc-guide" cx="${el.x + el.w / 2}" cy="${el.z + el.d / 2}" rx="${el.w / 2}" ry="${el.d / 2}"/>` : '')
+    : el.forme === 'rond'
     ? `<ellipse class="${cls}" ${extra} cx="${el.x + el.w / 2}" cy="${el.z + el.d / 2}" rx="${el.w / 2}" ry="${el.d / 2}"/>`
     : `<rect class="${cls}" ${extra} x="${el.x}" y="${el.z}" width="${el.w}" height="${el.d}"/>`;
   function panel(){
@@ -558,8 +559,9 @@
         <div class="ed-grid2">${field('Type', 'type', o.type, null, Object.entries(EL_TYPES))}${field('Nom', 'nom', o.nom, 'text', null, 'placeholder="ex. bureau, casier…"')}
         ${field('Largeur (X)', 'w', o.w)}${field('Profondeur (Z)', 'd', o.d)}
         ${field(o.type === 'escalier' ? 'Hauteur montée' : o.type === 'pilier' ? 'Hauteur (vide : plafond)' : 'Hauteur', 'h', o.h)}
-        ${o.type === 'escalier' ? field('Monte', 'dir', o.dir, null, DIRS) : field('Forme', 'forme', o.forme || 'rect', null, [['rect', 'Rectangle'], ['rond', 'Rond / ovale']])}
-        ${field('X', 'x', o.x)}${field('Z', 'z', o.z)}</div>${delBtn('l’élément')}`;
+        ${o.type === 'escalier' ? field('Monte', 'dir', o.dir, null, DIRS) : field('Forme', 'forme', o.forme || 'rect', null, [['rect', 'Rectangle'], ['rond', 'Rond / ovale'], ['arc', 'Arc de cercle']])}
+        ${o.forme === 'arc' ? `${field('Début (°)', 'a0', o.a0 ?? -90)}${field('Fin (°)', 'a1', o.a1 ?? 90)}${field('Épaisseur (vide : plein)', 'ep', o.ep)}<span></span>` : ''}
+        ${field('X', 'x', o.x)}${field('Z', 'z', o.z)}</div>${o.forme === 'arc' ? '<p class="ed-hint">L’arc suit l’ovale du rectangle. 0° = nord, 90° = est. Ex. : −90 à 90 = moitié nord ; 90 à 270 = moitié sud ; 0 à 360 = anneau complet.</p>' : ''}${delBtn('l’élément')}`;
     }
     const n = k => list(k).length, LV = levels(), LO = lows(), canSky = canOpenSky(S.floor.level);
     const roomBox = `<div class="ed-grid2">

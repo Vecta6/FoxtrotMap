@@ -190,6 +190,22 @@ function drawnLines(floor, r){
   }
   return out;
 }
+// Arc d'ellipse inscrit dans le rectangle d'un élément. Angles en degrés : 0 = nord, 90 = est (sens horaire).
+// ep : épaisseur de la bande ; vide ou trop grande = secteur plein (part de disque).
+function arcGeom(e){
+  const rx = e.w / 2, ry = e.d / 2, cx = e.x + rx, cz = e.z + ry;
+  let a0 = Number(e.a0 ?? -90), a1 = Number(e.a1 ?? 90); while(a1 <= a0) a1 += 360;
+  const span = Math.min(360, a1 - a0), ep = e.ep > 0 && e.ep < Math.min(rx, ry) ? e.ep : 0;
+  return {rx, ry, cx, cz, a0, a1: a0 + span, span, ep};
+}
+function arcPath(e, ox = 0, oz = 0){
+  const g = arcGeom(e), rad = a => a * Math.PI / 180, a1 = g.span >= 360 ? g.a0 + 359.99 : g.a1, big = g.span > 180 ? 1 : 0;
+  const pt = (rx, ry, a) => `${(ox + g.cx + rx * Math.sin(rad(a))).toFixed(2)} ${(oz + g.cz - ry * Math.cos(rad(a))).toFixed(2)}`;
+  const out = `M ${pt(g.rx, g.ry, g.a0)} A ${g.rx} ${g.ry} 0 ${big} 1 ${pt(g.rx, g.ry, a1)}`;
+  if(!g.ep) return `${out} L ${ox + g.cx} ${oz + g.cz} Z`;
+  const irx = g.rx - g.ep, iry = g.ry - g.ep;
+  return `${out} L ${pt(irx, iry, a1)} A ${irx} ${iry} 0 ${big} 0 ${pt(irx, iry, g.a0)} Z`;
+}
 const STOREY_NAME = i => i === 0 ? 'rez-de-chaussée' : i < 0 ? `sous-sol ${-i}` : `étage ${i}`;
 function drawnStorey(floor, r, et, suffix){
   const mine = k => (floor[k] || []).filter(o => o.salle === r.id && (o.et || 0) === et);
@@ -222,11 +238,18 @@ function drawnStorey(floor, r, et, suffix){
     for(const l of a.lumieres) L.push(`- Lumière ${l.id} (${LIGHT_NAME[l.type] || l.type}) en (${n(l.x)}, ${n(l.z)}) : couleur ${l.coul}, Brightness ${l.int}, Range ${l.portee}${l.type === 'alerte' ? ' — éteinte par défaut, s’allume en alerte' : ''}`);
   }
   if(a.elements.length){
-    L.push('', `ÉLÉMENTS DESSINÉS${suffix} (rectangle : coin nord-ouest et taille ; rond : centre et diamètre ; posé au sol)`);
+    L.push('', `ÉLÉMENTS DESSINÉS${suffix} (rectangle : coin nord-ouest et taille ; rond et arc : centre et rayon ; posé au sol)`);
     for(const e of a.elements){
       const what = e.nom ? `${EL_NAME[e.type] || e.type} « ${e.nom} »` : (EL_NAME[e.type] || e.type);
       const extra = e.type === 'escalier' ? `, monte de ${e.h} studs vers le ${DIR_NAME[e.dir || 'N']}, marches de 1 stud de haut` : e.type === 'pilier' ? `, ${e.h ? 'hauteur ' + e.h : 'du sol au plafond'}` : `, hauteur ${e.h}`;
-      if(e.forme === 'rond'){
+      if(e.forme === 'arc'){
+        const g = arcGeom(e), circ = g.rx === g.ry, R = circ ? n(g.rx) : `${n(g.rx)} × ${n(g.ry)} (arc d’ovale)`;
+        const seg = Math.max(3, Math.ceil(g.span / 10)), step = g.span / seg, mid = (g.rx + g.ry) / 2 - (g.ep ? g.ep / 2 : 0);
+        L.push(`- ${what} ${e.id} (arc) : centre (${n(g.cx)}, ${n(g.cz)}), rayon extérieur ${R} studs, de ${n(g.a0)}° à ${n(g.a1)}° (${n(g.span)}°, 0° = nord, sens horaire)${g.ep ? `, bande de ${n(g.ep)} studs d’épaisseur` : ', plein (part de disque)'}${extra}`);
+        L.push(g.ep
+          ? `  Construction : ${seg} Parts droits de ${n(2 * mid * Math.sin(step * Math.PI / 360) + 0.2)} studs de long et ${n(g.ep)} d’épaisseur, centrés sur le rayon ${n(mid)}, tournés de ${n(step)}° l’un après l’autre, joints sans trou`
+          : `  Construction : ${seg} parts de ${n(step)}° (Wedge ou CornerWedge) rayonnant depuis le centre, ou un Cylinder de ${n(2 * g.rx)} studs de diamètre coupé en suivant l’arc`);
+      } else if(e.forme === 'rond'){
         const c = `centre (${n(e.x + e.w / 2)}, ${n(e.z + e.d / 2)})`;
         L.push(`- ${what} ${e.id} (rond) : ${c}, ${e.w === e.d ? `cylindre de ${n(e.w)} studs de diamètre` : `ovale de ${n(e.w)} × ${n(e.d)} studs (cylindre étiré)`}${extra} — Part de forme Cylinder tourné de 90° pour que son axe soit vertical`);
       } else L.push(`- ${what} ${e.id} : coin (${n(e.x)}, ${n(e.z)}), ${n(e.w)} × ${n(e.d)} studs${extra}`);
