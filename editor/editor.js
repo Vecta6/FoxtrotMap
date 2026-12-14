@@ -1891,7 +1891,7 @@
     for(const file of [FILES.principal, FILES.mtf]){
       const src = Ed.src[file];
       const floorsNodes = file === FILES.mtf ? [L.locate(src, 'MTF_FLOOR')] : L.locate(src, 'FLOORS').items;
-      const edits = [], inserts = new Map();
+      const edits = [], inserts = new Map(), missing = new Map();
       const arrNode = m => L.prop(floorsNodes[m.floorIdx ?? (file === FILES.mtf ? 0 : FLOORS.indexOf(m.floor))], m.arr);
 
       // couloirs issus d'un même objet du fichier : on réécrit l'objet en autant de couloirs qu'il reste de morceaux
@@ -1916,11 +1916,20 @@
       for(const obj of Ed.added){
         const m = Ed.meta.get(obj); if(m.file !== file) continue;
         const node = arrNode(m);
-        if(!node) throw new Error(`la liste « ${m.arr} » n'existe pas encore dans ${file}`);
+        if(!node){                               // liste absente de la version enregistrée (ajoutée depuis) : on la crée
+          const fn = floorsNodes[m.floorIdx ?? (file === FILES.mtf ? 0 : FLOORS.indexOf(m.floor))], key = `${fn.start}:${m.arr}`;
+          if(!missing.has(key)) missing.set(key, {fn, arr: m.arr, items: []});
+          missing.get(key).items.push(L.serialize(obj));
+          continue;
+        }
         const e = L.insertionEdit(src, node, node.items.length - 1, L.serialize(obj));
         const prev = inserts.get(e.start);
         // liste vide : les éléments ajoutés sont écrits nus, il faut les séparer nous-mêmes
         if(prev) prev.text += (node.items.length ? '' : ', ') + e.text; else { inserts.set(e.start, e); edits.push(e); }
+      }
+      for(const {fn, arr, items} of missing.values()){
+        const last = fn.props[fn.props.length - 1].value;
+        edits.push({start: last.end, end: last.end, text: `,\n    ${arr}: [${items.join(', ')}]`});
       }
       out[file] = edits.length ? L.applyEdits(src, edits) : src;
     }
