@@ -151,7 +151,7 @@ function renderSVG(floor){
       const isSel = selectedRoomId === r.id;
       const lines = r.name.split('\n');
       let cx = r.x + r.w/2, cy = r.y + r.h/2;
-      if(typeof creuxOf === 'function' && creuxOf(r).length && !insideRoom(r, r.w/2, r.h/2)){
+      if(typeof isShaped === 'function' && isShaped(r) && !insideRoom(r, r.w/2, r.h/2)){
         const g = roomGrid(r); let best = 0;
         for(let i = 0; i < g.xs.length - 1; i++) for(let j = 0; j < g.zs.length - 1; j++) if(g.inside(i, j)){
           const a = (g.xs[i+1] - g.xs[i]) * (g.zs[j+1] - g.zs[j]); if(a > best){ best = a; cx = r.x + (g.xs[i] + g.xs[i+1]) / 2; cy = r.y + (g.zs[j] + g.zs[j+1]) / 2; }
@@ -876,13 +876,11 @@ document.addEventListener('click', e => {
   navigator.clipboard?.writeText(txt).then(() => { copy.textContent = 'Copié ✓'; setTimeout(() => copy.textContent = 'Copier', 1500); });
 });
 function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-// Salle rectangulaire, ou en L / U… (zones retirées) : remplissage pair-impair + contour suivant les vrais murs
+// Salle rectangulaire, ou en L / U… (contour libre à angles droits)
 function roomBoxSvg(r, pal, dashAttr){
-  const cx = typeof creuxOf === 'function' ? creuxOf(r) : [];
-  if(!cx.length) return `<rect class="room-box" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.8" ${dashAttr}/>`;
-  const fill = `M ${r.x} ${r.y} h ${r.w} v ${r.h} h ${-r.w} Z ` + cx.map(c => `M ${r.x + c.x} ${r.y + c.z} h ${c.w} v ${c.d} h ${-c.w} Z`).join(' ');
-  const line = roomOutline(r).segs.map(g => `M ${r.x + g.x1} ${r.y + g.z1} L ${r.x + g.x2} ${r.y + g.z2}`).join(' ');
-  return `<path class="room-fill" d="${fill}" fill-rule="evenodd" fill="${pal.fill}" stroke="none"/><path class="room-box" d="${line}" fill="none" stroke="${pal.stroke}" stroke-width="1.8" stroke-linecap="square" ${dashAttr}/>`;
+  if(typeof isShaped !== 'function' || !isShaped(r)) return `<rect class="room-box" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.8" ${dashAttr}/>`;
+  const d = roomPoly(r).map(([x, z], i) => `${i ? 'L' : 'M'} ${r.x + x} ${r.y + z}`).join(' ') + ' Z';
+  return `<path class="room-box" d="${d}" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.8" stroke-linejoin="round" ${dashAttr}/>`;
 }
 function roomBriefOf(fl, r){
   return buildRoomBrief(fl, r, {purpose: getRoomPurpose(r, fl), doors: roomDoorsOf(fl)[r.id] || [], typeOf: roomDoorType, checkpoints: fl.doors || []});

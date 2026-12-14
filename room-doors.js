@@ -34,49 +34,66 @@ function parseCorridorSegments(floor){
   return segs;
 }
 
+// Murs extérieurs d'une salle, en coordonnées du plan : ses 4 côtés, ou les pans de son contour (salle en L, U…).
+// side : vers où le mur regarde (nord, sud, est, ouest).
+function roomWalls(r){
+  let p = Array.isArray(r.contour) && r.contour.length >= 4 ? r.contour.map(([x, z]) => [r.x + x, r.y + z]) : null;
+  if(!p) return [
+    {side:'nord', x1:r.x, y1:r.y, x2:r.x + r.w, y2:r.y}, {side:'sud', x1:r.x, y1:r.y + r.h, x2:r.x + r.w, y2:r.y + r.h},
+    {side:'ouest', x1:r.x, y1:r.y, x2:r.x, y2:r.y + r.h}, {side:'est', x1:r.x + r.w, y1:r.y, x2:r.x + r.w, y2:r.y + r.h},
+  ];
+  const inside = (x, y) => { let k = false; for(let i = 0, j = p.length - 1; i < p.length; j = i++){ const [xi, yi] = p[i], [xj, yj] = p[j]; if((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) k = !k; } return k; };
+  const out = [];
+  for(let i = 0; i < p.length; i++){
+    const [x1, y1] = p[i], [x2, y2] = p[(i + 1) % p.length];
+    if(x1 === x2 && y1 === y2) continue;
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    if(y1 === y2) out.push({side: inside(mx, my + 0.25) ? 'nord' : 'sud', x1: Math.min(x1, x2), y1, x2: Math.max(x1, x2), y2});
+    else out.push({side: inside(mx + 0.25, my) ? 'ouest' : 'est', x1, y1: Math.min(y1, y2), x2, y2: Math.max(y1, y2)});
+  }
+  return out;
+}
+
 function computeRoomDoor(room, segs, all = false){
   if(room.passage || room.cat === 'hook') return all ? [] : null;
-  const r = room, cands = [];
+  const r = room, cands = [], walls = roomWalls(r);
   for(const s of segs){
     const half = s.w / 2;
-    if(s.y1 === s.y2){                       // couloir horizontal
+    if(s.y1 === s.y2){                       // couloir horizontal : murs nord et sud
       const a = Math.min(s.x1, s.x2) - half, b = Math.max(s.x1, s.x2) + half;
-      const lo = Math.max(r.x, a), hi = Math.min(r.x + r.w, b);
-      if(hi - lo < ROOM_DOOR.MIN_FACE) continue;
-      const top = s.y1 - half, bottom = s.y1 + half, mid = (lo + hi) / 2;
-      cands.push({side:'sud',  gap: top - (r.y + r.h), face: hi - lo, x: mid, y: r.y + r.h, corr: top});
-      cands.push({side:'nord', gap: r.y - bottom,      face: hi - lo, x: mid, y: r.y,       corr: bottom});
-    } else if(s.x1 === s.x2){                // couloir vertical
+      const top = s.y1 - half, bottom = s.y1 + half;
+      for(const w of walls) if(w.side === 'nord' || w.side === 'sud'){
+        const lo = Math.max(w.x1, a), hi = Math.min(w.x2, b);
+        if(hi - lo < ROOM_DOOR.MIN_FACE) continue;
+        const mid = (lo + hi) / 2;
+        if(w.side === 'sud') cands.push({side:'sud', gap: top - w.y1, face: hi - lo, x: mid, y: w.y1, corr: top});
+        else cands.push({side:'nord', gap: w.y1 - bottom, face: hi - lo, x: mid, y: w.y1, corr: bottom});
+      }
+    } else if(s.x1 === s.x2){                // couloir vertical : murs est et ouest
       const a = Math.min(s.y1, s.y2) - half, b = Math.max(s.y1, s.y2) + half;
-      const lo = Math.max(r.y, a), hi = Math.min(r.y + r.h, b);
-      if(hi - lo < ROOM_DOOR.MIN_FACE) continue;
-      const left = s.x1 - half, right = s.x1 + half, mid = (lo + hi) / 2;
-      cands.push({side:'est',   gap: left - (r.x + r.w), face: hi - lo, x: r.x + r.w, y: mid, corr: left});
-      cands.push({side:'ouest', gap: r.x - right,        face: hi - lo, x: r.x,       y: mid, corr: right});
+      const left = s.x1 - half, right = s.x1 + half;
+      for(const w of walls) if(w.side === 'est' || w.side === 'ouest'){
+        const lo = Math.max(w.y1, a), hi = Math.min(w.y2, b);
+        if(hi - lo < ROOM_DOOR.MIN_FACE) continue;
+        const mid = (lo + hi) / 2;
+        if(w.side === 'est') cands.push({side:'est', gap: left - w.x1, face: hi - lo, x: w.x1, y: mid, corr: left});
+        else cands.push({side:'ouest', gap: w.x1 - right, face: hi - lo, x: w.x1, y: mid, corr: right});
+      }
     }
   }
   // Couloirs perpendiculaires qui arrivent sur un mur (amorce dessinée jusqu'à la salle) :
   // c'est l'accès voulu par le dessin, il passe avant un couloir qui ne fait que longer la salle.
   for(const s of segs){
     for(const [ex, ey] of [[s.x1, s.y1], [s.x2, s.y2]]){
-      if(s.x1 === s.x2 && ex > r.x + 4 && ex < r.x + r.w - 4){           // amorce verticale
-        cands.push({side:'nord', gap: r.y - ey,           face: Infinity, x: ex, y: r.y,       corr: ey, stub: true});
-        cands.push({side:'sud',  gap: ey - (r.y + r.h),   face: Infinity, x: ex, y: r.y + r.h, corr: ey, stub: true});
-      } else if(s.y1 === s.y2 && ey > r.y + 4 && ey < r.y + r.h - 4){    // amorce horizontale
-        cands.push({side:'ouest', gap: r.x - ex,          face: Infinity, x: r.x,       y: ey, corr: ex, stub: true});
-        cands.push({side:'est',   gap: ex - (r.x + r.w),  face: Infinity, x: r.x + r.w, y: ey, corr: ex, stub: true});
+      for(const w of walls){
+        if(s.x1 === s.x2 && (w.side === 'nord' || w.side === 'sud') && ex > w.x1 + 4 && ex < w.x2 - 4)          // amorce verticale
+          cands.push({side: w.side, gap: w.side === 'nord' ? w.y1 - ey : ey - w.y1, face: Infinity, x: ex, y: w.y1, corr: ey, stub: true});
+        else if(s.y1 === s.y2 && (w.side === 'est' || w.side === 'ouest') && ey > w.y1 + 4 && ey < w.y2 - 4)   // amorce horizontale
+          cands.push({side: w.side, gap: w.side === 'ouest' ? w.x1 - ex : ex - w.x1, face: Infinity, x: w.x1, y: ey, corr: ex, stub: true});
       }
     }
   }
-  // Salle en L, U… : la porte doit tomber sur un vrai mur, pas devant une zone retirée
-  const cut = (Array.isArray(r.creux) ? r.creux : []);
-  const inCut = (lx, lz) => cut.some(c => lx > c.x && lx < c.x + c.w && lz > c.z && lz < c.z + c.d);
-  const onWall = c => {
-    const lx = c.x - r.x, lz = c.y - r.y, h = ROOM_DOOR.WIDTH / 2;
-    const probe = {nord: [[lx - h, 1], [lx + h, 1]], sud: [[lx - h, r.h - 1], [lx + h, r.h - 1]], ouest: [[1, lz - h], [1, lz + h]], est: [[r.w - 1, lz - h], [r.w - 1, lz + h]]}[c.side];
-    return !probe.some(([a, b]) => inCut(a, b));
-  };
-  const ok = cands.filter(c => (!cut.length || onWall(c)) && c.gap >= ROOM_DOOR.MIN_GAP
+  const ok = cands.filter(c => c.gap >= ROOM_DOOR.MIN_GAP
                             && c.gap <= (c.stub ? ROOM_DOOR.STUB_GAP : ROOM_DOOR.MAX_GAP)
                             && (!room.porte || all && c.stub || c.side === room.porte));
   if(!ok.length) return all ? [] : null;
@@ -100,4 +117,4 @@ function computeRoomDoors(floor){
   return out;
 }
 
-if(typeof module !== 'undefined') module.exports = {ROOM_DOOR, parseCorridorSegments, computeRoomDoor, computeRoomDoors};
+if(typeof module !== 'undefined') module.exports = {ROOM_DOOR, parseCorridorSegments, computeRoomDoor, computeRoomDoors, roomWalls};

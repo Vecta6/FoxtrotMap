@@ -586,7 +586,7 @@
         <p class="ed-hint">${r.amb ? 'Réglé par l’équipe : la fiche suit ces choix.' : 'Réglages de la catégorie de la salle. Modifie ce que tu veux : la fiche suit.'}${A.sol ? '' : ` Sol par défaut : ${esc(D.floorText)}.`}</p>
         ${r.amb ? '<div class="ed-actions"><button class="ed-btn" data-re="amb-reset">Revenir aux réglages de la catégorie</button></div>' : ''}</details>`;
     return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}${texts}${amb}
-      <ul class="re-facts"><li>${LV.length > 1 || LO.length ? `<b>${STNAME(S.et)}</b> : ` : ''}emprise <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li>${creuxOf(r).length ? `<li>Forme : <b>${esc(shapeName(r))}</b> <span class="ed-hint">(se modifie sur la carte : « ✂ Découper la salle »)</span></li>` : ''}
+      <ul class="re-facts"><li>${LV.length > 1 || LO.length ? `<b>${STNAME(S.et)}</b> : ` : ''}emprise <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li>${isShaped(r) ? `<li>Forme : <b>${esc(shapeName(r))}</b> <span class="ed-hint">(se modifie sur la carte, avec les + sur les murs)</span></li>` : ''}
       <li>Cloisons : <b>${n('mur')}</b> · portes : <b>${n('porte')}</b> · fenêtres : <b>${n('fenetre')}</b></li>
       <li>Lumières : <b>${n('lumiere')}</b> · éléments : <b>${n('element')}</b></li>
       ${S.et ? '' : `<li>Portes de la carte : <b>${autoDoors().length}</b> <span class="ed-hint">(en gris, là où un couloir arrive ; elles se déplacent depuis la carte)</span></li>`}</ul>
@@ -704,10 +704,10 @@
       }
       return out;
     };
-    const CX = creuxOf(r);
-    if(!CX.length) for(const rf of ['N', 'S', 'O', 'E']){ const w = wallOf(rf); h += `<path class="re-outer" d="${wallPath(w)}" stroke-width="${w.ep}"/>`; }
+    if(!isShaped(r)) for(const rf of ['N', 'S', 'O', 'E']){ const w = wallOf(rf); h += `<path class="re-outer" d="${wallPath(w)}" stroke-width="${w.ep}"/>`; }
     else {
-      for(const c of CX) h += `<rect class="re-creux" x="${c.x}" y="${c.z}" width="${c.w}" height="${c.d}"/>`;
+      const poly = roomPoly(r).map(([x, z], i) => `${i ? 'L' : 'M'} ${x} ${z}`).join(' ') + ' Z';
+      h += `<path class="re-creux" fill-rule="evenodd" d="M ${-OUTER_EP * 2} ${-OUTER_EP * 2} H ${r.w + OUTER_EP * 2} V ${r.h + OUTER_EP * 2} H ${-OUTER_EP * 2} Z ${poly}"/>`;
       const off = {N: [0, -1], S: [0, 1], O: [-1, 0], E: [1, 0]};
       for(const g of roomOutline(r).segs){ const [ox, oz] = off[g.side].map(v => v * OUTER_EP / 2); h += `<line class="re-outer-seg" x1="${g.x1 + ox}" y1="${g.z1 + oz}" x2="${g.x2 + ox}" y2="${g.z2 + oz}" stroke-width="${OUTER_EP}"/>`; }
     }

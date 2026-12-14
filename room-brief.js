@@ -190,60 +190,69 @@ function drawnLines(floor, r){
   }
   return out;
 }
-// ---------- Forme de la salle : rectangle moins des « creux » (rectangles retirés) → L, U, T, patio…
-// r.creux : [{x, z, w, d}] en coordonnées locales (0,0 = coin nord-ouest de la salle).
-function creuxOf(r){
-  return (Array.isArray(r.creux) ? r.creux : []).map(c => {
-    const x = Math.max(0, Math.min(r.w, c.x)), z = Math.max(0, Math.min(r.h, c.z));
-    return {x, z, w: Math.max(0, Math.min(r.w, c.x + c.w) - x), d: Math.max(0, Math.min(r.h, c.z + c.d) - z)};
-  }).filter(c => c.w > 0 && c.d > 0);
+// ---------- Forme de la salle : r.contour = [[x, z], ...] en coordonnées locales (0,0 = coin nord-ouest de l'emprise),
+// murs droits et à angle droit. Sans contour, la salle est son rectangle r.w × r.h.
+function cleanPoly(pts){
+  let p = pts.map(([x, z]) => [Math.round(x * 100) / 100, Math.round(z * 100) / 100]);
+  for(let again = true; again && p.length > 4;){
+    again = false;
+    for(let i = 0; i < p.length && p.length > 4; i++){
+      const a = p[(i + p.length - 1) % p.length], b = p[i], c = p[(i + 1) % p.length];
+      const dup = b[0] === c[0] && b[1] === c[1], line = (a[0] === b[0] && b[0] === c[0]) || (a[1] === b[1] && b[1] === c[1]);
+      if(dup || line){ p.splice(i, 1); again = true; break; }
+    }
+  }
+  return p;
 }
-// Grille compressée : chaque case est dans la salle ou dans un creux.
-function roomGrid(r, cx = creuxOf(r)){
-  const xs = [...new Set([0, r.w, ...cx.flatMap(c => [c.x, c.x + c.w])])].sort((a, b) => a - b);
-  const zs = [...new Set([0, r.h, ...cx.flatMap(c => [c.z, c.z + c.d])])].sort((a, b) => a - b);
-  const inside = (i, j) => {
-    if(i < 0 || j < 0 || i >= xs.length - 1 || j >= zs.length - 1) return false;
-    const mx = (xs[i] + xs[i + 1]) / 2, mz = (zs[j] + zs[j + 1]) / 2;
-    return !cx.some(c => mx > c.x && mx < c.x + c.w && mz > c.z && mz < c.z + c.d);
-  };
+function roomPoly(r){
+  return Array.isArray(r.contour) && r.contour.length >= 4 ? cleanPoly(r.contour) : [[0, 0], [r.w, 0], [r.w, r.h], [0, r.h]];
+}
+function insideRoom(r, x, z){
+  const p = roomPoly(r); let inside = false;
+  for(let i = 0, j = p.length - 1; i < p.length; j = i++){
+    const [xi, zi] = p[i], [xj, zj] = p[j];
+    if((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) inside = !inside;
+  }
+  return inside;
+}
+// Contour simple : aucun mur ne croise ni ne touche un mur non voisin, et tous les murs sont droits
+function polyOk(pts){
+  const p = cleanPoly(pts), n = p.length;
+  if(n < 4 || n % 2) return false;
+  const E = p.map((a, i) => [a, p[(i + 1) % n]]);
+  if(E.some(([a, b]) => a[0] !== b[0] && a[1] !== b[1])) return false;
+  const box = ([a, b]) => [Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[1], b[1])];
+  for(let i = 0; i < n; i++) for(let j = i + 2; j < n; j++){
+    if(i === 0 && j === n - 1) continue;
+    const A = box(E[i]), B = box(E[j]);
+    if(A[0] <= B[1] && B[0] <= A[1] && A[2] <= B[3] && B[2] <= A[3]) return false;
+  }
+  return true;
+}
+// Murs extérieurs réels, avec le côté vers lequel ils regardent (N, S, E, O = vers l'extérieur)
+function roomOutline(r){
+  const p = roomPoly(r), segs = [];
+  let area = 0;
+  for(let i = 0; i < p.length; i++){
+    const [x1, z1] = p[i], [x2, z2] = p[(i + 1) % p.length];
+    area += x1 * z2 - x2 * z1;
+    if(x1 === x2 && z1 === z2) continue;
+    const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
+    const side = z1 === z2 ? (insideRoom(r, mx, mz + 0.25) ? 'N' : 'S') : (insideRoom(r, mx + 0.25, mz) ? 'O' : 'E');
+    segs.push({side, x1, z1, x2, z2});
+  }
+  return {segs, area: Math.abs(area) / 2, connected: true, empty: false, pts: p};
+}
+function roomGrid(r){
+  const p = roomPoly(r);
+  const xs = [...new Set(p.map(q => q[0]))].sort((a, b) => a - b), zs = [...new Set(p.map(q => q[1]))].sort((a, b) => a - b);
+  const inside = (i, j) => i >= 0 && j >= 0 && i < xs.length - 1 && j < zs.length - 1 && insideRoom(r, (xs[i] + xs[i + 1]) / 2, (zs[j] + zs[j + 1]) / 2);
   return {xs, zs, inside};
 }
-const insideRoom = (r, x, z) => !creuxOf(r).some(c => x > c.x && x < c.x + c.w && z > c.z && z < c.z + c.d);
-// Murs extérieurs réels : segments alignés, avec le côté vers lequel ils regardent (N, S, E, O = vers l'extérieur).
-function roomOutline(r){
-  const cx = creuxOf(r), {xs, zs, inside} = roomGrid(r, cx), segs = [];
-  let area = 0, cells = 0, start = null;
-  for(let i = 0; i < xs.length - 1; i++) for(let j = 0; j < zs.length - 1; j++) if(inside(i, j)){
-    area += (xs[i + 1] - xs[i]) * (zs[j + 1] - zs[j]); cells++; start ??= [i, j];
-    if(!inside(i, j - 1)) segs.push({side: 'N', x1: xs[i], z1: zs[j], x2: xs[i + 1], z2: zs[j]});
-    if(!inside(i, j + 1)) segs.push({side: 'S', x1: xs[i], z1: zs[j + 1], x2: xs[i + 1], z2: zs[j + 1]});
-    if(!inside(i - 1, j)) segs.push({side: 'O', x1: xs[i], z1: zs[j], x2: xs[i], z2: zs[j + 1]});
-    if(!inside(i + 1, j)) segs.push({side: 'E', x1: xs[i + 1], z1: zs[j], x2: xs[i + 1], z2: zs[j + 1]});
-  }
-  // fusion des morceaux alignés et contigus
-  segs.sort((a, b) => a.side.localeCompare(b.side) || (a.z1 === a.z2 ? a.z1 - b.z1 || a.x1 - b.x1 : a.x1 - b.x1 || a.z1 - b.z1));
-  const out = [];
-  for(const g of segs){
-    const p = out.at(-1);
-    if(p && p.side === g.side && (g.z1 === g.z2 ? p.z1 === g.z1 && p.x2 === g.x1 : p.x1 === g.x1 && p.z2 === g.z1)){ p.x2 = g.x2; p.z2 = g.z2; }
-    else out.push({...g});
-  }
-  // d'un seul tenant ?
-  let connected = true;
-  if(start){
-    const seen = new Set([start.join()]), todo = [start];
-    while(todo.length){ const [i, j] = todo.pop(); for(const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) if(inside(a, b) && !seen.has(a + ',' + b)){ seen.add(a + ',' + b); todo.push([a, b]); } }
-    connected = seen.size === cells;
-  }
-  return {segs: out, area, connected, empty: !cells, creux: cx};
-}
+const isShaped = r => roomPoly(r).length > 4;
 function shapeName(r){
-  const cx = creuxOf(r); if(!cx.length) return 'rectangulaire';
-  const edges = c => [c.x === 0, c.z === 0, c.x + c.w === r.w, c.z + c.d === r.h].filter(Boolean).length;
-  if(cx.length === 1){ const e = edges(cx[0]); return e === 2 ? 'en L' : e === 1 ? 'en U' : e === 0 ? 'avec un patio (vide au milieu)' : 'découpée'; }
-  if(cx.length === 2 && cx.every(c => edges(c) === 2)) return 'en T ou en croix';
-  return 'personnalisée';
+  const n = roomPoly(r).length;
+  return n <= 4 ? 'rectangulaire' : n === 6 ? 'en L' : n === 8 ? 'en U, en T ou en escalier' : `à ${n} angles`;
 }
 
 // Arc d'ellipse inscrit dans le rectangle d'un élément. Angles en degrés : 0 = nord, 90 = est (sens horaire).
@@ -450,12 +459,11 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
     L.push(`Pièces à cloisonner : ${innerRooms(r)}.`);
   }
   L.push('');
-  if(creuxOf(r).length){
+  if(isShaped(r)){
     const O = roomOutline(r), nm = {N: 'nord', S: 'sud', E: 'est', O: 'ouest'};
     L.push(`FORME DE LA SALLE : ${shapeName(r)} (pas un simple rectangle)`);
-    L.push(`Emprise de départ ${r.w} × ${r.h} studs, dont on retire ${O.creux.length} zone(s) qui restent HORS de la salle (ni sol, ni murs, ni plafond) :`);
-    for(const c of O.creux) L.push(`- zone retirée : coin (${c.x}, ${c.z}), ${c.w} × ${c.d} studs`);
-    L.push(`Surface au sol réelle : ${Math.round(O.area)} studs² (au lieu de ${r.w * r.h}).`);
+    L.push(`Contour (coin nord-ouest de l’emprise ${r.w} × ${r.h} = 0, 0) : ${O.pts.map(([x, z]) => `(${x}, ${z})`).join(' → ')}`);
+    L.push(`Surface au sol réelle : ${Math.round(O.area)} studs² (emprise ${r.w * r.h}). Hors de ce contour : ni sol, ni murs, ni plafond.`);
     L.push(`Murs extérieurs réels (épaisseur 2 studs, côté extérieur indiqué) — ${O.segs.length} pans :`);
     for(const g of O.segs) L.push(`- mur ${nm[g.side]} de (${g.x1}, ${g.z1}) à (${g.x2}, ${g.z2}), ${Math.abs(g.x2 - g.x1) + Math.abs(g.z2 - g.z1)} studs`);
     L.push('Chaque angle rentrant reçoit un pilastre comme les angles saillants ; plafond, corniche et plinthe suivent ce contour.', '');
@@ -621,4 +629,4 @@ function buildCoreBrief(core, floors, parseSegs){
   return L.join('\n');
 }
 
-if(typeof module !== 'undefined') module.exports = {buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight, LEVELS, MATERIALS, ambianceDefaults, roomOutline, creuxOf, shapeName};
+if(typeof module !== 'undefined') module.exports = {buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight, LEVELS, MATERIALS, ambianceDefaults, roomOutline, roomPoly, polyOk, cleanPoly, insideRoom, isShaped, shapeName};

@@ -486,6 +486,23 @@
     const svg = document.getElementById(`svg-${sel.floor.level}`);
     if(!svg) return;
     const r = sel.obj, u = unit(svg), s = 9 * u, b = 10 * u;   // tailles en pixels écran, quel que soit le zoom
+    // murs : poignée pour tirer chaque pan, + pour le couper en deux
+    const P = absPoly(r);
+    let wallsH = '';
+    P.forEach((a, i) => {
+      const c = P[(i + 1) % P.length], len = Math.abs(c[0] - a[0]) + Math.abs(c[1] - a[1]); if(!len) return;
+      const hz = a[1] === c[1], x = Math.min(a[0], c[0]), y = Math.min(a[1], c[1]);
+      if(r.contour) wallsH += `<rect class="ed-edge ed-wall" data-ed-handle="wall:${i}" x="${hz ? x : x - b / 2}" y="${hz ? y - b / 2 : y}" width="${hz ? len : b}" height="${hz ? b : len}"><title>Tirer ce mur</title></rect>`;
+      if(len > 30 * u) wallsH += `<g class="ed-mid ed-wplus" data-ed-wplus="${i}" transform="translate(${(a[0] + c[0]) / 2} ${(a[1] + c[1]) / 2}) scale(${u})"><title>Couper ce mur en deux</title><circle r="8"/><path d="M -4 0 H 4 M 0 -4 V 4"/></g>`;
+    });
+    if(r.contour){
+      let h = `<path class="ed-outline" d="${P.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ')} Z"/>` + wallsH;
+      if(Ed.drag?.moved && Ed.drag.obj === r){
+        const txt = `${r.w} × ${r.h}`, w = (txt.length * 7 + 14) * u, cx = r.x + r.w / 2, y = r.y + r.h + 8 * u;
+        h += `<rect class="ed-size-bg" x="${cx - w / 2}" y="${y}" width="${w}" height="${20 * u}" rx="${4 * u}"/><text class="ed-size" x="${cx}" y="${y + 14 * u}" font-size="${12 * u}" text-anchor="middle">${txt}</text>`;
+      }
+      layer(svg, 'ed-handles', h); return;
+    }
     const corners = {nw: [r.x, r.y], ne: [r.x + r.w, r.y], sw: [r.x, r.y + r.h], se: [r.x + r.w, r.y + r.h]};
     const edges = {n: [r.x, r.y - b / 2, r.w, b], s: [r.x, r.y + r.h - b / 2, r.w, b], w: [r.x - b / 2, r.y, b, r.h], e: [r.x + r.w - b / 2, r.y, b, r.h]};
     let h = `<rect class="ed-outline" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>`
@@ -498,7 +515,7 @@
       h += `<rect class="ed-size-bg" x="${cx - w / 2}" y="${y}" width="${w}" height="${20 * u}" rx="${4 * u}"/>
         <text class="ed-size" x="${cx}" y="${y + 14 * u}" font-size="${12 * u}" text-anchor="middle">${txt}</text>`;
     }
-    layer(svg, 'ed-handles', h);
+    layer(svg, 'ed-handles', h + wallsH);
   }
   // Nombre de studs pour un pixel écran.
   const unit = svg => 1 / (svg.getScreenCTM()?.a || 1);
@@ -753,6 +770,8 @@
       if(!cam && corr && corr !== selectedRoomId){ Ed.tap = () => selectCorr(corr); return; }
       if(!cam && !corr && other && other !== selectedRoomId && !on('[data-ed-handle],[data-ed-rot]')) return;
     }
+    const wp = on('[data-ed-wplus]');
+    if(wp){ e.stopPropagation(); const sel = selected(); if(sel?.kind === 'room') wallPlus(sel.floor, sel.obj, +wp.dataset.edWplus); return; }
     if(on('[data-ed-rot],[data-ed-cam]')) return camPointerDown(e, svg);
     if(on('[data-ed-corr],[data-ed-seg],[data-ed-end],[data-ed-mid],[data-ed-pt]')) return corrPointerDown(e, svg);
     if(!on('[data-ed-handle],.room-group,.door-group,.core-group')) Ed.idle = {x: e.clientX, y: e.clientY};   // clic dans le vide
@@ -766,7 +785,7 @@
     e.stopPropagation();                       // pas de déplacement du plan
     const p = svgPoint(svg, e);
     Ed.drag = {svgId: svg.id, obj: sel.obj, floor: sel.floor, door: sel.kind === 'door', room: sel.kind === 'room', mode: handle ? handle.dataset.edHandle : 'move',
-      start: p, orig: {x: sel.obj.x, y: sel.obj.y, w: sel.obj.w, h: sel.obj.h}, moved: false};
+      start: p, orig: {x: sel.obj.x, y: sel.obj.y, w: sel.obj.w, h: sel.obj.h}, origAbs: sel.kind === 'room' ? absPoly(sel.obj) : null, moved: false};
   }, true);
 
   window.addEventListener('pointermove', e => {
@@ -785,12 +804,13 @@
     const p = svgPoint(svg, e), dx = p.x - d.start.x, dy = p.y - d.start.y;
     d.dx = dx; d.dy = dy;
     if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true;
-      d.net = d.room ? linkRoom(d.floor, d.obj) : null;
+      d.net = d.room && !d.mode.startsWith('wall:') ? linkRoom(d.floor, d.obj) : null;
       remember(d.obj); if(d.net) rememberRoom(d.net);
     }
     const o = d.orig, r = d.obj, MIN = 10;
     if(d.door) putDoor(d.floor, r, {x: o.x + dx, y: o.y + dy});
     else if(d.mode === 'move'){ r.x = snap(o.x + dx); r.y = snap(o.y + dy); align(d, e, svg); }
+    else if(d.mode.startsWith('wall:')){ if(!wallDragMove(d, dx, dy)) return; roomDoorsCache.clear(); }
     else {
       if(d.mode.includes('w')){ const x = Math.min(snap(o.x + dx), o.x + o.w - MIN); r.w = o.x + o.w - x; r.x = x; }
       if(d.mode.includes('e')) r.w = Math.max(MIN, snap(o.x + o.w + dx) - o.x);
@@ -806,6 +826,7 @@
     if(Ed.drag?.type === 'corr' && Ed.drag.moved) corrDragEnd(Ed.drag);
     if(Ed.drag?.type === 'newroom'){ const d = Ed.drag; Ed.drag = null; return newRoomEnd(d); }
     const moved = Ed.drag?.moved;
+    if(moved && Ed.drag.mode?.startsWith?.('wall:')){ finishContour(Ed.drag.obj); roomDoorsCache.clear(); }
     if(moved){ Ed.blockClick = true; setTimeout(() => { Ed.blockClick = false; }, 0); }
     Ed.drag = null;
     Ed.guides = null;
@@ -1400,20 +1421,54 @@
     heavy: {clr: 'L4', height: 28}, tech: {clr: 'ING', height: 22}, surf: {clr: 'L1', height: 20}, hook: {clr: 'L1', height: 20},
   };
   // ---------------------------------------------------------------- Forme des salles (L, U…)
+  // Contour libre à angles droits, modifié sur la carte : + au milieu d'un mur pour le couper en deux, puis on tire chaque mur.
   function shapeBlock(o){
-    const cx = typeof creuxOf === 'function' ? creuxOf(o) : [];
-    return `<div class="ed-wide ed-shape"><span>Forme : <b>${esc(cx.length ? shapeName(o) : 'rectangle')}</b></span>
-      ${cx.map((c, i) => `<div class="ed-cut"><span>Zone retirée ${i + 1} (depuis le coin nord-ouest de la salle)</span>${['x', 'z', 'w', 'd'].map(k => `<label>${{x: 'X', z: 'Y', w: 'L', d: 'P'}[k]}<input type="number" step="1" data-ed-cut="${i}:${k}" value="${c[k]}"></label>`).join('')}<button class="ed-btn" data-ed-act="cut-rm" data-i="${i}" title="Rendre cette zone à la salle">✕</button></div>`).join('')}
-      <button class="ed-btn" data-ed-act="cut" title="Trace sur la carte un rectangle à retirer de la salle (un coin : L, le milieu d’un côté : U)">✂ Découper la salle</button></div>`;
+    const shaped = !!o.contour;
+    return `<div class="ed-wide ed-shape"><span>Forme : <b>${esc(shapeName(o))}</b>${shaped ? ` · emprise ${o.w} × ${o.h}` : ''}</span>
+      <span class="ed-hint">Sur la carte : <b>+</b> au milieu d’un mur pour le couper en deux, puis tire chaque morceau de mur pour former un L, un U, un décrochement…</span>
+      ${shaped ? '<button class="ed-btn" data-ed-act="rect" title="Revenir au rectangle de l’emprise">Redevenir un rectangle</button>' : ''}</div>`;
   }
-  function setCuts(floor, o, list, msg){
-    const t = roomOutline({...o, creux: list});
-    if(t.empty){ status('La salle ne peut pas être entièrement retirée.', 'warn'); refreshPanel(); return false; }
-    if(!t.connected){ status('Refusé : la salle serait coupée en deux morceaux.', 'warn'); refreshPanel(); return false; }
-    remember(o); if(list.length) o.creux = list; else delete o.creux; touch(o);
-    roomDoorsCache.clear(); rerender(); refreshPanel();
-    const doors = roomDoorsOf(floor)[o.id] || [];
-    status(msg + (doors.length ? '' : ' Attention : plus aucune porte ne donne sur un couloir.'), doors.length ? 'ok' : 'warn');
+  const rawPoly = o => Array.isArray(o.contour) && o.contour.length >= 4 ? o.contour : roomPoly(o);   // avec les points superposés d'un mur coupé
+  const absPoly = (o, pts = rawPoly(o)) => pts.map(([x, z]) => [o.x + x, o.y + z]);
+  // Applique un contour donné en coordonnées du plan : l'emprise suit, et l'intérieur dessiné reste à sa place
+  function setContour(floor, o, abs, chainIn){
+    const xs = abs.map(p => p[0]), ys = abs.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys);
+    const dx = x0 - o.x, dy = y0 - o.y;
+    o.x = x0; o.y = y0; o.w = Math.max(...xs) - x0; o.h = Math.max(...ys) - y0;
+    o.contour = abs.map(([x, y]) => [x - x0, y - y0]);
+    syncDim(o);
+    if(dx || dy) for(const it of insideOf(floor, o.id)){
+      const t = it.obj;
+      if(chainIn && !chainIn.has(t)){ chainIn.add(t); remember(t); Ed.history[Ed.history.length - 1].chain = true; }
+      for(const k of ['x', 'x1', 'x2']) if(typeof t[k] === 'number') t[k] = Math.round((t[k] - dx) * 100) / 100;
+      for(const k of ['z', 'z1', 'z2']) if(typeof t[k] === 'number') t[k] = Math.round((t[k] - dy) * 100) / 100;
+      if(typeof t.pos === 'number' && (t.mur === 'N' || t.mur === 'S')) t.pos = Math.round((t.pos - dx) * 100) / 100;
+      if(typeof t.pos === 'number' && (t.mur === 'E' || t.mur === 'O')) t.pos = Math.round((t.pos - dy) * 100) / 100;
+      touch(t);
+    }
+  }
+  function finishContour(o){
+    if(!o.contour) return;
+    const c = cleanPoly(o.contour);
+    if(c.length <= 4) delete o.contour; else o.contour = c;
+  }
+  // + sur un mur : il est coupé en deux en son milieu (deux points superposés), prêts à être tirés
+  function wallPlus(floor, o, i){
+    const p = rawPoly(o).map(q => [...q]), a = p[i], b = p[(i + 1) % p.length];
+    const m = a[1] === b[1] ? [snap((a[0] + b[0]) / 2), a[1]] : [a[0], snap((a[1] + b[1]) / 2)];
+    if((m[0] === a[0] && m[1] === a[1]) || (m[0] === b[0] && m[1] === b[1])){ status('Mur trop court pour être coupé.', 'warn'); return; }
+    remember(o);
+    o.contour = [...p.slice(0, i + 1), m, [...m], ...p.slice(i + 1)];
+    touch(o); rerender(); refreshPanel();
+    status('Mur coupé en deux : tire un des deux morceaux pour former un décrochement.', 'ok');
+  }
+  function wallDragMove(d, dx, dy){
+    const r = d.obj, i = +d.mode.slice(5), abs = d.origAbs.map(q => [...q]), n = abs.length, a = abs[i], b = abs[(i + 1) % n];
+    if(a[1] === b[1]){ const y = snap(a[1] + dy); a[1] = y; b[1] = y; } else { const x = snap(a[0] + dx); a[0] = x; b[0] = x; }
+    if(!polyOk(abs)) return false;
+    const xs = abs.map(q => q[0]), ys = abs.map(q => q[1]);
+    if(Math.max(...xs) - Math.min(...xs) < 10 || Math.max(...ys) - Math.min(...ys) < 10) return false;
+    setContour(d.floor, r, abs, d.chainIn ||= new Set());
     return true;
   }
   function startPlacing(kind){
@@ -1433,12 +1488,6 @@
   function placePointerDown(e, svg){
     e.stopPropagation();
     const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e);
-    if(Ed.placing === 'cut'){
-      const x = snap(p.x), y = snap(p.y);
-      Ed.newRect = {floor, x, y, w: 0, h: 0};
-      Ed.drag = {type: 'newroom', cut: true, svgId: svg.id, floor, x0: x, y0: y, moved: false};
-      return;
-    }
     if(Ed.placing === 'room'){
       const x = snap(p.x), y = snap(p.y);
       Ed.newRect = {floor, x, y, w: 0, h: 0};
@@ -1476,15 +1525,6 @@
   function newRoomEnd(d){
     const n = Ed.newRect;
     Ed.newRect = null; Ed.placing = null; document.body.classList.remove('ed-drawing');
-    if(d.cut){
-      const sel = selected(), o = sel?.obj;
-      if(!o || sel.kind !== 'room' || sel.floor !== d.floor){ rerender(); return; }
-      const x1 = Math.max(0, n.x - o.x), z1 = Math.max(0, n.y - o.y), x2 = Math.min(o.w, n.x + n.w - o.x), z2 = Math.min(o.h, n.y + n.h - o.y);
-      if(!n || x2 - x1 < 2 || z2 - z1 < 2){ status('Trace le rectangle à retirer sur la salle sélectionnée (2 studs au moins).', 'warn'); rerender(); return; }
-      const list = [...creuxOf(o), {x: x1, z: z1, w: x2 - x1, d: z2 - z1}];
-      setCuts(d.floor, o, list, `Zone retirée : ${o.code || o.id} est maintenant ${shapeName({...o, creux: list})}.`);
-      return;
-    }
     if(!n || n.w < 20 || n.h < 20){ status('Salle trop petite (20 × 20 studs minimum) : recommence avec l’outil Salle.', 'warn'); rerender(); return; }
     createRoom(d.floor, n);
   }
@@ -1744,7 +1784,7 @@
         + field('Nom', 'name', o.name, 'textarea')
         + field('Secteur', 'cat', o.cat, null, Object.keys(PALETTE).map(c => [c, CATS[c] || c]))
         + field('Accès requis', 'clr', o.clr)
-        + field('Largeur', 'w', o.w, 'number') + field('Profondeur', 'h', o.h, 'number')
+        + (o.contour ? '' : field('Largeur', 'w', o.w, 'number') + field('Profondeur', 'h', o.h, 'number'))
         + (high ? field('Hauteur', 'haut', high, 'number') : '')
         + shapeBlock(o);
       adv = (isNew ? '' : field('Code affiché', 'code', o.code))
@@ -1800,13 +1840,6 @@
 
   // Délégation : marche aussi pour la copie du formulaire dans l'inspecteur plein écran.
   document.addEventListener('change', e => {
-    const ci = e.target.closest?.('[data-ed-cut]');
-    if(ci && Ed.on){
-      const sel = selected(); if(sel?.kind !== 'room') return;
-      const [i, k] = ci.dataset.edCut.split(':'), l = creuxOf(sel.obj), c = l[+i]; if(!c) return;
-      c[k] = Math.max(k === 'w' || k === 'd' ? 2 : 0, Math.round(Number(ci.value) || 0));
-      setCuts(sel.floor, sel.obj, creuxOf({...sel.obj, creux: l}), 'Zone retirée modifiée.'); return;
-    }
     const inp = e.target.closest?.('[data-ed-field]'); if(!inp || !Ed.on) return;
     const sel = selected(); if(!sel) return;
     const o = sel.obj, k = inp.dataset.edField;
@@ -1864,8 +1897,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-ed-act]'); if(!b || !Ed.on) return;
     if(b.dataset.edAct === 'room-ed'){ const sel = selected(); if(sel?.kind === 'room') window.FoxRoomEditor?.open(sel.floor, sel.obj); }
-    if(b.dataset.edAct === 'cut'){ const sel = selected(); if(sel?.kind === 'room'){ startPlacing('cut'); status('Trace sur la salle le rectangle à retirer. Échap pour annuler.', 'ok'); } }
-    if(b.dataset.edAct === 'cut-rm'){ const sel = selected(); if(sel?.kind === 'room'){ const l = creuxOf(sel.obj); l.splice(+b.dataset.i, 1); setCuts(sel.floor, sel.obj, l, 'Zone rendue à la salle.'); } }
+    if(b.dataset.edAct === 'rect'){ const sel = selected(); if(sel?.kind === 'room' && sel.obj.contour){ remember(sel.obj); delete sel.obj.contour; touch(sel.obj); roomDoorsCache.clear(); rerender(); refreshPanel(); status('La salle est redevenue un rectangle.', 'ok'); } }
     if(b.dataset.edAct === 'dup') duplicateSelected();
     if(b.dataset.edAct === 'del') removeSelected();
   });
