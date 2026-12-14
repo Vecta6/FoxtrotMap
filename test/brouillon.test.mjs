@@ -25,7 +25,7 @@ function serveur(db, port) {
       while (!o.recu.includes('event: state')) await wait(20);
       return o;
     },
-    push: (cid, n, ops) => fetch(`${U}/api/collab/push`, { method: 'POST', headers: H, body: JSON.stringify({ cid, batches: [{ n, ops }] }) }),
+    push: (cid, n, ops) => fetch(`${U}/api/collab/push`, { method: 'POST', headers: H, body: JSON.stringify({ cid, proto: 2, batches: [{ n, ops }] }) }),
     brouillon: async () => (await (await fetch(`${U}/api/me`, { headers: H })).json()).draft,
     version: async () => (await (await fetch(`${U}/api/me`, { headers: H })).json()).version,
   };
