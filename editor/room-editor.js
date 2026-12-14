@@ -87,8 +87,11 @@
     if(S.et) return [];                                   // les couloirs arrivent au rez-de-chaussée
     const r = S.room, t = typeof roomDoorType === 'function' ? roomDoorType(r) : 'STD';
     return (roomDoorsOf(S.floor)[r.id] || []).map(d => {
-      const ref = SIDE[d.side];
-      return {ref, pos: ref === 'N' || ref === 'S' ? d.x - r.x : d.y - r.y, l: DOOR_W[t] || 6, type: t};
+      const ref = SIDE[d.side], hz = ref === 'N' || ref === 'S';
+      // salle découpée : le mur peut être en retrait du bord de l'emprise (encoche)
+      const line = hz ? d.y - r.y : d.x - r.x, edge = {N: 0, S: r.h, O: 0, E: r.w}[ref];
+      const wall = line === edge ? null : {ref, m: null, x1: hz ? 0 : line, z1: hz ? line : 0, x2: hz ? r.w : line, z2: hz ? line : r.h, len: hz ? r.w : r.h, ep: OUTER_EP, horiz: hz, ux: hz ? 1 : 0, uz: hz ? 0 : 1};
+      return {ref, wall, pos: hz ? d.x - r.x : d.y - r.y, l: DOOR_W[t] || 6, type: t};
     });
   }
   const snapV = v => Math.round(v / S.grid) * S.grid;
@@ -708,8 +711,8 @@
     else {
       const poly = roomPoly(r).map(([x, z], i) => `${i ? 'L' : 'M'} ${x} ${z}`).join(' ') + ' Z';
       h += `<path class="re-creux" fill-rule="evenodd" d="M ${-OUTER_EP * 2} ${-OUTER_EP * 2} H ${r.w + OUTER_EP * 2} V ${r.h + OUTER_EP * 2} H ${-OUTER_EP * 2} Z ${poly}"/>`;
-      const off = {N: [0, -1], S: [0, 1], O: [-1, 0], E: [1, 0]};
-      for(const g of roomOutline(r).segs){ const [ox, oz] = off[g.side].map(v => v * OUTER_EP / 2); h += `<line class="re-outer-seg" x1="${g.x1 + ox}" y1="${g.z1 + oz}" x2="${g.x2 + ox}" y2="${g.z2 + oz}" stroke-width="${OUTER_EP}"/>`; }
+      // murs centrés sur le contour, comme ceux d'une salle rectangulaire : les portes tombent dedans et les angles se raccordent
+      h += `<path class="re-outer-seg" d="${poly}" fill="none" stroke-width="${OUTER_EP}"/>`;
     }
     for(const m of murs()){
       const w = wallOf(m.id), peer = others.get(m);
@@ -725,7 +728,7 @@
       const c = at(w, o.pos), t = w.ep + 1.2 + grow, len = o.l + grow, [rw, rh] = w.horiz ? [len, t] : [t, len];
       return {c, svg: `<rect class="${cls}" ${attrs} x="${c.x - rw / 2}" y="${c.z - rh / 2}" width="${rw}" height="${rh}" rx="0.3"/>`, rw, rh};
     };
-    for(const d of autoDoors()) h += shape(wallOf(d.ref), d, 're-door auto').svg;
+    for(const d of autoDoors()) h += shape(d.wall || wallOf(d.ref), d, 're-door auto').svg;
     for(const [kind, items] of [['porte', portes()], ['fenetre', fenetres()]]){
       for(const o of items){
         const w = wallOf(o.mur); if(!w) continue;

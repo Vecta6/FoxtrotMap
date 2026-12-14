@@ -516,9 +516,9 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   if(r.passage) L.push('- Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.');
   const t = typeOf ? typeOf(r) : 'STD';
   doors.forEach((d, i) => {
-    const along = d.side === 'nord' || d.side === 'sud' ? `à ${Math.round(d.x - r.x)} studs du coin ouest` : `à ${Math.round(d.y - r.y)} studs du coin nord`;
-    // de l'autre côté : une salle collée, sinon le couloir
-    const o = {nord:[d.x, r.y - 4], sud:[d.x, r.y + r.h + 4], ouest:[r.x - 4, d.y], est:[r.x + r.w + 4, d.y]}[d.side];
+    const along = isShaped(r) ? `en (${Math.round(d.x - r.x)}, ${Math.round(d.y - r.y)})` : d.side === 'nord' || d.side === 'sud' ? `à ${Math.round(d.x - r.x)} studs du coin ouest` : `à ${Math.round(d.y - r.y)} studs du coin nord`;
+    // de l'autre côté : une salle collée, sinon le couloir (la porte est sur le vrai mur, même en retrait)
+    const o = {nord:[d.x, d.y - 4], sud:[d.x, d.y + 4], ouest:[d.x - 4, d.y], est:[d.x + 4, d.y]}[d.side];
     const other = floor.rooms.find(q => q !== r && o[0] >= q.x && o[0] <= q.x + q.w && o[1] >= q.y && o[1] <= q.y + q.h);
     L.push(`- ${i === 0 ? 'Porte principale' : 'Porte'} mur ${d.side}, centrée ${along} : ${DOOR_W[t] || 6} × ${t === 'CONT' || t === 'SECURE' ? 10 : 9} studs (${t}), donne sur ${other ? 'la salle ' + (other.code || other.id) : 'le couloir'}`);
   });

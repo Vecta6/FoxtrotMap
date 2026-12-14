@@ -378,7 +378,7 @@ body.re-open{overflow:hidden}
 .re-arc-guide{fill:none;stroke:#d8b35a;stroke-dasharray:1 1;stroke-width:.2;pointer-events:none;opacity:.6}
 /* Zones retirées (salles en L, U…) */
 .re-creux{fill:#070909;stroke:#4a5356;stroke-width:.3;stroke-dasharray:1.5 1;pointer-events:none}
-.re-outer-seg{stroke:#8f897d;stroke-linecap:square}
+.re-outer-seg{stroke:#8d877c;stroke-linejoin:miter}
 /* Forme de la salle (L, U…) */
 .ed-shape{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid #263033;font-size:12px;color:#aab4b6}
 .ed-wall-h{cursor:ns-resize}.ed-wall-v{cursor:ew-resize}
