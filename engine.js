@@ -48,72 +48,8 @@ function drawDrawnInterior(r, floor){
 }
 
 function drawInterior(r, floor){
-  const drawn = floor && drawDrawnInterior(r, floor);
-  if(drawn) return drawn;
-  const {x, y, w, h, interior} = r;
-  let g = '<g opacity="0.48" pointer-events="none">';
-  if(interior === 'blind_cell'){
-    const sasW = Math.round(w * 0.26);
-    g += `<rect x="${x+8}" y="${y+22}" width="${sasW}" height="${h-30}" fill="rgba(0,0,0,0.45)" stroke="#ef4444" stroke-width="1.4"/>`;
-    g += `<rect x="${x+sasW+14}" y="${y+22}" width="${w-sasW-22}" height="${h-30}" fill="rgba(0,0,0,0.55)" stroke="#f87171" stroke-width="1.8"/>`;
-    g += `<circle cx="${x+w-16}" cy="${y+32}" r="3.5" fill="#ef4444"/>`;
-  } else if(interior === 'surgical'){
-    const obsW = Math.round(w * 0.25);
-    g += `<rect x="${x+6}" y="${y+20}" width="${obsW}" height="${h-26}" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>`;
-    g += `<rect x="${x+obsW+12}" y="${y+24}" width="${w-obsW-22}" height="${Math.round((h-34)*0.55)}" fill="rgba(0,0,0,0.35)" stroke="#2dd4bf" stroke-width="1"/>`;
-    g += `<rect x="${x+obsW+24}" y="${y+h-36}" width="38" height="16" rx="2" fill="rgba(45,212,191,0.25)" stroke="#2dd4bf" stroke-width="1"/>`;
-  } else if(interior === 'chamber' || interior === 'chamber_hex'){
-    const obsW = Math.round(w * 0.27);
-    g += `<rect x="${x+6}" y="${y+20}" width="${obsW}" height="${h-26}" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>`;
-    if(interior === 'chamber_hex'){
-      const cx = x + obsW + (w - obsW)/2, cy = y + h/2 + 4, rad = Math.min(w-obsW, h-28)*0.34;
-      const pts = [0,1,2,3,4,5].map(i=>{
-        const a = i*Math.PI/3;
-        return `${(cx+rad*Math.cos(a)).toFixed(1)},${(cy+rad*Math.sin(a)).toFixed(1)}`;
-      }).join(' ');
-      g += `<polygon points="${pts}" fill="rgba(0,0,0,0.35)" stroke="#facc15" stroke-width="1.2"/>`;
-    } else {
-      g += `<rect x="${x+obsW+10}" y="${y+22}" width="${w-obsW-18}" height="${h-30}" rx="3" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>`;
-    }
-  } else if(interior === 'cells'){
-    const cols = Math.floor((w - 20)/42);
-    for(let i=0;i<cols;i++){
-      g += `<rect x="${x+12+i*42}" y="${y+22}" width="34" height="28" fill="rgba(0,0,0,0.35)" stroke="#f59e0b" stroke-width="0.9"/>`;
-      g += `<rect x="${x+12+i*42}" y="${y+h-38}" width="34" height="28" fill="rgba(0,0,0,0.35)" stroke="#f59e0b" stroke-width="0.9"/>`;
-    }
-    g += `<line x1="${x+10}" y1="${y+58}" x2="${x+w-10}" y2="${y+58}" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5 3"/>`;
-  } else if(interior === 'arena'){
-    const cx = x + w/2, cy = y + h/2 + 4;
-    g += `<ellipse cx="${cx}" cy="${cy}" rx="${w*0.35}" ry="${h*0.34}" fill="rgba(0,0,0,0.35)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 3"/>`;
-    g += `<circle cx="${cx}" cy="${cy}" r="26" fill="rgba(239,68,68,0.18)" stroke="#f87171" stroke-width="1.2"/>`;
-  } else if(interior === 'reactor'){
-    const cx = x + w/2, cy = y + h/2 + 4;
-    g += `<circle cx="${cx}" cy="${cy}" r="46" fill="rgba(14,165,233,0.18)" stroke="#38bdf8" stroke-width="1.5"/>`;
-    g += `<circle cx="${cx}" cy="${cy}" r="22" fill="rgba(56,189,248,0.35)" stroke="#bae6fd" stroke-width="1.2"/>`;
-    g += `<line x1="${x+12}" y1="${cy}" x2="${x+w-12}" y2="${cy}" stroke="#94a3b8" stroke-width="2"/>`;
-  } else if(interior === 'helipad'){
-    const cx = x + w/2, cy = y + h/2 + 4;
-    g += `<circle cx="${cx}" cy="${cy}" r="44" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="8 4"/>`;
-    g += `<path d="M${cx-14} ${cy-18} V${cy+18} M${cx+14} ${cy-18} V${cy+18} M${cx-14} ${cy} H${cx+14}" stroke="#facc15" stroke-width="3"/>`;
-  } else if(interior === 'crates'){
-    const cols = Math.max(1, Math.min(3, Math.floor((w - 24) / 34)));
-    for(let i=0;i<cols;i++) g += `<rect x="${x+12+i*34}" y="${y+24}" width="24" height="14" fill="rgba(0,0,0,0.35)" stroke="#a3e635" stroke-width="0.9"/>`;
-    for(let i=0;i<cols;i++) g += `<rect x="${x+16+i*34}" y="${y+h-24}" width="22" height="14" fill="rgba(0,0,0,0.35)" stroke="#a3e635" stroke-width="0.9"/>`;
-  } else if(interior === 'racks'){
-    const cols = Math.min(5, Math.floor((w-24)/26));
-    for(let i=0;i<cols;i++) g += `<rect x="${x+14+i*26}" y="${y+24}" width="16" height="${h-36}" fill="rgba(0,0,0,0.35)" stroke="#94a3b8" stroke-width="0.9"/>`;
-  } else if(interior === 'medical'){
-    for(let i=0;i<3;i++) g += `<rect x="${x+14+i*36}" y="${y+24}" width="24" height="15" rx="2" fill="rgba(45,212,191,0.22)" stroke="#2dd4bf" stroke-width="0.9"/>`;
-  } else if(interior === 'cafe'){
-    const cols = Math.max(3, Math.min(6, Math.floor((w - 36) / 48)));
-    for(let i=0;i<cols;i++) g += `<circle cx="${x+32+i*48}" cy="${y+h-26}" r="10" fill="rgba(0,0,0,0.32)" stroke="#52b788" stroke-width="1"/>`;
-  } else if(interior === 'range'){
-    for(let i=0;i<5;i++) g += `<line x1="${x+22+i*36}" y1="${y+22}" x2="${x+22+i*36}" y2="${y+h-10}" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 2"/>`;
-  } else if(interior === 'parking'){
-    for(let i=0;i<4;i++) g += `<rect x="${x+12+i*32}" y="${y+26}" width="20" height="36" rx="3" fill="rgba(0,0,0,0.28)" stroke="#7dd3fc" stroke-width="0.9"/>`;
-  }
-  g += '</g>';
-  return g;
+  // Seul ce qui est dessiné dans l'éditeur de salle s'affiche : plus de pictogrammes automatiques.
+  return (floor && drawDrawnInterior(r, floor)) || '';
 }
 
 function renderSVG(floor){
