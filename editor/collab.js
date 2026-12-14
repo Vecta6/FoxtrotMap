@@ -4,7 +4,7 @@
 // celles des autres.
 (function(root){
   'use strict';
-  const ARRS = ['rooms', 'doors', 'corridors', 'vents', 'cameras'];
+  const ARRS = ['rooms', 'doors', 'corridors', 'vents', 'cameras', 'cloisons', 'ouvertures'];
   const clone = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
 
   root.FoxCollab = function(x){
@@ -220,7 +220,7 @@
         es.addEventListener('p', e => {
           const m = JSON.parse(e.data), p = peers.find(q => q.c === m.c); if(!p) return;
           const old = p.p; p.p = m.p;
-          if(old?.s !== m.p?.s || old?.l !== m.p?.l) x.onPeers(peers);
+          if(old?.s !== m.p?.s || old?.l !== m.p?.l || old?.r !== m.p?.r) x.onPeers(peers);
         });
         es.onerror = () => {
           setOnline(false);

@@ -219,7 +219,7 @@
   }
 
   // Le récapitulatif sert aussi de description proposée : enregistrer ne demande plus d'écrire.
-  const nameOf = (o, arr) => arr === 'rooms' ? `salle ${o.code || o.id}` : arr === 'doors' ? `porte ${o.badge}` : arr === 'cameras' ? `caméra ${o.label}` : arr === 'vents' ? 'conduit' : 'couloir';
+  const nameOf = (o, arr) => arr === 'rooms' ? `salle ${o.code || o.id}` : arr === 'doors' ? `porte ${o.badge}` : arr === 'cameras' ? `caméra ${o.label}` : arr === 'vents' ? 'conduit' : arr === 'cloisons' ? `cloison (${o.salle})` : arr === 'ouvertures' ? `porte intérieure (${o.salle})` : 'couloir';
   function changeList(){
     const out = [], arrOf = o => Ed.meta.get(o)?.arr;
     const put = (verb, list) => {
@@ -357,7 +357,8 @@
       if(!svg) continue;
       const u = unit(svg), tag = (x, y) => `<g transform="translate(${x} ${y}) scale(${u})"><rect x="0" y="-17" width="${p.name.length * 6.6 + 12}" height="16" rx="3" fill="${p.color}"/><text x="6" y="-5" font-size="11">${esc(p.name)}</text></g>`;
       let h = '';
-      if(m.arr === 'rooms') h = `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="4"/>${tag(o.x, o.y)}`;
+      if(INSIDE.includes(m.arr)){ const r = m.floor.rooms.find(q => q.id === o.salle); if(!r) continue; h = `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4"/>${tag(r.x, r.y)}`; }
+      else if(m.arr === 'rooms') h = `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="4"/>${tag(o.x, o.y)}`;
       else if(m.arr === 'corridors' || m.arr === 'vents'){ const s = parsePath(o.d)[0]?.[0]; h = `<path class="wide" d="${esc(o.d)}" stroke-width="${+o.w || 10}"/>${s ? tag(s.x, s.y) : ''}`; }
       else { const r = Math.max(13, 11 * u); h = `<circle cx="${o.x}" cy="${o.y}" r="${r}"/>${tag(o.x + r, o.y - r / 2)}`; }
       layer(svg, 'ed-peer-sel', h).style.setProperty('--c', p.color);
@@ -368,6 +369,7 @@
   function animatePeers(){
     if(!Ed.on){ for(const el of cursors.values()) el.remove(); cursors.clear(); return; }
     requestAnimationFrame(animatePeers);
+    if(window.FoxRoomEditor?.isOpen()){ for(const el of cursors.values()) el.remove(); cursors.clear(); sendPresence(); return; }
     const live = new Set();
     for(const p of Co.peers()){
       const f = p.p?.on ? peerFloor(p) : null, svg = f ? document.getElementById(`svg-${f.level}`) : null, wrap = svg?.closest('.svg-wrap');
@@ -400,6 +402,8 @@
   }, true);
   document.addEventListener('pointerleave', () => { pointer.on = false; });
   function sendPresence(){
+    const rp = window.FoxRoomEditor?.presence();
+    if(rp) return Co.setPresence({l: rp.l, x: rp.x, y: rp.y, on: rp.on, r: rp.r, s: rp.obj ? Co.uidOf(rp.obj) : null});
     const s = selected();
     Co.setPresence({l: String(activeView), ...pointer, s: s ? Co.uidOf(s.obj) : null});
   }
@@ -581,8 +585,25 @@
     if(selected()) showForm(); else emptyInspector();
   }
   const undo = () => step(Ed.history, Ed.redo), redo = () => step(Ed.redo, Ed.history);
+  // Ajout / retrait d'un élément avec son étape d'annulation (chain : défait avec l'étape précédente).
+  function addItem(floor, arr, obj, chain = false){
+    (floor[arr] ||= []).push(obj);
+    Ed.meta.set(obj, {file: fileOfFloor(floor), floor, arr, added: true});
+    Ed.added.add(obj);
+    push({type: 'add', obj, floor, arr, ...(chain && {chain: true})});
+  }
+  function removeItem(floor, arr, obj, chain = false){
+    const list = floor[arr], index = list.indexOf(obj); if(index < 0) return;
+    list.splice(index, 1);
+    if(Ed.added.has(obj)) Ed.added.delete(obj); else { Ed.removed.add(obj); Ed.touched.delete(obj); }
+    push({type: 'remove', obj, floor, arr, index, ...(chain && {chain: true})});
+  }
+  // Intérieur d'une salle (éditeur de salle) : cloisons et ouvertures, rangées à l'étage avec le code de la salle.
+  const INSIDE = ['cloisons', 'ouvertures'];
+  const insideOf = (floor, id) => INSIDE.flatMap(arr => (floor[arr] || []).filter(o => o.salle === id).map(obj => ({arr, obj})));
   // Pour l'éditeur de salle (editor/room-editor.js) : mêmes modifications, même annulation, même enregistrement.
-  Ed.api = {remember, touch, undo, redo, status, isHere, rerender: () => rerender(), save: () => openSave(),
+  Ed.api = {remember, touch, undo, redo, status, isHere, addItem, removeItem, co: () => Co,
+    chainLast(){ const h = Ed.history[Ed.history.length - 1]; if(h) h.chain = true; }, rerender: () => rerender(), save: () => openSave(),
     refresh(){ refreshBar(); rerender(); if(selected()) showForm(); else emptyInspector(); }};
 
   document.addEventListener('keydown', e => {
@@ -675,10 +696,8 @@
       copy.id = `${sel.obj.id}-${n}`;
       if(copy.code) copy.code = `${copy.code}-${n}`;
     }
-    (sel.floor[arr] ||= []).push(copy);
-    Ed.meta.set(copy, {file: fileOfFloor(sel.floor), floor: sel.floor, arr, added: true});
-    Ed.added.add(copy);
-    push({type: 'add', obj: copy, floor: sel.floor, arr});
+    addItem(sel.floor, arr, copy);
+    if(arr === 'rooms') for(const it of insideOf(sel.floor, sel.obj.id)) addItem(sel.floor, it.arr, {...snapshot(it.obj), salle: copy.id}, true);
     refreshBar();
     select(idOf(sel.floor, arr, copy), sel.kind);
     rerender();
@@ -693,6 +712,7 @@
     if(Ed.added.has(sel.obj)) Ed.added.delete(sel.obj);
     else { Ed.removed.add(sel.obj); Ed.touched.delete(sel.obj); }
     push({type: 'remove', obj: sel.obj, floor: sel.floor, arr, index});
+    if(sel.kind === 'room') for(const it of insideOf(sel.floor, sel.obj.id)) removeItem(sel.floor, it.arr, it.obj, true);
     selectedRoomId = null; emptyInspector();
     refreshBar(); rerender();
     warnOrphans(links, sel.floor);
@@ -1772,7 +1792,7 @@
       }
     }
     const links = k === 'd' && sel.kind === 'corr' ? doorsOn(sel.floor, parsePath(o.d)) : [], before = k === 'd' ? parsePath(o.d) : null;
-    const net = sel.kind === 'room' && 'xywh'.includes(k) && v !== undefined ? linkRoom(sel.floor, o) : null;
+    const net = sel.kind === 'room' && 'xywh'.includes(k) && v !== undefined ? linkRoom(sel.floor, o) : null, oldId = o.id;
     remember(o);
     if(net) rememberRoom(net);
     if(k === 'cat') Ed.lastCat = v;
@@ -1797,7 +1817,10 @@
       } else warnOrphans(links, sel.floor);
     }
     touch(o);
-    if(k === 'id') selectedRoomId = o.id;
+    if(k === 'id'){
+      selectedRoomId = o.id;
+      for(const it of insideOf(sel.floor, oldId)){ remember(it.obj); Ed.history[Ed.history.length - 1].chain = true; it.obj.salle = o.id; touch(it.obj); }
+    }
     if(k === 'id' || k === 'name') fillFind();
     rerender(); syncForm();
     refreshPanel();
@@ -1896,7 +1919,8 @@
         if(!node) throw new Error(`la liste « ${m.arr} » n'existe pas encore dans ${file}`);
         const e = L.insertionEdit(src, node, node.items.length - 1, L.serialize(obj));
         const prev = inserts.get(e.start);
-        if(prev) prev.text += e.text; else { inserts.set(e.start, e); edits.push(e); }
+        // liste vide : les éléments ajoutés sont écrits nus, il faut les séparer nous-mêmes
+        if(prev) prev.text += (node.items.length ? '' : ', ') + e.text; else { inserts.set(e.start, e); edits.push(e); }
       }
       out[file] = edits.length ? L.applyEdits(src, edits) : src;
     }

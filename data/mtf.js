@@ -24,6 +24,8 @@ const MTF_FLOOR =   {
       {d:'M 1115 460 H 1128 V 386 H 1335 M 1320 460 H 1355', w:20, kind:'tunnel'},   // couloirs intérieurs de l'aile O5   // Sas O5 → couloir intérieur sans traverser le Conseil ; Héliport O5 uniquement via VIP-A1
       {d:'M 1335 292 V 590 M 1320 292 H 1355', w:18, kind:'tunnel'}
     ],
+    cloisons: [],
+    ouvertures: [],
     vents: [
       {d:'M 244 700 H 335', label:'Câblage blindé & tunnel technique Générateur ↔ Mirador SO'},
       {d:'M 930 175 H 1230 V 215', label:'Conduit sécurisé liaison Garage FOB ↔ Poste Alpha-1 (Verrouillé L5)'}

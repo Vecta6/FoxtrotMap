@@ -129,8 +129,9 @@ function openAirLines(r){
 
 // Cloisons et portes dessinées dans l'éditeur de salle (r.amenag), coordonnées depuis le coin nord-ouest.
 const WALL_NAME = {N: 'mur nord', S: 'mur sud', E: 'mur est', O: 'mur ouest'};
-function drawnLines(r){
-  const a = r.amenag; if(!a || (!a.murs?.length && !a.portes?.length)) return [];
+function drawnLines(floor, r){
+  const a = {murs: (floor.cloisons || []).filter(m => m.salle === r.id), portes: (floor.ouvertures || []).filter(d => d.salle === r.id)};
+  if(!a.murs.length && !a.portes.length) return [];
   const n = v => Math.round(v * 100) / 100;
   const L = ['', 'CLOISONS ET PORTES DESSINÉES (prioritaires sur « pièces à cloisonner » ; X vers l’est et Z vers le sud depuis le coin nord-ouest intérieur, en studs)'];
   const wall = ref => {
@@ -278,7 +279,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
     if(onWall) L.push(`- Contrôle « ${c.name || c.badge} » dans un mur de la salle : badge ${c.clr} (${c.type})`);
   }
   if(!doors.length && !r.passage) L.push('- Aucune porte calculée (emplacement réservé).');
-  for(const x of drawnLines(r)) L.push(x);
+  for(const x of drawnLines(floor, r)) L.push(x);
   // salles collées : murs mitoyens
   const near = floor.rooms.filter(o => o !== r && o.x <= r.x + r.w + 2 && o.x + o.w >= r.x - 2 && o.y <= r.y + r.h + 2 && o.y + o.h >= r.y - 2)
     .map(o => `${o.code || o.id} (${o.name.replace(/\n/g, ' ')})`);
