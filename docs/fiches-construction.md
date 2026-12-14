@@ -77,7 +77,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -294,7 +294,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -351,7 +351,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -406,7 +406,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -460,7 +460,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -514,7 +514,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -569,7 +569,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -623,7 +623,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -677,7 +677,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -733,7 +733,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -950,7 +950,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1005,7 +1005,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1059,7 +1059,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1114,7 +1114,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1168,7 +1168,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1223,9 +1223,8 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 0 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 90, 90 (violet désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
+- Pas de soubassement ni de filet : le mur descend jusqu’à la plinthe
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
 - Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
@@ -1277,9 +1276,8 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 0 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 90, 90 (violet désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
+- Pas de soubassement ni de filet : le mur descend jusqu’à la plinthe
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
 - Corniche : à 13.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
@@ -1333,7 +1331,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1389,7 +1387,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1445,7 +1443,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1501,7 +1499,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1558,7 +1556,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1614,7 +1612,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1670,7 +1668,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1726,7 +1724,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1783,7 +1781,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1841,7 +1839,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1898,7 +1896,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -1955,7 +1953,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2012,7 +2010,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2069,7 +2067,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2126,7 +2124,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2183,7 +2181,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2239,7 +2237,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2295,7 +2293,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2351,7 +2349,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2407,7 +2405,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2463,7 +2461,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2519,7 +2517,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2576,7 +2574,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2633,7 +2631,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2689,7 +2687,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2746,7 +2744,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2803,7 +2801,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2859,7 +2857,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2916,7 +2914,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -2973,7 +2971,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3030,7 +3028,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3086,7 +3084,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3142,7 +3140,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3199,7 +3197,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3255,7 +3253,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3311,7 +3309,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 8 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 8 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3373,7 +3371,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3433,7 +3431,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3494,7 +3492,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 20 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 20 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 110, 55, 30 (orange désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3556,7 +3554,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 110, 55, 30 (orange désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3617,7 +3615,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 110, 55, 30 (orange désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3678,7 +3676,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3734,7 +3732,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3790,7 +3788,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3846,7 +3844,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 5 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 5 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3902,7 +3900,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 12 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 12 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -3958,7 +3956,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 12 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 12 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4014,7 +4012,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4070,7 +4068,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 5 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 5 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4126,7 +4124,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4182,7 +4180,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4238,7 +4236,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4294,7 +4292,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4350,7 +4348,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4406,7 +4404,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 170, 140, 30 (jaune désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4462,7 +4460,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4517,7 +4515,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4572,7 +4570,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4627,7 +4625,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4682,7 +4680,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4737,7 +4735,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4.5 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 150, 75, 25 (orange foncé désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4792,7 +4790,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 14 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 14 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4848,7 +4846,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4904,7 +4902,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -4960,7 +4958,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5018,7 +5016,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5074,7 +5072,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5130,7 +5128,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5186,7 +5184,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 21 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 21 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 100, 70, 140 (violet désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5242,7 +5240,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5298,7 +5296,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 21 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 21 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5354,7 +5352,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 7 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5410,7 +5408,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5466,7 +5464,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5522,7 +5520,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5578,7 +5576,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5634,7 +5632,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 10 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5690,7 +5688,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5746,7 +5744,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5802,7 +5800,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5858,7 +5856,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 5 studs de haut, 0.15 stud de saillie, Material Metal, RGB 120, 30, 30 (rouge désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -5914,9 +5912,8 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 0 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 90, 90 (violet désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
+- Pas de soubassement ni de filet : le mur descend jusqu’à la plinthe
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
 - Corniche : à 20.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
 - Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
@@ -5970,7 +5967,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 14 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 14 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6026,7 +6023,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6082,7 +6079,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6138,7 +6135,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6196,7 +6193,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6250,7 +6247,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6304,7 +6301,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 4 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6413,7 +6410,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6467,7 +6464,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 18 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 18 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6574,7 +6571,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 30, 130, 120 (turquoise désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6628,7 +6625,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 6 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6682,7 +6679,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6736,7 +6733,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6790,7 +6787,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6844,7 +6841,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -6898,7 +6895,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 9 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -7005,7 +7002,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -7059,7 +7056,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 5 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 5 sur les murs nord et sud, 5 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -7114,7 +7111,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -7168,7 +7165,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 11 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -7222,7 +7219,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 8 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 8 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3.5 studs de haut, 0.15 stud de saillie, Material SmoothPlastic, RGB 62, 120, 84 (vert sapin désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
@@ -7276,7 +7273,7 @@ AMBIANCE
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
 - Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 8 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
+- Pilastres : un tous les 16 studs le long de chaque mur (environ 8 sur les murs nord et sud, 10 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material Concrete, RGB 176, 170, 158)
 - Soubassement (bande du secteur) : entre chaque pilastre, du sol à 3 studs de haut, 0.15 stud de saillie, Material Metal, RGB 80, 86, 94 (gris désaturé)
 - Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
 - Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34

@@ -180,6 +180,7 @@
       if(k === 'redo') api().redo();
       if(k === 'save'){ close(); api().save(); }
       if(k === 'del') removeSel();
+      if(k === 'amb-reset') resetAmb();
       if(k === 'addst') addStorey();
       if(k === 'delst') removeStorey();
       if(k === 'addlow') addLower();
@@ -383,6 +384,21 @@
   const purposeOf = r => { const had = r.role; delete r.role; const t = typeof getRoomPurpose === 'function' ? getRoomPurpose(r, S.floor) : ''; if(had !== undefined) r.role = had; return t; };
   const clearOf = () => LEVELS[String(S.floor.level)]?.clear;
   function setStoreys(list){ if(list.length > 1) S.room.etages = list; else delete S.room.etages; }
+  // Ambiance : on ne garde que ce qui diffère des réglages de la catégorie
+  function ambField(path, v){
+    const r = S.room, D = ambianceDefaults({...r, amb: {}}), [a, b] = path.split('.');
+    const amb = JSON.parse(JSON.stringify(r.amb || {}));
+    if(b){
+      const def = D[a]?.[b] ?? '', o = amb[a] || {};
+      if(v === '' || v === def || (b === 'h' && !(v > 0))) delete o[b]; else o[b] = b === 'h' ? Math.min(20, Math.max(0.5, v)) : v;
+      if(Object.keys(o).length) amb[a] = o; else delete amb[a];
+    } else if(a === 'lum'){ if(v === D.lum) delete amb.lum; else amb.lum = v; }
+    else { if(v) delete amb[a]; else amb[a] = false; }
+    if(JSON.stringify(amb) === JSON.stringify(r.amb || {})) return;
+    edit(r); if(Object.keys(amb).length) r.amb = amb; else delete r.amb;
+    changed(r); api().refresh(); say('Ambiance mise à jour dans la fiche.', 'ok');
+  }
+  function resetAmb(){ const r = S.room; if(!r.amb) return; edit(r); delete r.amb; changed(r); api().refresh(); say('Ambiance remise aux réglages de la catégorie.', 'ok'); }
   function roomField(k, v){
     const r = S.room;
     if(k === 'interior'){
@@ -465,6 +481,7 @@
     const k = inp.dataset.reF;
     if(k === 'gap'){ S.lightGap = Math.max(2, +inp.value || 12); render(); return; }
     if(k === 'ciel' || k === 'sh' || k === 'role' || k === 'fiche' || k === 'interior'){ roomField(k, inp.value); return; }
+    if(k.startsWith('amb.')){ ambField(k.slice(4), inp.type === 'checkbox' ? inp.checked : inp.type === 'number' ? Number(inp.value) : inp.value); return; }
     const o = S.sel?.obj; if(!alive(o)) return;
     const kind = S.sel.kind, wallOpen = kind === 'porte' || kind === 'fenetre';
     let v = inp.type === 'number' ? (inp.value === '' ? undefined : Number(inp.value)) : inp.value;
@@ -551,7 +568,16 @@
         <label>À quoi sert la salle (rôle)<textarea rows="5" maxlength="800" data-re-f="role">${esc(r.role || purposeOf(r))}</textarea></label>
         <label>Consignes de l’équipe<textarea rows="4" maxlength="3000" data-re-f="fiche" placeholder="Ce que la fiche doit dire en plus : ambiance, détails, ce qu’il ne faut pas faire…">${esc(r.fiche)}</textarea></label>
         <p class="ed-hint">${r.role ? 'Rôle réécrit par l’équipe. Efface le texte pour revenir au texte d’origine.' : 'Texte d’origine : modifie-le librement.'} ${DRAWN() ? 'L’agencement vient du plan dessiné.' : 'Tant que rien n’est dessiné, la fiche propose un agencement d’après le type d’aménagement ; dès qu’un élément est dessiné, elle suit le plan.'}</p></details>`;
-    return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}${texts}
+    const D = ambianceDefaults(r), A = r.amb || {}, matOpts = def => [...(def === '' ? [['', 'Selon la catégorie']] : []), ...MATERIALS.map(m => [m, m])];
+    const surf = (key, label) => `<div class="re-amb-row"><span>${label}</span><select data-re-f="amb.${key}.m">${matOpts(D[key].m).map(([x, t]) => `<option value="${x}" ${x === (A[key]?.m ?? D[key].m) ? 'selected' : ''}>${t}${x && x === D[key].m ? ' (défaut)' : ''}</option>`).join('')}</select><input type="color" data-re-f="amb.${key}.c" value="${A[key]?.c || D[key].c || '#aaaaaa'}" title="Couleur"></div>`;
+    const chk = (key, label) => `<label class="re-chk"><input type="checkbox" data-re-f="amb.${key}" ${A[key] === false ? '' : 'checked'}> ${label}</label>`;
+    const amb = sky() || OPEN_AIR.has(r.interior) ? '' : `<details class="re-texts re-amb" ${S.ambOpen ? 'open' : ''}><summary>Ambiance et finitions</summary>
+        ${surf('mur', 'Murs')}${surf('sol', 'Sol')}${surf('plafond', 'Plafond')}${surf('bande', 'Bande du secteur')}
+        <div class="re-amb-row"><span>Hauteur de la bande</span><input type="number" step="0.5" min="0.5" max="20" data-re-f="amb.bande.h" value="${A.bande?.h ?? D.bande.h}"><span>Lumière</span><input type="color" data-re-f="amb.lum" value="${A.lum || D.lum}" title="Couleur des réglettes"></div>
+        <div class="re-chks">${chk('pil', 'Pilastres')}${chk('soub', 'Soubassement')}${chk('corn', 'Corniche')}${chk('pout', 'Poutres au plafond')}</div>
+        <p class="ed-hint">${r.amb ? 'Réglé par l’équipe : la fiche suit ces choix.' : 'Réglages de la catégorie de la salle. Modifie ce que tu veux : la fiche suit.'}${A.sol ? '' : ` Sol par défaut : ${esc(D.floorText)}.`}</p>
+        ${r.amb ? '<div class="ed-actions"><button class="ed-btn" data-re="amb-reset">Revenir aux réglages de la catégorie</button></div>' : ''}</details>`;
+    return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}${texts}${amb}
       <ul class="re-facts"><li>${LV.length > 1 || LO.length ? `<b>${STNAME(S.et)}</b> : ` : ''}emprise <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li>
       <li>Cloisons : <b>${n('mur')}</b> · portes : <b>${n('porte')}</b> · fenêtres : <b>${n('fenetre')}</b></li>
       <li>Lumières : <b>${n('lumiere')}</b> · éléments : <b>${n('element')}</b></li>
@@ -744,7 +770,8 @@
     briefPanel();
     const pnl = S.root.querySelector('.re-panel');
     if(!pnl.contains(document.activeElement) || !document.activeElement.matches('input,select,textarea')){
-      S.textsOpen = !!pnl.querySelector('.re-texts')?.open || (S.textsOpen && !pnl.querySelector('.re-texts'));
+      S.textsOpen = !!pnl.querySelector('.re-texts:not(.re-amb)')?.open || (S.textsOpen && !pnl.querySelector('.re-texts:not(.re-amb)'));
+      S.ambOpen = !!pnl.querySelector('.re-amb')?.open || (S.ambOpen && !pnl.querySelector('.re-amb'));
       pnl.innerHTML = panel();
     }
   }

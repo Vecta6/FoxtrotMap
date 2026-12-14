@@ -67,23 +67,54 @@ const FINISH = {
   hook:   {base:[90, 90, 90],  baseH:0,   baseMat:'Concrete',      floor:'Material Concrete brut', light:[255, 255, 255]},
 };
 const rgb = c => `RGB ${c.join(', ')}`;
+const hexRgb = h => [1, 3, 5].map(i => parseInt(String(h).slice(i, i + 2), 16));
+const rgbHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+// Matériaux Roblox proposés dans l'éditeur de salle
+const MATERIALS = ['Concrete', 'Brick', 'Cobblestone', 'Slate', 'Granite', 'Marble', 'Pebble', 'Metal', 'DiamondPlate', 'CorrodedMetal', 'SmoothPlastic', 'Plastic', 'Wood', 'WoodPlanks', 'Fabric', 'Glass', 'Asphalt', 'Ice', 'Sand', 'Grass'];
+
+// Ambiance d'une salle : réglages de l'équipe (r.amb) par-dessus les valeurs de la catégorie.
+// amb : { mur, sol, plafond, bande : {m: Material, c: '#rrggbb', h?}, lum: '#rrggbb', pil, soub, corn, pout : false pour retirer }
+function ambiance(r){
+  const f = FINISH[r.cat] || FINISH.tech, a = r.amb || {}, pick = (o, d) => ({m: o?.m || d.m, c: o?.c ? hexRgb(o.c) : d.c, set: !!(o?.m || o?.c)});
+  return {
+    f, a,
+    mur: pick(a.mur, {m: 'Concrete', c: [163, 157, 145]}),
+    sol: pick(a.sol, {m: '', c: null}),
+    plafond: pick(a.plafond, {m: 'Concrete', c: [92, 88, 82]}),
+    bande: {...pick(a.bande, {m: f.baseMat, c: f.base}), h: a.bande?.h > 0 ? a.bande.h : f.baseH},
+    lum: a.lum ? hexRgb(a.lum) : f.light,
+    pil: a.pil !== false, soub: a.soub !== false && f.baseH > 0, corn: a.corn !== false, pout: a.pout !== false,
+  };
+}
+// Valeurs proposées par défaut dans l'éditeur (couleurs en #rrggbb)
+function ambianceDefaults(r){
+  const A = ambiance({...r, amb: {}});
+  return {mur: {m: A.mur.m, c: rgbHex(A.mur.c)}, sol: {m: '', c: ''}, plafond: {m: A.plafond.m, c: rgbHex(A.plafond.c)}, bande: {m: A.bande.m, c: rgbHex(A.bande.c), h: A.bande.h}, lum: rgbHex(A.lum), floorText: A.f.floor};
+}
+const lighter = c => c.map(v => Math.min(255, v + 13));
 
 function finishLines(r, H){
-  const f = FINISH[r.cat] || FINISH.tech, st = CAT_STYLE[r.cat] || CAT_STYLE.tech;
+  const st = CAT_STYLE[r.cat] || CAT_STYLE.tech, A = ambiance(r), f = A.f;
   const bay = 16, nx = Math.max(1, Math.round(r.w / bay)), ny = Math.max(1, Math.round(r.h / bay));
-  return [
+  const mat = (o, def) => `Material ${o.m}, ${rgb(o.c)}${o.set ? '' : def}`;
+  const L = [
     'FINITIONS DÉTAILLÉES (paramètres Roblox)',
-    `- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud`,
-    `- Pilastres : un tous les ${bay} studs le long de chaque mur (environ ${nx} sur les murs nord et sud, ${ny} sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)`,
-    `- Soubassement (bande du secteur) : entre chaque pilastre, du sol à ${f.baseH} studs de haut, 0.15 stud de saillie, Material ${f.baseMat}, ${rgb(f.base)} (${st.color} désaturé)`,
-    `- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38`,
-    `- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34`,
-    `- Corniche : à ${H - 1.5} studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres`,
-    `- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre`,
-    `- Sol : ${f.floor} (toujours plus clair que le plafond)`,
-    `- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, ${rgb(f.light)}, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range ${Math.max(14, H + 4)}, même couleur)`,
-    `- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (${st.hex}), linteau en béton de 1 stud au-dessus`,
+    `- Mur principal : ${mat(A.mur, ' (béton grège)')}, épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud`,
   ];
+  if(A.pil) L.push(`- Pilastres : un tous les ${bay} studs le long de chaque mur (environ ${nx} sur les murs nord et sud, ${ny} sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même matériau que le mur un ton plus clair (Material ${A.mur.m}, ${rgb(lighter(A.mur.c))})`);
+  else L.push('- Pas de pilastres : murs lisses d’un angle à l’autre');
+  if(A.soub){
+    L.push(`- Soubassement (bande du secteur) : ${A.pil ? 'entre chaque pilastre' : 'tout le long des murs'}, du sol à ${A.bande.h} studs de haut, 0.15 stud de saillie, Material ${A.bande.m}, ${rgb(A.bande.c)}${A.bande.set ? '' : ` (${st.color} désaturé)`}`);
+    L.push(`- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38`);
+  } else L.push('- Pas de soubassement ni de filet : le mur descend jusqu’à la plinthe');
+  L.push(`- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34`);
+  if(A.corn) L.push(`- Corniche : à ${H - 1.5} studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle${A.pil ? ' en passant devant les pilastres' : ''}`);
+  else L.push('- Pas de corniche : le mur rejoint directement le plafond');
+  L.push(`- Plafond : dalle ${mat(A.plafond, ' (plus sombre que les murs)')}${A.pout ? ` ; poutres de 1.5 stud de retombée et 2 studs de large, ${A.pil ? 'alignées sur les pilastres' : `tous les ${bay} studs`} d’un mur à l’autre` : ' ; plafond lisse, sans poutres'}`);
+  L.push(`- Sol : ${A.sol.set ? `Material ${A.sol.m || 'Concrete'}${A.sol.c ? ', ' + rgb(A.sol.c) : ''}` : f.floor} (toujours plus clair que le plafond)`);
+  L.push(`- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, ${rgb(A.lum)}, ${A.pout ? 'entre deux poutres' : 'au plafond'}, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range ${Math.max(14, H + 4)}, même couleur)`);
+  L.push(`- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (${st.hex}), linteau en béton de 1 stud au-dessus`);
+  return L;
 }
 
 // Zones à ciel ouvert : pas de murs pleins ni de plafond sur l'emprise, seulement les petits bâtiments listés.
@@ -339,7 +370,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push('');
   const st = CAT_STYLE[r.cat] || CAT_STYLE.tech;
   L.push('AMBIANCE');
-  L.push(`- Couleur du secteur : ${st.color} (${st.hex}) ; murs : ${st.walls} ; éclairage : ${st.light}`);
+  L.push(`- Couleur du secteur : ${st.color} (${st.hex}) ; ${r.amb && Object.keys(r.amb).length ? 'matériaux et couleurs réglés par l’équipe : voir « FINITIONS DÉTAILLÉES », qui priment sur le style général' : `murs : ${st.walls} ; éclairage : ${st.light}`}`);
   L.push(`- Signalétique : code « ${r.code || r.id} » et accès « ${r.clr || 'libre'} » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur`);
   L.push('');
   for(const x of OPEN_AIR.has(r.interior) ? openAirLines(r) : sky ? skyLines(r) : finishLines(r, ST.length + lowers(r, floor.level).length > 1 ? ST[0] : H)){
@@ -498,4 +529,4 @@ function buildCoreBrief(core, floors, parseSegs){
   return L.join('\n');
 }
 
-if(typeof module !== 'undefined') module.exports = {buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight, LEVELS};
+if(typeof module !== 'undefined') module.exports = {buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight, LEVELS, MATERIALS, ambianceDefaults};

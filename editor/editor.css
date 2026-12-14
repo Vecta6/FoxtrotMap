@@ -368,3 +368,9 @@ body.re-open{overflow:hidden}
 @keyframes re-new{to{background:transparent}}
 .re-brief-btn.active{border-color:#d8b35a;color:#f3e3b5;background:#2a2414}
 @media (prefers-reduced-motion:reduce){.re-brief-text .new{animation:none;background:rgba(216,179,90,.18)}}
+/* Ambiance et finitions */
+.re-amb-row{display:grid;grid-template-columns:92px 1fr 38px;align-items:center;gap:6px;margin-bottom:6px;font-size:11.5px;color:#aab4b6}
+.re-amb-row:has(input[type=number]){grid-template-columns:92px 54px 1fr 38px}
+.re-amb-row input[type=color]{height:28px;padding:1px}
+.re-chks{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:8px 0}
+.re-panel label.re-chk{flex-direction:row;align-items:center;gap:6px;color:#cfd6d7}.re-chk input{width:auto}
