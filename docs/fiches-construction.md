@@ -1,6 +1,7 @@
 # Fiches de construction — Site Foxtrot
 
-Une fiche par salle : rôle, pièces intérieures, style et couleurs, dimensions et ouvertures. Sans mobilier.
+Une fiche par salle : rôle, pièces intérieures, style et couleurs, dimensions et ouvertures.
+Les fiches à jour (avec les salles ajoutées dans l’éditeur) se téléchargent depuis la carte : bouton « Télécharger (.md) ».
 Générées par `node tools/export-briefs.js` depuis les données du plan (1 px = 1 stud).
 
 ## Niveau 0
@@ -20,27 +21,30 @@ AMBIANCE
 - Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
 - Signalétique : code « BAR-0 » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- Chaussée traversant la zone sur toute sa longueur (110 studs), largeur 20 studs, centrée ; barrière levante ou herse à chaque extrémité
+- Trottoir piéton de 4 studs séparé de la chaussée par un muret de 1.5 stud
+- Guérite de contrôle : 10 × 8 studs au sol, dans un angle de la zone, le long d’un bord ; volume fermé de 10 studs de haut, vitré côté chaussée, porte côté trottoir
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 225, 238, 255 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 95 (est-ouest) × 110 (nord-sud), soit 10450 studs²
-- Hauteur sous plafond : 16
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#60A5FA) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 95 (est-ouest) × 110 (nord-sud), soit 10450 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (25, 525), coin sud-est en (120, 635)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 16
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -50,14 +54,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ```text
@@ -129,27 +131,30 @@ AMBIANCE
 - Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
 - Signalétique : code « POST-E » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 7 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 14.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 20, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- Chaussée traversant la zone sur toute sa longueur (110 studs), largeur 20 studs, centrée ; barrière levante ou herse à chaque extrémité
+- Trottoir piéton de 4 studs séparé de la chaussée par un muret de 1.5 stud
+- Guérite de contrôle : 10 × 8 studs au sol, dans un angle de la zone, le long d’un bord ; volume fermé de 10 studs de haut, vitré côté chaussée, porte côté trottoir
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 225, 238, 255 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 100 (est-ouest) × 110 (nord-sud), soit 11000 studs²
-- Hauteur sous plafond : 16
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#60A5FA) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 100 (est-ouest) × 110 (nord-sud), soit 11000 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (1835, 525), coin sud-est en (1935, 635)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 16
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -158,14 +163,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ```text
@@ -183,27 +186,30 @@ AMBIANCE
 - Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
 - Signalétique : code « GATE A » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- Chaussée traversant la zone sur toute sa longueur (120 studs), largeur 20 studs, centrée ; barrière levante ou herse à chaque extrémité
+- Trottoir piéton de 4 studs séparé de la chaussée par un muret de 1.5 stud
+- Guérite de contrôle : 10 × 8 studs au sol, dans un angle de la zone, le long d’un bord ; volume fermé de 10 studs de haut, vitré côté chaussée, porte côté trottoir
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 225, 238, 255 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 90 (est-ouest) × 120 (nord-sud), soit 10800 studs²
-- Hauteur sous plafond : 20
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#60A5FA) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 90 (est-ouest) × 120 (nord-sud), soit 10800 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (210, 520), coin sud-est en (300, 640)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 20
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -214,14 +220,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ```text
@@ -239,27 +243,30 @@ AMBIANCE
 - Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
 - Signalétique : code « PARC » et accès « L1 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 13 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- 6 rangées de places de 10 × 20 studs tracées au sol (lignes blanches de 0.5 stud), séparées par des voies de circulation de 20 studs avec flèches peintes
+- Environ 19 places par rangée ; laisser une voie de 20 studs le long de l’entrée
+- Guérite du parking : 8 × 8 studs au sol, dans un angle de la zone, le long d’un bord ; un volume vitré de 9 studs de haut près de l’entrée
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 255, 245, 230 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 215 (est-ouest) × 140 (nord-sud), soit 30100 studs²
-- Hauteur sous plafond : 18
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#7DD3FC) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 215 (est-ouest) × 140 (nord-sud), soit 30100 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (345, 270), coin sud-est en (560, 410)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 18
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -270,14 +277,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ```text
@@ -789,27 +794,30 @@ AMBIANCE
 - Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
 - Signalétique : code « CONV-0 » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 12 sur les murs nord et sud, 4 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- 2 rangées de places de 10 × 20 studs tracées au sol (lignes blanches de 0.5 stud), séparées par des voies de circulation de 20 studs avec flèches peintes
+- Environ 17 places par rangée ; laisser une voie de 20 studs le long de l’entrée
+- Guérite du parking : 8 × 8 studs au sol, dans un angle de la zone, le long d’un bord ; un volume vitré de 9 studs de haut près de l’entrée
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 255, 245, 230 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 195 (est-ouest) × 70 (nord-sud), soit 13650 studs²
-- Hauteur sous plafond : 18
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#7DD3FC) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 195 (est-ouest) × 70 (nord-sud), soit 13650 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (1045, 675), coin sud-est en (1240, 745)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 18
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -818,14 +826,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ```text
@@ -843,27 +849,30 @@ AMBIANCE
 - Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
 - Signalétique : code « GATE B » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 22.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 28, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- Chaussée traversant la zone sur toute sa longueur (120 studs), largeur 20 studs, centrée ; barrière levante ou herse à chaque extrémité
+- Trottoir piéton de 4 studs séparé de la chaussée par un muret de 1.5 stud
+- Guérite de contrôle : 10 × 8 studs au sol, dans un angle de la zone, le long d’un bord ; volume fermé de 10 studs de haut, vitré côté chaussée, porte côté trottoir
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 225, 238, 255 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 95 (est-ouest) × 120 (nord-sud), soit 11400 studs²
-- Hauteur sous plafond : 24
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#60A5FA) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 95 (est-ouest) × 120 (nord-sud), soit 11400 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (1665, 520), coin sud-est en (1760, 640)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 24
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -874,14 +883,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ```text
@@ -899,27 +906,31 @@ AMBIANCE
 - Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
 - Signalétique : code « HELI » et accès « L2 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 17 sur les murs nord et sud, 12 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- Plateforme d’atterrissage 01 : disque de 40 studs de diamètre, surélevé de 1 stud, centré en (88.5, 104.5) ; cercle blanc de 1 stud à 2 studs du bord, grand « H » peint au centre, numéro « 01 » ; 4 projecteurs au sol autour, rampe d’accès de 6 studs
+- Plateforme d’atterrissage 02 : disque de 40 studs de diamètre, surélevé de 1 stud, centré en (176.5, 104.5) ; cercle blanc de 1 stud à 2 studs du bord, grand « H » peint au centre, numéro « 02 » ; 4 projecteurs au sol autour, rampe d’accès de 6 studs
+- Tour de contrôle : 16 × 16 studs au sol, dans un angle de la zone, le long d’un bord ; rez-de-chaussée fermé de 10 studs de haut (porte + escalier intérieur), cabine vitrée à l’étage de Y = 10 à Y = 18 avec baies sur les 4 côtés tournées vers les pistes, toit plat débordant de 1 stud
+- Hangar d’extraction : 40 × 30 studs au sol, dans l’angle opposé ; un seul volume de 14 studs de haut, grande porte coulissante de 20 × 12 studs côté pistes
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 255, 245, 230 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 265 (est-ouest) × 190 (nord-sud), soit 50350 studs²
-- Hauteur sous plafond : 18
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#7DD3FC) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 265 (est-ouest) × 190 (nord-sud), soit 50350 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (1380, 745), coin sud-est en (1645, 935)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 18
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -928,14 +939,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ```text
@@ -6361,27 +6370,30 @@ AMBIANCE
 - Couleur du secteur : bleu (#60A5FA) ; murs : Panneaux métalliques gris acier, bande bleue à hauteur des yeux, renforts verticaux tous les 8 studs, meurtrières ou vitres blindées possibles ; éclairage : blanc froid, accents bleus
 - Signalétique : code « PORT-FOB » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 6 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Metal, RGB 44, 72, 110 (bleu désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 225, 238, 255, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#60A5FA), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- Chaussée traversant la zone sur toute sa longueur (120 studs), largeur 20 studs, centrée ; barrière levante ou herse à chaque extrémité
+- Trottoir piéton de 4 studs séparé de la chaussée par un muret de 1.5 stud
+- Guérite de contrôle : 10 × 8 studs au sol, dans un angle de la zone, le long d’un bord ; volume fermé de 10 studs de haut, vitré côté chaussée, porte côté trottoir
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 225, 238, 255 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 90 (est-ouest) × 120 (nord-sud), soit 10800 studs²
-- Hauteur sous plafond : 20
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : Material DiamondPlate, RGB 70, 74, 80, ou béton gris foncé RGB 95, 95, 98, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#60A5FA) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 90 (est-ouest) × 120 (nord-sud), soit 10800 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (220, 400), coin sud-est en (310, 520)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 20
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -6392,14 +6404,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ```text
@@ -6525,27 +6535,30 @@ AMBIANCE
 - Couleur du secteur : vert olive (#A3E635) ; murs : Bardage métallique ondulé ou béton, bandes de signalisation vert olive, poteaux protégés en jaune/noir ; éclairage : projecteurs industriels
 - Signalétique : code « MTF-GAR » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 17 sur les murs nord et sud, 8 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 90, 110, 40 (vert olive désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 18.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 248, 235, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 24, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#A3E635), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- 4 rangées de places de 10 × 20 studs tracées au sol (lignes blanches de 0.5 stud), séparées par des voies de circulation de 20 studs avec flèches peintes
+- Environ 25 places par rangée ; laisser une voie de 20 studs le long de l’entrée
+- Guérite du parking : 8 × 8 studs au sol, dans un angle de la zone, le long d’un bord ; un volume vitré de 9 studs de haut près de l’entrée
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 255, 248, 235 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 270 (est-ouest) × 130 (nord-sud), soit 35100 studs²
-- Hauteur sous plafond : 20
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : béton industriel, Material Concrete, RGB 150, 150, 145, allées peintes en jaune de 1 stud, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#A3E635) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 270 (est-ouest) × 130 (nord-sud), soit 35100 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (660, 105), coin sud-est en (930, 235)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 20
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -6554,14 +6567,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ```text
@@ -6957,27 +6968,30 @@ AMBIANCE
 - Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
 - Signalétique : code « HELI-MTF » et accès « L3 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 17 sur les murs nord et sud, 9 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- Plateforme d’atterrissage 01 : disque de 40 studs de diamètre, surélevé de 1 stud, centré en (90, 82.5) ; cercle blanc de 1 stud à 2 studs du bord, grand « H » peint au centre, numéro « 01 » ; 4 projecteurs au sol autour, rampe d’accès de 6 studs
+- Plateforme d’atterrissage 02 : disque de 40 studs de diamètre, surélevé de 1 stud, centré en (180, 82.5) ; cercle blanc de 1 stud à 2 studs du bord, grand « H » peint au centre, numéro « 02 » ; 4 projecteurs au sol autour, rampe d’accès de 6 studs
+- Abri du personnel : 12 × 10 studs au sol, dans un angle de la zone, le long d’un bord ; un volume fermé de 10 studs de haut, une porte vers les pistes
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 255, 245, 230 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 270 (est-ouest) × 150 (nord-sud), soit 40500 studs²
-- Hauteur sous plafond : 18
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#7DD3FC) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 270 (est-ouest) × 150 (nord-sud), soit 40500 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (505, 700), coin sud-est en (775, 850)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 18
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -6986,14 +7000,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ```text
@@ -7336,27 +7348,29 @@ AMBIANCE
 - Couleur du secteur : bleu ciel (#7DD3FC) ; murs : Béton extérieur gris, bardage métallique, merlons de sacs de sable ou murs anti-souffle près des accès ; éclairage : projecteurs extérieurs
 - Signalétique : code « HELI-VIP » et accès « L5 » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur
 
-FINITIONS DÉTAILLÉES (paramètres Roblox)
-- Mur principal : Material Concrete, RGB 163, 157, 145 (béton grège), épaisseur 2 studs, du sol au plafond, faces parfaitement planes et alignées sur la grille de 1 stud
-- Pilastres : un tous les 16 studs le long de chaque mur (environ 22 sur les murs nord et sud, 11 sur les murs est et ouest) et dans chaque angle ; 2 studs de large, 0.6 stud de saillie, du sol au plafond, même béton un ton plus clair (RGB 176, 170, 158)
-- Soubassement (bande du secteur) : entre chaque pilastre, du sol à 4 studs de haut, 0.15 stud de saillie, Material Concrete, RGB 70, 100, 120 (bleu ciel désaturé)
-- Filet au-dessus du soubassement : 0.4 stud de haut, 0.25 stud de saillie, Material SmoothPlastic, RGB 45, 43, 38
-- Plinthe : 0.6 stud de haut, 0.2 stud de saillie, au pied de tous les murs, Material SmoothPlastic, RGB 40, 38, 34
-- Corniche : à 16.5 studs du sol, bande de 1 stud de haut, 0.3 stud de saillie, double rainure sombre (RGB 60, 58, 52) de 0.15 stud ; elle fait le tour de la salle en passant devant les pilastres
-- Plafond : dalle Material Concrete, RGB 92, 88, 82 (plus sombre que les murs) ; poutres de 1.5 stud de retombée et 2 studs de large, alignées sur les pilastres d’un mur à l’autre
-- Sol : Material Asphalt ou Concrete RGB 120, 120, 118 (toujours plus clair que le plafond)
-- Éclairage : réglettes encastrées de 1 × 5 studs, épaisseur 0.3, Material Neon, RGB 255, 245, 230, entre deux poutres, une rangée tous les 12 studs ; chaque réglette porte un SurfaceLight vers le bas (Brightness 1.5, Range 22, même couleur)
-- Encadrement des portes : chambranle de 1 stud de large et 0.4 de saillie, couleur du secteur (#7DD3FC), linteau en béton de 1 stud au-dessus
+ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)
+- Plateforme d’atterrissage 01 : disque de 40 studs de diamètre, surélevé de 1 stud, centré en (172.5, 96.5) ; cercle blanc de 1 stud à 2 studs du bord, grand « H » peint au centre, numéro « 01 » ; 4 projecteurs au sol autour, rampe d’accès de 6 studs
+- Abri du personnel : 12 × 10 studs au sol, dans un angle de la zone, le long d’un bord ; un volume fermé de 10 studs de haut, une porte vers les pistes
+- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte
+- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur RGB 255, 245, 230 (SpotLight vers le sol, Range 40)
 
-DIMENSIONS (intérieures, en studs)
-- Emprise : 345 (est-ouest) × 175 (nord-sud), soit 60375 studs²
-- Hauteur sous plafond : 18
-- Murs : 2 à 3 studs d’épaisseur ; dalle de sol et plafond pleins
+FINITIONS (paramètres Roblox)
+- Sol : Material Asphalt ou Concrete RGB 120, 120, 118, dalle continue sur toute l’emprise
+- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (#7DD3FC) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82
+- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud
+
+À NE PAS FAIRE
+- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.
+- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.
+- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.
+
+DIMENSIONS (en studs)
+- Emprise : 345 (est-ouest) × 175 (nord-sud), soit 60375 studs² : surface au sol à ciel ouvert, pas un bâtiment
 - Position sur le plan : coin nord-ouest en (1145, 590), coin sud-est en (1490, 765)
 
 ALTITUDES (axe Y de Roblox, en studs)
 - Sol fini de la salle : Y = 0 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = 18
+- Pas de plafond : seuls les petits bâtiments listés ont un toit.
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -7366,14 +7380,12 @@ OUVERTURES
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
-- Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
-- Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
 - Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
 CONSIGNE
-Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.
+Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.
 ```
 
 ## Noyaux verticaux

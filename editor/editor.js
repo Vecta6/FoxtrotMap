@@ -642,6 +642,11 @@
   document.addEventListener('keyup', e => { if(e.key === ' ') endSpace(); });
   window.addEventListener('blur', endSpace);
 
+  const INTERIOR_LABELS = {none: 'Volume libre', offices: 'Bureaux', meeting: 'Salle de réunion', desk: 'Accueil', control: 'Salle de contrôle',
+    barracks: 'Dortoir', lockers: 'Vestiaires', cafe: 'Cafétéria', medical: 'Soins', surgical: 'Bloc opératoire', lab: 'Laboratoire',
+    chamber: 'Chambre de confinement', cells: 'Bloc de cellules', brig: 'Cellules de détention', interrog: 'Interrogatoire', armory: 'Armurerie',
+    range: 'Stand de tir', racks: 'Salle serveurs', pipes: 'Local technique', reactor: 'Réacteur', crates: 'Entrepôt', bunker: 'Bunker',
+    arena: 'Arène', airlock: 'Sas', tower: 'Tour de guet', gate: 'Poste routier (plein air)', parking: 'Parking (plein air)', helipad: 'Héliport (plein air)'};
   const ARR = {room: 'rooms', door: 'doors', corr: 'corridors', vent: 'vents', cam: 'cameras'};
   const isPath = k => k === 'corr' || k === 'vent';
   const VENT_W = 4;                              // épaisseur d'un conduit pour le tracé (les conduits n'ont pas de largeur)
@@ -1662,7 +1667,7 @@
     const o = sel.obj, isNew = Ed.added.has(o);
     const what = {room: 'Salle', door: 'Porte', corr: 'Couloir', vent: 'Conduit', cam: 'Caméra'}[sel.kind];
     const title = {room: o.code && o.code !== o.id ? `${o.code} (${o.id})` : o.id, door: o.badge, cam: (o.label || '').split(' ')[0]}[sel.kind] || '';
-    let main = '', adv = '', mem = '';
+    let main = '', adv = '', mem = '', fic = '';
     if(sel.kind === 'cam'){
       const seen = camTargets(sel.floor, o);
       main = field('Nom', 'label', o.label, 'textarea')
@@ -1693,6 +1698,10 @@
         + (high ? '' : field('Dimensions (texte)', 'dim', o.dim))
         + field('Un couloir traverse la salle', 'passage', o.passage, 'checkbox');
       mem = memberFields(o, true);
+      fic = field('Type d’aménagement', 'interior', o.interior || 'none', null, Object.entries(INTERIOR_LABELS))
+        + `<label class="ed-wide">Rôle (début de la fiche)<textarea rows="3" maxlength="800" data-ed-field="role" placeholder="${esc(getRoomPurpose(o, sel.floor))}">${esc(o.role)}</textarea></label>`
+        + `<label class="ed-wide">Consignes de construction<textarea rows="5" maxlength="3000" data-ed-field="fiche" placeholder="Ce que la fiche doit dire en plus : tailles, éléments à placer, ce qu’il ne faut pas faire…">${esc(o.fiche)}</textarea></label>`
+        + '<p class="ed-hint">Ces consignes passent en tête de la fiche, avant le texte généré. La fiche complète est en bas de l’inspecteur.</p>';
     } else {
       main = field('Nom court', 'badge', o.badge) + field('Accès requis', 'clr', o.clr)
         + `<div class="ed-wide">${field('Type', 'type', o.type, null, Object.entries(DOOR_TYPES).map(([k, t]) => [k, t.label]))}</div>`
@@ -1705,6 +1714,7 @@
     }
     const html = `<div class="ed-form" data-kind="${sel.kind}"><h4><span>${what}</span> ${esc(title)}</h4><div class="ed-grid2">${main}</div>
       <details ${Ed.adv ? 'open' : ''}><summary>Réglages avancés</summary><div class="ed-grid2">${adv}</div></details>
+      ${fic ? `<details class="ed-fic" ${Ed.fic ? 'open' : ''}><summary>Fiche de construction</summary><div class="ed-grid2">${fic}</div></details>` : ''}
       ${mem ? `<details class="ed-mem" ${Ed.mem ? 'open' : ''}><summary>Vue des membres</summary><div class="ed-grid2">${mem}</div></details>` : ''}
       <datalist id="ed-clr">${Object.entries(CLR).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</datalist>
       <div class="ed-actions">
@@ -1713,7 +1723,7 @@
     insp.insertAdjacentHTML('afterbegin', html);
     refreshTool();
   }
-  document.addEventListener('toggle', e => { if(e.target.matches?.('.ed-form details')) Ed[e.target.matches('.ed-mem') ? 'mem' : 'adv'] = e.target.open; }, true);
+  document.addEventListener('toggle', e => { if(e.target.matches?.('.ed-form details')) Ed[e.target.matches('.ed-mem') ? 'mem' : e.target.matches('.ed-fic') ? 'fic' : 'adv'] = e.target.open; }, true);
 
   // Met à jour les champs X/Y/L/P pendant un glisser, sans reconstruire le formulaire.
   function syncForm(all = false){

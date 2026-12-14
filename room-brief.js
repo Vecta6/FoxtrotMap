@@ -86,6 +86,47 @@ function finishLines(r, H){
   ];
 }
 
+// Zones à ciel ouvert : pas de murs pleins ni de plafond sur l'emprise, seulement les petits bâtiments listés.
+const OPEN_AIR = new Set(['helipad', 'parking', 'gate']);
+const fx = v => Math.round(v * 2) / 2;
+function openAirLines(r){
+  const f = FINISH[r.cat] || FINISH.surf, st = CAT_STYLE[r.cat] || CAT_STYLE.surf, name = r.name.replace(/\n/g, ' ');
+  const horiz = r.w >= r.h, long = horiz ? r.w : r.h, short = horiz ? r.h : r.w;
+  const at = (a, b) => horiz ? `(${fx(a)}, ${fx(b)})` : `(${fx(b)}, ${fx(a)})`;
+  const L = ['ÉLÉMENTS À CONSTRUIRE (positions depuis le coin nord-ouest : X vers l’est, Z vers le sud, en studs)'];
+  const blds = [];
+  if(r.interior === 'helipad'){
+    const n = /double|2 pistes|deux/i.test(name + ' ' + (r.rp || []).join(' ')) ? 2 : 1, cz = short * 0.55;
+    for(let i = 0; i < n; i++) L.push(`- Plateforme d’atterrissage ${String(i + 1).padStart(2, '0')} : disque de 40 studs de diamètre, surélevé de 1 stud, centré en ${at(long * (i + 1) / (n + 1), cz)} ; cercle blanc de 1 stud à 2 studs du bord, grand « H » peint au centre, numéro « ${String(i + 1).padStart(2, '0')} » ; 4 projecteurs au sol autour, rampe d’accès de 6 studs`);
+    if(/tour/i.test(name)) blds.push(['Tour de contrôle', 16, 16, 'rez-de-chaussée fermé de 10 studs de haut (porte + escalier intérieur), cabine vitrée à l’étage de Y = 10 à Y = 18 avec baies sur les 4 côtés tournées vers les pistes, toit plat débordant de 1 stud']);
+    if(/hangar/i.test((r.rp || []).join(' '))) blds.push(['Hangar d’extraction', Math.min(40, fx(long * 0.2)), Math.min(30, fx(short * 0.25)), 'un seul volume de 14 studs de haut, grande porte coulissante de 20 × 12 studs côté pistes']);
+    if(!blds.length) blds.push(['Abri du personnel', 12, 10, 'un volume fermé de 10 studs de haut, une porte vers les pistes']);
+  } else if(r.interior === 'parking'){
+    const rows = Math.max(1, Math.floor((short - 20) / 40));
+    L.push(`- ${rows * 2} rangées de places de 10 × 20 studs tracées au sol (lignes blanches de 0.5 stud), séparées par des voies de circulation de 20 studs avec flèches peintes`);
+    L.push(`- Environ ${Math.max(2, Math.floor(long / 10) - 2)} places par rangée ; laisser une voie de 20 studs le long de l’entrée`);
+    blds.push(['Guérite du parking', 8, 8, 'un volume vitré de 9 studs de haut près de l’entrée']);
+  } else {
+    L.push(`- Chaussée traversant la zone sur toute sa longueur (${fx(long)} studs), largeur 20 studs, centrée ; barrière levante ou herse à chaque extrémité`);
+    L.push('- Trottoir piéton de 4 studs séparé de la chaussée par un muret de 1.5 stud');
+    blds.push(['Guérite de contrôle', 10, 8, 'volume fermé de 10 studs de haut, vitré côté chaussée, porte côté trottoir']);
+  }
+  blds.forEach(([what, w, h, detail], i) => L.push(`- ${what} : ${w} × ${h} studs au sol, ${i ? 'dans l’angle opposé' : 'dans un angle de la zone, le long d’un bord'} ; ${detail}`));
+  L.push('- Clôture ou muret périmétrique de 3 studs de haut sur les bords qui ne touchent ni couloir ni bâtiment, avec une ouverture devant chaque porte');
+  L.push(`- Mâts d’éclairage de 14 studs de haut environ tous les 40 studs le long des bords, projecteur ${rgb(f.light)} (SpotLight vers le sol, Range 40)`);
+  L.push('');
+  L.push('FINITIONS (paramètres Roblox)');
+  L.push(`- Sol : ${f.floor}, dalle continue sur toute l’emprise`);
+  L.push(`- Bâtiments : murs Material Concrete RGB 163, 157, 145, épaisseur 1 à 2 studs, bande de la couleur du secteur (${st.hex}) à 4 studs du sol, toit plat Material Concrete RGB 92, 88, 82`);
+  L.push('- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud');
+  L.push('');
+  L.push('À NE PAS FAIRE');
+  L.push('- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.');
+  L.push('- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.');
+  L.push('- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.');
+  return L;
+}
+
 // Règles de propreté : ce qui rend un build « brouillon » et doit être évité
 const CLEAN_RULES = [
   'Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.',
@@ -164,7 +205,9 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push(`${lvl}${r.secteur ? ' · secteur ' + r.secteur : ''} · ${CAT_LABEL[r.cat] || r.cat} · accès ${r.clr || 'libre'}`);
   L.push('');
   L.push('RÔLE');
-  L.push(purpose || '');
+  L.push(r.role || purpose || '');
+  if(r.fiche){ L.push(''); L.push('CONSIGNES DE L’ÉQUIPE (prioritaires sur le reste de la fiche)'); L.push(r.fiche); }
+  const open = OPEN_AIR.has(r.interior);
   L.push('');
   L.push('CE QU’ON Y TROUVE (organisation, sans mobilier)');
   L.push(INTERIOR_ZONES[r.interior] || INTERIOR_ZONES.none);
@@ -175,19 +218,20 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push(`- Couleur du secteur : ${st.color} (${st.hex}) ; murs : ${st.walls} ; éclairage : ${st.light}`);
   L.push(`- Signalétique : code « ${r.code || r.id} » et accès « ${r.clr || 'libre'} » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur`);
   L.push('');
-  for(const x of finishLines(r, H)) L.push(x);
+  for(const x of open ? openAirLines(r) : finishLines(r, H)) L.push(x);
   L.push('');
-  L.push('DIMENSIONS (intérieures, en studs)');
-  L.push(`- Emprise : ${r.w} (est-ouest) × ${r.h} (nord-sud), soit ${r.w * r.h} studs²`);
-  L.push(`- Hauteur sous plafond : ${H}`);
-  L.push(`- Murs : 2 à 3 studs d’épaisseur${['light','medium','heavy','cdc'].includes(r.cat) ? ' (3 à 4 studs, béton blindé)' : ''} ; dalle de sol et plafond pleins`);
+  L.push(open ? 'DIMENSIONS (en studs)' : 'DIMENSIONS (intérieures, en studs)');
+  L.push(`- Emprise : ${r.w} (est-ouest) × ${r.h} (nord-sud), soit ${r.w * r.h} studs²${open ? ' : surface au sol à ciel ouvert, pas un bâtiment' : ''}`);
+  if(!open) L.push(`- Hauteur sous plafond : ${H}`);
+  if(!open) L.push(`- Murs : 2 à 3 studs d’épaisseur${['light','medium','heavy','cdc'].includes(r.cat) ? ' (3 à 4 studs, béton blindé)' : ''} ; dalle de sol et plafond pleins`);
   L.push(`- Position sur le plan : coin nord-ouest en (${r.x}, ${r.y}), coin sud-est en (${r.x + r.w}, ${r.y + r.h})`);
   const LV = LEVELS[String(floor.level)];
   if(LV){
     L.push('');
     L.push('ALTITUDES (axe Y de Roblox, en studs)');
     L.push(`- Sol fini de la salle : Y = ${LV.floor} (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)`);
-    L.push(`- Plafond de la salle : Y = ${LV.floor + H}`);
+    if(open) L.push('- Pas de plafond : seuls les petits bâtiments listés ont un toit.');
+    else L.push(`- Plafond de la salle : Y = ${LV.floor + H}`);
     if(floor.level !== 0 && floor.level !== 'mtf'){
       L.push(`- Dessous de la dalle du niveau supérieur : Y = ${LV.floor + LV.clear} ; dalle de ${SLAB} studs jusqu’à Y = ${LV.floor + LV.clear + SLAB}`);
       if(LV.clear > H) L.push(`- Vide technique de ${LV.clear - H} studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle`);
@@ -216,10 +260,11 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   if(near.length){ L.push(''); L.push('MURS MITOYENS'); L.push('- Collée à : ' + near.join(', ')); }
   L.push('');
   L.push('RÈGLES DE PROPRETÉ');
-  for(const x of CLEAN_RULES) L.push('- ' + x);
+  for(const x of CLEAN_RULES) if(!open || !/murs vont du sol|pilastre/.test(x)) L.push('- ' + x);
   L.push('');
   L.push('CONSIGNE');
-  L.push('Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.');
+  if(open) L.push('Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.');
+  else L.push('Construire la structure complète : sol, murs, plafond, cloisons et pièces intérieures décrites, ouvertures aux bonnes positions et dimensions, avec les matériaux, la couleur du secteur et l’éclairage indiqués. Ne pas placer de mobilier (tables, chaises, armoires, équipements) : il sera ajouté ensuite.');
   return L.join('\n');
 }
 

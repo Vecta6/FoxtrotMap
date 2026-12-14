@@ -495,6 +495,7 @@ function renderBriefLibrary(){
     <div class="brief-tools">
       <input type="search" id="brief-filter" placeholder="Filtrer : code, nom, niveau, catégorie…" autocomplete="off">
       <button type="button" class="brief-copy-all">Tout copier</button>
+      <button type="button" class="brief-dl" title="Toutes les fiches à jour, nouvelles salles comprises, dans un fichier à donner à l’IA">Télécharger (.md)</button>
     </div>
     <div class="brief-group" data-brief-group><h3>Noyaux verticaux <span>4 noyaux</span></h3>${cores}</div>
     ${groups.join('')}
@@ -511,6 +512,20 @@ document.addEventListener('click', e => {
   if(!b) return;
   const txt = [...document.querySelectorAll('.brief-item:not([hidden]) .brief-text')].map(p => p.textContent).join('\n\n────────\n\n');
   navigator.clipboard?.writeText(txt).then(() => { b.textContent = 'Copié ✓'; setTimeout(() => b.textContent = 'Tout copier', 1500); });
+});
+// Téléchargement : recalculé depuis la carte telle qu'elle est maintenant (modifications de l'éditeur comprises)
+document.addEventListener('click', e => {
+  if(!e.target.closest?.('.brief-dl')) return;
+  const out = ['# Fiches de construction — Site Foxtrot', '', `Générées le ${new Date().toLocaleString('fr-FR')} depuis la carte.`, ''];
+  for(const fl of [...FLOORS, MTF_FLOOR]){
+    out.push(`## ${fl.level === 'mtf' ? 'Complexe MTF' : 'Niveau ' + fl.level}`, '');
+    for(const r of fl.rooms) out.push('```text', roomBriefOf(fl, r), '```', '');
+  }
+  out.push('## Noyaux verticaux', '');
+  for(const c of CORES_DATA) out.push('```text', buildCoreBrief(c, FLOORS, parseCorridorSegments), '```', '');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out.join('\n')], {type: 'text/markdown'}));
+  a.download = 'fiches-construction.md'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
 function renderMtfGuide(){
@@ -878,6 +893,7 @@ function roomBriefOf(fl, r){
 }
 
 function getRoomPurpose(r, floor){
+  if(r.role) return r.role;
   if(ROOM_PURPOSES[r.id]) return ROOM_PURPOSES[r.id];
   const lvl = floor.level === 'mtf' ? 'Complexe MTF Ext.' : `Niveau ${floor.level}`;
   const byCat = {
