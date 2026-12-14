@@ -116,15 +116,6 @@ function renderSVG(floor){
         out += `<rect x="${cv.x}" y="${cv.y}" width="${cv.w}" height="${cv.h}" rx="${cv.round?6:2}" fill="#475569" stroke="#94a3b8" stroke-width="1"/>`;
       }
     }
-    if(floor.cameras){
-      for(const cam of floor.cameras){
-        const r = 36, a1 = (cam.deg-16)*Math.PI/180, a2 = (cam.deg+16)*Math.PI/180;
-        const x1 = cam.x + r*Math.cos(a1), y1 = cam.y + r*Math.sin(a1);
-        const x2 = cam.x + r*Math.cos(a2), y2 = cam.y + r*Math.sin(a2);
-        out += `<path d="M${cam.x} ${cam.y} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.4)" stroke-width="0.8"/>`;
-        out += `<circle cx="${cam.x}" cy="${cam.y}" r="3.5" fill="#38bdf8" stroke="#082f49" stroke-width="1"/>`;
-      }
-    }
     out += `</g>`;
   }
 
@@ -283,6 +274,21 @@ function renderSVG(floor){
         <text x="28" y="16" text-anchor="middle" fill="#ccfbf1" font-size="10.5" font-weight="800">NOYAU ${c.code}</text>
       </g>`;
     }
+  }
+
+  // caméras par-dessus tout le reste (salles, noyaux, portes)
+  if(layers.tactical && floor.cameras){
+    out += `<g class="layer-tactical layer-cameras">`;
+    {
+      for(const cam of floor.cameras){
+        const r = 36, a1 = (cam.deg-16)*Math.PI/180, a2 = (cam.deg+16)*Math.PI/180;
+        const x1 = cam.x + r*Math.cos(a1), y1 = cam.y + r*Math.sin(a1);
+        const x2 = cam.x + r*Math.cos(a2), y2 = cam.y + r*Math.sin(a2);
+        out += `<path d="M${cam.x} ${cam.y} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.4)" stroke-width="0.8"/>`;
+        out += `<circle cx="${cam.x}" cy="${cam.y}" r="3.5" fill="#38bdf8" stroke="#082f49" stroke-width="1"/>`;
+      }
+    }
+    out += `</g>`;
   }
 
   out += `<g transform="translate(18,18)">
