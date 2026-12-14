@@ -57,6 +57,10 @@
   const murs = () => list('mur'), portes = () => list('porte'), fenetres = () => list('fenetre');
   const height = () => hOf(S.et) ?? levels()[0];
   const kindOf = o => { for(const [k, a] of Object.entries(ARR)) if((S.floor[a] || []).includes(o)) return k; return null; };
+  // objets sortis de la salle après un changement de forme (point de référence de chacun)
+  const ref0 = o => o.x1 !== undefined ? [(o.x1 + o.x2) / 2, (o.z1 + o.z2) / 2] : o.w !== undefined ? [o.x + o.w / 2, o.z + o.d / 2] : o.x !== undefined ? [o.x, o.z] : null;
+  const isOut = o => { const c = ref0(o); return !!c && isShaped(S.room) && !insideRoom(S.room, c[0], c[1]); };
+  const outside = () => ['mur', 'lumiere', 'element'].flatMap(k => list(k)).filter(isOut);
   const alive = o => o && api().isHere(o) && o.salle === S.room.id;
   const add = (kind, o, chain = false) => api().addItem(S.floor, ARR[kind], o, chain);
   const del = (o, chain = false) => api().removeItem(S.floor, ARR[kindOf(o)], o, chain);
@@ -179,6 +183,7 @@
       if(k === 'brief'){ S.brief = !S.brief; S.briefText = null; render(); requestAnimationFrame(() => { fit(); render(); }); }
       if(k === 'brief-copy'){ navigator.clipboard?.writeText(S.briefText || '').then(() => { b.textContent = 'Copié ✓'; setTimeout(() => b.textContent = 'Copier', 1500); }); }
       if(k === 'fit'){ fit(); render(); }
+      if(k === 'rect'){ api().shape.rect(S.room); render(); say('La salle est redevenue un rectangle.', 'ok'); }
       if(k === 'undo') api().undo();
       if(k === 'redo') api().redo();
       if(k === 'save'){ close(); api().save(); }
@@ -244,7 +249,7 @@
   }
 
   // ---------------------------------------------------------------- Souris
-  const HIT = '[data-re-obj],[data-re-end],[data-re-corner]';
+  const HIT = '[data-re-obj],[data-re-end],[data-re-corner],[data-re-swall],[data-re-splus]';
   const objAt = el => { const [arr, id] = el.dataset.reObj.split(':'); return (S.floor[arr] || []).find(o => o.salle === S.room.id && o.id === id); };
   function onDown(e){
     const svg = e.currentTarget;
@@ -259,6 +264,15 @@
     if(S.tool === 'porte' || S.tool === 'fenetre'){ placeOpening(S.tool, p); return; }
     if(S.tool === 'lumiere'){ S.drag = {type: 'newlights', s: q, e: q}; render(); return; }
     if(S.tool === 'element'){ S.drag = {type: 'newel', s: q, e: q}; render(); return; }
+    const sp = e.target.closest('[data-re-splus]'), sw = e.target.closest('[data-re-swall]');
+    if(sp){ api().shape.plus(S.floor, S.room, +sp.dataset.reSplus, v => Math.round(v / S.grid) * S.grid); render(); return; }
+    if(sw){
+      const r = S.room;
+      api().remember(r);
+      S.drag = {type: 'shape', floor: S.floor, obj: r, mode: 'wall:' + sw.dataset.reSwall, origAbs: api().shape.absPoly(r), ax: p.x + r.x, az: p.z + r.y,
+        snap: v => Math.round(v / S.grid) * S.grid, moved: false};
+      return;
+    }
     const end = e.target.closest('[data-re-end]'), corner = e.target.closest('[data-re-corner]'), hit = e.target.closest('[data-re-obj]');
     if(end && S.sel?.kind === 'mur'){ S.drag = {type: 'end', obj: S.sel.obj, n: +end.dataset.reEnd, p, moved: false}; return; }
     if(corner && S.sel?.kind === 'element'){ S.drag = {type: 'corner', obj: S.sel.obj, c: corner.dataset.reCorner, p, orig: {...S.sel.obj}, moved: false}; return; }
@@ -278,6 +292,16 @@
       if(Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 3) d.moved = true;
       S.view = {...d.view, x: d.view.x - (e.clientX - d.sx) * v.unit, y: d.view.y - (e.clientY - d.sy) * v.unit};
       render(); return;
+    }
+    if(d.type === 'shape'){
+      const r = S.room, x0 = r.x, y0 = r.y;
+      if(api().shape.drag(d, p.x + r.x - d.ax, p.z + r.y - d.az)){
+        d.moved = true;
+        // l'emprise peut changer d'origine : la vue suit pour que rien ne saute à l'écran
+        S.view = {...S.view, x: S.view.x - (r.x - x0), y: S.view.y - (r.y - y0)};
+        api().shape.moved(); api().touch(r); render(); api().rerender();
+      }
+      return;
     }
     const q = clampIn({x: snapV(p.x), z: snapV(p.z)});
     if(d.type === 'newwall' || d.type === 'newlights'){
@@ -328,6 +352,7 @@
     const d = S.drag; S.drag = null;
     if(!d) return;
     if(d.type === 'pan'){ if(!d.moved) S.sel = null; render(); return; }
+    if(d.type === 'shape'){ if(d.moved) api().shape.finish(S.room); render(); return; }
     if(d.type === 'newwall'){
       const len = Math.hypot(d.e.x - d.s.x, d.e.z - d.s.z);
       if(len < 2){ render(); say('Cloison trop courte : clique-glisse sur au moins 2 studs.', 'warn'); return; }
@@ -589,7 +614,7 @@
         <p class="ed-hint">${r.amb ? 'Réglé par l’équipe : la fiche suit ces choix.' : 'Réglages de la catégorie de la salle. Modifie ce que tu veux : la fiche suit.'}${A.sol ? '' : ` Sol par défaut : ${esc(D.floorText)}.`}</p>
         ${r.amb ? '<div class="ed-actions"><button class="ed-btn" data-re="amb-reset">Revenir aux réglages de la catégorie</button></div>' : ''}</details>`;
     return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}${texts}${amb}
-      <ul class="re-facts"><li>${LV.length > 1 || LO.length ? `<b>${STNAME(S.et)}</b> : ` : ''}emprise <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li>${isShaped(r) ? `<li>Forme : <b>${esc(shapeName(r))}</b> <span class="ed-hint">(se modifie sur la carte, avec les + sur les murs)</span></li>` : ''}
+      <ul class="re-facts"><li>${LV.length > 1 || LO.length ? `<b>${STNAME(S.et)}</b> : ` : ''}emprise <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li><li>Forme : <b>${esc(shapeName(r))}</b> <span class="ed-hint">(${S.et ? 'se modifie au rez-de-chaussée' : '<b>+</b> sur un mur pour le couper, puis tire un morceau de mur'})</span>${isShaped(r) ? ' <button class="ed-btn" data-re="rect">Redevenir un rectangle</button>' : ''}</li>${outside().length ? `<li class="re-warn">⚠ <b>${outside().length}</b> objet(s) hors de la salle (en rouge) : déplace-les ou supprime-les.</li>` : ''}
       <li>Cloisons : <b>${n('mur')}</b> · portes : <b>${n('porte')}</b> · fenêtres : <b>${n('fenetre')}</b></li>
       <li>Lumières : <b>${n('lumiere')}</b> · éléments : <b>${n('element')}</b></li>
       ${S.et ? '' : `<li>Portes de la carte : <b>${autoDoors().length}</b> <span class="ed-hint">(en gris, là où un couloir arrive ; elles se déplacent depuis la carte)</span></li>`}</ul>
@@ -698,11 +723,12 @@
 
     // murs : extérieurs puis cloisons, coupés aux portes
     const gaps = rf => [...autoDoors().filter(d => d.ref === rf), ...portes().filter(d => d.mur === rf)];
-    const wallPath = w => {
+    const wallPath = (w, a = 0, b = w.len) => {
       const cuts = gaps(w.ref).map(d => [d.pos - d.l / 2, d.pos + d.l / 2]).sort((p, q) => p[0] - q[0]);
-      let s = 0, out = '';
-      for(const [c0, c1] of [...cuts, [w.len, w.len]]){
-        if(c0 > s){ const A = at(w, s), B = at(w, c0); out += `M ${A.x} ${A.z} L ${B.x} ${B.z} `; }
+      let s = a, out = '';
+      for(const [c0, c1] of [...cuts, [b, b]]){
+        const e = Math.min(c0, b);
+        if(e > s){ const A = at(w, s), B = at(w, e); out += `M ${A.x} ${A.z} L ${B.x} ${B.z} `; }
         s = Math.max(s, c1);
       }
       return out;
@@ -714,11 +740,40 @@
       // murs centrés sur le contour, comme ceux d'une salle rectangulaire : les portes tombent dedans et les angles se raccordent
       h += `<path class="re-outer-seg" d="${poly}" fill="none" stroke-width="${OUTER_EP}"/>`;
     }
+    // forme de la salle (rez-de-chaussée, outil sélection) : chaque mur se tire, + pour le couper en deux
+    const shapeOn = !S.et && S.tool === 'select' && !(S.drag && S.drag.type !== 'shape' && S.drag.type !== 'pan');
+    let plusH = '';
+    if(shapeOn){
+      const P = api().shape.rawPoly(r), b = 10 * u;
+      P.forEach((a, i) => {
+        const c = P[(i + 1) % P.length], len = Math.abs(c[0] - a[0]) + Math.abs(c[1] - a[1]); if(!len) return;
+        const hz = a[1] === c[1], x = Math.min(a[0], c[0]), y = Math.min(a[1], c[1]);
+        h += `<rect class="re-swall ${hz ? 'h' : 'v'}" data-re-swall="${i}" x="${hz ? x : x - b / 2}" y="${hz ? y - b / 2 : y}" width="${hz ? len : b}" height="${hz ? b : len}"><title>Tirer ce mur pour changer la forme</title></rect>`;
+        const mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2, k = 18 * u;
+        const out = hz ? (insideRoom(r, mx, my + 0.5) ? -1 : 1) : (insideRoom(r, mx + 0.5, my) ? -1 : 1);
+        if(len > 30 * u) plusH += `<g class="re-splus" data-re-splus="${i}" transform="translate(${hz ? mx : mx + out * k} ${hz ? my + out * k : my}) scale(${u})"><title>Couper ce mur en deux</title><circle r="9"/><path d="M -4.5 0 H 4.5 M 0 -4.5 V 4.5"/></g>`;
+      });
+    }
+    // une cloison qui arrive sur un mur extérieur s'arrête contre sa face intérieure (sans entrer dedans)
+    const outerW = roomWalls({...r, x: 0, y: 0}), half = OUTER_EP / 2;
+    const trim = (w, end) => {
+      const E = end ? at(w, w.len) : at(w, 0), dir = end ? -1 : 1;
+      for(const o of outerW){
+        const vert = o.x1 === o.x2;
+        if(vert === !w.horiz) continue;                       // seulement un mur perpendiculaire
+        const d = vert ? E.x - o.x1 : E.z - o.y1, along = vert ? E.z : E.x, lo = vert ? o.y1 : o.x1, hi = vert ? o.y2 : o.x2;
+        if(Math.abs(d) <= half + 1e-6 && along >= lo - 1e-6 && along <= hi + 1e-6){
+          const v = Math.sign((w.horiz ? w.ux : w.uz) * dir);   // sens vers l'intérieur de la cloison
+          return Math.max(0, Math.min(w.len / 2, half + w.ep / 2 - d * v));   // + demi-épaisseur : le bout carré du trait
+        }
+      }
+      return 0;
+    };
     for(const m of murs()){
       const w = wallOf(m.id), peer = others.get(m);
       if(peer) h += `<line class="re-peer" x1="${m.x1}" y1="${m.z1}" x2="${m.x2}" y2="${m.z2}" stroke="${peer.color}" stroke-width="${w.ep + 6 * u}"/>` + tag(m.x1, m.z1, peer);
       h += `<line class="re-hit" ${ref(m)} x1="${m.x1}" y1="${m.z1}" x2="${m.x2}" y2="${m.z2}" stroke-width="${Math.max(w.ep, 12 * u)}"/>`;
-      h += `<path class="re-wall ${sel === m ? 'sel' : ''}" d="${wallPath(w)}" stroke-width="${w.ep}" style="--c:${esc(m.coul || '#a39d91')}"/>`;
+      h += `<path class="re-wall ${sel === m ? 'sel' : ''} ${isOut(m) ? 're-out' : ''}" d="${wallPath(w, trim(w, false), w.len - trim(w, true))}" stroke-width="${w.ep}" style="--c:${esc(m.coul || '#a39d91')}"/>`;
       const mid = at(w, w.len / 2), off = 9 * u + w.ep / 2;
       h += `<text class="re-dim" x="${mid.x + (w.horiz ? 0 : off)}" y="${mid.z + (w.horiz ? -off : 0)}" font-size="${11 * u}" ${w.horiz ? '' : `transform="rotate(-90 ${mid.x + off} ${mid.z})"`}>${round(w.len)}</text>`;
     }
@@ -747,6 +802,13 @@
       h += `<circle class="re-light ${l.type} ${isSel ? 'sel' : ''}" ${ref(l)} cx="${l.x}" cy="${l.z}" r="${Math.max(0.8, 5 * u)}" style="--c:${esc(l.coul)}"/>`;
     }
 
+    // objets restés hors de la salle après un changement de forme
+    for(const o of outside()){
+      if(o.x1 !== undefined) continue;                       // les cloisons sont déjà en rouge
+      if(o.w !== undefined) h += `<rect class="re-outmark" x="${o.x}" y="${o.z}" width="${o.w}" height="${o.d}"/>`;
+      else h += `<circle class="re-outmark" cx="${o.x}" cy="${o.z}" r="${Math.max(1.5, 9 * u)}"/>`;
+    }
+    h += plusH;
     // poignées de l'élément sélectionné
     if(S.sel?.kind === 'mur') for(const n of [1, 2]) h += `<circle class="re-end" data-re-end="${n}" cx="${sel['x' + n]}" cy="${sel['z' + n]}" r="${6 * u}"/>`;
     if(S.sel?.kind === 'element') for(const [c, x, z] of [['nw', sel.x, sel.z], ['ne', sel.x + sel.w, sel.z], ['sw', sel.x, sel.z + sel.d], ['se', sel.x + sel.w, sel.z + sel.d]])

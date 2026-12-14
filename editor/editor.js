@@ -486,18 +486,8 @@
     const svg = document.getElementById(`svg-${sel.floor.level}`);
     if(!svg) return;
     const r = sel.obj, u = unit(svg), s = 9 * u, b = 10 * u;   // tailles en pixels écran, quel que soit le zoom
-    // murs : poignée pour tirer chaque pan, + pour le couper en deux
-    const P = absPoly(r);
-    let wallsH = '';
-    P.forEach((a, i) => {
-      const c = P[(i + 1) % P.length], len = Math.abs(c[0] - a[0]) + Math.abs(c[1] - a[1]); if(!len) return;
-      const hz = a[1] === c[1], x = Math.min(a[0], c[0]), y = Math.min(a[1], c[1]);
-      if(r.contour) wallsH += `<rect class="ed-edge ed-wall ${hz ? 'ed-wall-h' : 'ed-wall-v'}" data-ed-handle="wall:${i}" x="${hz ? x : x - b / 2}" y="${hz ? y - b / 2 : y}" width="${hz ? len : b}" height="${hz ? b : len}"><title>Tirer ce mur</title></rect>`;
-      // le + se place juste à l'extérieur du mur, pour laisser le mur libre à saisir
-      const mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2, k = 16 * u;
-      const out = hz ? (insideRoom(r, mx - r.x, my - r.y + 0.5) ? -1 : 1) : (insideRoom(r, mx - r.x + 0.5, my - r.y) ? -1 : 1);
-      if(len > 30 * u) wallsH += `<g class="ed-mid ed-wplus" data-ed-wplus="${i}" transform="translate(${hz ? mx : mx + out * k} ${hz ? my + out * k : my}) scale(${u})"><title>Couper ce mur en deux</title><circle r="8"/><path d="M -4 0 H 4 M 0 -4 V 4"/></g>`;
-    });
+    // salle découpée : sa forme se modifie dans l'éditeur de salle, ici on la déplace seulement
+    const P = absPoly(r), wallsH = '';
     if(r.contour){
       let h = `<path class="ed-outline" d="${P.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ')} Z"/>` + wallsH;
       if(Ed.drag?.moved && Ed.drag.obj === r){
@@ -622,7 +612,11 @@
   const INSIDE = ['cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements'];
   const insideOf = (floor, id) => INSIDE.flatMap(arr => (floor[arr] || []).filter(o => o.salle === id).map(obj => ({arr, obj})));
   // Pour l'éditeur de salle (editor/room-editor.js) : mêmes modifications, même annulation, même enregistrement.
-  Ed.api = {remember, touch, undo, redo, status, isHere, get interiors(){ return INTERIOR_LABELS; }, addItem, removeItem, co: () => Co,
+  Ed.api = {remember, touch, undo, redo, status, isHere,
+    // forme des salles, modifiée depuis l'éditeur de salle
+    shape: {rawPoly: o => rawPoly(o), absPoly: o => absPoly(o), plus: (...a) => wallPlus(...a), drag: (...a) => wallDragMove(...a), finish(o){ finishContour(o); roomDoorsCache.clear(); touch(o); rerender(); refreshPanel(); },
+      rect(o){ if(!o.contour) return; remember(o); delete o.contour; touch(o); roomDoorsCache.clear(); rerender(); refreshPanel(); },
+      moved(){ roomDoorsCache.clear(); }}, get interiors(){ return INTERIOR_LABELS; }, addItem, removeItem, co: () => Co,
     chainLast(){ const h = Ed.history[Ed.history.length - 1]; if(h) h.chain = true; }, rerender: () => rerender(), save: () => openSave(),
     refresh(){ refreshBar(); rerender(); if(selected()) showForm(); else emptyInspector(); }};
 
@@ -773,8 +767,6 @@
       if(!cam && corr && corr !== selectedRoomId){ Ed.tap = () => selectCorr(corr); return; }
       if(!cam && !corr && other && other !== selectedRoomId && !on('[data-ed-handle],[data-ed-rot]')) return;
     }
-    const wp = on('[data-ed-wplus]');
-    if(wp){ e.stopPropagation(); const sel = selected(); if(sel?.kind === 'room') wallPlus(sel.floor, sel.obj, +wp.dataset.edWplus); return; }
     if(on('[data-ed-rot],[data-ed-cam]')) return camPointerDown(e, svg);
     if(on('[data-ed-corr],[data-ed-seg],[data-ed-end],[data-ed-mid],[data-ed-pt]')) return corrPointerDown(e, svg);
     if(!on('[data-ed-handle],.room-group,.door-group,.core-group')) Ed.idle = {x: e.clientX, y: e.clientY};   // clic dans le vide
@@ -1440,7 +1432,7 @@
   function shapeBlock(o){
     const shaped = !!o.contour;
     return `<div class="ed-wide ed-shape"><span>Forme : <b>${esc(shapeName(o))}</b>${shaped ? ` · emprise ${o.w} × ${o.h}` : ''}</span>
-      <span class="ed-hint">Sur la carte : <b>+</b> au milieu d’un mur pour le couper en deux, puis tire chaque morceau de mur pour former un L, un U, un décrochement…</span>
+      <span class="ed-hint">Dans l’<b>éditeur de salle</b> : <b>+</b> au milieu d’un mur pour le couper en deux, puis tire chaque morceau de mur pour former un L, un U, un décrochement…</span>
       ${shaped ? '<button class="ed-btn" data-ed-act="rect" title="Revenir au rectangle de l’emprise">Redevenir un rectangle</button>' : ''}</div>`;
   }
   const rawPoly = o => Array.isArray(o.contour) && o.contour.length >= 4 ? o.contour : roomPoly(o);   // avec les points superposés d'un mur coupé
@@ -1468,9 +1460,9 @@
     if(c.length <= 4) delete o.contour; else o.contour = c;
   }
   // + sur un mur : il est coupé en deux en son milieu (deux points superposés), prêts à être tirés
-  function wallPlus(floor, o, i){
+  function wallPlus(floor, o, i, sn = snap){
     const p = rawPoly(o).map(q => [...q]), a = p[i], b = p[(i + 1) % p.length];
-    const m = a[1] === b[1] ? [snap((a[0] + b[0]) / 2), a[1]] : [a[0], snap((a[1] + b[1]) / 2)];
+    const m = a[1] === b[1] ? [sn((a[0] + b[0]) / 2), a[1]] : [a[0], sn((a[1] + b[1]) / 2)];
     if((m[0] === a[0] && m[1] === a[1]) || (m[0] === b[0] && m[1] === b[1])){ status('Mur trop court pour être coupé.', 'warn'); return; }
     remember(o);
     o.contour = [...p.slice(0, i + 1), m, [...m], ...p.slice(i + 1)];
@@ -1493,7 +1485,8 @@
   }
   function wallDragMove(d, dx, dy){
     const r = d.obj, i = +d.mode.slice(5), abs = d.origAbs.map(q => [...q]), n = abs.length, a = abs[i], b = abs[(i + 1) % n];
-    if(a[1] === b[1]){ const y = snap(a[1] + dy); a[1] = y; b[1] = y; } else { const x = snap(a[0] + dx); a[0] = x; b[0] = x; }
+    const sn = d.snap || snap;
+    if(a[1] === b[1]){ const y = sn(a[1] + dy); a[1] = y; b[1] = y; } else { const x = sn(a[0] + dx); a[0] = x; b[0] = x; }
     if(!polyOk(abs)) return false;
     const xs = abs.map(q => q[0]), ys = abs.map(q => q[1]);
     if(Math.max(...xs) - Math.min(...xs) < 10 || Math.max(...ys) - Math.min(...ys) < 10) return false;
