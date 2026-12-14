@@ -602,7 +602,7 @@
   const INSIDE = ['cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements'];
   const insideOf = (floor, id) => INSIDE.flatMap(arr => (floor[arr] || []).filter(o => o.salle === id).map(obj => ({arr, obj})));
   // Pour l'éditeur de salle (editor/room-editor.js) : mêmes modifications, même annulation, même enregistrement.
-  Ed.api = {remember, touch, undo, redo, status, isHere, addItem, removeItem, co: () => Co,
+  Ed.api = {remember, touch, undo, redo, status, isHere, get interiors(){ return INTERIOR_LABELS; }, addItem, removeItem, co: () => Co,
     chainLast(){ const h = Ed.history[Ed.history.length - 1]; if(h) h.chain = true; }, rerender: () => rerender(), save: () => openSave(),
     refresh(){ refreshBar(); rerender(); if(selected()) showForm(); else emptyInspector(); }};
 
@@ -1721,10 +1721,6 @@
         + (high ? '' : field('Dimensions (texte)', 'dim', o.dim))
         + field('Un couloir traverse la salle', 'passage', o.passage, 'checkbox');
       mem = memberFields(o, true);
-      fic = field('Type d’aménagement', 'interior', o.interior || 'none', null, Object.entries(INTERIOR_LABELS))
-        + `<label class="ed-wide">Rôle (début de la fiche)<textarea rows="3" maxlength="800" data-ed-field="role" placeholder="${esc(getRoomPurpose(o, sel.floor))}">${esc(o.role)}</textarea></label>`
-        + `<label class="ed-wide">Consignes de construction<textarea rows="5" maxlength="3000" data-ed-field="fiche" placeholder="Ce que la fiche doit dire en plus : tailles, éléments à placer, ce qu’il ne faut pas faire…">${esc(o.fiche)}</textarea></label>`
-        + '<p class="ed-hint">Ces consignes passent en tête de la fiche, avant le texte généré. La fiche complète est en bas de l’inspecteur.</p>';
     } else {
       main = field('Nom court', 'badge', o.badge) + field('Accès requis', 'clr', o.clr)
         + `<div class="ed-wide">${field('Type', 'type', o.type, null, Object.entries(DOOR_TYPES).map(([k, t]) => [k, t.label]))}</div>`
@@ -1741,7 +1737,7 @@
       ${mem ? `<details class="ed-mem" ${Ed.mem ? 'open' : ''}><summary>Vue des membres</summary><div class="ed-grid2">${mem}</div></details>` : ''}
       <datalist id="ed-clr">${Object.entries(CLR).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</datalist>
       <div class="ed-actions">
-      ${sel.kind === 'room' ? '<button class="ed-btn ed-primary" data-ed-act="room-ed" title="Dessiner les cloisons et les portes de la salle">Éditeur de salle</button>' : ''}
+      ${sel.kind === 'room' ? '<button class="ed-btn ed-primary" data-ed-act="room-ed" title="Plan intérieur, étages, type d’aménagement, rôle et consignes de la fiche de construction">Éditeur de salle</button>' : ''}
       <button class="ed-btn" data-ed-act="dup" title="Ctrl+D">Dupliquer</button>
       <button class="ed-btn ed-danger" data-ed-act="del" title="Suppr">Supprimer</button></div></div>`;
     insp.insertAdjacentHTML('afterbegin', html);

@@ -374,11 +374,16 @@
   }
 
   // ---------------------------------------------------------------- Étages et ciel ouvert (réglages de la salle)
+  const DRAWN = () => Object.values(ARR).some(a => (S.floor[a] || []).some(o => o.salle === S.room.id));
   const purposeOf = r => { const had = r.role; delete r.role; const t = typeof getRoomPurpose === 'function' ? getRoomPurpose(r, S.floor) : ''; if(had !== undefined) r.role = had; return t; };
   const clearOf = () => LEVELS[String(S.floor.level)]?.clear;
   function setStoreys(list){ if(list.length > 1) S.room.etages = list; else delete S.room.etages; }
   function roomField(k, v){
     const r = S.room;
+    if(k === 'interior'){
+      if((r.interior || 'none') === v) return;
+      edit(r); r.interior = v; changed(r); api().refresh(); say('Type d’aménagement changé : la proposition de la fiche suit.', 'ok'); return;
+    }
     if(k === 'role' || k === 'fiche'){
       // rôle : le texte généré tant qu'on ne l'a pas réécrit ; vide = revenir au texte généré
       const val = v.trim(), gen = k === 'role' ? purposeOf(r) : '';
@@ -454,7 +459,7 @@
     const inp = e.target.closest('[data-re-f]'); if(!inp) return;
     const k = inp.dataset.reF;
     if(k === 'gap'){ S.lightGap = Math.max(2, +inp.value || 12); render(); return; }
-    if(k === 'ciel' || k === 'sh' || k === 'role' || k === 'fiche'){ roomField(k, inp.value); return; }
+    if(k === 'ciel' || k === 'sh' || k === 'role' || k === 'fiche' || k === 'interior'){ roomField(k, inp.value); return; }
     const o = S.sel?.obj; if(!alive(o)) return;
     const kind = S.sel.kind, wallOpen = kind === 'porte' || kind === 'fenetre';
     let v = inp.type === 'number' ? (inp.value === '' ? undefined : Number(inp.value)) : inp.value;
@@ -536,10 +541,11 @@
         : `<div class="ed-actions"><button class="ed-btn" data-re="addst">+ Étage au-dessus</button><button class="ed-btn" data-re="addlow">+ Sous-sol</button></div>
           ${LV.length > 1 || LO.length ? `<div class="ed-actions">${LV.length > 1 ? `<button class="ed-btn ed-danger" data-re="delst">Supprimer l’${STNAME(LV.length - 1).toLowerCase()}</button>` : ''}${LO.length ? `<button class="ed-btn ed-danger" data-re="dellow">Supprimer le ${STNAME(-LO.length).toLowerCase()}</button>` : ''}</div>` : ''}
           ${LO.length ? `<p class="ed-hint">Les sous-sols descendent dans l’espace du niveau du dessous (${LO.reduce((a, b) => a + b, 0)} / ${maxDepth(S.floor.level)} studs) : sur sa carte, l’emprise est réservée.</p>` : ''}`}`;
-    const texts = `<details class="re-texts" ${S.textsOpen ? 'open' : ''}><summary>Texte de la fiche</summary>
+    const texts = `<details class="re-texts" ${S.textsOpen ? 'open' : ''}><summary>Fiche de construction</summary>
+        ${api().interiors ? field('Type d’aménagement', 'interior', r.interior || 'none', null, Object.entries(api().interiors)) : ''}
         <label>À quoi sert la salle (rôle)<textarea rows="5" maxlength="800" data-re-f="role">${esc(r.role || purposeOf(r))}</textarea></label>
         <label>Consignes de l’équipe<textarea rows="4" maxlength="3000" data-re-f="fiche" placeholder="Ce que la fiche doit dire en plus : ambiance, détails, ce qu’il ne faut pas faire…">${esc(r.fiche)}</textarea></label>
-        <p class="ed-hint">${r.role ? 'Rôle réécrit par l’équipe. Efface le texte pour revenir au texte d’origine.' : 'Texte d’origine : modifie-le librement.'} L’agencement intérieur, lui, vient du plan.</p></details>`;
+        <p class="ed-hint">${r.role ? 'Rôle réécrit par l’équipe. Efface le texte pour revenir au texte d’origine.' : 'Texte d’origine : modifie-le librement.'} ${DRAWN() ? 'L’agencement vient du plan dessiné.' : 'Tant que rien n’est dessiné, la fiche propose un agencement d’après le type d’aménagement ; dès qu’un élément est dessiné, elle suit le plan.'}</p></details>`;
     return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}${texts}
       <ul class="re-facts"><li>${LV.length > 1 || LO.length ? `<b>${STNAME(S.et)}</b> : ` : ''}emprise <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li>
       <li>Cloisons : <b>${n('mur')}</b> · portes : <b>${n('porte')}</b> · fenêtres : <b>${n('fenetre')}</b></li>
