@@ -127,6 +127,30 @@ function openAirLines(r){
   return L;
 }
 
+// Cloisons et portes dessinées dans l'éditeur de salle (r.amenag), coordonnées depuis le coin nord-ouest.
+const WALL_NAME = {N: 'mur nord', S: 'mur sud', E: 'mur est', O: 'mur ouest'};
+function drawnLines(r){
+  const a = r.amenag; if(!a || (!a.murs?.length && !a.portes?.length)) return [];
+  const n = v => Math.round(v * 100) / 100;
+  const L = ['', 'CLOISONS ET PORTES DESSINÉES (prioritaires sur « pièces à cloisonner » ; X vers l’est et Z vers le sud depuis le coin nord-ouest intérieur, en studs)'];
+  const wall = ref => {
+    const outer = {N: [0, 0, r.w, 0], S: [0, r.h, r.w, r.h], O: [0, 0, 0, r.h], E: [r.w, 0, r.w, r.h]}[ref];
+    const m = !outer && (a.murs || []).find(w => w.id === ref); if(!outer && !m) return null;
+    const [x1, z1, x2, z2] = outer || [m.x1, m.z1, m.x2, m.z2], len = Math.hypot(x2 - x1, z2 - z1) || 1;
+    return {x1, z1, ux: (x2 - x1) / len, uz: (z2 - z1) / len};
+  };
+  for(const m of a.murs || []){
+    const len = n(Math.hypot(m.x2 - m.x1, m.z2 - m.z1));
+    L.push(`- Cloison ${m.id} : de (${n(m.x1)}, ${n(m.z1)}) à (${n(m.x2)}, ${n(m.z2)}), longueur ${len}, épaisseur ${m.ep ?? 1}, ${m.h ? `hauteur ${m.h}` : 'du sol au plafond'}, Material ${m.mat || 'Concrete'}${m.coul ? `, couleur ${m.coul}` : ''}`);
+  }
+  for(const d of a.portes || []){
+    const w = wall(d.mur); if(!w) continue;
+    const c = {x: n(w.x1 + w.ux * d.pos), z: n(w.z1 + w.uz * d.pos)};
+    L.push(`- Porte ${d.id} : dans ${WALL_NAME[d.mur] || 'la cloison ' + d.mur}, centrée en (${c.x}, ${c.z}), ${d.l} de large × ${d.h} de haut, ${d.type}${d.acces ? `, accès ${d.acces}` : ''}`);
+  }
+  return L;
+}
+
 // Règles de propreté : ce qui rend un build « brouillon » et doit être évité
 const CLEAN_RULES = [
   'Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.',
@@ -254,6 +278,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
     if(onWall) L.push(`- Contrôle « ${c.name || c.badge} » dans un mur de la salle : badge ${c.clr} (${c.type})`);
   }
   if(!doors.length && !r.passage) L.push('- Aucune porte calculée (emplacement réservé).');
+  for(const x of drawnLines(r)) L.push(x);
   // salles collées : murs mitoyens
   const near = floor.rooms.filter(o => o !== r && o.x <= r.x + r.w + 2 && o.x + o.w >= r.x - 2 && o.y <= r.y + r.h + 2 && o.y + o.h >= r.y - 2)
     .map(o => `${o.code || o.id} (${o.name.replace(/\n/g, ' ')})`);

@@ -457,7 +457,7 @@
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => { roomDoorsCache.clear(); window.renderAll(); });
   }
-  window.renderAll = function(){ baseRender(); if(Ed.on){ decorate(); refreshTool(); } };
+  window.renderAll = function(){ baseRender(); if(Ed.on){ decorate(); refreshTool(); } window.FoxRoomEditor?.changed(); };
   window.selectItem = function(id, kind){ baseSelect(id, kind); if(Ed.on){ showForm(); rerender(); } };
 
   const NS = 'http://www.w3.org/2000/svg';
@@ -581,6 +581,9 @@
     if(selected()) showForm(); else emptyInspector();
   }
   const undo = () => step(Ed.history, Ed.redo), redo = () => step(Ed.redo, Ed.history);
+  // Pour l'éditeur de salle (editor/room-editor.js) : mêmes modifications, même annulation, même enregistrement.
+  Ed.api = {remember, touch, undo, redo, status, isHere, rerender: () => rerender(), save: () => openSave(),
+    refresh(){ refreshBar(); rerender(); if(selected()) showForm(); else emptyInspector(); }};
 
   document.addEventListener('keydown', e => {
     if(!Ed.on) return;
@@ -1718,6 +1721,7 @@
       ${mem ? `<details class="ed-mem" ${Ed.mem ? 'open' : ''}><summary>Vue des membres</summary><div class="ed-grid2">${mem}</div></details>` : ''}
       <datalist id="ed-clr">${Object.entries(CLR).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</datalist>
       <div class="ed-actions">
+      ${sel.kind === 'room' ? '<button class="ed-btn ed-primary" data-ed-act="room-ed" title="Dessiner les cloisons et les portes de la salle">Éditeur de salle</button>' : ''}
       <button class="ed-btn" data-ed-act="dup" title="Ctrl+D">Dupliquer</button>
       <button class="ed-btn ed-danger" data-ed-act="del" title="Suppr">Supprimer</button></div></div>`;
     insp.insertAdjacentHTML('afterbegin', html);
@@ -1800,6 +1804,7 @@
   });
   document.addEventListener('click', e => {
     const b = e.target.closest?.('[data-ed-act]'); if(!b || !Ed.on) return;
+    if(b.dataset.edAct === 'room-ed'){ const sel = selected(); if(sel?.kind === 'room') window.FoxRoomEditor?.open(sel.floor, sel.obj); }
     if(b.dataset.edAct === 'dup') duplicateSelected();
     if(b.dataset.edAct === 'del') removeSelected();
   });
