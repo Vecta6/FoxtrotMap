@@ -399,3 +399,7 @@ body.re-open{overflow:hidden}
 .re-park{stroke:#e5e5e0;stroke-linecap:butt}
 .re-park-num{fill:#e5e5e0;text-anchor:middle;dominant-baseline:central;font-weight:700;pointer-events:none}
 .re-panel .ed-wide{grid-column:1/-1}
+/* Couvertures tactiques (modifiables) */
+.ed-cover{fill:transparent;stroke:transparent;stroke-width:6;vector-effect:non-scaling-stroke;cursor:move;pointer-events:all}
+.ed-cover:hover{stroke:rgba(148,163,184,.6)}
+.ed-cover.sel{stroke:#38bdf8;stroke-width:2;stroke-dasharray:5 3}

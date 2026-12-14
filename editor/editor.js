@@ -83,6 +83,7 @@
     ['vent', 'A', 'Conduit', 'Tracer un conduit d’aération', '<path d="M4 7h11v10H8" stroke-dasharray="3 2.5"/>'],
     ['door', 'P', 'Porte', 'Poser une porte ou un checkpoint sur un couloir', '<path d="M7 21V4h10v17M4 21h16M14 12v1.5"/>'],
     ['cam', 'K', 'Caméra', 'Poser une caméra', '<rect x="3" y="8" width="12" height="8" rx="1.5"/><path d="M15 12l6-3.5v7z"/>'],
+    ['cover', 'B', 'Couverture', 'Poser une couverture (bloc derrière lequel se mettre à l’abri)', '<rect x="4" y="9" width="16" height="6" rx="1.5"/><path d="M8 9v6M16 9v6"/>'],
   ];
   function mountToolbar(){
     const bar = document.createElement('div');
@@ -176,11 +177,12 @@
     if(t === 'room' || t === 'door') startPlacing(t);
     else if(t === 'corr' || t === 'vent') startDrawing(t === 'vent' ? 'vents' : 'corridors');
     else if(t === 'cam') startPlacingCam();
+    else if(t === 'cover'){ Ed.placingCov = true; document.body.classList.add('ed-drawing'); }
     refreshTool();
   }
   // L'outil actif se déduit de ce qui est en cours : poser un élément ramène tout seul à la sélection.
   function refreshTool(){
-    Ed.tool = Ed.drawing ? (Ed.drawing.arr === 'vents' ? 'vent' : 'corr') : Ed.placingCam ? 'cam' : Ed.placing || 'select';
+    Ed.tool = Ed.drawing ? (Ed.drawing.arr === 'vents' ? 'vent' : 'corr') : Ed.placingCam ? 'cam' : Ed.placingCov ? 'cover' : Ed.placing || 'select';
     Ed.rail.querySelectorAll('[data-ed-tool]').forEach(b => b.classList.toggle('active', b.dataset.edTool === Ed.tool));
     Ed.types.classList.toggle('open', Ed.on && Ed.tool === 'door');
     Ed.types.querySelectorAll('[data-ed-type]').forEach(b => b.classList.toggle('active', b.dataset.edType === Ed.doorType));
@@ -190,6 +192,7 @@
     const k = (key, what) => `<span><kbd>${key}</kbd> ${what}</span>`;
     if(Ed.tool === 'room') return '<b>Clique-glisse un rectangle pour dessiner la salle</b>' + k('Échap', 'annuler');
     if(Ed.tool === 'door') return '<b>Clique sur un couloir pour y poser la porte</b>' + k('Échap', 'annuler');
+    if(Ed.tool === 'cover') return '<b>Clique pour poser la couverture</b><span>20 × 6 studs, à régler ensuite</span>' + k('Échap', 'annuler');
     if(Ed.tool === 'cam') return '<b>Clique pour poser la caméra</b><span>elle se tourne vers le checkpoint le plus proche</span>' + k('Échap', 'annuler');
     if(Ed.tool === 'corr' || Ed.tool === 'vent') return (Ed.drawing.pts.length ? '<b>Clique chaque coude</b>' + k('Entrée', 'ou double-clic : terminer') : `<b>Clique le départ du ${Ed.tool === 'vent' ? 'conduit' : 'couloir'}</b>`) + k('Échap', 'annuler');
     const common = k('Flèches', 'déplacer') + k('Ctrl+D', 'dupliquer') + k('Suppr', 'supprimer') + k('Clic droit', 'plus d’actions');
@@ -219,7 +222,7 @@
   }
 
   // Le récapitulatif sert aussi de description proposée : enregistrer ne demande plus d'écrire.
-  const nameOf = (o, arr) => arr === 'rooms' ? `salle ${o.code || o.id}` : arr === 'doors' ? `porte ${o.badge}` : arr === 'cameras' ? `caméra ${o.label}` : arr === 'vents' ? 'conduit' : arr === 'cloisons' ? `cloison (${o.salle})` : arr === 'ouvertures' ? `porte intérieure (${o.salle})` : arr === 'fenetres' ? `fenêtre (${o.salle})` : arr === 'lumieres' ? `lumière (${o.salle})` : arr === 'elements' ? `élément (${o.salle})` : 'couloir';
+  const nameOf = (o, arr) => arr === 'rooms' ? `salle ${o.code || o.id}` : arr === 'doors' ? `porte ${o.badge}` : arr === 'cameras' ? `caméra ${o.label}` : arr === 'covers' ? 'couverture' : arr === 'vents' ? 'conduit' : arr === 'cloisons' ? `cloison (${o.salle})` : arr === 'ouvertures' ? `porte intérieure (${o.salle})` : arr === 'fenetres' ? `fenêtre (${o.salle})` : arr === 'lumieres' ? `lumière (${o.salle})` : arr === 'elements' ? `élément (${o.salle})` : 'couloir';
   function changeList(){
     const out = [], arrOf = o => Ed.meta.get(o)?.arr;
     const put = (verb, list) => {
@@ -522,6 +525,11 @@
       const floor = floorOf(lvl), obj = floor?.cameras?.[+idx];
       return obj ? {kind: 'cam', floor, obj} : null;
     }
+    if(id.startsWith('cov:')){
+      const [, lvl, idx] = id.split(':');
+      const floor = floorOf(lvl), obj = floor?.covers?.[+idx];
+      return obj ? {kind: 'cover', floor, obj} : null;
+    }
     if(id.startsWith('corr:')){
       const [, lvl, idx] = id.split(':');
       const floor = floorOf(lvl), obj = floor?.corridors?.[+idx];
@@ -685,7 +693,7 @@
     chamber: 'Chambre de confinement', cells: 'Bloc de cellules', brig: 'Cellules de détention', interrog: 'Interrogatoire', armory: 'Armurerie',
     range: 'Stand de tir', racks: 'Salle serveurs', pipes: 'Local technique', reactor: 'Réacteur', crates: 'Entrepôt', bunker: 'Bunker',
     arena: 'Arène', airlock: 'Sas', tower: 'Tour de guet', gate: 'Poste routier (plein air)', parking: 'Parking (plein air)', helipad: 'Héliport (plein air)'};
-  const ARR = {room: 'rooms', door: 'doors', corr: 'corridors', vent: 'vents', cam: 'cameras'};
+  const ARR = {room: 'rooms', door: 'doors', corr: 'corridors', vent: 'vents', cam: 'cameras', cover: 'covers'};
   const isPath = k => k === 'corr' || k === 'vent';
   const VENT_W = 4;                              // épaisseur d'un conduit pour le tracé (les conduits n'ont pas de largeur)
   const widthOf = o => +o.w || VENT_W;
@@ -693,9 +701,10 @@
     if(arr === 'corridors') return `corr:${floor.level}:${floor.corridors.indexOf(obj)}`;
     if(arr === 'vents') return `vent:${floor.level}:${floor.vents.indexOf(obj)}`;
     if(arr === 'cameras') return `cam:${floor.level}:${floor.cameras.indexOf(obj)}`;
+    if(arr === 'covers') return `cov:${floor.level}:${floor.covers.indexOf(obj)}`;
     return arr === 'doors' ? `door:${floor.level}:${floor.doors.indexOf(obj)}` : obj.id;
   }
-  function select(id, kind){ if(isPath(kind)) selectCorr(id); else if(kind === 'cam') selectCam(id); else selectItem(id, kind); }
+  function select(id, kind){ if(isPath(kind)) selectCorr(id); else if(kind === 'cam' || kind === 'cover') selectCam(id); else selectItem(id, kind); }
 
   function duplicateSelected(){
     const sel = selected(); if(!sel) return;
@@ -755,7 +764,7 @@
     Ed.idle = null;
     if(Ed.space) return;                       // Espace : on déplace la vue
     if(Ed.drawing) return corrPointerDown(e, svg);
-    if(Ed.placingCam) return camPointerDown(e, svg);
+    if(Ed.placingCam || Ed.placingCov) return camPointerDown(e, svg);
     if(Ed.placing) return placePointerDown(e, svg);
     const on = q => e.target.closest(q);
     if(on('[data-ed-issue]')) return;
@@ -767,7 +776,7 @@
       if(!cam && corr && corr !== selectedRoomId){ Ed.tap = () => selectCorr(corr); return; }
       if(!cam && !corr && other && other !== selectedRoomId && !on('[data-ed-handle],[data-ed-rot]')) return;
     }
-    if(on('[data-ed-rot],[data-ed-cam]')) return camPointerDown(e, svg);
+    if(on('[data-ed-rot],[data-ed-cam],[data-ed-cover],[data-ed-covrs]')) return camPointerDown(e, svg);
     if(on('[data-ed-corr],[data-ed-seg],[data-ed-end],[data-ed-mid],[data-ed-pt]')) return corrPointerDown(e, svg);
     if(!on('[data-ed-handle],.room-group,.door-group,.core-group')) Ed.idle = {x: e.clientX, y: e.clientY};   // clic dans le vide
     const handle = e.target.closest('[data-ed-handle]');
@@ -1590,7 +1599,7 @@
   function selectCam(id){
     selectedRoomId = id;
     const sel = selected(), insp = document.getElementById('inspector');
-    if(sel && insp) insp.innerHTML = `<h3>Caméra</h3><p class="ed-hint">Niveau ${esc(sel.floor.level)} · ${esc(sel.obj.label || '')}</p>`;
+    if(sel && insp) insp.innerHTML = sel.kind === 'cover' ? `<h3>Couverture</h3><p class="ed-hint">Niveau ${esc(sel.floor.level)} · bloc tactique</p>` : `<h3>Caméra</h3><p class="ed-hint">Niveau ${esc(sel.floor.level)} · ${esc(sel.obj.label || '')}</p>`;
     showForm(); rerender();
   }
 
@@ -1600,14 +1609,24 @@
     rerender();
   }
   function cancelPlacingCam(){
-    if(!Ed.placingCam) return;
-    Ed.placingCam = false; document.body.classList.remove('ed-drawing');
+    if(!Ed.placingCam && !Ed.placingCov) return;
+    Ed.placingCam = false; Ed.placingCov = false; document.body.classList.remove('ed-drawing');
   }
   function camPointerDown(e, svg){
     const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e), t = e.target;
     if(Ed.placingCam){
       e.stopPropagation(); cancelPlacingCam();
       return createCam(floor, p);
+    }
+    if(Ed.placingCov){ e.stopPropagation(); cancelPlacingCam(); refreshTool(); return createCover(floor, p); }
+    // couverture : déplacer, ou tirer son coin pour la redimensionner
+    const cv = t.closest('[data-ed-cover]'), rs = t.closest('[data-ed-covrs]');
+    if(cv || rs){
+      e.stopPropagation();
+      if(cv && cv.getAttribute('data-ed-cover') !== selectedRoomId) selectCam(cv.getAttribute('data-ed-cover'));
+      const sel = selected(); if(sel?.kind !== 'cover') return;
+      Ed.drag = {type: 'cam', kind: rs ? 'size' : 'move', svgId: svg.id, obj: sel.obj, start: p, orig: {x: sel.obj.x, y: sel.obj.y, w: sel.obj.w, h: sel.obj.h}, moved: false};
+      return;
     }
     const rot = t.closest('[data-ed-rot]'), cam = t.closest('[data-ed-cam]');
     if(!rot && !cam) return;
@@ -1630,11 +1649,22 @@
     selectCam(idOf(floor, 'cameras', obj));
     status(`${label} posée${near ? `, tournée vers ${near.badge}` : ''}.`, 'ok');
   }
+  function createCover(floor, p){
+    const obj = {x: snap(p.x - 10), y: snap(p.y - 3), w: 20, h: 6};
+    (floor.covers ||= []).push(obj);
+    Ed.meta.set(obj, {file: fileOfFloor(floor), floor, arr: 'covers', added: true});
+    Ed.added.add(obj);
+    push({type: 'add', obj, floor, arr: 'covers'});
+    refreshBar();
+    selectCam(idOf(floor, 'covers', obj));
+    status('Couverture posée : glisse-la, ou tire son coin pour la redimensionner.', 'ok');
+  }
   function camDragMove(d, p){
     const dx = p.x - d.start.x, dy = p.y - d.start.y;
     if(!d.moved){ if(Math.hypot(dx, dy) < 3) return; d.moved = true; remember(d.obj); }
     const k = d.obj;
     if(d.kind === 'move'){ k.x = snap(d.orig.x + dx); k.y = snap(d.orig.y + dy); }
+    else if(d.kind === 'size'){ k.w = Math.max(2, snap(d.orig.w + dx)); k.h = Math.max(2, snap(d.orig.h + dy)); }
     else {
       const a = Math.atan2(p.y - k.y, p.x - k.x) * 180 / Math.PI;
       k.deg = ((Math.round(a / 5) * 5) % 360 + 360) % 360;
@@ -1659,6 +1689,11 @@
         const ok = (floor.cameras || []).some(k => films(k, d));
         h += `<circle class="ed-cov ${ok ? 'ok' : 'ko'}" cx="${d.x}" cy="${d.y}" r="${Math.max(14, 11 * u)}"><title>${esc(d.badge)} : ${ok ? 'filmé' : 'non filmé'}</title></circle>`;
       }
+      (floor.covers || []).forEach((c, i) => {
+        const id = `cov:${floor.level}:${i}`, isSel = id === selectedRoomId;
+        h += `<rect class="ed-cover ${isSel ? 'sel' : ''}" data-ed-cover="${id}" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="${c.round ? 6 : 2}"><title>Couverture ${c.w} × ${c.h}</title></rect>`;
+        if(isSel) h += `<rect class="ed-handle" data-ed-covrs="1" x="${c.x + c.w - 4.5 * u}" y="${c.y + c.h - 4.5 * u}" width="${9 * u}" height="${9 * u}" style="cursor:nwse-resize"/>`;
+      });
       (floor.cameras || []).forEach((k, i) => {
         const id = `cam:${floor.level}:${i}`, isSel = id === selectedRoomId;
         h += `<g class="ed-cam ${isSel ? 'sel' : ''}" data-ed-cam="${id}"><title>${esc(k.label || 'Caméra')}</title><circle cx="${k.x}" cy="${k.y}" r="${8 * u}"/></g>`;
@@ -1783,10 +1818,15 @@
     insp.querySelector('.ed-form')?.remove();
     const sel = selected(); if(!sel) return;
     const o = sel.obj, isNew = Ed.added.has(o);
-    const what = {room: 'Salle', door: 'Porte', corr: 'Couloir', vent: 'Conduit', cam: 'Caméra'}[sel.kind];
+    const what = {room: 'Salle', door: 'Porte', corr: 'Couloir', vent: 'Conduit', cam: 'Caméra', cover: 'Couverture'}[sel.kind];
     const title = {room: o.code && o.code !== o.id ? `${o.code} (${o.id})` : o.id, door: o.badge, cam: (o.label || '').split(' ')[0]}[sel.kind] || '';
     let main = '', adv = '', mem = '', fic = '';
-    if(sel.kind === 'cam'){
+    if(sel.kind === 'cover'){
+      main = field('Largeur', 'w', o.w, 'number') + field('Profondeur', 'h', o.h, 'number')
+        + field('Coins arrondis', 'round', !!o.round, 'checkbox')
+        + '<p class="ed-hint ed-wide">Bloc tactique (caisses, barricade, véhicule garé…) derrière lequel on se met à couvert. Glisse-le sur la carte ; le carré du coin le redimensionne.</p>';
+      adv = field('Position X', 'x', o.x, 'number') + field('Position Y', 'y', o.y, 'number');
+    } else if(sel.kind === 'cam'){
       const seen = camTargets(sel.floor, o);
       main = field('Nom', 'label', o.label, 'textarea')
         + field('Orientation (°)', 'deg', o.deg, 'number')
@@ -1962,7 +2002,7 @@
     }
     const sel = selected();
     if(sel){
-      if(sel.kind !== 'corr') items.push([sel.kind === 'vent' ? 'Renommer le conduit' : sel.kind === 'cam' ? 'Renommer la caméra' : sel.kind === 'door' ? 'Renommer la porte' : 'Renommer la salle', () => focusField({room: 'name', door: 'badge', vent: 'label', cam: 'label'}[sel.kind])]);
+      if(sel.kind !== 'corr' && sel.kind !== 'cover') items.push([sel.kind === 'vent' ? 'Renommer le conduit' : sel.kind === 'cam' ? 'Renommer la caméra' : sel.kind === 'door' ? 'Renommer la porte' : 'Renommer la salle', () => focusField({room: 'name', door: 'badge', vent: 'label', cam: 'label'}[sel.kind])]);
       items.push(['Dupliquer', duplicateSelected, 'Ctrl+D'], ['Supprimer', removeSelected, 'Suppr', true]);
     }
     const m = document.createElement('div'); m.className = 'ed-menu'; m.setAttribute('role', 'menu');

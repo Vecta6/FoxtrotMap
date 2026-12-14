@@ -4,7 +4,7 @@
 // celles des autres.
 (function(root){
   'use strict';
-  const ARRS = ['rooms', 'doors', 'corridors', 'vents', 'cameras', 'cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements'];
+  const ARRS = ['rooms', 'doors', 'corridors', 'vents', 'cameras', 'covers', 'cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements'];
   // Change avec ARRS : un onglet resté ouvert avec l'ancien code est refusé (il effacerait ce qu'il ne connaît pas).
   const PROTO = 2;
   const clone = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
