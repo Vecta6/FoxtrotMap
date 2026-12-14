@@ -374,3 +374,4 @@ body.re-open{overflow:hidden}
 .re-amb-row input[type=color]{height:28px;padding:1px}
 .re-chks{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:8px 0}
 .re-panel label.re-chk{flex-direction:row;align-items:center;gap:6px;color:#cfd6d7}.re-chk input{width:auto}
+.re-brief[hidden]{display:none}
