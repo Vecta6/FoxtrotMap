@@ -21,7 +21,35 @@ let fullscreenLevel = null;
 let fsInspectorOpen = false;
 const zoomState = {0:{s:1,x:0,y:0}, '-1':{s:1,x:0,y:0}, '-2':{s:1,x:0,y:0}, '-3':{s:1,x:0,y:0}, 'mtf':{s:1,x:0,y:0}};
 
-function drawInterior(r){
+// Intérieur dessiné dans l'éditeur de salle : le vrai plan remplace le pictogramme.
+function drawDrawnInterior(r, floor){
+  const murs = (floor.cloisons || []).filter(m => m.salle === r.id), portes = (floor.ouvertures || []).filter(d => d.salle === r.id);
+  if(!murs.length && !portes.length) return null;
+  const wall = ref => {
+    const o = {N: [0, 0, r.w, 0], S: [0, r.h, r.w, r.h], O: [0, 0, 0, r.h], E: [r.w, 0, r.w, r.h]}[ref];
+    const m = !o && murs.find(w => w.id === ref); if(!o && !m) return null;
+    const [x1, z1, x2, z2] = o || [m.x1, m.z1, m.x2, m.z2], len = Math.hypot(x2 - x1, z2 - z1) || 1;
+    return {x1: r.x + x1, y1: r.y + z1, ux: (x2 - x1) / len, uy: (z2 - z1) / len, len, ep: o ? 2 : (m.ep || 1), outer: !!o};
+  };
+  const pt = (w, t) => [w.x1 + w.ux * t, w.y1 + w.uy * t];
+  let g = '<g class="drawn-interior" pointer-events="none">';
+  for(const m of murs){
+    const w = wall(m.id), cuts = portes.filter(d => d.mur === m.id).map(d => [d.pos - d.l / 2, d.pos + d.l / 2]).sort((a, b) => a[0] - b[0]);
+    let s = 0, d = '';
+    for(const [c0, c1] of [...cuts, [w.len, w.len]]){ if(c0 > s){ const [ax, ay] = pt(w, s), [bx, by] = pt(w, c0); d += `M ${ax} ${ay} L ${bx} ${by} `; } s = Math.max(s, c1); }
+    g += `<path d="${d}" stroke="${m.coul || '#cfc8b8'}" stroke-width="${Math.max(1.5, w.ep)}" stroke-linecap="square" fill="none" opacity="0.85"/>`;
+  }
+  for(const dr of portes){
+    const w = wall(dr.mur); if(!w) continue;
+    const [cx, cy] = pt(w, dr.pos), horiz = w.uy === 0, t = w.ep + 2.5;
+    g += `<rect x="${cx - (horiz ? dr.l / 2 : t / 2)}" y="${cy - (horiz ? t / 2 : dr.l / 2)}" width="${horiz ? dr.l : t}" height="${horiz ? t : dr.l}" fill="#3b82f6" opacity="0.9"/>`;
+  }
+  return g + '</g>';
+}
+
+function drawInterior(r, floor){
+  const drawn = floor && drawDrawnInterior(r, floor);
+  if(drawn) return drawn;
   const {x, y, w, h, interior} = r;
   let g = '<g opacity="0.48" pointer-events="none">';
   if(interior === 'blind_cell'){
@@ -176,7 +204,7 @@ function renderSVG(floor){
 
       out += `<g class="room-group ${dimmedClass} ${selClass}" data-room="${r.id}">
         <rect class="room-box" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.8" ${dashAttr}/>
-        ${drawInterior(r)}
+        ${drawInterior(r, floor)}
         <rect x="${r.x+4}" y="${r.y+4}" width="${Math.min(50, r.w-8)}" height="14" rx="3" fill="rgba(0,0,0,0.55)"/>
         <text x="${r.x+8}" y="${r.y+13.5}" fill="${pal.stroke}" font-size="${r.w<70?7.2:8.2}" font-weight="700">${r.code}</text>
         ${r.w >= 70 ? `<text x="${r.x+r.w-6}" y="${r.y+13.5}" text-anchor="end" fill="#e2e8f0" font-size="7.8" font-weight="700">${r.clr}</text>` : `<text x="${cx}" y="${r.y+r.h-5}" text-anchor="middle" fill="#e2e8f0" font-size="7.2" font-weight="700">${r.clr}</text>`}`;
