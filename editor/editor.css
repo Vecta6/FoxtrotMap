@@ -33,7 +33,7 @@ body.ed-on .room-group,body.ed-on .door-group{cursor:move}
   border:1px solid var(--border);border-radius:6px;padding:5px 7px;width:100%;resize:vertical}
 .ed-form input:focus,.ed-form select:focus,.ed-form textarea:focus{outline:none;border-color:var(--accent)}
 .ed-form input:disabled{opacity:.6}
-.ed-actions{display:flex;gap:8px;margin-top:12px}
+.ed-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 
 /* Résultat de validation */
 .ed-issues{position:fixed;left:16px;bottom:80px;z-index:1000;width:min(460px,calc(100vw - 32px));max-height:45vh;display:flex;flex-direction:column;
@@ -395,3 +395,4 @@ body.re-open{overflow:hidden}
 .re-wall.re-out{stroke:#ef4444 !important}
 .re-outmark{fill:rgba(239,68,68,.25);stroke:#ef4444;stroke-width:.6;stroke-dasharray:1.5 1;pointer-events:none}
 .re-facts .re-warn{color:#fca5a5}
+.ed-form{min-width:0;overflow-wrap:anywhere}
