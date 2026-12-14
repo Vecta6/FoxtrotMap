@@ -152,7 +152,7 @@ function openAirLines(r){
   L.push('- Marquages au sol : Material SmoothPlastic, blanc RGB 235, 235, 230 ou jaune RGB 230, 190, 40, épaisseur 0.1 stud');
   L.push('');
   L.push('À NE PAS FAIRE');
-  L.push('- AUCUN toit, plafond ni grand mur au-dessus ou autour de l’emprise : c’est une zone à ciel ouvert.');
+  L.push('- Pas de toit, de plafond ni de grand mur qui couvre ou enferme la zone : c’est une zone à ciel ouvert. Seuls les bâtiments listés ci-dessus ont leurs propres murs et leur toit.');
   L.push('- Aucun autre bâtiment que ceux listés ci-dessus, et pas plus grands que les tailles indiquées.');
   L.push('- Ne pas laisser de grande surface vide : répartir caisses, plots, barrières, panneaux et véhicules de décor entre les éléments.');
   return L;
