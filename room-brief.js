@@ -222,11 +222,14 @@ function drawnStorey(floor, r, et, suffix){
     for(const l of a.lumieres) L.push(`- Lumière ${l.id} (${LIGHT_NAME[l.type] || l.type}) en (${n(l.x)}, ${n(l.z)}) : couleur ${l.coul}, Brightness ${l.int}, Range ${l.portee}${l.type === 'alerte' ? ' — éteinte par défaut, s’allume en alerte' : ''}`);
   }
   if(a.elements.length){
-    L.push('', `ÉLÉMENTS DESSINÉS${suffix} (rectangle donné par son coin nord-ouest et sa taille, posé au sol)`);
+    L.push('', `ÉLÉMENTS DESSINÉS${suffix} (rectangle : coin nord-ouest et taille ; rond : centre et diamètre ; posé au sol)`);
     for(const e of a.elements){
       const what = e.nom ? `${EL_NAME[e.type] || e.type} « ${e.nom} »` : (EL_NAME[e.type] || e.type);
       const extra = e.type === 'escalier' ? `, monte de ${e.h} studs vers le ${DIR_NAME[e.dir || 'N']}, marches de 1 stud de haut` : e.type === 'pilier' ? `, ${e.h ? 'hauteur ' + e.h : 'du sol au plafond'}` : `, hauteur ${e.h}`;
-      L.push(`- ${what} ${e.id} : coin (${n(e.x)}, ${n(e.z)}), ${n(e.w)} × ${n(e.d)} studs${extra}`);
+      if(e.forme === 'rond'){
+        const c = `centre (${n(e.x + e.w / 2)}, ${n(e.z + e.d / 2)})`;
+        L.push(`- ${what} ${e.id} (rond) : ${c}, ${e.w === e.d ? `cylindre de ${n(e.w)} studs de diamètre` : `ovale de ${n(e.w)} × ${n(e.d)} studs (cylindre étiré)`}${extra} — Part de forme Cylinder tourné de 90° pour que son axe soit vertical`);
+      } else L.push(`- ${what} ${e.id} : coin (${n(e.x)}, ${n(e.z)}), ${n(e.w)} × ${n(e.d)} studs${extra}`);
     }
   }
   return L;

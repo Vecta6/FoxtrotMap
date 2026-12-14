@@ -34,7 +34,10 @@ function drawDrawnInterior(r, floor){
   };
   const pt = (w, t) => [w.x1 + w.ux * t, w.y1 + w.uy * t];
   let g = '<g class="drawn-interior" pointer-events="none">';
-  for(const e of els) g += `<rect x="${r.x + e.x}" y="${r.y + e.z}" width="${e.w}" height="${e.d}" fill="${e.type === 'escalier' ? '#6b5d44' : '#46505a'}" fill-opacity="0.55" stroke="#9aa3a8" stroke-width="0.4"/>`;
+  for(const e of els){
+    const st = `fill="${e.type === 'escalier' ? '#6b5d44' : '#46505a'}" fill-opacity="0.55" stroke="#9aa3a8" stroke-width="0.4"`;
+    g += e.forme === 'rond' ? `<ellipse cx="${r.x + e.x + e.w / 2}" cy="${r.y + e.z + e.d / 2}" rx="${e.w / 2}" ry="${e.d / 2}" ${st}/>` : `<rect x="${r.x + e.x}" y="${r.y + e.z}" width="${e.w}" height="${e.d}" ${st}/>`;
+  }
   for(const m of murs){
     const w = wall(m.id), cuts = portes.filter(d => d.mur === m.id).map(d => [d.pos - d.l / 2, d.pos + d.l / 2]).sort((a, b) => a[0] - b[0]);
     let s = 0, d = '';

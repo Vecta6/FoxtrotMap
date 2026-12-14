@@ -504,6 +504,8 @@
     else o[k] = v;
     // nouveau type : réglages par défaut qui vont avec, tant qu'on n'y a pas touché
     if(kind === 'lumiere' && k === 'type' && Object.values(LIGHT_COLORS).includes(inp.dataset.was)) o.coul = LIGHT_COLORS[v];
+    if(kind === 'element' && k === 'type' && v === 'escalier') delete o.forme;
+    if(kind === 'element' && k === 'forme' && v !== 'rond') delete o.forme;
     if(kind === 'element' && k === 'type'){ o.h = v === 'escalier' ? height() : (EL_HEIGHT[v] || o.h); if(v === 'escalier' && !o.dir) o.dir = 'N'; if(v !== 'escalier') delete o.dir; }
     if(kind === 'element'){ o.w = Math.min(o.w, S.room.w - o.x); o.d = Math.min(o.d, S.room.h - o.z); }
     changed(o); api().refresh();
@@ -514,6 +516,10 @@
   }
   const delBtn = what => `<div class="ed-actions"><button class="ed-btn ed-danger" data-re="del" title="Suppr">Supprimer ${what}</button></div>`;
   const wallName = ref => ref.length === 1 ? SIDE_NAME[ref] : 'la cloison ' + esc(ref);
+  // Un élément rond est l'ellipse inscrite dans son rectangle
+  const elShape = (el, cls, extra = '') => el.forme === 'rond'
+    ? `<ellipse class="${cls}" ${extra} cx="${el.x + el.w / 2}" cy="${el.z + el.d / 2}" rx="${el.w / 2}" ry="${el.d / 2}"/>`
+    : `<rect class="${cls}" ${extra} x="${el.x}" y="${el.z}" width="${el.w}" height="${el.d}"/>`;
   function panel(){
     const r = S.room, H = height(), o = S.sel?.obj, kind = S.sel?.kind;
     if(kind === 'mur'){
@@ -552,7 +558,7 @@
         <div class="ed-grid2">${field('Type', 'type', o.type, null, Object.entries(EL_TYPES))}${field('Nom', 'nom', o.nom, 'text', null, 'placeholder="ex. bureau, casier…"')}
         ${field('Largeur (X)', 'w', o.w)}${field('Profondeur (Z)', 'd', o.d)}
         ${field(o.type === 'escalier' ? 'Hauteur montée' : o.type === 'pilier' ? 'Hauteur (vide : plafond)' : 'Hauteur', 'h', o.h)}
-        ${o.type === 'escalier' ? field('Monte', 'dir', o.dir, null, DIRS) : '<span></span>'}
+        ${o.type === 'escalier' ? field('Monte', 'dir', o.dir, null, DIRS) : field('Forme', 'forme', o.forme || 'rect', null, [['rect', 'Rectangle'], ['rond', 'Rond / ovale']])}
         ${field('X', 'x', o.x)}${field('Z', 'z', o.z)}</div>${delBtn('l’élément')}`;
     }
     const n = k => list(k).length, LV = levels(), LO = lows(), canSky = canOpenSky(S.floor.level);
@@ -664,12 +670,12 @@
     // l'étage du dessous, en transparence, pour caler escaliers et cloisons
     const nb = S.et > 0 ? S.et - 1 : S.et + 1;
     if(S.et) for(const m of list('mur', nb)) h += `<line class="re-below" x1="${m.x1}" y1="${m.z1}" x2="${m.x2}" y2="${m.z2}" stroke-width="${m.ep || 1}"/>`;
-    if(S.et) for(const el of list('element', nb)) h += `<rect class="re-below-el" x="${el.x}" y="${el.z}" width="${el.w}" height="${el.d}"/>`;
+    if(S.et) for(const el of list('element', nb)) h += elShape(el, 're-below-el');
     // éléments (sous les murs)
     for(const el of list('element')){
       const peer = others.get(el), isSel = sel === el;
       if(peer) h += `<rect class="re-peer" x="${el.x - 2 * u}" y="${el.z - 2 * u}" width="${el.w + 4 * u}" height="${el.d + 4 * u}" fill="${peer.color}"/>` + tag(el.x, el.z - 2 * u, peer);
-      h += `<rect class="re-el ${el.type} ${isSel ? 'sel' : ''}" ${ref(el)} x="${el.x}" y="${el.z}" width="${el.w}" height="${el.d}"/>`;
+      h += elShape(el, `re-el ${el.type} ${isSel ? 'sel' : ''}`, ref(el));
       if(el.type === 'escalier'){
         const vert = el.dir === 'N' || el.dir === 'S', n = Math.max(2, Math.floor((vert ? el.d : el.w) / 1.5));
         for(let i = 1; i < n; i++){
