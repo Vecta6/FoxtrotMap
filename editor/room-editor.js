@@ -528,7 +528,7 @@
   }
 
   // ---------------------------------------------------------------- Réglages
-  const NUM_MIN = {a0: -720, a1: -720, ep: 0.2, h: 0, l: 0.5, pos: 0, alt: 0, int: 0, portee: 1, w: 0.5, d: 0.5, x: 0, z: 0};
+  const NUM_MIN = {pl: 4, num: 1, a0: -720, a1: -720, ep: 0.2, h: 0, l: 0.5, pos: 0, alt: 0, int: 0, portee: 1, w: 0.5, d: 0.5, x: 0, z: 0};
   function onField(e){
     const inp = e.target.closest('[data-re-f]'); if(!inp) return;
     const k = inp.dataset.reF;
@@ -612,6 +612,12 @@
         <div class="ed-grid2">${field('Type', 'type', o.type, null, Object.entries(EL_TYPES))}${field('Nom', 'nom', o.nom, 'text', null, 'placeholder="ex. bureau, casier…"')}
         ${field('Largeur (X)', 'w', o.w)}${field('Profondeur (Z)', 'd', o.d)}
         ${field(o.type === 'escalier' ? 'Hauteur montée' : o.type === 'pilier' ? 'Hauteur (vide : plafond)' : 'Hauteur', 'h', o.h)}
+        ${o.type === 'parking' ? (() => { const g = (o.forme === 'rond' || o.forme === 'arc') ? null : parkingGeom(o), hz = o.w >= o.d;
+            return `${field('Largeur d’une place', 'pl', o.pl ?? 10)}${field('Rangées', 'rang', o.rang ?? '1', null, [['1', 'Une rangée'], ['2', 'Deux, dos à dos']])}
+            ${field('Places', 'ang', o.ang ?? '90', null, [['90', 'Droites'], ['60', 'En épi 60°'], ['45', 'En épi 45°']])}
+            ${String(o.rang) === '2' ? '<span></span>' : field('Entrée', 'ent', o.ent ?? (hz ? 'S' : 'E'), null, hz ? [['S', 'Côté sud'], ['N', 'Côté nord']] : [['E', 'Côté est'], ['O', 'Côté ouest']])}
+            ${field('N° de la 1re place (vide : sans)', 'num', o.num)}${field('Places réservées', 'res', o.res, 'text', null, 'placeholder="ex. 1-2 blindés, 5 officier"')}
+            ${g ? `<p class="ed-hint ed-wide">${g.total} place(s) de ${round(g.pl)} × ${round(g.depth)} studs.</p>` : ''}`; })() : ''}
         ${o.type === 'escalier' ? field('Monte', 'dir', o.dir, null, DIRS) : field('Forme', 'forme', o.forme || 'rect', null, [['rect', 'Rectangle'], ['rond', 'Rond / ovale'], ['arc', 'Arc de cercle']])}
         ${o.forme === 'arc' ? `${field('Début (°)', 'a0', o.a0 ?? -90)}${field('Fin (°)', 'a1', o.a1 ?? 90)}${field('Épaisseur (vide : plein)', 'ep', o.ep)}<span></span>` : ''}
         ${field('X', 'x', o.x)}${field('Z', 'z', o.z)}</div>${o.forme === 'arc' ? '<p class="ed-hint">L’arc suit l’ovale du rectangle. 0° = nord, 90° = est. Ex. : −90 à 90 = moitié nord ; 90 à 270 = moitié sud ; 0 à 360 = anneau complet.</p>' : ''}${delBtn('l’élément')}`;
@@ -732,13 +738,9 @@
       if(peer) h += `<rect class="re-peer" x="${el.x - 2 * u}" y="${el.z - 2 * u}" width="${el.w + 4 * u}" height="${el.d + 4 * u}" fill="${peer.color}"/>` + tag(el.x, el.z - 2 * u, peer);
       h += elShape(el, `re-el ${el.type} ${isSel ? 'sel' : ''}`, ref(el));
       if(el.type === 'parking' && el.forme !== 'rond' && el.forme !== 'arc'){
-        // une place tous les 10 studs le long du grand côté
-        const long = el.w >= el.d, n = Math.max(1, Math.round((long ? el.w : el.d) / 10));
-        for(let i = 1; i < n; i++){
-          const t = i / n;
-          h += long ? `<line class="re-step re-park" x1="${el.x + el.w * t}" x2="${el.x + el.w * t}" y1="${el.z}" y2="${el.z + el.d}" stroke-width="0.5"/>`
-                    : `<line class="re-step re-park" y1="${el.z + el.d * t}" y2="${el.z + el.d * t}" x1="${el.x}" x2="${el.x + el.w}" stroke-width="0.5"/>`;
-        }
+        const g = parkingGeom(el), fs = Math.min(g.pl * 0.45, g.depth * 0.3);
+        for(const [x1, z1, x2, z2] of g.lines) h += `<line class="re-park" x1="${x1}" y1="${z1}" x2="${x2}" y2="${z2}" stroke-width="0.5"/>`;
+        for(const p of g.spots) if(p.num) h += `<text class="re-park-num" x="${p.x}" y="${p.z}" font-size="${fs}">${p.num}</text>`;
       }
       if(el.type === 'escalier'){
         const vert = el.dir === 'N' || el.dir === 'S', n = Math.max(2, Math.floor((vert ? el.d : el.w) / 1.5));
@@ -751,7 +753,7 @@
         h += `<line class="re-arrow" x1="${cx - a[0] * L}" y1="${cz - a[1] * L}" x2="${cx + a[0] * L}" y2="${cz + a[1] * L}" stroke-width="${2 * u}" marker-end="url(#re-arr)"/>`;
       }
       const label = el.nom || EL_TYPES[el.type] || el.type, fs = Math.min(11 * u, el.d * 0.4, el.w / Math.max(4, label.length) * 1.6);
-      if(fs > 3 * u) h += `<text class="re-el-label" x="${el.x + el.w / 2}" y="${el.z + el.d / 2}" font-size="${fs}">${esc(label)}</text>`;
+      if(fs > 3 * u && (el.type !== 'parking' || el.nom)) h += `<text class="re-el-label" x="${el.x + el.w / 2}" y="${el.z + el.d / 2}" font-size="${fs}">${esc(label)}</text>`;
     }
     h = h.replace('</defs>', `<marker id="re-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#facc15"/></marker></defs>`);
 

@@ -167,6 +167,31 @@ function skyLines(r){
     '- Éclairage par projecteurs sur mâts ou en façade, pas de réglettes au plafond.'];
 }
 
+// Places de parking (élément type 'parking') : rangée simple ou double, places droites ou en épi.
+//   pl : largeur d'une place (10) · rang : 1 ou 2 (dos à dos) · ang : 90, 60 ou 45 · ent : côté d'entrée d'une rangée simple
+//   num : numéro de la première place (vide : sans numéros) · res : places réservées (texte libre)
+// Rend les lignes à peindre et le centre de chaque place, en coordonnées de la salle.
+function parkingGeom(e){
+  const horiz = e.w >= e.d, L = horiz ? e.w : e.d, Sd = horiz ? e.d : e.w;
+  const rows = Number(e.rang) === 2 ? 2 : 1, depth = Sd / rows, ang = [90, 60, 45].includes(Number(e.ang)) ? Number(e.ang) : 90;
+  const pl = Math.max(4, Number(e.pl) || 10), rad = ang * Math.PI / 180, step = pl / Math.sin(rad), dc = ang === 90 ? 0 : depth / Math.tan(rad);
+  const n = Math.max(0, Math.floor((L - dc) / step + 1e-6)), off = (L - dc - n * step) / 2;
+  const P = (u, v) => horiz ? [e.x + u, e.z + v] : [e.x + v, e.z + u];
+  // côté d'entrée d'une rangée simple : sud (ou est) par défaut
+  const entFar = rows === 1 ? !(horiz ? e.ent === 'N' : e.ent === 'O') : null;
+  const lines = [], spots = [];
+  let k = Number(e.num) || 0;
+  for(let r = 0; r < rows; r++){
+    const v0 = r * depth, v1 = v0 + depth, inEnt = rows === 2 ? (r === 0 ? v0 : v1) : (entFar ? v1 : v0), back = inEnt === v0 ? v1 : v0;
+    for(let i = 0; i <= n; i++){ const a = off + i * step; lines.push([...P(a, inEnt), ...P(a + dc, back)]); }
+    for(let i = 0; i < n; i++){ const c = P(off + (i + 0.5) * step + dc / 2, (v0 + v1) / 2); spots.push({x: c[0], z: c[1], num: k ? k++ : null}); }
+  }
+  if(rows === 2) lines.push([...P(0, depth), ...P(L, depth)]);                 // ligne du milieu, dos à dos
+  else lines.push([...P(0, entFar ? 0 : Sd), ...P(L, entFar ? 0 : Sd)]);       // ligne du fond
+  const side = rows === 2 ? (horiz ? 'nord et sud' : 'ouest et est') : horiz ? (entFar ? 'sud' : 'nord') : (entFar ? 'est' : 'ouest');
+  return {horiz, rows, ang, pl, depth, step, dc, perRow: n, total: n * rows, lines, spots, side};
+}
+
 // Cloisons et portes dessinées dans l'éditeur de salle (r.amenag), coordonnées depuis le coin nord-ouest.
 const WALL_NAME = {N: 'mur nord', S: 'mur sud', E: 'mur est', O: 'mur ouest'};
 const WIN_NAME = {vitre: 'vitre simple', blindee: 'vitre blindée', observation: 'baie d’observation', meurtriere: 'meurtrière'};
@@ -306,8 +331,11 @@ function drawnStorey(floor, r, et, suffix){
     L.push('', `ÉLÉMENTS DESSINÉS${suffix} (rectangle : coin nord-ouest et taille ; rond et arc : centre et rayon ; posé au sol)`);
     for(const e of a.elements){
       const what = e.nom ? `${EL_NAME[e.type] || e.type} « ${e.nom} »` : (EL_NAME[e.type] || e.type);
-      const pk = e.type === 'parking' && e.w && e.d, lg = pk && e.w >= e.d, np = pk ? Math.max(1, Math.round((lg ? e.w : e.d) / 10)) : 0;
-      const extra = pk ? ` : ${np} place(s) côte à côte de ${n((lg ? e.w : e.d) / np)} × ${n(lg ? e.d : e.w)} studs, alignées ${lg ? 'd’ouest en est' : 'du nord au sud'} ; marquage au sol seulement (lignes blanches de 0.5 stud, Material SmoothPlastic RGB 235, 235, 230, épaisseur 0.1), aucun volume`
+      const pg = e.type === 'parking' && e.w && e.d && e.forme !== 'rond' && e.forme !== 'arc' ? parkingGeom(e) : null;
+      const extra = pg ? ` : ${pg.total} place(s) de ${n(pg.pl)} studs de large et ${n(pg.depth)} de profondeur, ${pg.rows === 2 ? `2 rangées dos à dos de ${pg.perRow}` : `1 rangée de ${pg.perRow}`}, ${pg.ang === 90 ? 'droites' : `en épi à ${pg.ang}° (lignes inclinées)`}, alignées ${pg.horiz ? 'd’ouest en est' : 'du nord au sud'}, entrée côté ${pg.side}`
+          + `${e.num ? ` ; numéros ${e.num} à ${Number(e.num) + pg.total - 1} peints au sol à l’entrée de chaque place` : ''}${e.res ? ` ; réservées : ${e.res}` : ''}`
+          + ` ; marquage au sol seulement (lignes blanches de 0.5 stud, Material SmoothPlastic RGB 235, 235, 230, épaisseur 0.1), aucun volume`
+          + `\n  Lignes à peindre (début → fin) : ${pg.lines.map(l => `(${n(l[0])}, ${n(l[1])}) → (${n(l[2])}, ${n(l[3])})`).join(' ; ')}`
         : e.type === 'escalier' ? `, monte de ${e.h} studs vers le ${DIR_NAME[e.dir || 'N']}, marches de 1 stud de haut` : e.type === 'pilier' ? `, ${e.h ? 'hauteur ' + e.h : 'du sol au plafond'}` : `, hauteur ${e.h}`;
       if(e.forme === 'arc'){
         const g = arcGeom(e), circ = g.rx === g.ry, R = circ ? n(g.rx) : `${n(g.rx)} × ${n(g.ry)} (arc d’ovale)`;
@@ -632,4 +660,4 @@ function buildCoreBrief(core, floors, parseSegs){
   return L.join('\n');
 }
 
-if(typeof module !== 'undefined') module.exports = {buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight, LEVELS, MATERIALS, ambianceDefaults, roomOutline, roomPoly, polyOk, cleanPoly, insideRoom, isShaped, shapeName};
+if(typeof module !== 'undefined') module.exports = {parkingGeom, buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight, LEVELS, MATERIALS, ambianceDefaults, roomOutline, roomPoly, polyOk, cleanPoly, insideRoom, isShaped, shapeName};
