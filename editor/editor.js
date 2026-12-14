@@ -492,8 +492,11 @@
     P.forEach((a, i) => {
       const c = P[(i + 1) % P.length], len = Math.abs(c[0] - a[0]) + Math.abs(c[1] - a[1]); if(!len) return;
       const hz = a[1] === c[1], x = Math.min(a[0], c[0]), y = Math.min(a[1], c[1]);
-      if(r.contour) wallsH += `<rect class="ed-edge ed-wall" data-ed-handle="wall:${i}" x="${hz ? x : x - b / 2}" y="${hz ? y - b / 2 : y}" width="${hz ? len : b}" height="${hz ? b : len}"><title>Tirer ce mur</title></rect>`;
-      if(len > 30 * u) wallsH += `<g class="ed-mid ed-wplus" data-ed-wplus="${i}" transform="translate(${(a[0] + c[0]) / 2} ${(a[1] + c[1]) / 2}) scale(${u})"><title>Couper ce mur en deux</title><circle r="8"/><path d="M -4 0 H 4 M 0 -4 V 4"/></g>`;
+      if(r.contour) wallsH += `<rect class="ed-edge ed-wall ${hz ? 'ed-wall-h' : 'ed-wall-v'}" data-ed-handle="wall:${i}" x="${hz ? x : x - b / 2}" y="${hz ? y - b / 2 : y}" width="${hz ? len : b}" height="${hz ? b : len}"><title>Tirer ce mur</title></rect>`;
+      // le + se place juste à l'extérieur du mur, pour laisser le mur libre à saisir
+      const mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2, k = 16 * u;
+      const out = hz ? (insideRoom(r, mx - r.x, my - r.y + 0.5) ? -1 : 1) : (insideRoom(r, mx - r.x + 0.5, my - r.y) ? -1 : 1);
+      if(len > 30 * u) wallsH += `<g class="ed-mid ed-wplus" data-ed-wplus="${i}" transform="translate(${hz ? mx : mx + out * k} ${hz ? my + out * k : my}) scale(${u})"><title>Couper ce mur en deux</title><circle r="8"/><path d="M -4 0 H 4 M 0 -4 V 4"/></g>`;
     });
     if(r.contour){
       let h = `<path class="ed-outline" d="${P.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ')} Z"/>` + wallsH;
