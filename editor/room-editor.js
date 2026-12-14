@@ -111,7 +111,19 @@
   // edit(obj) avant de toucher un élément (une étape d'annulation) ; changed(...) après.
   function edit(obj, chain = false){ api().remember(obj); if(chain) api().chainLast(); }
   function changed(...objs){ for(const o of objs) api().touch(o); render(); api().rerender(); }
+  // Zones retirées de la salle (forme en L, U…) : refusées si la salle disparaît ou se coupe en deux
+  function setCreux(list, msg){
+    const r = S.room, test = roomOutline({...r, creux: list});
+    if(test.empty){ say('La salle ne peut pas être entièrement retirée.', 'warn'); render(); return false; }
+    if(!test.connected){ say('Refusé : la salle serait coupée en deux morceaux.', 'warn'); render(); return false; }
+    const lost = ['mur', 'porte', 'fenetre', 'lumiere', 'element'].flatMap(k => list.length ? listAll(k) : []).filter(o => { const p = anchorOf(o); return p && !insideRoom({...r, creux: list}, p.x, p.z); });
+    edit(r); if(list.length) r.creux = list; else delete r.creux;
+    changed(r); api().refresh(); say(msg + (lost.length ? ` Attention : ${lost.length} élément(s) dessiné(s) se retrouvent dehors.` : ''), lost.length ? 'warn' : 'ok'); return true;
+  }
+  const listAll = k => [...Array(levels().length).keys()].concat(lows().map((_, i) => -i - 1)).flatMap(et => list(k, et));
+  const anchorOf = o => o.x1 !== undefined ? {x: (o.x1 + o.x2) / 2, z: (o.z1 + o.z2) / 2} : o.w !== undefined ? {x: o.x + o.w / 2, z: o.z + o.d / 2} : o.x !== undefined ? {x: o.x, z: o.z} : null;
   function removeSel(){
+    if(S.sel?.kind === 'creux'){ const l = creuxOf(S.room); l.splice(S.sel.i, 1); if(setCreux(l, 'Zone rendue à la salle.')) S.sel = null; return; }
     const o = S.sel?.obj; if(!alive(o)) return;
     del(o);
     if(S.sel.kind === 'mur') for(const x of [...portes(), ...fenetres()].filter(x => x.mur === o.id)) del(x, true);   // ses ouvertures partent avec elle
@@ -143,6 +155,7 @@
     ['fenetre', 'F', 'Fenêtre', '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M12 5v14M4 12h16"/>'],
     ['lumiere', 'L', 'Lumière', '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'],
     ['element', 'E', 'Élément', '<rect x="4" y="7" width="16" height="10" rx="1"/><path d="M8 7v10M12 7v10M16 7v10"/>'],
+    ['decoupe', 'D', 'Découpe', '<path d="M4 4h16v16H12v-8H4z"/><path d="M12 12h8v8" stroke-dasharray="2 2"/>'],
   ];
   function mount(){
     S.root.innerHTML = `
@@ -202,6 +215,7 @@
 
   function hint(){
     const k = (key, what) => `<span><kbd>${key}</kbd> ${what}</span>`, esc_ = k('Échap', 'sélection');
+    if(S.tool === 'decoupe') return '<b>Clique-glisse un rectangle à retirer de la salle</b> (un coin pour un L, le milieu d’un côté pour un U)' + esc_;
     if(S.tool === 'mur') return '<b>Clique-glisse pour tracer une cloison</b> (droite, alignée sur la grille)' + esc_;
     if(S.tool === 'porte') return '<b>Clique sur un mur pour y poser une porte</b>' + esc_;
     if(S.tool === 'fenetre') return '<b>Clique sur un mur pour y poser une fenêtre</b>' + esc_;
@@ -241,7 +255,7 @@
   }
 
   // ---------------------------------------------------------------- Souris
-  const HIT = '[data-re-obj],[data-re-end],[data-re-corner]';
+  const HIT = '[data-re-obj],[data-re-end],[data-re-corner],[data-re-creux]';
   const objAt = el => { const [arr, id] = el.dataset.reObj.split(':'); return (S.floor[arr] || []).find(o => o.salle === S.room.id && o.id === id); };
   function onDown(e){
     const svg = e.currentTarget;
@@ -256,6 +270,9 @@
     if(S.tool === 'porte' || S.tool === 'fenetre'){ placeOpening(S.tool, p); return; }
     if(S.tool === 'lumiere'){ S.drag = {type: 'newlights', s: q, e: q}; render(); return; }
     if(S.tool === 'element'){ S.drag = {type: 'newel', s: q, e: q}; render(); return; }
+    if(S.tool === 'decoupe'){ S.drag = {type: 'newcreux', s: q, e: q}; render(); return; }
+    const crx = e.target.closest('[data-re-creux]');
+    if(crx && S.tool === 'select'){ S.sel = {kind: 'creux', i: +crx.dataset.reCreux}; S.drag = null; render(); return; }
     const end = e.target.closest('[data-re-end]'), corner = e.target.closest('[data-re-corner]'), hit = e.target.closest('[data-re-obj]');
     if(end && S.sel?.kind === 'mur'){ S.drag = {type: 'end', obj: S.sel.obj, n: +end.dataset.reEnd, p, moved: false}; return; }
     if(corner && S.sel?.kind === 'element'){ S.drag = {type: 'corner', obj: S.sel.obj, c: corner.dataset.reCorner, p, orig: {...S.sel.obj}, moved: false}; return; }
@@ -281,7 +298,7 @@
       d.e = Math.abs(q.x - d.s.x) >= Math.abs(q.z - d.s.z) ? {x: q.x, z: d.s.z} : {x: d.s.x, z: q.z};
       render(); return;
     }
-    if(d.type === 'newel'){ d.e = q; render(); return; }
+    if(d.type === 'newel' || d.type === 'newcreux'){ d.e = q; render(); return; }
     if(!alive(d.obj)){ S.drag = null; render(); return; }      // supprimé par quelqu'un d'autre
     if(!d.moved){
       if(Math.hypot(p.x - d.p.x, p.z - d.p.z) < 0.5) return;
@@ -342,6 +359,12 @@
       });
       S.sel = {kind: 'lumiere', obj: made[made.length - 1]}; S.tool = 'select';
       changed(); api().refresh(); say(made.length > 1 ? `${made.length} lumières posées (une seule annulation).` : 'Lumière posée.', 'ok'); return;
+    }
+    if(d.type === 'newcreux'){
+      const c = {x: round(Math.min(d.s.x, d.e.x)), z: round(Math.min(d.s.z, d.e.z)), w: round(Math.abs(d.e.x - d.s.x)), d: round(Math.abs(d.e.z - d.s.z))};
+      if(c.w < 1 || c.d < 1){ say('Glisse pour tracer le rectangle à retirer.', 'warn'); render(); return; }
+      setCreux([...creuxOf(S.room), c], 'Zone retirée : la salle est maintenant ' + shapeName({...S.room, creux: [...creuxOf(S.room), c]}) + '.');
+      S.tool = 'select'; return;
     }
     if(d.type === 'newel'){
       let x = Math.min(d.s.x, d.e.x), z = Math.min(d.s.z, d.e.z), w = Math.abs(d.e.x - d.s.x), dd = Math.abs(d.e.z - d.s.z);
@@ -481,6 +504,11 @@
     const k = inp.dataset.reF;
     if(k === 'gap'){ S.lightGap = Math.max(2, +inp.value || 12); render(); return; }
     if(k === 'ciel' || k === 'sh' || k === 'role' || k === 'fiche' || k === 'interior'){ roomField(k, inp.value); return; }
+    if(k.startsWith('creux.') && S.sel?.kind === 'creux'){
+      const l = creuxOf(S.room), c = l[S.sel.i]; if(!c) return;
+      c[k.slice(6)] = Math.max(k.endsWith('w') || k.endsWith('d') ? 1 : 0, Number(inp.value) || 0);
+      setCreux(l.map(x => ({x: round(x.x), z: round(x.z), w: round(x.w), d: round(x.d)})), 'Zone retirée modifiée.'); return;
+    }
     if(k.startsWith('amb.')){ ambField(k.slice(4), inp.type === 'checkbox' ? inp.checked : inp.type === 'number' ? Number(inp.value) : inp.value); return; }
     const o = S.sel?.obj; if(!alive(o)) return;
     const kind = S.sel.kind, wallOpen = kind === 'porte' || kind === 'fenetre';
@@ -523,6 +551,12 @@
     : `<rect class="${cls}" ${extra} x="${el.x}" y="${el.z}" width="${el.w}" height="${el.d}"/>`;
   function panel(){
     const r = S.room, H = height(), o = S.sel?.obj, kind = S.sel?.kind;
+    if(kind === 'creux'){
+      const c = creuxOf(r)[S.sel.i]; if(!c) return '';
+      return `<h3>Zone retirée</h3><p class="ed-hint">Hors de la salle : ni sol, ni murs, ni plafond. Salle ${esc(shapeName(r))}.</p>
+        <div class="ed-grid2">${field('X', 'creux.x', c.x)}${field('Z', 'creux.z', c.z)}${field('Largeur (X)', 'creux.w', c.w)}${field('Profondeur (Z)', 'creux.d', c.d)}</div>
+        <div class="ed-actions"><button class="ed-btn ed-danger" data-re="del" title="Suppr">Rendre cette zone à la salle</button></div>`;
+    }
     if(kind === 'mur'){
       const w = wallOf(o.id), n = [...portes(), ...fenetres()].filter(d => d.mur === o.id).length;
       return `<h3>Cloison ${esc(o.id)}</h3><p class="ed-hint">${w.horiz ? 'Est-ouest' : 'Nord-sud'} · ${round(w.len)} studs${n ? ` · ${n} ouverture(s)` : ''}</p>
@@ -659,7 +693,7 @@
   function render(){
     if(!S.open) return;
     if(!api().isHere(S.room)){ close(); api().status('La salle a été supprimée.', 'warn'); return; }
-    if(S.sel && !alive(S.sel.obj)) S.sel = null;
+    if(S.sel && (S.sel.kind === 'creux' ? !creuxOf(S.room)[S.sel.i] : !alive(S.sel.obj))) S.sel = null;
     const r = S.room, svg = svgEl(), v = viewBox(svg), u = v.unit, others = peerSel(), sel = S.sel?.obj;
     svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
     const g = S.grid, big = g * (g < 1 ? 10 : 5);
@@ -704,7 +738,13 @@
       }
       return out;
     };
-    for(const rf of ['N', 'S', 'O', 'E']){ const w = wallOf(rf); h += `<path class="re-outer" d="${wallPath(w)}" stroke-width="${w.ep}"/>`; }
+    const CX = creuxOf(r);
+    if(!CX.length) for(const rf of ['N', 'S', 'O', 'E']){ const w = wallOf(rf); h += `<path class="re-outer" d="${wallPath(w)}" stroke-width="${w.ep}"/>`; }
+    else {
+      CX.forEach((c, i) => { h += `<rect class="re-creux ${S.sel?.kind === 'creux' && S.sel.i === i ? 'sel' : ''}" data-re-creux="${i}" x="${c.x}" y="${c.z}" width="${c.w}" height="${c.d}"/>`; });
+      const off = {N: [0, -1], S: [0, 1], O: [-1, 0], E: [1, 0]};
+      for(const g of roomOutline(r).segs){ const [ox, oz] = off[g.side].map(v => v * OUTER_EP / 2); h += `<line class="re-outer-seg" x1="${g.x1 + ox}" y1="${g.z1 + oz}" x2="${g.x2 + ox}" y2="${g.z2 + oz}" stroke-width="${OUTER_EP}"/>`; }
+    }
     for(const m of murs()){
       const w = wallOf(m.id), peer = others.get(m);
       if(peer) h += `<line class="re-peer" x1="${m.x1}" y1="${m.z1}" x2="${m.x2}" y2="${m.z2}" stroke="${peer.color}" stroke-width="${w.ep + 6 * u}"/>` + tag(m.x1, m.z1, peer);
@@ -753,6 +793,10 @@
       const pts = lightRow(d.s, d.e);
       h += `<line class="re-preview" x1="${d.s.x}" y1="${d.s.z}" x2="${d.e.x}" y2="${d.e.z}" stroke-width="${u}"/>` + pts.map(p => `<circle class="re-light ghost" cx="${p.x}" cy="${p.z}" r="${Math.max(0.8, 5 * u)}"/>`).join('');
       h += `<text class="re-dim on" x="${(d.s.x + d.e.x) / 2}" y="${(d.s.z + d.e.z) / 2 - 10 * u}" font-size="${12 * u}">${pts.length} lumière${pts.length > 1 ? 's' : ''}</text>`;
+    }
+    if(d?.type === 'newcreux'){
+      const x = Math.min(d.s.x, d.e.x), z = Math.min(d.s.z, d.e.z), w = Math.abs(d.e.x - d.s.x), dd = Math.abs(d.e.z - d.s.z);
+      h += `<rect class="re-creux ghost" x="${x}" y="${z}" width="${w}" height="${dd}"/><text class="re-dim on" x="${x + w / 2}" y="${z - 8 * u}" font-size="${12 * u}">${round(w)} × ${round(dd)}</text>`;
     }
     if(d?.type === 'newel'){
       const x = Math.min(d.s.x, d.e.x), z = Math.min(d.s.z, d.e.z), w = Math.abs(d.e.x - d.s.x), dd = Math.abs(d.e.z - d.s.z);

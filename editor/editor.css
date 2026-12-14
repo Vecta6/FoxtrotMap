@@ -376,3 +376,9 @@ body.re-open{overflow:hidden}
 .re-panel label.re-chk{flex-direction:row;align-items:center;gap:6px;color:#cfd6d7}.re-chk input{width:auto}
 .re-brief[hidden]{display:none}
 .re-arc-guide{fill:none;stroke:#d8b35a;stroke-dasharray:1 1;stroke-width:.2;pointer-events:none;opacity:.6}
+/* Zones retirées (salles en L, U…) */
+.re-creux{fill:#070909;stroke:#4a5356;stroke-width:.3;stroke-dasharray:1.5 1;cursor:pointer}
+.re-creux.sel{stroke:#d8b35a;stroke-width:.5}
+.re-creux.ghost{fill:rgba(7,9,9,.75);stroke:#d8b35a;pointer-events:none}
+.re-outer-seg{stroke:#8f897d;stroke-linecap:square}
+.re-svg[data-tool="decoupe"]{cursor:crosshair}
