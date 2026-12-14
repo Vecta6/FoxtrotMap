@@ -121,7 +121,7 @@
   // ---------------------------------------------------------------- Ouverture / fermeture
   function open(floor, room){
     if(!Ed.on) return;
-    Object.assign(S, {open: true, floor, room, et: 0, sel: null, tool: 'select', drag: null, hover: null, briefText: null});
+    Object.assign(S, {open: true, floor, room, et: 0, sel: null, tool: 'select', drag: null, hover: null, briefText: null, brief: false});
     if(!S.root){ S.root = document.createElement('div'); S.root.className = 're-root'; document.body.append(S.root); mount(); }
     S.root.hidden = false; document.body.classList.add('re-open');
     fit(); render(); animate();
@@ -173,7 +173,7 @@
       if(!b) return;
       const k = b.dataset.re;
       if(k === 'close') close();
-      if(k === 'brief'){ S.brief = !S.brief; try { localStorage.setItem('re-brief', S.brief ? '1' : ''); } catch {} S.briefText = null; render(); requestAnimationFrame(() => { fit(); render(); }); }
+      if(k === 'brief'){ S.brief = !S.brief; S.briefText = null; render(); requestAnimationFrame(() => { fit(); render(); }); }
       if(k === 'brief-copy'){ navigator.clipboard?.writeText(S.briefText || '').then(() => { b.textContent = 'Copié ✓'; setTimeout(() => b.textContent = 'Copier', 1500); }); }
       if(k === 'fit'){ fit(); render(); }
       if(k === 'undo') api().undo();
@@ -590,7 +590,6 @@
   // Le texte exact que la carte donnera pour cette salle, recalculé à chaque changement.
   function briefPanel(){
     const box = S.root.querySelector('.re-brief'), btn = S.root.querySelector('.re-brief-btn');
-    if(S.brief === undefined){ try { S.brief = localStorage.getItem('re-brief') === '1'; } catch { S.brief = false; } }
     box.hidden = !S.brief; btn.classList.toggle('active', !!S.brief);
     if(!S.brief) return;
     let text;
