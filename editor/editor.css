@@ -355,3 +355,7 @@ body.re-open{overflow:hidden}
 .re-storeys button.active{background:#d8b35a;color:#111;border-color:#d8b35a;font-weight:600}
 .re-below{stroke:#a39d91;stroke-opacity:.22;stroke-dasharray:1.2 .8;pointer-events:none}
 .re-below-el{fill:#9aa3a8;fill-opacity:.08;stroke:#9aa3a8;stroke-opacity:.25;stroke-width:.2;stroke-dasharray:1 .6;pointer-events:none}
+.re-texts{margin:12px 0;border-top:1px solid #263033;padding-top:10px}
+.re-texts summary{cursor:pointer;font-size:12.5px;color:#d8b35a;font-weight:600;margin-bottom:8px}
+.re-texts label{margin-bottom:8px}
+.re-panel textarea{box-sizing:border-box;width:100%;background:#161b1d;color:#e7eaeb;border:1px solid #2d383b;border-radius:5px;padding:6px;font:inherit;font-size:12.5px;line-height:1.4;resize:vertical}

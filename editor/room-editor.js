@@ -374,10 +374,18 @@
   }
 
   // ---------------------------------------------------------------- Étages et ciel ouvert (réglages de la salle)
+  const purposeOf = r => { const had = r.role; delete r.role; const t = typeof getRoomPurpose === 'function' ? getRoomPurpose(r, S.floor) : ''; if(had !== undefined) r.role = had; return t; };
   const clearOf = () => LEVELS[String(S.floor.level)]?.clear;
   function setStoreys(list){ if(list.length > 1) S.room.etages = list; else delete S.room.etages; }
   function roomField(k, v){
     const r = S.room;
+    if(k === 'role' || k === 'fiche'){
+      // rôle : le texte généré tant qu'on ne l'a pas réécrit ; vide = revenir au texte généré
+      const val = v.trim(), gen = k === 'role' ? purposeOf(r) : '';
+      if((r[k] || '') === (val === gen ? '' : val)) return;
+      edit(r); if(!val || val === gen) delete r[k]; else r[k] = val;
+      changed(r); api().refresh(); say(k === 'role' ? 'Rôle de la salle mis à jour dans la fiche.' : 'Consignes mises à jour dans la fiche.', 'ok'); return;
+    }
     if(k === 'ciel'){
       const on = v === '1';
       const others = [...Array(levels().length).keys()].slice(1).concat(lows().map((_, i) => -i - 1));
@@ -446,7 +454,7 @@
     const inp = e.target.closest('[data-re-f]'); if(!inp) return;
     const k = inp.dataset.reF;
     if(k === 'gap'){ S.lightGap = Math.max(2, +inp.value || 12); render(); return; }
-    if(k === 'ciel' || k === 'sh'){ roomField(k, inp.value); return; }
+    if(k === 'ciel' || k === 'sh' || k === 'role' || k === 'fiche'){ roomField(k, inp.value); return; }
     const o = S.sel?.obj; if(!alive(o)) return;
     const kind = S.sel.kind, wallOpen = kind === 'porte' || kind === 'fenetre';
     let v = inp.type === 'number' ? (inp.value === '' ? undefined : Number(inp.value)) : inp.value;
@@ -528,7 +536,11 @@
         : `<div class="ed-actions"><button class="ed-btn" data-re="addst">+ Étage au-dessus</button><button class="ed-btn" data-re="addlow">+ Sous-sol</button></div>
           ${LV.length > 1 || LO.length ? `<div class="ed-actions">${LV.length > 1 ? `<button class="ed-btn ed-danger" data-re="delst">Supprimer l’${STNAME(LV.length - 1).toLowerCase()}</button>` : ''}${LO.length ? `<button class="ed-btn ed-danger" data-re="dellow">Supprimer le ${STNAME(-LO.length).toLowerCase()}</button>` : ''}</div>` : ''}
           ${LO.length ? `<p class="ed-hint">Les sous-sols descendent dans l’espace du niveau du dessous (${LO.reduce((a, b) => a + b, 0)} / ${maxDepth(S.floor.level)} studs) : sur sa carte, l’emprise est réservée.</p>` : ''}`}`;
-    return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}
+    const texts = `<details class="re-texts" ${S.textsOpen ? 'open' : ''}><summary>Texte de la fiche</summary>
+        <label>À quoi sert la salle (rôle)<textarea rows="5" maxlength="800" data-re-f="role">${esc(r.role || purposeOf(r))}</textarea></label>
+        <label>Consignes de l’équipe<textarea rows="4" maxlength="3000" data-re-f="fiche" placeholder="Ce que la fiche doit dire en plus : ambiance, détails, ce qu’il ne faut pas faire…">${esc(r.fiche)}</textarea></label>
+        <p class="ed-hint">${r.role ? 'Rôle réécrit par l’équipe. Efface le texte pour revenir au texte d’origine.' : 'Texte d’origine : modifie-le librement.'} L’agencement intérieur, lui, vient du plan.</p></details>`;
+    return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}${texts}
       <ul class="re-facts"><li>${LV.length > 1 || LO.length ? `<b>${STNAME(S.et)}</b> : ` : ''}emprise <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li>
       <li>Cloisons : <b>${n('mur')}</b> · portes : <b>${n('porte')}</b> · fenêtres : <b>${n('fenetre')}</b></li>
       <li>Lumières : <b>${n('lumiere')}</b> · éléments : <b>${n('element')}</b></li>
@@ -701,7 +713,10 @@
     S.root.querySelectorAll('[data-re-tool]').forEach(b => b.classList.toggle('active', b.dataset.reTool === S.tool));
     S.root.querySelector('.re-hint').innerHTML = hint();
     const pnl = S.root.querySelector('.re-panel');
-    if(!pnl.contains(document.activeElement) || !document.activeElement.matches('input,select')) pnl.innerHTML = panel();
+    if(!pnl.contains(document.activeElement) || !document.activeElement.matches('input,select,textarea')){
+      S.textsOpen = !!pnl.querySelector('.re-texts')?.open || (S.textsOpen && !pnl.querySelector('.re-texts'));
+      pnl.innerHTML = panel();
+    }
   }
 
   // ---------------------------------------------------------------- Clavier (avant celui de la carte)
