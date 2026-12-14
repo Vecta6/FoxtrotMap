@@ -23,7 +23,7 @@ const zoomState = {0:{s:1,x:0,y:0}, '-1':{s:1,x:0,y:0}, '-2':{s:1,x:0,y:0}, '-3'
 
 // Intérieur dessiné dans l'éditeur de salle : le vrai plan remplace le pictogramme.
 function drawDrawnInterior(r, floor){
-  const mine = k => (floor[k] || []).filter(o => o.salle === r.id);
+  const mine = k => (floor[k] || []).filter(o => o.salle === r.id && !o.et);   // la carte montre le rez-de-chaussée
   const murs = mine('cloisons'), portes = mine('ouvertures'), fens = mine('fenetres'), lums = mine('lumieres'), els = mine('elements');
   if(!murs.length && !portes.length && !fens.length && !lums.length && !els.length) return null;
   const wall = ref => {

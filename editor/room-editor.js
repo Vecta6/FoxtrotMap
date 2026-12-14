@@ -34,7 +34,7 @@
   const KIND = Object.fromEntries(Object.entries(ARR).map(([k, a]) => [a, k]));
   const PREFIX = {mur: 'm', porte: 'p', fenetre: 'f', lumiere: 'l', element: 'e'};
 
-  const S = {open: false, floor: null, room: null, tool: 'select', sel: null, grid: 1, lightGap: 12, view: null, drag: null, hover: null, root: null,
+  const S = {open: false, floor: null, room: null, et: 0, tool: 'select', sel: null, grid: 1, lightGap: 12, view: null, drag: null, hover: null, root: null,
     pointer: {x: 0, z: 0, on: false}};
   const api = () => Ed.api;
   function say(text, kind = ''){
@@ -45,9 +45,14 @@
   }
 
   // ---------------------------------------------------------------- Données de la salle
-  const list = kind => (S.floor[ARR[kind]] || []).filter(o => o.salle === S.room.id);
+  // Étages : r.etages = hauteurs du bas vers le haut ; chaque élément porte et (absent = rez-de-chaussée).
+  const levels = () => storeys(S.room, S.floor.level);
+  const sky = () => isSky(S.room, S.floor.level);
+  const list = (kind, et = S.et) => (S.floor[ARR[kind]] || []).filter(o => o.salle === S.room.id && (o.et || 0) === et);
+  const stamp = o => { if(S.et) o.et = S.et; return o; };
+  const STNAME = i => i === 0 ? 'Rez-de-chaussée' : `Étage ${i}`;
   const murs = () => list('mur'), portes = () => list('porte'), fenetres = () => list('fenetre');
-  const height = () => briefHeight(S.room, S.floor.level);
+  const height = () => levels()[S.et] ?? levels()[0];
   const kindOf = o => { for(const [k, a] of Object.entries(ARR)) if((S.floor[a] || []).includes(o)) return k; return null; };
   const alive = o => o && api().isHere(o) && o.salle === S.room.id;
   const add = (kind, o, chain = false) => api().addItem(S.floor, ARR[kind], o, chain);
@@ -76,6 +81,7 @@
   }
   // Portes posées par la carte (là où un couloir touche la salle) : affichées, réglées depuis la carte.
   function autoDoors(){
+    if(S.et) return [];                                   // les couloirs arrivent au rez-de-chaussée
     const r = S.room, t = typeof roomDoorType === 'function' ? roomDoorType(r) : 'STD';
     return (roomDoorsOf(S.floor)[r.id] || []).map(d => {
       const ref = SIDE[d.side];
@@ -112,7 +118,7 @@
   // ---------------------------------------------------------------- Ouverture / fermeture
   function open(floor, room){
     if(!Ed.on) return;
-    Object.assign(S, {open: true, floor, room, sel: null, tool: 'select', drag: null, hover: null});
+    Object.assign(S, {open: true, floor, room, et: 0, sel: null, tool: 'select', drag: null, hover: null});
     if(!S.root){ S.root = document.createElement('div'); S.root.className = 're-root'; document.body.append(S.root); mount(); }
     S.root.hidden = false; document.body.classList.add('re-open');
     fit(); render(); animate();
@@ -139,7 +145,7 @@
     S.root.innerHTML = `
       <div class="re-top">
         <button class="ed-btn" data-re="close" title="Échap">← Retour à la carte</button>
-        <div class="re-title"></div>
+        <div class="re-title"></div><div class="re-storeys"></div>
         <span class="re-msg"></span><span class="re-grow"></span>
         <span class="re-peers" aria-label="Autres personnes dans cette salle"></span>
         <label class="re-grid">Grille <select data-re="grid"><option value="0.5">0,5</option><option value="1" selected>1</option><option value="2">2</option><option value="5">5</option></select> stud</label>
@@ -166,6 +172,9 @@
       if(k === 'redo') api().redo();
       if(k === 'save'){ close(); api().save(); }
       if(k === 'del') removeSel();
+      if(k === 'addst') addStorey();
+      if(k === 'delst') removeStorey();
+      if(k === 'st'){ S.et = +b.dataset.et; S.sel = null; S.drag = null; render(); }
     });
     S.root.querySelector('[data-re="grid"]').addEventListener('change', e => { S.grid = +e.target.value; render(); });
     S.root.addEventListener('change', onField);
@@ -309,14 +318,15 @@
       const len = Math.hypot(d.e.x - d.s.x, d.e.z - d.s.z);
       if(len < 2){ render(); say('Cloison trop courte : clique-glisse sur au moins 2 studs.', 'warn'); return; }
       const [s, t] = (d.s.x + d.s.z <= d.e.x + d.e.z) ? [d.s, d.e] : [d.e, d.s];   // début à l'ouest ou au nord
-      const m = {salle: S.room.id, id: newId('mur'), x1: round(s.x), z1: round(s.z), x2: round(t.x), z2: round(t.z), ep: 1};
+      const m = stamp({salle: S.room.id, id: newId('mur'), x1: round(s.x), z1: round(s.z), x2: round(t.x), z2: round(t.z), ep: 1});
       add('mur', m); S.sel = {kind: 'mur', obj: m};
       changed(); api().refresh(); say(`Cloison ${m.id} : ${round(len)} studs.`, 'ok'); return;
     }
     if(d.type === 'newlights'){
       const pts = lightRow(d.s, d.e), made = [];
       pts.forEach((pt, i) => {
-        const l = {salle: S.room.id, id: newId('lumiere'), x: round(pt.x), z: round(pt.z), type: 'reglette', coul: LIGHT_COLORS.reglette, int: 1.5, portee: Math.max(14, height() + 4)};
+        const t = sky() ? 'projecteur' : 'reglette';
+        const l = stamp({salle: S.room.id, id: newId('lumiere'), x: round(pt.x), z: round(pt.z), type: t, coul: LIGHT_COLORS[t], int: 1.5, portee: Math.max(14, height() + 4)});
         add('lumiere', l, i > 0); made.push(l);
       });
       S.sel = {kind: 'lumiere', obj: made[made.length - 1]}; S.tool = 'select';
@@ -325,7 +335,7 @@
     if(d.type === 'newel'){
       let x = Math.min(d.s.x, d.e.x), z = Math.min(d.s.z, d.e.z), w = Math.abs(d.e.x - d.s.x), dd = Math.abs(d.e.z - d.s.z);
       if(w < 1 || dd < 1){ w = Math.max(w, 4); dd = Math.max(dd, 4); x = Math.min(x, S.room.w - w); z = Math.min(z, S.room.h - dd); }   // simple clic : 4 × 4
-      const el = {salle: S.room.id, id: newId('element'), x: round(x), z: round(z), w: round(w), d: round(dd), h: EL_HEIGHT.objet, type: 'objet'};
+      const el = stamp({salle: S.room.id, id: newId('element'), x: round(x), z: round(z), w: round(w), d: round(dd), h: EL_HEIGHT.objet, type: 'objet'});
       add('element', el); S.sel = {kind: 'element', obj: el}; S.tool = 'select';
       changed(); api().refresh(); say(`Élément ${el.id} : ${round(w)} × ${round(dd)} studs. Choisis son type à droite.`, 'ok'); return;
     }
@@ -350,13 +360,56 @@
     const h = openingPreview(kind, p);
     if(!h){ say('Clique sur un mur (le contour de la salle ou une cloison).', 'warn'); return; }
     if(h.err){ say(h.err, 'warn'); return; }
-    const o = kind === 'porte'
+    const o = stamp(kind === 'porte'
       ? {salle: S.room.id, id: newId('porte'), mur: h.w.ref, pos: round(h.pos), l: h.l, h: 9, type: 'STD'}
-      : {salle: S.room.id, id: newId('fenetre'), mur: h.w.ref, pos: round(h.pos), l: h.l, h: 4, alt: 4, type: 'vitre'};
+      : {salle: S.room.id, id: newId('fenetre'), mur: h.w.ref, pos: round(h.pos), l: h.l, h: 4, alt: 4, type: 'vitre'});
     add(kind, o);
     S.sel = {kind, obj: o}; S.tool = 'select'; S.hover = null;
     changed(); api().refresh(); say(`${kind === 'porte' ? 'Porte' : 'Fenêtre'} ${o.id} posée.`, 'ok');
   }
+
+  // ---------------------------------------------------------------- Étages et ciel ouvert (réglages de la salle)
+  const clearOf = () => LEVELS[String(S.floor.level)]?.clear;
+  function setStoreys(list){ if(list.length > 1) S.room.etages = list; else delete S.room.etages; }
+  function roomField(k, v){
+    const r = S.room;
+    if(k === 'ciel'){
+      const on = v === '1';
+      if(on && levels().length > 1 && [...Array(levels().length).keys()].slice(1).some(i => Object.keys(ARR).some(kd => list(kd, i).length))){
+        say('Vide d’abord les étages : une salle à ciel ouvert n’en a qu’un.', 'warn'); render(); return;
+      }
+      edit(r);
+      if(on){ r.ciel = true; delete r.etages; S.et = 0; } else delete r.ciel;
+      changed(r); api().refresh(); say(on ? 'Salle à ciel ouvert : pas de toit dans la fiche.' : 'Salle couverte.', 'ok'); return;
+    }
+    if(k === 'sh'){
+      const h = Number(v);
+      if(!(h >= 6)){ say('Un étage fait au moins 6 studs.', 'warn'); render(); return; }
+      const list = [...levels()]; list[S.et] = round(h);
+      const tot = list.reduce((a, b) => a + b, 0), max = clearOf();
+      if(max && String(S.floor.level) !== '0' && S.floor.level !== 'mtf' && tot > max){ say(`Trop haut : ${tot} studs, le niveau n’en laisse que ${max}.`, 'warn'); render(); return; }
+      edit(r); if(list.length === 1){ r.dim = `${r.w} × ${r.h} × ${list[0]}`; delete r.etages; } else setStoreys(list);
+      changed(r); api().refresh();
+    }
+  }
+  function addStorey(){
+    if(sky()) return;
+    const list = [...levels()], h = Math.min(list[list.length - 1], 12), max = clearOf();
+    const under = String(S.floor.level) !== '0' && S.floor.level !== 'mtf';
+    if(under && max && list.reduce((a, b) => a + b, 0) + 6 > max){ say(`Pas la place : le niveau ne laisse que ${max} studs de haut.`, 'warn'); return; }
+    let nh = h;
+    if(under && max) nh = Math.min(h, max - list.reduce((a, b) => a + b, 0));
+    edit(S.room); setStoreys([...list, nh]); S.et = list.length; S.sel = null;
+    changed(S.room); api().refresh(); say(`${STNAME(S.et)} ajouté (${nh} studs). Pose un escalier en bas pour y monter.`, 'ok');
+  }
+  function removeStorey(){
+    const list = levels(), last = list.length - 1; if(last < 1) return;
+    edit(S.room); setStoreys(list.slice(0, last));
+    for(const kd of Object.keys(ARR)) for(const o of list_(kd, last)) del(o, true);   // son contenu part avec lui (une seule annulation)
+    S.et = Math.min(S.et, last - 1); S.sel = null;
+    changed(S.room); api().refresh(); say(`${STNAME(last)} supprimé (Ctrl+Z pour le rétablir).`, 'ok');
+  }
+  const list_ = (kd, et) => list(kd, et);
 
   // ---------------------------------------------------------------- Réglages
   const NUM_MIN = {ep: 0.2, h: 0, l: 0.5, pos: 0, alt: 0, int: 0, portee: 1, w: 0.5, d: 0.5, x: 0, z: 0};
@@ -364,6 +417,7 @@
     const inp = e.target.closest('[data-re-f]'); if(!inp) return;
     const k = inp.dataset.reF;
     if(k === 'gap'){ S.lightGap = Math.max(2, +inp.value || 12); render(); return; }
+    if(k === 'ciel' || k === 'sh'){ roomField(k, inp.value); return; }
     const o = S.sel?.obj; if(!alive(o)) return;
     const kind = S.sel.kind, wallOpen = kind === 'porte' || kind === 'fenetre';
     let v = inp.type === 'number' ? (inp.value === '' ? undefined : Number(inp.value)) : inp.value;
@@ -386,7 +440,7 @@
     else o[k] = v;
     // nouveau type : réglages par défaut qui vont avec, tant qu'on n'y a pas touché
     if(kind === 'lumiere' && k === 'type' && Object.values(LIGHT_COLORS).includes(inp.dataset.was)) o.coul = LIGHT_COLORS[v];
-    if(kind === 'element' && k === 'type'){ o.h = EL_HEIGHT[v] || o.h; if(v === 'escalier' && !o.dir) o.dir = 'N'; if(v !== 'escalier') delete o.dir; }
+    if(kind === 'element' && k === 'type'){ o.h = v === 'escalier' ? height() : (EL_HEIGHT[v] || o.h); if(v === 'escalier' && !o.dir) o.dir = 'N'; if(v !== 'escalier') delete o.dir; }
     if(kind === 'element'){ o.w = Math.min(o.w, S.room.w - o.x); o.d = Math.min(o.d, S.room.h - o.z); }
     changed(o); api().refresh();
   }
@@ -437,12 +491,18 @@
         ${o.type === 'escalier' ? field('Monte', 'dir', o.dir, null, DIRS) : '<span></span>'}
         ${field('X', 'x', o.x)}${field('Z', 'z', o.z)}</div>${delBtn('l’élément')}`;
     }
-    const n = k => list(k).length;
-    return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>
-      <ul class="re-facts"><li>Emprise : <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li>
+    const n = k => list(k).length, LV = levels(), canSky = canOpenSky(S.floor.level);
+    const roomBox = `<div class="ed-grid2">
+        ${canSky ? field('Type de salle', 'ciel', sky() ? '1' : '0', null, [['0', 'Couverte'], ['1', 'À ciel ouvert']]) : '<label>Type de salle<input value="Couverte (souterrain)" disabled></label>'}
+        ${sky() ? '<span></span>' : field(`Hauteur ${LV.length > 1 ? 'de l’' + STNAME(S.et).toLowerCase() : 'sous plafond'}`, 'sh', height())}</div>
+      ${sky() ? '<p class="ed-hint">Pas de toit ni d’étages : une cour, un terrain, une zone extérieure.</p>'
+        : `<div class="ed-actions"><button class="ed-btn" data-re="addst">+ Ajouter un étage</button>${LV.length > 1 ? `<button class="ed-btn ed-danger" data-re="delst">Supprimer l’${STNAME(LV.length - 1).toLowerCase()}</button>` : ''}</div>
+          ${LV.length > 1 ? `<p class="ed-hint">${LV.length} étages, ${LV.reduce((a, b) => a + b, 0)} studs en tout.</p>` : ''}`}`;
+    return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}
+      <ul class="re-facts"><li>${LV.length > 1 ? `<b>${STNAME(S.et)}</b> : ` : ''}emprise <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li>
       <li>Cloisons : <b>${n('mur')}</b> · portes : <b>${n('porte')}</b> · fenêtres : <b>${n('fenetre')}</b></li>
       <li>Lumières : <b>${n('lumiere')}</b> · éléments : <b>${n('element')}</b></li>
-      <li>Portes de la carte : <b>${autoDoors().length}</b> <span class="ed-hint">(en gris, là où un couloir arrive ; elles se déplacent depuis la carte)</span></li></ul>
+      ${S.et ? '' : `<li>Portes de la carte : <b>${autoDoors().length}</b> <span class="ed-hint">(en gris, là où un couloir arrive ; elles se déplacent depuis la carte)</span></li>`}</ul>
       ${S.tool === 'lumiere' ? `<div class="ed-grid2">${field('Écart d’une rangée (studs)', 'gap', S.lightGap)}</div>` : ''}
       <p class="ed-hint">Ce que tu dessines ici est ajouté à la fiche de construction de la salle, avec les coordonnées exactes.</p>`;
   }
@@ -505,6 +565,9 @@
       <pattern id="re-G" width="${big}" height="${big}" patternUnits="userSpaceOnUse"><rect width="${big}" height="${big}" fill="url(#re-g)"/><path d="M ${big} 0 H 0 V ${big}" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="${u}"/></pattern></defs>`;
     h += `<rect class="re-floor" x="0" y="0" width="${r.w}" height="${r.h}"/><rect x="0" y="0" width="${r.w}" height="${r.h}" fill="url(#re-G)"/>`;
 
+    // l'étage du dessous, en transparence, pour caler escaliers et cloisons
+    if(S.et) for(const m of list('mur', S.et - 1)) h += `<line class="re-below" x1="${m.x1}" y1="${m.z1}" x2="${m.x2}" y2="${m.z2}" stroke-width="${m.ep || 1}"/>`;
+    if(S.et) for(const el of list('element', S.et - 1)) h += `<rect class="re-below-el" x="${el.x}" y="${el.z}" width="${el.w}" height="${el.d}"/>`;
     // éléments (sous les murs)
     for(const el of list('element')){
       const peer = others.get(el), isSel = sel === el;
@@ -598,7 +661,10 @@
     svg.innerHTML = h;
     svg.dataset.tool = S.tool;
 
-    S.root.querySelector('.re-title').innerHTML = `<b>${esc(r.code || r.id)}</b> ${esc(r.name.replace(/\n/g, ' '))} <span>${S.floor.level === 'mtf' ? 'Complexe MTF' : 'Niveau ' + S.floor.level} · ${r.w} × ${r.h} × ${height()} studs</span>`;
+    S.root.querySelector('.re-title').innerHTML = `<b>${esc(r.code || r.id)}</b> ${esc(r.name.replace(/\n/g, ' '))} <span>${S.floor.level === 'mtf' ? 'Complexe MTF' : 'Niveau ' + S.floor.level} · ${r.w} × ${r.h} × ${sky() ? 'ciel ouvert' : briefHeight(r, S.floor.level) + ' studs'}</span>`;
+    const LV = levels();
+    if(S.et >= LV.length) S.et = LV.length - 1;          // étage supprimé par quelqu'un d'autre
+    S.root.querySelector('.re-storeys').innerHTML = LV.length < 2 ? '' : LV.map((hh, i) => `<button class="${i === S.et ? 'active' : ''}" data-re="st" data-et="${i}" title="${hh} studs de haut">${STNAME(i)}</button>`).join('');
     S.root.querySelector('.re-peers').innerHTML = peersHere().map(p => `<button data-re-peer="${esc(p.c)}" style="--c:${p.color}" title="${esc(p.name)}${p.p.r === r.id ? ' (dans cette salle)' : ' (sur la carte)'}">${esc(p.name.slice(0, 2).toUpperCase())}</button>`).join('');
     S.root.querySelectorAll('[data-re-tool]').forEach(b => b.classList.toggle('active', b.dataset.reTool === S.tool));
     S.root.querySelector('.re-hint').innerHTML = hint();

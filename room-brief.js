@@ -127,6 +127,15 @@ function openAirLines(r){
   return L;
 }
 
+// Salle à ciel ouvert choisie dans l'éditeur de salle (hors héliport, parking, portail qui ont leur propre texte)
+function skyLines(r){
+  return ['ZONE À CIEL OUVERT',
+    '- AUCUN toit ni plafond : la salle est une cour ou un espace extérieur.',
+    '- Contour : muret, grillage ou mur d’enceinte selon le rôle, pas une boîte fermée.',
+    '- Sol extérieur (béton, bitume, dalles ou gravier), légère pente ou caniveaux pour l’eau.',
+    '- Éclairage par projecteurs sur mâts ou en façade, pas de réglettes au plafond.'];
+}
+
 // Cloisons et portes dessinées dans l'éditeur de salle (r.amenag), coordonnées depuis le coin nord-ouest.
 const WALL_NAME = {N: 'mur nord', S: 'mur sud', E: 'mur est', O: 'mur ouest'};
 const WIN_NAME = {vitre: 'vitre simple', blindee: 'vitre blindée', observation: 'baie d’observation', meurtriere: 'meurtrière'};
@@ -134,11 +143,22 @@ const LIGHT_NAME = {reglette: 'réglette encastrée', spot: 'spot', projecteur: 
 const EL_NAME = {objet: 'Objet', escalier: 'Escalier', plateforme: 'Plateforme', comptoir: 'Comptoir', pilier: 'Pilier'};
 const DIR_NAME = {N: 'nord', S: 'sud', E: 'est', O: 'ouest'};
 function drawnLines(floor, r){
-  const mine = k => (floor[k] || []).filter(o => o.salle === r.id);
+  const n = storeys(r, floor.level).length;
+  if(n < 2) return drawnStorey(floor, r, 0, '');
+  const out = [];
+  for(let i = 0; i < n; i++){
+    const part = drawnStorey(floor, r, i, ` — ${STOREY_NAME(i)}`);
+    out.push(...part);
+  }
+  return out;
+}
+const STOREY_NAME = i => i === 0 ? 'rez-de-chaussée' : `étage ${i}`;
+function drawnStorey(floor, r, et, suffix){
+  const mine = k => (floor[k] || []).filter(o => o.salle === r.id && (o.et || 0) === et);
   const a = {murs: mine('cloisons'), portes: mine('ouvertures'), fenetres: mine('fenetres'), lumieres: mine('lumieres'), elements: mine('elements')};
   if(!Object.values(a).some(x => x.length)) return [];
   const n = v => Math.round(v * 100) / 100;
-  const L = ['', 'CLOISONS, PORTES ET FENÊTRES DESSINÉES (prioritaires sur « pièces à cloisonner » ; X vers l’est et Z vers le sud depuis le coin nord-ouest intérieur, en studs)'];
+  const L = a.murs.length + a.portes.length + a.fenetres.length === 0 ? [] : ['', `CLOISONS, PORTES ET FENÊTRES DESSINÉES${suffix} (prioritaires sur « pièces à cloisonner » ; X vers l’est et Z vers le sud depuis le coin nord-ouest intérieur, en studs)`];
   const wall = ref => {
     const outer = {N: [0, 0, r.w, 0], S: [0, r.h, r.w, r.h], O: [0, 0, 0, r.h], E: [r.w, 0, r.w, r.h]}[ref];
     const m = !outer && (a.murs || []).find(w => w.id === ref); if(!outer && !m) return null;
@@ -160,11 +180,11 @@ function drawnLines(floor, r){
     L.push(`- Fenêtre ${f.id} (${WIN_NAME[f.type] || f.type}) : dans ${WALL_NAME[f.mur] || 'la cloison ' + f.mur}, centrée en (${c.x}, ${c.z}), ${f.l} de large × ${f.h} de haut, bas de la vitre à ${f.alt} du sol${f.type === 'blindee' || f.type === 'observation' ? ', vitre épaisse (Glass, Transparency 0.3) avec cadre métal' : ''}`);
   }
   if(a.lumieres.length){
-    L.push('', 'ÉCLAIRAGE DESSINÉ (chaque lumière est une source à cet endroit, au plafond sauf projecteurs : remplace l’éclairage générique)');
+    L.push('', `ÉCLAIRAGE DESSINÉ${suffix} (chaque lumière est une source à cet endroit, au plafond sauf projecteurs : remplace l’éclairage générique)`);
     for(const l of a.lumieres) L.push(`- Lumière ${l.id} (${LIGHT_NAME[l.type] || l.type}) en (${n(l.x)}, ${n(l.z)}) : couleur ${l.coul}, Brightness ${l.int}, Range ${l.portee}${l.type === 'alerte' ? ' — éteinte par défaut, s’allume en alerte' : ''}`);
   }
   if(a.elements.length){
-    L.push('', 'ÉLÉMENTS DESSINÉS (rectangle donné par son coin nord-ouest et sa taille, posé au sol)');
+    L.push('', `ÉLÉMENTS DESSINÉS${suffix} (rectangle donné par son coin nord-ouest et sa taille, posé au sol)`);
     for(const e of a.elements){
       const what = e.nom ? `${EL_NAME[e.type] || e.type} « ${e.nom} »` : (EL_NAME[e.type] || e.type);
       const extra = e.type === 'escalier' ? `, monte de ${e.h} studs vers le ${DIR_NAME[e.dir || 'N']}, marches de 1 stud de haut` : e.type === 'pilier' ? `, ${e.h ? 'hauteur ' + e.h : 'du sol au plafond'}` : `, hauteur ${e.h}`;
@@ -234,7 +254,16 @@ const LEVELS = {
 // Hauteur minimale des chambres de confinement (elles doivent rester imposantes)
 const MIN_HEIGHT = {light: 20, medium: 24, heavy: 28};
 
-function briefHeight(r, level){
+// Étages d'une salle (éditeur de salle) : r.etages = hauteur de chaque étage, du bas vers le haut.
+// À ciel ouvert (r.ciel, en surface seulement) : un seul niveau, sans toit.
+const canOpenSky = level => String(level) === '0' || level === 'mtf';
+const isSky = (r, level) => !!r.ciel && canOpenSky(level);
+function storeys(r, level){
+  if(isSky(r, level) || !Array.isArray(r.etages) || !r.etages.length) return [baseHeight(r, level)];
+  return r.etages;
+}
+function briefHeight(r, level){ return storeys(r, level).reduce((a, b) => a + b, 0); }
+function baseHeight(r, level){
   const m = String(r.dim || '').match(/(\d+)\s*×\s*(\d+)\s*×\s*(\d+)/);
   let h = m ? +m[3] : (DEFAULT_HEIGHT[r.cat] || 15);
   h = Math.max(h, MIN_HEIGHT[r.cat] || 0);
@@ -254,7 +283,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push('RÔLE');
   L.push(r.role || purpose || '');
   if(r.fiche){ L.push(''); L.push('CONSIGNES DE L’ÉQUIPE (prioritaires sur le reste de la fiche)'); L.push(r.fiche); }
-  const open = OPEN_AIR.has(r.interior);
+  const sky = isSky(r, floor.level), open = OPEN_AIR.has(r.interior) || sky, ST = storeys(r, floor.level);
   L.push('');
   L.push('CE QU’ON Y TROUVE (organisation, sans mobilier)');
   L.push(INTERIOR_ZONES[r.interior] || INTERIOR_ZONES.none);
@@ -265,11 +294,14 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push(`- Couleur du secteur : ${st.color} (${st.hex}) ; murs : ${st.walls} ; éclairage : ${st.light}`);
   L.push(`- Signalétique : code « ${r.code || r.id} » et accès « ${r.clr || 'libre'} » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur`);
   L.push('');
-  for(const x of open ? openAirLines(r) : finishLines(r, H)) L.push(x);
+  for(const x of OPEN_AIR.has(r.interior) ? openAirLines(r) : sky ? skyLines(r) : finishLines(r, H)) L.push(x);
   L.push('');
   L.push(open ? 'DIMENSIONS (en studs)' : 'DIMENSIONS (intérieures, en studs)');
   L.push(`- Emprise : ${r.w} (est-ouest) × ${r.h} (nord-sud), soit ${r.w * r.h} studs²${open ? ' : surface au sol à ciel ouvert, pas un bâtiment' : ''}`);
-  if(!open) L.push(`- Hauteur sous plafond : ${H}`);
+  if(!open && ST.length > 1){
+    L.push(`- ${ST.length} étages dans la salle, ${H} studs en tout : ${ST.map((h, i) => `${STOREY_NAME(i)} ${h}`).join(', ')}`);
+    L.push('- Entre deux étages : un plancher plein de 1 stud, pris dans le haut de l’étage du dessous ; trémies seulement au-dessus des escaliers dessinés');
+  } else if(!open) L.push(`- Hauteur sous plafond : ${H}`);
   if(!open) L.push(`- Murs : 2 à 3 studs d’épaisseur${['light','medium','heavy','cdc'].includes(r.cat) ? ' (3 à 4 studs, béton blindé)' : ''} ; dalle de sol et plafond pleins`);
   L.push(`- Position sur le plan : coin nord-ouest en (${r.x}, ${r.y}), coin sud-est en (${r.x + r.w}, ${r.y + r.h})`);
   const LV = LEVELS[String(floor.level)];
@@ -277,8 +309,12 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
     L.push('');
     L.push('ALTITUDES (axe Y de Roblox, en studs)');
     L.push(`- Sol fini de la salle : Y = ${LV.floor} (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)`);
-    if(open) L.push('- Pas de plafond : seuls les petits bâtiments listés ont un toit.');
-    else L.push(`- Plafond de la salle : Y = ${LV.floor + H}`);
+    if(sky && !OPEN_AIR.has(r.interior)) L.push('- Pas de plafond : zone à ciel ouvert.');
+    else if(open) L.push('- Pas de plafond : seuls les petits bâtiments listés ont un toit.');
+    else {
+      if(ST.length > 1){ let y = LV.floor; ST.forEach((h, i) => { if(i) L.push(`- Sol de l’${STOREY_NAME(i)} : Y = ${y}`); y += h; }); }
+      L.push(`- Plafond de la salle : Y = ${LV.floor + H}`);
+    }
     if(floor.level !== 0 && floor.level !== 'mtf'){
       L.push(`- Dessous de la dalle du niveau supérieur : Y = ${LV.floor + LV.clear} ; dalle de ${SLAB} studs jusqu’à Y = ${LV.floor + LV.clear + SLAB}`);
       if(LV.clear > H) L.push(`- Vide technique de ${LV.clear - H} studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle`);
@@ -308,7 +344,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   if(near.length){ L.push(''); L.push('MURS MITOYENS'); L.push('- Collée à : ' + near.join(', ')); }
   L.push('');
   L.push('RÈGLES DE PROPRETÉ');
-  for(const x of CLEAN_RULES) if(!open || !/murs vont du sol|pilastre/.test(x)) L.push('- ' + x);
+  for(const x of CLEAN_RULES) if(!open || !/murs vont du sol|pilastre|Luminaires fins|plafond sombre/.test(x)) L.push('- ' + x);
   L.push('');
   L.push('CONSIGNE');
   if(open) L.push('Construire la dalle au sol et uniquement les éléments listés, aux tailles indiquées, sans couvrir la zone. Respecter strictement l’emprise et les dimensions.');
