@@ -112,7 +112,28 @@
       // salle découpée : le mur peut être en retrait du bord de l'emprise (encoche)
       const line = hz ? d.y - r.y : d.x - r.x, edge = {N: 0, S: r.h, O: 0, E: r.w}[ref];
       const wall = line === edge ? null : {ref, m: null, x1: hz ? 0 : line, z1: hz ? line : 0, x2: hz ? r.w : line, z2: hz ? line : r.h, len: hz ? r.w : r.h, ep: OUTER_EP, horiz: hz, ux: hz ? 1 : 0, uz: hz ? 0 : 1};
-      return {ref, wall, pos: hz ? d.x - r.x : d.y - r.y, l: DOOR_W[t] || 6, type: t};
+      const M = typeof doorModelAt === 'function' ? DOOR_MODELS[doorModelAt(r, d)] : null;
+      const o0 = hz ? r.x : r.y, slide = d.slide && {lo: d.slide.lo - o0, hi: d.slide.hi - o0};   // bornes du glissement, en local
+      return {ref, wall, pos: hz ? d.x - r.x : d.y - r.y, l: M ? M.w : DOOR_W[t] || 6, type: t, slide, hz};
+    }).concat(linkDoors(), passageDoors());
+  }
+  // Salle traversée par un couloir (sas…) : les passages ouverts là où le couloir entre et sort
+  function passageDoors(){
+    const r = S.room; if(!r.passage || typeof passageOpenings !== 'function') return [];
+    return passageOpenings(r, parseCorridorSegments(S.floor)).map(o => {
+      const ref = SIDE[o.side], hz = ref === 'N' || ref === 'S';
+      return {ref, wall: null, pos: hz ? o.x - r.x : o.y - r.y, l: o.w, type: 'passage', hz, passage: true};
+    });
+  }
+  // Portes de liaison avec une salle collée : comme les portes de la carte, glissées le long du mur commun
+  function linkDoors(){
+    const r = S.room, OPP = {nord: 'sud', sud: 'nord', est: 'ouest', ouest: 'est'};
+    return (typeof roomLinks === 'function' ? roomLinks(S.floor) : []).filter(l => !l.err && (l.a === r || l.b === r)).map(l => {
+      const side = l.a === r ? l.side : OPP[l.side], ref = SIDE[side], hz = ref === 'N' || ref === 'S';
+      const edge = {N: 0, S: r.h, O: 0, E: r.w}[ref], raw = hz ? l.y - r.y : l.x - r.x, line = Math.abs(raw - edge) <= 4 ? edge : raw;
+      const wall = line === edge ? null : {ref, m: null, x1: hz ? 0 : line, z1: hz ? line : 0, x2: hz ? r.w : line, z2: hz ? line : r.h, len: hz ? r.w : r.h, ep: OUTER_EP, horiz: hz, ux: hz ? 1 : 0, uz: hz ? 0 : 1};
+      const o0 = hz ? r.x : r.y;
+      return {ref, wall, pos: (hz ? l.x : l.y) - o0, l: DOOR_MODELS[l.modele].w, type: 'liaison', hz, link: l, slide: {lo: l.slide.lo - o0, hi: l.slide.hi - o0}};
     });
   }
   const snapV = v => Math.round(v / S.grid) * S.grid;
@@ -175,6 +196,7 @@
         <div class="re-title"></div><div class="re-storeys"></div>
         <span class="re-msg"></span><span class="re-grow"></span>
         <span class="re-peers" aria-label="Autres personnes dans cette salle"></span>
+        <label class="re-grid">Porte <select data-re-f="doorModel">${Object.entries(DOOR_MODELS).map(([k, m]) => `<option value="${k}" ${k === (S.doorModel || 'POIGNEE') ? 'selected' : ''}>${m.label} · ${m.w}</option>`).join('')}</select></label>
         <label class="re-grid">Grille <select data-re="grid"><option value="0.5">0,5</option><option value="1" selected>1</option><option value="2">2</option><option value="5">5</option></select> stud</label>
         <button class="ed-btn re-brief-btn" data-re="brief" title="Voir la fiche de construction pendant que tu dessines">📄 Fiche</button>
         <button class="ed-btn" data-re="fit" title="Recadrer (0)">Recadrer</button>
@@ -205,6 +227,10 @@
       if(k === 'redo') api().redo();
       if(k === 'save'){ close(); api().save(); }
       if(k === 'del') removeSel();
+      if(k === 'tpl-apply') applyTpl();
+      if(k === 'tpl-save') saveTpl();
+      if(k === 'tpl-del') delTpl();
+      if(k.startsWith('align-')) align(k.slice(6));
       if(k === 'amb-reset') resetAmb();
       if(k === 'addst') addStorey();
       if(k === 'delst') removeStorey();
@@ -232,7 +258,7 @@
     if(S.tool === 'fenetre') return '<b>Clique sur un mur pour y poser une fenêtre</b>' + esc_;
     if(S.tool === 'lumiere') return `<b>Clique pour poser une lumière, ou glisse pour une rangée</b> (une tous les ${S.lightGap} studs, réglable à droite)` + esc_;
     if(S.tool === 'element') return '<b>Clique-glisse un rectangle pour poser un élément</b> (escalier, plateforme, comptoir, objet…)' + esc_;
-    const kind = S.sel?.kind, sup = k('Suppr', 'supprimer');
+    const kind = S.sel?.kind, sup = k('Flèches', 'déplacer (Maj : ×5)') + k('Suppr', 'supprimer');
     if(kind === 'mur') return '<b>Glisse la cloison pour la déplacer, ses bouts pour l’allonger</b>' + sup;
     if(kind === 'porte' || kind === 'fenetre') return '<b>Glisse-la le long de son mur</b>' + sup;
     if(kind === 'lumiere') return '<b>Glisse la lumière pour la déplacer</b>' + sup;
@@ -266,7 +292,7 @@
   }
 
   // ---------------------------------------------------------------- Souris
-  const HIT = '[data-re-obj],[data-re-end],[data-re-corner],[data-re-swall],[data-re-splus]';
+  const HIT = '[data-re-obj],[data-re-end],[data-re-corner],[data-re-swall],[data-re-splus],[data-re-auto]';
   const objAt = el => { const [arr, id] = el.dataset.reObj.split(':'); return (S.floor[arr] || []).find(o => o.salle === S.room.id && o.id === id); };
   function onDown(e){
     const svg = e.currentTarget;
@@ -289,6 +315,12 @@
       S.drag = {type: 'shape', floor: S.floor, obj: r, mode: 'wall:' + sw.dataset.reSwall, origAbs: api().shape.absPoly(r), ax: p.x + r.x, az: p.z + r.y,
         snap: v => Math.round(v / S.grid) * S.grid, moved: false};
       return;
+    }
+    const auto = e.target.closest('[data-re-auto]');
+    if(auto && S.tool === 'select'){
+      const d = autoDoors()[+auto.dataset.reAuto];
+      if(!d?.slide){ say('Cette porte est au bout d’un couloir qui arrive sur la salle : déplace le couloir sur la carte.', 'warn'); return; }
+      S.drag = {type: 'auto', d, p, moved: false}; return;
     }
     const end = e.target.closest('[data-re-end]'), corner = e.target.closest('[data-re-corner]'), hit = e.target.closest('[data-re-obj]');
     if(end && S.sel?.kind === 'mur'){ S.drag = {type: 'end', obj: S.sel.obj, n: +end.dataset.reEnd, p, moved: false}; return; }
@@ -326,6 +358,14 @@
       render(); return;
     }
     if(d.type === 'newel'){ d.e = q; render(); return; }
+    if(d.type === 'auto'){
+      const r = S.room, k = d.d.hz ? 'x' : 'z', v = Math.max(d.d.slide.lo, Math.min(d.d.slide.hi, snapV(d.d.pos + p[k] - d.p[k])));
+      const L = d.d.link, owner = L ? L.a : r;
+      if(!d.moved){ if(Math.abs(p[k] - d.p[k]) < 0.5) return; d.moved = true; edit(owner); }
+      if(L) L.L.at = round(v + (k === 'x' ? r.x : r.y) - (k === 'x' ? owner.x : owner.y));
+      else r.porteAt = round(v);
+      changed(owner); api().refresh(); render(); return;
+    }
     if(!alive(d.obj)){ S.drag = null; render(); return; }      // supprimé par quelqu'un d'autre
     if(!d.moved){
       if(Math.hypot(p.x - d.p.x, p.z - d.p.z) < 0.5) return;
@@ -375,6 +415,7 @@
     if(!d) return;
     if(d.type === 'pan'){ if(!d.moved) S.sel = null; render(); return; }
     if(d.type === 'shape'){ if(d.moved) api().shape.finish(S.room); render(); return; }
+    if(d.type === 'auto'){ if(d.moved) say(d.d.link ? 'Porte de liaison déplacée le long du mur commun.' : `Porte de la carte à ${S.room.porteAt} studs du coin. Elle reste face au couloir.`, 'ok'); render(); return; }
     if(d.type === 'newwall'){
       const len = Math.hypot(d.e.x - d.s.x, d.e.z - d.s.z);
       if(len < 2){ render(); say('Cloison trop courte : clique-glisse sur au moins 2 studs.', 'warn'); return; }
@@ -417,7 +458,7 @@
   function openingPreview(kind, p){
     const near = nearestWall(p, Math.max(3, 14 * viewBox(svgEl()).unit));
     if(!near) return null;
-    const l = kind === 'porte' ? 6 : 8, pos = Math.max(l / 2 + 0.5, Math.min(near.w.len - l / 2 - 0.5, snapV(near.pos)));
+    const l = kind === 'porte' ? DOOR_MODELS[S.doorModel || 'POIGNEE'].w : 8, pos = Math.max(l / 2 + 0.5, Math.min(near.w.len - l / 2 - 0.5, snapV(near.pos)));
     return {kind, w: near.w, pos, l, err: openingFits(near.w, pos, l)};
   }
   function placeOpening(kind, p){
@@ -425,7 +466,7 @@
     if(!h){ say('Clique sur un mur (le contour de la salle ou une cloison).', 'warn'); return; }
     if(h.err){ say(h.err, 'warn'); return; }
     const o = stamp(kind === 'porte'
-      ? {salle: S.room.id, id: newId('porte'), mur: h.w.ref, pos: round(h.pos), l: h.l, h: 9, type: 'STD'}
+      ? {salle: S.room.id, id: newId('porte'), mur: h.w.ref, pos: round(h.pos), l: h.l, h: DOOR_MODELS[S.doorModel || 'POIGNEE'].h, type: 'STD', modele: S.doorModel || 'POIGNEE'}
       : {salle: S.room.id, id: newId('fenetre'), mur: h.w.ref, pos: round(h.pos), l: h.l, h: 4, alt: 4, type: 'vitre'});
     add(kind, o);
     S.sel = {kind, obj: o}; S.tool = 'select'; S.hover = null;
@@ -435,7 +476,6 @@
   // ---------------------------------------------------------------- Étages et ciel ouvert (réglages de la salle)
   const DRAWN = () => Object.values(ARR).some(a => (S.floor[a] || []).some(o => o.salle === S.room.id));
   const purposeOf = r => { const had = r.role; delete r.role; const t = typeof getRoomPurpose === 'function' ? getRoomPurpose(r, S.floor) : ''; if(had !== undefined) r.role = had; return t; };
-  const clearOf = () => LEVELS[String(S.floor.level)]?.clear;
   function setStoreys(list){ if(list.length > 1) S.room.etages = list; else delete S.room.etages; }
   // Ambiance : on ne garde que ce qui diffère des réglages de la catégorie
   function ambField(path, v){
@@ -452,8 +492,120 @@
     changed(r); api().refresh(); say('Ambiance mise à jour dans la fiche.', 'ok');
   }
   function resetAmb(){ const r = S.room; if(!r.amb) return; edit(r); delete r.amb; changed(r); api().refresh(); say('Ambiance remise aux réglages de la catégorie.', 'ok'); }
+  // ---------------------------------------------------------------- Gabarits
+  // « Sas » est fourni ; les autres sont créés par l'équipe à partir d'une salle dessinée, et partagés avec la carte.
+  const sasHoriz = () => { const r = S.room, ops = typeof passageOpenings === 'function' ? passageOpenings(r, parseCorridorSegments(S.floor)) : [];
+    return ops.length ? ops.some(o => o.side === 'est' || o.side === 'ouest') : r.w >= r.h; };
+  const tplList = () => [{id: '@sas', nom: 'Sas (2 cloisons + 2 portes)', builtin: true}, ...api().templates()];
+  const tplOf = id => id === '@sas' ? sasTemplate(S.room, sasHoriz(), 'AIRLOCK_S') : api().templates().find(t => t.id === id);
+  function tplBox(){
+    const L = tplList(), cur = L.find(t => t.id === S.tpl) || L[0], t = tplOf(cur.id);
+    const count = t ? TEMPLATE_KINDS.reduce((n, k) => n + (t[k] || []).length, 0) : 0;
+    return `<details class="re-texts" ${S.tplOpen !== false ? 'open' : ''} data-re-tplbox><summary>Gabarits</summary>
+      <div class="ed-grid2"><div class="ed-wide">${field('Gabarit', 'tpl', cur.id, null, L.map(x => [x.id, x.nom + (x.builtin ? ' · fourni' : ` · ${x.w} × ${x.h}`)]))}</div></div>
+      <p class="ed-hint">${count} objet(s)${cur.builtin ? ', placés selon le sens du couloir' : ''} ; adapté à la taille de cette salle, ajouté à ${STNAME(S.et).toLowerCase()}. Un seul Ctrl+Z l’enlève.</p>
+      <div class="ed-actions"><button class="ed-btn ed-primary" data-re="tpl-apply">Appliquer à cette salle</button>${cur.builtin ? '' : '<button class="ed-btn ed-danger" data-re="tpl-del">Supprimer ce gabarit</button>'}</div>
+      <label>Nom du nouveau gabarit<input type="text" maxlength="60" data-re-f="tplname" value="${esc(S.tplName || '')}" placeholder="ex. Bureau double, Sas à fouille…"></label>
+      <div class="ed-actions"><button class="ed-btn" data-re="tpl-save">Enregistrer cette salle comme gabarit</button></div>
+      <p class="ed-hint">Le gabarit garde les cloisons, portes, fenêtres, lumières et éléments de ${STNAME(S.et).toLowerCase()}. Il est partagé avec toute l’équipe une fois la carte enregistrée.</p></details>`;
+  }
+  function applyTpl(){
+    const id = S.tpl || '@sas', t = tplOf(id); if(!t) return;
+    const n = api().applyTemplate(S.floor, S.room, t, S.et);
+    changed(); api().refresh(); render(); say(`Gabarit « ${t.nom} » appliqué : ${n} objet(s) ajouté(s).`, 'ok');
+  }
+  function saveTpl(){
+    const nom = (S.tplName || '').trim();
+    if(!nom){ say('Donne un nom au gabarit avant de l’enregistrer.', 'warn'); return; }
+    if(!TEMPLATE_KINDS.some(k => list({cloisons: 'mur', ouvertures: 'porte', fenetres: 'fenetre', lumieres: 'lumiere', elements: 'element'}[k]).length)){ say('Rien de dessiné dans cette salle : le gabarit serait vide.', 'warn'); return; }
+    const t = api().saveTemplate(S.floor, S.room, S.et, nom);
+    S.tpl = t.id; S.tplName = ''; api().refresh(); render(); say(`Gabarit « ${nom} » créé. Enregistre la carte pour le partager.`, 'ok');
+  }
+  function delTpl(){
+    const t = api().templates().find(x => x.id === S.tpl); if(!t) return;
+    api().removeTemplate(t); S.tpl = '@sas'; api().refresh(); render(); say(`Gabarit « ${t.nom} » supprimé (Ctrl+Z pour le remettre).`, 'ok');
+  }
+
+  // ---------------------------------------------------------------- Flèches du clavier
+  // Déplace l'objet choisi d'un pas de grille (Maj : 5 pas). Une porte ou une fenêtre glisse le long de son mur.
+  // Garder la touche enfoncée ne crée qu'une seule étape d'annulation.
+  function nudge(dx, dz, big, repeat){
+    const o = S.sel?.obj, kind = S.sel?.kind; if(!alive(o)) return;
+    const step = S.grid * (big ? 5 : 1);
+    if(repeat && S.nudged === o) edit(o, true); else edit(o);
+    S.nudged = o;
+    if(kind === 'porte' || kind === 'fenetre'){
+      const w = wallOf(o.mur), d = (w.horiz ? dx : dz) * step;
+      if(!d){ say('Une porte ou une fenêtre glisse seulement le long de son mur.', 'warn'); return; }
+      const pos = round(o.pos + d), err = openingFits(w, pos, o.l, o);
+      if(err){ say(err, 'warn'); return; }
+      o.pos = pos;
+    } else {
+      const prev = {x: o.x, z: o.z, x1: o.x1, z1: o.z1, x2: o.x2, z2: o.z2};
+      for(const k in prev) if(prev[k] === undefined) delete prev[k];
+      if('x1' in o){ o.x1 = round(o.x1 + dx * step); o.x2 = round(o.x2 + dx * step); o.z1 = round(o.z1 + dz * step); o.z2 = round(o.z2 + dz * step); }
+      else { o.x = round(o.x + dx * step); o.z = round(o.z + dz * step); }
+      if(!keepIn(o, prev)){ say('Hors de la salle : l’objet reste à l’intérieur des murs.', 'warn'); return; }
+    }
+    changed(o); api().refresh(); render();
+  }
+
+  // ---------------------------------------------------------------- Alignement
+  // Centre l'objet choisi : dans la salle, ou une porte / fenêtre au milieu de son mur (demi-stud permis pour les salles impaires)
+  function align(how){
+    const o = S.sel?.obj, kind = S.sel?.kind, r = S.room; if(!alive(o)) return;
+    edit(o);
+    if(kind === 'porte' || kind === 'fenetre'){
+      const w = wallOf(o.mur), err = openingFits(w, w.len / 2, o.l, o);
+      if(err){ say(`Impossible de centrer : ${err.toLowerCase()}`, 'warn'); return; }
+      o.pos = w.len / 2;
+    } else if(kind === 'mur'){
+      if(how === 'x' && o.x1 === o.x2){ o.x1 = o.x2 = r.w / 2; }
+      else if(how === 'z' && o.z1 === o.z2){ o.z1 = o.z2 = r.h / 2; }
+      else if(how === 'x'){ const L = o.x2 - o.x1; o.x1 = (r.w - L) / 2; o.x2 = o.x1 + L; }
+      else { const L = o.z2 - o.z1; o.z1 = (r.h - L) / 2; o.z2 = o.z1 + L; }
+    } else if('x' in o){
+      if(how === 'x') o.x = (r.w - (o.w || 0)) / 2; else o.z = (r.h - (o.d || 0)) / 2;
+    }
+    changed(o); api().refresh(); render(); say(how === 'wall' ? 'Centré sur son mur.' : `Centré ${how === 'x' ? 'est-ouest' : 'nord-sud'} dans la salle.`, 'ok');
+  }
+  const alignBtns = kind => kind === 'porte' || kind === 'fenetre'
+    ? '<div class="ed-actions"><button class="ed-btn" data-re="align-wall">⇹ Centrer sur le mur</button></div>'
+    : '<div class="ed-actions"><button class="ed-btn" data-re="align-x">↔ Centrer est-ouest</button><button class="ed-btn" data-re="align-z">↕ Centrer nord-sud</button></div>';
+
+  // Modèle des portes posées par la carte (là où un couloir arrive) : vide = celui du type de porte de la salle
+  function autoModelField(){
+    const r = S.room, def = ROOM_DOOR_MODEL[roomDoorType({...r, porteModele: undefined})];
+    return `<div class="ed-grid2"><div class="ed-wide">${field('Modèle des portes de la carte', 'porteModele', r.porteModele || '', null,
+      [['', `Selon le type (${DOOR_MODELS[def]?.label || '—'})`], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])])}</div></div>`
+      + perDoorField();
+  }
+  // Une porte par mur : modèle propre à cette porte (salles à plusieurs portes)
+  function perDoorField(){
+    const r = S.room, ds = roomDoorsOf(S.floor)[r.id] || []; if(ds.length < 2) return '';
+    const lab = x => `Mur ${x.side} · ${x.road ? 'route' : 'couloir'}`;
+    return `<div class="ed-links"><b>Porte par porte</b>${ds.map(d => {
+      const side = doorKey(d), same = ds.filter(x => lab(x) === lab(d)), name = same.length > 1 ? `${lab(d)} ${same.indexOf(d) + 1}` : lab(d);
+      const cur = r.portesModeles?.[side] || '', base = doorModelAt({...r, portesModeles: undefined}, d);
+      const opts = [['', `Comme la salle (${DOOR_MODELS[base].label})`], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])];
+      return `<label>${name}<select data-re-pmod="${side}">${opts.map(([k, t]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
+    }).join('')}</div>`;
+  }
+  document.addEventListener('change', e => {
+    const inp = e.target.closest?.('[data-re-pmod]'); if(!inp || !S.room) return;
+    const r = S.room, side = inp.getAttribute('data-re-pmod'), v = inp.value;
+    edit(r);
+    if(v) (r.portesModeles ||= {})[side] = v;
+    else if(r.portesModeles){ delete r.portesModeles[side]; if(!Object.keys(r.portesModeles).length) delete r.portesModeles; }
+    changed(r); api().refresh(); render(); say(`Porte ${side.split(':')[0]} : ${v ? DOOR_MODELS[v].label : 'comme le reste de la salle'}.`, 'ok');
+  });
   function roomField(k, v){
     const r = S.room;
+    if(k === 'porteModele'){
+      if((r.porteModele || '') === v) return;
+      edit(r); if(v) r.porteModele = v; else delete r.porteModele;
+      changed(r); api().refresh(); say('Modèle des portes de la salle changé (carte et fiche).', 'ok'); return;
+    }
     if(k === 'interior'){
       if((r.interior || 'none') === v) return;
       edit(r); r.interior = v; changed(r); api().refresh(); say('Type d’aménagement changé : la proposition de la fiche suit.', 'ok'); return;
@@ -485,19 +637,13 @@
         edit(r); r.sous = low; changed(r); api().refresh(); return;
       }
       const list = [...levels()]; list[S.et] = round(h);
-      const tot = list.reduce((a, b) => a + b, 0), max = clearOf();
-      if(max && String(S.floor.level) !== '0' && S.floor.level !== 'mtf' && tot > max){ say(`Trop haut : ${tot} studs, le niveau n’en laisse que ${max}.`, 'warn'); render(); return; }
       edit(r); if(list.length === 1){ r.dim = `${r.w} × ${r.h} × ${list[0]}`; delete r.etages; } else setStoreys(list);
       changed(r); api().refresh();
     }
   }
   function addStorey(){
     if(sky()) return;
-    const list = [...levels()], h = Math.min(list[list.length - 1], 12), max = clearOf();
-    const under = String(S.floor.level) !== '0' && S.floor.level !== 'mtf';
-    if(under && max && list.reduce((a, b) => a + b, 0) + 6 > max){ say(`Pas la place : le niveau ne laisse que ${max} studs de haut.`, 'warn'); return; }
-    let nh = h;
-    if(under && max) nh = Math.min(h, max - list.reduce((a, b) => a + b, 0));
+    const list = [...levels()], nh = Math.min(list[list.length - 1], 12);   // le niveau s'agrandit pour lui (room-brief.js, computeLevels)
     edit(S.room); setStoreys([...list, nh]); S.et = list.length; S.sel = null;
     changed(S.room); api().refresh(); say(`${STNAME(S.et)} ajouté (${nh} studs). Pose un escalier en bas pour y monter.`, 'ok');
   }
@@ -533,12 +679,21 @@
     const inp = e.target.closest('[data-re-f]'); if(!inp) return;
     const k = inp.dataset.reF;
     if(k === 'gap'){ S.lightGap = Math.max(2, +inp.value || 12); render(); return; }
-    if(k === 'ciel' || k === 'sh' || k === 'role' || k === 'fiche' || k === 'interior'){ roomField(k, inp.value); return; }
+    if(k === 'tpl'){ S.tpl = inp.value; render(); return; }
+    if(k === 'tplname'){ S.tplName = inp.value; return; }
+    if(k === 'doorModel'){ S.doorModel = inp.value; say(`Nouvelles portes : ${DOOR_MODELS[inp.value].label} (${DOOR_MODELS[inp.value].w} × ${DOOR_MODELS[inp.value].h}).`, 'ok'); return; }
+    if(k === 'ciel' || k === 'sh' || k === 'role' || k === 'fiche' || k === 'interior' || k === 'porteModele'){ roomField(k, inp.value); return; }
     if(k.startsWith('amb.')){ ambField(k.slice(4), inp.type === 'checkbox' ? inp.checked : inp.type === 'number' ? Number(inp.value) : inp.value); return; }
     const o = S.sel?.obj; if(!alive(o)) return;
     const kind = S.sel.kind, wallOpen = kind === 'porte' || kind === 'fenetre';
     let v = inp.type === 'number' ? (inp.value === '' ? undefined : Number(inp.value)) : inp.value;
     const refuse = msg => { if(msg) say(msg, 'warn'); render(); };
+    if(kind === 'porte' && k === 'modele'){
+      const M = DOOR_MODELS[v];
+      if(M){ const err = openingFits(wallOf(o.mur), o.pos, M.w, o); if(err) return refuse(`${M.label} (${M.w} studs de large) : ${err.toLowerCase()}`); }
+      edit(o); if(M){ o.modele = v; o.l = M.w; o.h = M.h; S.doorModel = v; } else delete o.modele;
+      changed(o); api().refresh(); return;
+    }
     if(wallOpen && (k === 'l' || k === 'pos')){
       const err = v === undefined || v <= 0 ? 'Valeur invalide.' : openingFits(wallOf(o.mur), k === 'pos' ? v : o.pos, k === 'l' ? v : o.l, o);
       if(err) return refuse(err);
@@ -567,7 +722,7 @@
     if(opts) return `<label>${label}<select data-re-f="${k}" ${extra}>${opts.map(([x, t]) => `<option value="${esc(x)}" ${String(x) === String(v ?? '') ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
     return `<label>${label}<input type="${type}" ${type === 'number' ? 'step="0.5"' : ''} data-re-f="${k}" value="${esc(v ?? '')}" ${extra}></label>`;
   }
-  const delBtn = what => `<div class="ed-actions"><button class="ed-btn ed-danger" data-re="del" title="Suppr">Supprimer ${what}</button></div>`;
+  const delBtn = what => alignBtns(S.sel?.kind) + `<div class="ed-actions"><button class="ed-btn ed-danger" data-re="del" title="Suppr">Supprimer ${what}</button></div>`;
   const wallName = ref => ref.length === 1 ? SIDE_NAME[ref] : 'la cloison ' + esc(ref);
   // Un élément rond est l'ellipse inscrite dans son rectangle
   const elShape = (el, cls, extra = '') => el.forme === 'arc' ? `<path class="${cls}" ${extra} d="${arcPath(el)}"/>` + (cls.includes('sel') ? `<ellipse class="re-arc-guide" cx="${el.x + el.w / 2}" cy="${el.z + el.d / 2}" rx="${el.w / 2}" ry="${el.d / 2}"/>` : '')
@@ -587,7 +742,8 @@
     }
     if(kind === 'porte'){
       return `<h3>Porte ${esc(o.id)}</h3><p class="ed-hint">Dans ${wallName(o.mur)}</p>
-        <div class="ed-grid2">${field('Largeur', 'l', o.l)}${field('Hauteur', 'h', o.h)}
+        <div class="ed-grid2"><div class="ed-wide">${field('Modèle', 'modele', o.modele || '', null, [['', 'Sur mesure'], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])])}</div>
+        ${o.modele ? `<p class="ed-hint ed-wide">${esc(DOOR_MODELS[o.modele]?.note || '')}</p>` : `${field('Largeur', 'l', o.l)}${field('Hauteur', 'h', o.h)}`}
         ${field('Type', 'type', o.type, null, Object.entries(DOOR_TYPES))}${field('Accès (badge)', 'acces', o.acces, 'text')}
         ${field('Position sur le mur', 'pos', o.pos)}</div>
         <p class="ed-hint">Position : distance entre le début du mur et le milieu de la porte.</p>${delBtn('la porte')}`;
@@ -629,7 +785,8 @@
       ${sky() ? '<p class="ed-hint">Pas de toit ni d’étages : une cour, un terrain, une zone extérieure.</p>'
         : `<div class="ed-actions"><button class="ed-btn" data-re="addst">+ Étage au-dessus</button><button class="ed-btn" data-re="addlow">+ Sous-sol</button></div>
           ${LV.length > 1 || LO.length ? `<div class="ed-actions">${LV.length > 1 ? `<button class="ed-btn ed-danger" data-re="delst">Supprimer l’${STNAME(LV.length - 1).toLowerCase()}</button>` : ''}${LO.length ? `<button class="ed-btn ed-danger" data-re="dellow">Supprimer le ${STNAME(-LO.length).toLowerCase()}</button>` : ''}</div>` : ''}
-          ${LO.length ? `<p class="ed-hint">Les sous-sols descendent dans l’espace du niveau du dessous (${LO.reduce((a, b) => a + b, 0)} / ${maxDepth(S.floor.level)} studs) : sur sa carte, l’emprise est réservée.</p>` : ''}`}`;
+          ${autoModelField()}
+          ${LO.length ? `<p class="ed-hint">Les sous-sols descendent dans l’espace du niveau du dessous (${LO.reduce((a, b) => a + b, 0)} studs${Number.isFinite(maxDepth(S.floor.level)) ? ' / ' + maxDepth(S.floor.level) : ''}) : sur sa carte, l’emprise est réservée, et ce niveau descend s’il le faut pour leur laisser la place.</p>` : ''}`}`;
     const texts = `<details class="re-texts" ${S.textsOpen ? 'open' : ''}><summary>Fiche de construction</summary>
         ${api().interiors ? field('Type d’aménagement', 'interior', r.interior || 'none', null, Object.entries(api().interiors)) : ''}
         <label>À quoi sert la salle (rôle)<textarea rows="5" maxlength="800" data-re-f="role">${esc(r.role || purposeOf(r))}</textarea></label>
@@ -644,11 +801,11 @@
         <div class="re-chks">${chk('pil', 'Pilastres')}${chk('soub', 'Soubassement')}${chk('corn', 'Corniche')}${chk('pout', 'Poutres au plafond')}</div>
         <p class="ed-hint">${r.amb ? 'Réglé par l’équipe : la fiche suit ces choix.' : 'Réglages de la catégorie de la salle. Modifie ce que tu veux : la fiche suit.'}${A.sol ? '' : ` Sol par défaut : ${esc(D.floorText)}.`}</p>
         ${r.amb ? '<div class="ed-actions"><button class="ed-btn" data-re="amb-reset">Revenir aux réglages de la catégorie</button></div>' : ''}</details>`;
-    return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}${texts}${amb}
+    return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}${tplBox()}${texts}${amb}
       <ul class="re-facts"><li>${LV.length > 1 || LO.length ? `<b>${STNAME(S.et)}</b> : ` : ''}emprise <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li><li>Forme : <b>${esc(shapeName(r))}</b> <span class="ed-hint">(${S.et ? 'se modifie au rez-de-chaussée' : '<b>+</b> sur un mur pour le couper, puis tire un morceau de mur'})</span>${isShaped(r) ? ' <button class="ed-btn" data-re="rect">Redevenir un rectangle</button>' : ''}</li>${outside().length ? `<li class="re-warn">⚠ <b>${outside().length}</b> objet(s) hors de la salle (en rouge) : déplace-les ou supprime-les.</li>` : ''}
       <li>Cloisons : <b>${n('mur')}</b> · portes : <b>${n('porte')}</b> · fenêtres : <b>${n('fenetre')}</b></li>
       <li>Lumières : <b>${n('lumiere')}</b> · éléments : <b>${n('element')}</b></li>
-      ${S.et ? '' : `<li>Portes de la carte : <b>${autoDoors().length}</b> <span class="ed-hint">(en gris, là où un couloir arrive ; elles se déplacent depuis la carte)</span></li>`}</ul>
+      ${S.et ? '' : `<li>Portes de la carte : <b>${autoDoors().length}</b> <span class="ed-hint">(en gris, là où un couloir arrive ; glisse-les le long du mur)</span></li>`}</ul>
       ${S.tool === 'lumiere' ? `<div class="ed-grid2">${field('Écart d’une rangée (studs)', 'gap', S.lightGap)}</div>` : ''}
       <p class="ed-hint">Ce que tu dessines ici est ajouté à la fiche de construction de la salle, avec les coordonnées exactes.</p>`;
   }
@@ -819,7 +976,7 @@
       const c = at(w, o.pos), t = w.ep + 1.2 + grow, len = o.l + grow, [rw, rh] = w.horiz ? [len, t] : [t, len];
       return {c, svg: `<rect class="${cls}" ${attrs} x="${c.x - rw / 2}" y="${c.z - rh / 2}" width="${rw}" height="${rh}" rx="0.3"/>`, rw, rh};
     };
-    for(const d of autoDoors()) h += shape(d.wall || wallOf(d.ref), d, 're-door auto').svg;
+    autoDoors().forEach((d, i) => { h += shape(d.wall || wallOf(d.ref), d, `re-door auto${d.slide ? ' slide' : ''}${d.link ? ' link' : ''}${d.passage ? ' passage' : ''}`, `data-re-auto="${i}"`).svg; });
     for(const [kind, items] of [['porte', portes()], ['fenetre', fenetres()]]){
       for(const o of items){
         const w = wallOf(o.mur); if(!w) continue;
@@ -901,6 +1058,8 @@
     if(ctrl && (key === 'z' || key === 'y')){ e.preventDefault(); if(key === 'y' || e.shiftKey) api().redo(); else api().undo(); return; }
     if(e.key === 'Escape'){ if(S.drag){ S.drag = null; render(); } else if(S.tool !== 'select') setTool('select'); else if(S.sel){ S.sel = null; render(); } else close(); return; }
     if(e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); removeSel(); return; }
+    const arrow = {arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1]}[key];
+    if(arrow && S.sel){ e.preventDefault(); nudge(arrow[0], arrow[1], e.shiftKey, e.repeat); return; }
     const tool = !ctrl && TOOLS.find(t => t[1].toLowerCase() === key);
     if(tool){ setTool(tool[0]); return; }
     if(!ctrl && key === '0'){ fit(); render(); }

@@ -5,7 +5,7 @@
 //
 // Opération : { uid, set?: {clé: valeur}, del?: [clés], o?: [clés revenues à la valeur enregistrée],
 //               add?: {lvl, arr} (l'élément (ré)apparaît, set est alors complet), rm?: true }
-const ARRS = new Set(['rooms', 'doors', 'corridors', 'vents', 'cameras', 'covers', 'cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements']);
+const ARRS = new Set(['rooms', 'doors', 'corridors', 'vents', 'cameras', 'covers', 'cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements', 'gabarits']);
 const PROTO = 2;   // même valeur que editor/collab.js : un onglet avec l'ancien code doit recharger la page
 const COLORS = ['#f472b6', '#facc15', '#4ade80', '#fb923c', '#c084fc', '#22d3ee', '#f87171', '#a3e635'];
 const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);

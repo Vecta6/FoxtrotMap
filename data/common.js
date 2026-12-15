@@ -99,25 +99,28 @@ const DOOR_TYPES = {
   }
 };
 
+// Échelle de la carte (1 = d'origine) : textes, badges et symboles du plan suivent ; tools/scale-map.js la met à jour
+const MAP_SCALE = 1;
+
 // Exact same coordinates across ALL 4 levels (1560x960)
 const CORES_DATA = [
   {
-    id:'CORE-A', code:'A', label:'Noyau A · Principal', x:460, y:460,
+    id:'CORE-A', code:'A', label:'Noyau A · Principal', x:460, y:460, size:56,
     desc:'Colonne vertébrale Personnel & Administration. Double escalier large + 2 ascenseurs rapides (0 ↔ −1 ↔ −2 ↔ −3).',
     rp:'Relie Douane Surface, Grand Hall Admin (−1), Sas Blindé Ouest (−2) et Contrôle Réacteur (−3).'
   },
   {
-    id:'CORE-B', code:'B', label:'Noyau B · Logistique', x:1140, y:460,
+    id:'CORE-B', code:'B', label:'Noyau B · Logistique', x:1140, y:460, size:56,
     desc:'Noyau Industriel & Fret. Escalier large + Monte-charge lourd (Hangar 0 ↔ Entrepôt −1 ↔ Fret HCZ −2 ↔ Générateurs −3).',
     rp:'Pivot des livraisons, matériel lourd et renforts Gate B sur tous les niveaux.'
   },
   {
-    id:'CORE-C', code:'C', label:'Noyau C · Sécurité', x:800, y:285,
+    id:'CORE-C', code:'C', label:'Noyau C · Sécurité', x:800, y:285, size:56,
     desc:'Déploiement Rapide Sécurité / MTF. Escalier tactique + ascenseur prioritaire Sécurité (Garnison 0 ↔ QG −1 ↔ TAC −2 ↔ Critique −3).',
     rp:'Permet aux escouades d’intervenir en quelques secondes de la Surface jusqu’au niveau critique −3.'
   },
   {
-    id:'CORE-D', code:'D', label:'Noyau D · Secours & Conduits', x:800, y:675,
+    id:'CORE-D', code:'D', label:'Noyau D · Secours & Conduits', x:800, y:675, size:56,
     desc:'Escalier d’évacuation + gaine technique verticale (Égouts/Bunker Surface ↔ Serveurs/CDC −1 ↔ Support −2 ↔ Tunnel/Géothermie −3).',
     rp:'Axe vital pour évacuations, réparations Ingénieurs, révoltes CD et infiltrations profondes.'
   }

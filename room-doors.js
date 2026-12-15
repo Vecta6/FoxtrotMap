@@ -8,29 +8,73 @@
 // Salles sans porte calculée : celles marquées passage:true (le couloir les traverse déjà)
 // et les emplacements d'extension (cat:'hook').
 
-const ROOM_DOOR = {
+// Échelle de la carte (MAP_SCALE de data/common.js) : les distances ci-dessous la suivent.
+const mapScale = () => typeof MAP_SCALE !== 'undefined' ? MAP_SCALE : (globalThis.MAP_SCALE || 1);
+const ROOM_DOOR_BASE = {
   WIDTH: 12,       // largeur dessinée de la porte (px)
   MIN_FACE: 16,    // longueur minimale de mur face au couloir pour y mettre une porte
   MAX_GAP: 30,     // distance maximale entre le mur et le bord du couloir
   MIN_GAP: -16,
   STUB_GAP: 8,     // une amorce perpendiculaire doit s'arrêter à moins de 8 px du mur    // un couloir peut mordre jusqu'à 16 px sur le mur (couloir collé à la salle)
 };
+const ROOM_DOOR = {};
+for(const k of Object.keys(ROOM_DOOR_BASE)) Object.defineProperty(ROOM_DOOR, k, {enumerable: true, get: () => ROOM_DOOR_BASE[k] * mapScale()});
+
+// Modèles de portes construits dans Roblox Studio (dimensions réelles en studs, ne suivent pas MAP_SCALE).
+// w × h : encombrement total (encadrement compris) ; pw × ph : passage libre quand il diffère.
+const DOOR_MODELS = {
+  POIGNEE:   {label:'Porte à poignée', w:5, h:7.5, note:'porte classique battante (bureaux, locaux du personnel), lecteur de badge possible à côté'},
+  RENFORCEE: {label:'Porte renforcée', w:6, h:8.2, note:'porte métallique coulissante renforcée à hublots, lecteur de badge à côté'},
+  AIRLOCK_S: {label:'Airlock (petit)', w:20.4, h:10.8, note:'porte blindée coulissante avec encadrement, bandes d’alerte jaunes et noires'},
+  OUVERTURE: {label:'Passage ouvert (sans porte)', w:8, h:10, ouvert:true, note:'simple ouverture dans le mur, sans porte : le passage reste libre'},
+  PORTAIL_ROUTE: {label:'Portail grillagé (route)', w:20, h:12, grille:true, note:'grand portail coulissant en grillage pour les véhicules, sur rail, avec lecteur de badge côté route'},
+  AIRLOCK_L: {label:'Airlock (grand)', w:47.5, h:16.3, note:'grande porte blindée à vantaux avec encadrement massif (chambres lourdes, bunker, hangar)'},
+  GRILLE:    {label:'Grille de cellule', w:16, h:12.6, pw:5.4, ph:12, note:'grille à barreaux avec encadrement, porte coulissante et boîtier à code'},
+};
+// Modèle par défaut de chaque type de porte ; une salle peut le changer (porteModele), une porte aussi (modele)
+const ROOM_DOOR_MODEL = {STD:'POIGNEE', BADGE:'POIGNEE', SECURE:'RENFORCEE', MED:'RENFORCEE', CONT:'RENFORCEE', CELL:'GRILLE', TECH:'RENFORCEE'};
+const CHECKPOINT_MODEL = {CHK:'RENFORCEE', GATE:null, AIRLOCK:'AIRLOCK_S', BLAST:'AIRLOCK_S', FRET:'AIRLOCK_S', KEYCARD:'RENFORCEE'};   // le grand airlock se choisit à la main (couloir assez large)
+// typeOf : roomDoorType de data/common.js (global dans le navigateur, à passer depuis les outils Node)
+function roomDoorModel(r, typeOf){
+  if(DOOR_MODELS[r.porteModele]) return r.porteModele;
+  const t = (typeOf || (typeof roomDoorType === 'function' ? roomDoorType : null))?.(r) || 'STD';
+  return ROOM_DOOR_MODEL[t] || 'POIGNEE';
+}
+// Modèle d'une porte précise : d'abord celui choisi pour son mur (r.portesModeles = {nord: 'AIRLOCK_S', …}),
+// puis celui de la salle ; une porte sur une route prend le portail grillagé
+// Clé d'une porte : son mur + le couloir sur lequel elle donne (deux portes d'un même mur restent distinctes)
+function doorKey(d){ return `${d.side}:${d.ci ?? ''}`; }
+function doorModelAt(r, d, typeOf){
+  const own = d && r.portesModeles && r.portesModeles[doorKey(d)]; if(DOOR_MODELS[own]) return own;
+  if(DOOR_MODELS[r.porteModele]) return r.porteModele;
+  return d && d.road ? 'PORTAIL_ROUTE' : roomDoorModel(r, typeOf);
+}
+// Sas : l'airlock seulement s'il tient dans la largeur du couloir, sinon une porte renforcée
+function sasModel(r, corrW){
+  if(DOOR_MODELS[r.porteModele]) return r.porteModele;
+  return !corrW || DOOR_MODELS.AIRLOCK_S.w <= corrW ? 'AIRLOCK_S' : 'RENFORCEE';
+}
+function checkpointModel(d){ const t = d.type || 'KEYCARD'; return DOOR_MODELS[d.modele] ? d.modele : t in CHECKPOINT_MODEL ? CHECKPOINT_MODEL[t] : 'RENFORCEE'; }   // null : portail routier, pas de modèle
+function doorModelText(k){
+  const m = DOOR_MODELS[k]; if(!m) return '';
+  return `${m.label} : ${m.w} × ${m.h} studs (L × H)${m.pw ? `, passage ${m.pw} × ${m.ph}` : ''}`;
+}
 
 function parseCorridorSegments(floor){
   const segs = [];
-  for(const c of floor.corridors || []){
+  (floor.corridors || []).forEach((c, ci) => {
     const tok = c.d.match(/[A-Za-z]|-?[\d.]+/g) || [];
     let x = 0, y = 0, i = 0;
     while(i < tok.length){
       const cmd = tok[i++];
-      const push = (nx, ny) => { segs.push({x1:x, y1:y, x2:nx, y2:ny, w:c.w || 0, kind:c.kind}); x = nx; y = ny; };
+      const push = (nx, ny) => { segs.push({x1:x, y1:y, x2:nx, y2:ny, w:c.w || 0, kind:c.kind, ci}); x = nx; y = ny; };
       if(cmd === 'M'){ x = +tok[i++]; y = +tok[i++]; }
       else if(cmd === 'L') push(+tok[i++], +tok[i++]);
       else if(cmd === 'H') push(+tok[i++], y);
       else if(cmd === 'V') push(x, +tok[i++]);
       else break;
     }
-  }
+  });
   return segs;
 }
 
@@ -54,6 +98,19 @@ function roomWalls(r){
   return out;
 }
 
+// Porte le long d'un couloir qui longe la salle : au milieu de la partie du mur face au couloir, ou à
+// r.porteAt studs du coin (nord-ouest) de la salle, sans sortir de cette partie. Une porte au bout
+// d'une amorce reste là où le couloir arrive. Renvoie la porte avec ses bornes (slide) pour l'éditeur.
+function slide(r, c){
+  if(c.stub || c.lo === undefined) return c;
+  const hz = c.side === 'nord' || c.side === 'sud', k = hz ? 'x' : 'y';
+  const M = DOOR_MODELS[roomDoorModel(r)], half = (M ? M.w : ROOM_DOOR.WIDTH) / 2;
+  const lo = Math.min(c.lo + half, (c.lo + c.hi) / 2), hi = Math.max(c.hi - half, (c.lo + c.hi) / 2);
+  const out = {...c, slide: {axis: k, lo, hi}};
+  if(typeof r.porteAt === 'number') out[k] = Math.max(lo, Math.min(hi, r[k] + r.porteAt));
+  return out;
+}
+
 function computeRoomDoor(room, segs, all = false){
   if(room.passage || room.cat === 'hook') return all ? [] : null;
   const r = room, cands = [], walls = roomWalls(r);
@@ -66,8 +123,8 @@ function computeRoomDoor(room, segs, all = false){
         const lo = Math.max(w.x1, a), hi = Math.min(w.x2, b);
         if(hi - lo < ROOM_DOOR.MIN_FACE) continue;
         const mid = (lo + hi) / 2;
-        if(w.side === 'sud') cands.push({side:'sud', gap: top - w.y1, face: hi - lo, x: mid, y: w.y1, corr: top});
-        else cands.push({side:'nord', gap: w.y1 - bottom, face: hi - lo, x: mid, y: w.y1, corr: bottom});
+        if(w.side === 'sud') cands.push({side:'sud', gap: top - w.y1, face: hi - lo, x: mid, y: w.y1, road: s.kind === 'road', ci: s.ci, corr: top, lo, hi});
+        else cands.push({side:'nord', gap: w.y1 - bottom, face: hi - lo, x: mid, y: w.y1, road: s.kind === 'road', ci: s.ci, corr: bottom, lo, hi});
       }
     } else if(s.x1 === s.x2){                // couloir vertical : murs est et ouest
       const a = Math.min(s.y1, s.y2) - half, b = Math.max(s.y1, s.y2) + half;
@@ -76,8 +133,8 @@ function computeRoomDoor(room, segs, all = false){
         const lo = Math.max(w.y1, a), hi = Math.min(w.y2, b);
         if(hi - lo < ROOM_DOOR.MIN_FACE) continue;
         const mid = (lo + hi) / 2;
-        if(w.side === 'est') cands.push({side:'est', gap: left - w.x1, face: hi - lo, x: w.x1, y: mid, corr: left});
-        else cands.push({side:'ouest', gap: w.x1 - right, face: hi - lo, x: w.x1, y: mid, corr: right});
+        if(w.side === 'est') cands.push({side:'est', gap: left - w.x1, face: hi - lo, x: w.x1, y: mid, road: s.kind === 'road', ci: s.ci, corr: left, lo, hi});
+        else cands.push({side:'ouest', gap: w.x1 - right, face: hi - lo, x: w.x1, y: mid, road: s.kind === 'road', ci: s.ci, corr: right, lo, hi});
       }
     }
   }
@@ -87,9 +144,9 @@ function computeRoomDoor(room, segs, all = false){
     for(const [ex, ey] of [[s.x1, s.y1], [s.x2, s.y2]]){
       for(const w of walls){
         if(s.x1 === s.x2 && (w.side === 'nord' || w.side === 'sud') && ex > w.x1 + 4 && ex < w.x2 - 4)          // amorce verticale
-          cands.push({side: w.side, gap: w.side === 'nord' ? w.y1 - ey : ey - w.y1, face: Infinity, x: ex, y: w.y1, corr: ey, stub: true});
+          cands.push({side: w.side, gap: w.side === 'nord' ? w.y1 - ey : ey - w.y1, face: Infinity, x: ex, y: w.y1, road: s.kind === 'road', ci: s.ci, corr: ey, stub: true});
         else if(s.y1 === s.y2 && (w.side === 'est' || w.side === 'ouest') && ey > w.y1 + 4 && ey < w.y2 - 4)   // amorce horizontale
-          cands.push({side: w.side, gap: w.side === 'ouest' ? w.x1 - ex : ex - w.x1, face: Infinity, x: w.x1, y: ey, corr: ex, stub: true});
+          cands.push({side: w.side, gap: w.side === 'ouest' ? w.x1 - ex : ex - w.x1, face: Infinity, x: w.x1, y: ey, road: s.kind === 'road', ci: s.ci, corr: ex, stub: true});
       }
     }
   }
@@ -99,14 +156,95 @@ function computeRoomDoor(room, segs, all = false){
   if(!ok.length) return all ? [] : null;
   ok.sort((p, q) => (q.stub ? 1 : 0) - (p.stub ? 1 : 0)
                  || Math.max(p.gap, 0) - Math.max(q.gap, 0) || q.face - p.face);
-  if(!all) return ok[0];
+  if(!all) return slide(r, ok[0]);
   // Toutes les portes : chaque amorce qui arrive sur un mur en est une ; sans amorce, la porte principale
   const stubs = ok.filter(c => c.stub);
-  if(!stubs.length) return [ok[0]];
+  if(!stubs.length) return [slide(r, ok[0])];
   if(room.porte) stubs.sort((p, q) => (q.side === room.porte) - (p.side === room.porte));   // porte forcée = principale
   const list = [];
   for(const c of stubs) if(!list.some(p => p.side === c.side && Math.hypot(p.x - c.x, p.y - c.y) < ROOM_DOOR.WIDTH)) list.push(c);
   return list;
+}
+
+// ---------- Salle traversée par un couloir (passage, sas) : ouvertures là où l'axe du couloir coupe un mur ----------
+function passageOpenings(r, segs){
+  const out = [], add = o => { if(!out.some(p => p.side === o.side && Math.hypot(p.x - o.x, p.y - o.y) < 2)) out.push(o); };
+  for(const s of segs){
+    if(s.y1 === s.y2 && s.y1 > r.y && s.y1 < r.y + r.h){            // horizontal : murs ouest et est
+      const a = Math.min(s.x1, s.x2), b = Math.max(s.x1, s.x2);
+      if(a < r.x && b > r.x) add({side: 'ouest', x: r.x, y: s.y1, w: s.w});
+      if(a < r.x + r.w && b > r.x + r.w) add({side: 'est', x: r.x + r.w, y: s.y1, w: s.w});
+    } else if(s.x1 === s.x2 && s.x1 > r.x && s.x1 < r.x + r.w){     // vertical : murs nord et sud
+      const a = Math.min(s.y1, s.y2), b = Math.max(s.y1, s.y2);
+      if(a < r.y && b > r.y) add({side: 'nord', x: s.x1, y: r.y, w: s.w});
+      if(a < r.y + r.h && b > r.y + r.h) add({side: 'sud', x: s.x1, y: r.y + r.h, w: s.w});
+    }
+  }
+  return out;
+}
+// Gabarit de sas autour d'un point d'un couloir : salle de SAS_LONG studs dans le sens du couloir, ouverte aux deux bouts
+// (passages sans porte), avec deux cloisons intérieures qui portent chacune une porte : la chambre est entre les deux.
+const SAS_LONG = 24;
+function sasRect(x, y, horiz, modele = 'AIRLOCK_S', corrW = 0, long = SAS_LONG){
+  const across = Math.ceil(Math.max(DOOR_MODELS[modele].w + 6, corrW + 8) / 2) * 2, h = long / 2, a = across / 2;
+  return horiz ? {x: Math.round(x - h), y: Math.round(y - a), w: long, h: across} : {x: Math.round(x - a), y: Math.round(y - h), w: across, h: long};
+}
+
+// Contenu du gabarit « Sas » pour une salle (coordonnées locales) : deux cloisons en travers du passage, une porte au milieu de chacune
+function sasTemplate(r, horiz, modele = 'AIRLOCK_S'){
+  const M = DOOR_MODELS[modele] || DOOR_MODELS.RENFORCEE, L = horiz ? r.w : r.h, A = horiz ? r.h : r.w;
+  const at = [Math.round(L / 4 * 2) / 2, Math.round(L * 3 / 4 * 2) / 2];
+  const cloisons = at.map((p, i) => horiz ? {id: '#' + i, x1: p, z1: 0, x2: p, z2: r.h, ep: 1} : {id: '#' + i, x1: 0, z1: p, x2: r.w, z2: p, ep: 1});
+  const ouvertures = at.map((p, i) => ({mur: '#' + i, pos: A / 2, l: M.w, h: M.h, type: 'SECURE', modele}));
+  return {nom: 'Sas (2 cloisons + 2 portes)', w: r.w, h: r.h, cloisons, ouvertures, fenetres: [], lumieres: [], elements: []};
+}
+// Adapte un gabarit à une salle d'une autre taille : les positions suivent la taille, les objets gardent la leur
+const TEMPLATE_KINDS = ['cloisons', 'ouvertures', 'fenetres', 'lumieres', 'elements'];
+function fitTemplate(t, r){
+  const kx = r.w / (t.w || r.w), kz = r.h / (t.h || r.h), half = v => Math.round(v * 2) / 2;
+  const out = {};
+  for(const k of TEMPLATE_KINDS) out[k] = (t[k] || []).map(o => {
+    const c = {...o};
+    if(k === 'cloisons'){ c.x1 = half(o.x1 * kx); c.x2 = half(o.x2 * kx); c.z1 = half(o.z1 * kz); c.z2 = half(o.z2 * kz); }
+    else if(k === 'ouvertures' || k === 'fenetres'){
+      const cl = (t.cloisons || []).find(w => w.id === o.mur), horizWall = cl ? cl.z1 === cl.z2 : o.mur === 'N' || o.mur === 'S';
+      c.pos = half(o.pos * (horizWall ? kx : kz));
+    } else if('x' in o){ c.x = half((o.x + (o.w || 0) / 2) * kx - (o.w || 0) / 2); c.z = half((o.z + (o.d || 0) / 2) * kz - (o.d || 0) / 2); }
+    return c;
+  });
+  return out;
+}
+
+// ---------- Portes de liaison entre deux salles qui se touchent (sans couloir) ----------
+// Sur la salle qui la porte : r.liens = [{vers: 'ID', at?: studs depuis le coin nord-ouest de r, modele?}]
+const LINK_GAP = 4;   // deux murs à moins de 4 studs l'un de l'autre : un mur commun
+const OPP = {nord: 'sud', sud: 'nord', est: 'ouest', ouest: 'est'};
+function sharedWall(a, b){
+  let best = null;
+  for(const wa of roomWalls(a)) for(const wb of roomWalls(b)){
+    if(OPP[wa.side] !== wb.side) continue;
+    const hz = wa.side === 'nord' || wa.side === 'sud';
+    const la = hz ? wa.y1 : wa.x1, lb = hz ? wb.y1 : wb.x1;
+    if(Math.abs(la - lb) > LINK_GAP) continue;
+    const lo = Math.max(hz ? wa.x1 : wa.y1, hz ? wb.x1 : wb.y1), hi = Math.min(hz ? wa.x2 : wa.y2, hz ? wb.x2 : wb.y2);
+    if(hi - lo > 0 && (!best || hi - lo > best.hi - best.lo)) best = {side: wa.side, hz, line: (la + lb) / 2, lo, hi};
+  }
+  return best;
+}
+function roomLinks(floor){
+  const byId = new Map(floor.rooms.map(r => [r.id, r])), out = [];
+  for(const a of floor.rooms) (a.liens || []).forEach((L, i) => {
+    const b = byId.get(L.vers), base = {a, b, L, i};
+    if(!b){ out.push({...base, err: `la salle ${L.vers} n'existe plus`}); return; }
+    const w = sharedWall(a, b);
+    if(!w){ out.push({...base, err: `${a.id} et ${b.id} ne se touchent pas`}); return; }
+    const modele = DOOR_MODELS[L.modele] ? L.modele : 'RENFORCEE', M = DOOR_MODELS[modele], half = M.w / 2;
+    if(w.hi - w.lo < M.w + 1){ out.push({...base, err: `le mur commun de ${a.id} et ${b.id} (${Math.round(w.hi - w.lo)} studs) est trop court pour « ${M.label} »`}); return; }
+    const k = w.hz ? 'x' : 'y', lo = w.lo + half, hi = w.hi - half;
+    const at = typeof L.at === 'number' ? Math.max(lo, Math.min(hi, a[k] + L.at)) : (w.lo + w.hi) / 2;
+    out.push({...base, side: w.side, modele, x: w.hz ? at : w.line, y: w.hz ? w.line : at, slide: {axis: k, lo, hi}});
+  });
+  return out;
 }
 
 // Toutes les portes de chaque salle : {id: [porte, ...]} (la première est la porte principale)
@@ -117,4 +255,4 @@ function computeRoomDoors(floor){
   return out;
 }
 
-if(typeof module !== 'undefined') module.exports = {ROOM_DOOR, parseCorridorSegments, computeRoomDoor, computeRoomDoors, roomWalls};
+if(typeof module !== 'undefined') module.exports = {DOOR_MODELS, ROOM_DOOR_MODEL, CHECKPOINT_MODEL, roomDoorModel, checkpointModel, doorModelText, ROOM_DOOR, parseCorridorSegments, computeRoomDoor, computeRoomDoors, roomWalls, roomLinks, sharedWall, doorModelAt, doorKey, sasModel, passageOpenings, sasRect, sasTemplate, fitTemplate, TEMPLATE_KINDS};

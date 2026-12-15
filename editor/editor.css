@@ -315,6 +315,12 @@ body.re-open{overflow:hidden}
 .re-hit:hover{stroke:rgba(250,204,21,.18)}
 .re-door{fill:#3b82f6;stroke:#0b1220;stroke-width:.3;cursor:ew-resize}
 .re-door.auto{fill:#55606a;cursor:default}
+.re-door.auto.slide{cursor:grab}
+.re-door.auto.link{fill:#7c3aed}
+.ed-links{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.ed-links b,.ed-links .ed-hint{grid-column:1/-1}
+.ed-rdoor{fill:transparent;pointer-events:all;cursor:grab}
+.ed-rdoor:hover{fill:rgba(250,204,21,.35)}
 .re-door.sel{fill:#facc15}
 .re-door.ghost{fill:rgba(59,130,246,.55);pointer-events:none}
 .re-door.ghost.bad{fill:rgba(239,68,68,.6)}
@@ -403,3 +409,5 @@ body.re-open{overflow:hidden}
 .ed-cover{fill:transparent;stroke:transparent;stroke-width:6;vector-effect:non-scaling-stroke;cursor:move;pointer-events:all}
 .ed-cover:hover{stroke:rgba(148,163,184,.6)}
 .ed-cover.sel{stroke:#38bdf8;stroke-width:2;stroke-dasharray:5 3}
+.ed-flash{outline:2px solid #facc15;outline-offset:2px}
+.re-door.auto.passage{fill:#111827;stroke:#c084fc;stroke-dasharray:1 .6}

@@ -12,7 +12,8 @@ const dir = process.env.FOXTROT_DATA_DIR || path.join(root, 'data');
 const {TEXTES_MEMBRES, NOYAUX_MEMBRES, ETAGES_MEMBRES, visibiliteMembres} = require('../editor/textes-membres.js');
 const {ROOM_DOOR, computeRoomDoors} = require('../room-doors.js');
 const D = vm.runInNewContext(['common.js', 'principal.js', 'mtf.js'].map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n')
-  + '\n;({DOOR_TYPES, CORES_DATA, FLOORS, MTF_FLOOR})');
+  + "\n;({DOOR_TYPES, CORES_DATA, FLOORS, MTF_FLOOR, MAP_SCALE: typeof MAP_SCALE !== 'undefined' ? MAP_SCALE : 1})");
+globalThis.MAP_SCALE = D.MAP_SCALE;   // tolérances des portes à l'échelle de la carte
 
 // « M-02 · Sculpture Réactive\n(type SCP-173) » → « Sculpture Réactive » : ni code répété, ni parenthèses, ni mots de travail
 function nom(name, code){
@@ -42,7 +43,7 @@ const etages = [...D.FLOORS, D.MTF_FLOOR].map(f => {
       const t = D.DOOR_TYPES[d.type || 'KEYCARD'] || D.DOOR_TYPES.KEYCARD, pos = {x: d.x, y: d.y, v: d.v ? 1 : 0, cote: d.pos || 'top'};
       return visibiliteMembres(d) === 'classe' ? {...pos, classe: 1} : {...pos, code: d.badge, nom: nom(d.name), type: nom(t.label), acces: d.clr || ''};
     }),
-    noyaux: f.hideCores ? [] : D.CORES_DATA.map(c => ({x: c.x + ox, y: c.y + oy, code: c.code, nom: NOYAUX_MEMBRES[c.code]?.[0] || `Noyau ${c.code}`, texte: NOYAUX_MEMBRES[c.code]?.[1] || ''})),
+    noyaux: f.hideCores ? [] : D.CORES_DATA.map(c => ({x: c.x + ox, y: c.y + oy, s: c.size || 56, code: c.code, nom: NOYAUX_MEMBRES[c.code]?.[0] || `Noyau ${c.code}`, texte: NOYAUX_MEMBRES[c.code]?.[1] || ''})),
   };
 });
 console.log(JSON.stringify({porte: ROOM_DOOR.WIDTH, etages}));

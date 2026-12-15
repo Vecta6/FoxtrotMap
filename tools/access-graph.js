@@ -7,8 +7,9 @@
 // « en passant par une salle ».
 //
 // Utilisé par tools/validate.js et tools/access-report.js.
-const { parseCorridorSegments, computeRoomDoor } = require('../room-doors.js');
+const { parseCorridorSegments, computeRoomDoor, roomLinks } = require('../room-doors.js');
 
+const U = () => globalThis.MAP_SCALE || 1;   // échelle de la carte (fixée par validate.js)
 const CELL = 2;          // résolution de la grille (px)
 const STUB_GAP = 8;      // une amorce qui s'arrête à < 8 px d'un mur est une entrée de la salle
 const CUT = 3;           // épaisseur de la coupure d'un checkpoint (px)
@@ -38,7 +39,7 @@ function doorSegment(d, segs){
     const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = dx * dx + dy * dy;
     const t = L ? Math.max(0, Math.min(1, ((d.x - s.x1) * dx + (d.y - s.y1) * dy) / L)) : 0;
     const dist = Math.hypot(d.x - s.x1 - t * dx, d.y - s.y1 - t * dy);
-    if(dist <= s.w / 2 + 6 && dist < bestD){ bestD = dist; best = s; }
+    if(dist <= s.w / 2 + 6 * U() && dist < bestD){ bestD = dist; best = s; }
   }
   return best;
 }
@@ -54,7 +55,7 @@ function analyzeFloor(floor, cores = []){
   // 1. Couper chaque checkpoint perpendiculairement à son couloir
   const doors = (floor.doors || []).map((d, i) => {
     const s = doorSegment(d, segs);
-    const pad = s ? s.w / 2 + 4 : 14;
+    const pad = s ? s.w / 2 + 4 * U() : 14 * U();
     const horizontal = s ? s.y1 === s.y2 : !d.v;
     if(horizontal) cutCells(d.x - CUT / 2, d.y - pad, d.x + CUT / 2, d.y + pad);
     else           cutCells(d.x - pad, d.y - CUT / 2, d.x + pad, d.y + CUT / 2);
@@ -79,7 +80,7 @@ function analyzeFloor(floor, cores = []){
   if(floor.perimeter){
     const P = floor.perimeter, inside = new Uint8Array(zones), outside = new Uint8Array(zones), covered = new Uint8Array(zones).fill(1);
     const ox = floor.coreOffset ? floor.coreOffset.x : 0, oy = floor.coreOffset ? floor.coreOffset.y : 0;
-    const boxes = [...floor.rooms, ...(floor.hideCores ? [] : cores.map(c => ({x: c.x + ox - 28, y: c.y + oy - 28, w: 56, h: 56})))];
+    const boxes = [...floor.rooms, ...(floor.hideCores ? [] : cores.map(c => { const S = c.size || 56; return {x: c.x + ox - S / 2, y: c.y + oy - S / 2, w: S, h: S}; }))];
     const inBuilding = (x, y) => boxes.some(b => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h);
     for(let i = 0; i < grid.length; i++){
       const z = grid[i]; if(z < 0) continue;
@@ -120,11 +121,11 @@ function analyzeFloor(floor, cores = []){
       for(const [ex, ey] of [[s.x1, s.y1], [s.x2, s.y2]]){
         let side = null;
         if(s.x1 === s.x2 && ex > r.x + 2 && ex < r.x + r.w - 2){
-          if(Math.abs(ey - r.y) <= STUB_GAP) side = 'nord';
-          else if(Math.abs(ey - (r.y + r.h)) <= STUB_GAP) side = 'sud';
+          if(Math.abs(ey - r.y) <= STUB_GAP * U()) side = 'nord';
+          else if(Math.abs(ey - (r.y + r.h)) <= STUB_GAP * U()) side = 'sud';
         } else if(s.y1 === s.y2 && ey > r.y + 2 && ey < r.y + r.h - 2){
-          if(Math.abs(ex - r.x) <= STUB_GAP) side = 'ouest';
-          else if(Math.abs(ex - (r.x + r.w)) <= STUB_GAP) side = 'est';
+          if(Math.abs(ex - r.x) <= STUB_GAP * U()) side = 'ouest';
+          else if(Math.abs(ex - (r.x + r.w)) <= STUB_GAP * U()) side = 'est';
         }
         if(!side) continue;
         // point de sol juste à l'extérieur du mur, pour lire la zone
@@ -134,7 +135,7 @@ function analyzeFloor(floor, cores = []){
         const ins = {nord:[ex, r.y + 3], sud:[ex, r.y + r.h - 3], ouest:[r.x + 3, ey], est:[r.x + r.w - 3, ey]}[side];
         const zIn = zoneAt(ins[0], ins[1]);
         const zone = zIn >= 0 ? zIn : zoneAt(out[0], out[1]);
-        if(!entrances.some(e => e.side === side && Math.hypot(e.x - ex, e.y - ey) < 12)) entrances.push({x: ex, y: ey, side, zone});
+        if(!entrances.some(e => e.side === side && Math.hypot(e.x - ex, e.y - ey) < 12 * U())) entrances.push({x: ex, y: ey, side, zone});
       }
     }
     // Sans amorce, l'entrée est la porte calculée face au couloir qui longe la salle (room-doors.js)
@@ -155,17 +156,30 @@ function analyzeFloor(floor, cores = []){
     }
     return {room: r, entrances};
   });
+  // Portes de liaison : deux salles collées reliées par une porte partagent leurs accès (chaînes comprises)
+  const links = roomLinks(floor).filter(l => !l.err);
+  for(let changed = true, n = 0; changed && n < 20; n++){
+    changed = false;
+    for(const l of links){
+      const A = rooms.find(x => x.room === l.a), B = rooms.find(x => x.room === l.b);
+      for(const [from, to, other] of [[A, B, l.a], [B, A, l.b]]) for(const e of from.entrances) if(e.zone >= 0 && !to.entrances.some(t => t.zone === e.zone)){
+        to.entrances.push({x: l.x, y: l.y, side: 'liaison', via: other.id, zone: e.zone}); changed = true;
+      }
+    }
+  }
 
   // 4. Graphe : nœuds = zones de couloir + noyaux ; les salles et les noyaux relient des zones.
   const ox = floor.coreOffset ? floor.coreOffset.x : 0, oy = floor.coreOffset ? floor.coreOffset.y : 0;
-  const coreList = floor.hideCores ? [] : cores.map(c => ({c, x0: c.x + ox - 28, y0: c.y + oy - 28}));
+  const coreList = floor.hideCores ? [] : cores.map(c => ({c, S: c.size || 56, x0: c.x + ox - (c.size || 56) / 2, y0: c.y + oy - (c.size || 56) / 2}));
   const nodes = zones + coreList.length;
   const adj = Array.from({length: nodes}, () => new Map());   // nœud -> (nœud voisin -> ce qu'on traverse)
   const link = (a, b, label) => { if(a !== b){ if(!adj[a].has(b)) adj[a].set(b, label); if(!adj[b].has(a)) adj[b].set(a, label); } };
   const through = [];   // salles et noyaux qui relient plusieurs nœuds
   for(const {room, entrances} of rooms){
     const zs = [...new Set(entrances.map(e => e.zone).filter(z => z >= 0))];
-    if(zs.length > 1){   // y compris les salles-passage (portail, sas) : on les traverse
+    // un sas qui contient un checkpoint : c'est le checkpoint (et son badge) qui relie les deux côtés
+    const gated = room.sas && (floor.doors || []).some(d => d.x >= room.x && d.x <= room.x + room.w && d.y >= room.y && d.y <= room.y + room.h);
+    if(zs.length > 1 && !gated){   // y compris les salles-passage (portail, sas) : on les traverse
       through.push({room, zones: zs});
       for(const a of zs) for(const b of zs) link(a, b, room.id);
     }
@@ -176,19 +190,19 @@ function analyzeFloor(floor, cores = []){
   const at = (px, py) => { const gx = Math.round(px / CELL), gy = Math.round(py / CELL);
     return gx >= 0 && gy >= 0 && gx < W && gy < H ? grid[gy * W + gx] : -1; };
   // Face du noyau (0 N, 1 S, 2 O, 3 E) sur laquelle une porte est posée, ou -1
-  function coreFace(d, x0, y0){
-    const x1 = x0 + 56, y1 = y0 + 56, inX = d.x > x0 && d.x < x1, inY = d.y > y0 && d.y < y1;
-    if(inX && Math.abs(d.y - y0) <= 8) return 0;
-    if(inX && Math.abs(d.y - y1) <= 8) return 1;
-    if(inY && Math.abs(d.x - x0) <= 8) return 2;
-    if(inY && Math.abs(d.x - x1) <= 8) return 3;
+  function coreFace(d, x0, y0, S){
+    const x1 = x0 + S, y1 = y0 + S, inX = d.x > x0 && d.x < x1, inY = d.y > y0 && d.y < y1;
+    if(inX && Math.abs(d.y - y0) <= 8 * U()) return 0;
+    if(inX && Math.abs(d.y - y1) <= 8 * U()) return 1;
+    if(inY && Math.abs(d.x - x0) <= 8 * U()) return 2;
+    if(inY && Math.abs(d.x - x1) <= 8 * U()) return 3;
     return -1;
   }
-  coreList.forEach(({c, x0, y0}, k) => {
-    const node = zones + k, x1 = x0 + 56, y1 = y0 + 56, zs = new Set();
+  coreList.forEach(({c, S, x0, y0}, k) => {
+    const node = zones + k, x1 = x0 + S, y1 = y0 + S, zs = new Set();
     // une face qui porte une porte ne communique que par cette porte (arête du checkpoint)
-    const open = [0, 1, 2, 3].map(f => !(floor.doors || []).some(d => coreFace(d, x0, y0) === f));
-    for(let t = 4; t <= 52; t += 2) for(const d of [-6, -4, -2, 1, 2, 3])   // négatif : bout de couloir qui mord sur le noyau
+    const open = [0, 1, 2, 3].map(f => !(floor.doors || []).some(d => coreFace(d, x0, y0, S) === f));
+    for(let t = 4; t <= S - 4; t += 2) for(const d of [-6, -4, -2, 1, 2, 3].map(v => v * U()))   // négatif : bout de couloir qui mord sur le noyau
       [[x0 + t, y0 - d], [x0 + t, y1 + d], [x0 - d, y0 + t], [x1 + d, y0 + t]].forEach(([px, py], f) => {
         if(!open[f]) return;
         const z = at(px, py); if(z >= 0) zs.add(z);
@@ -201,7 +215,7 @@ function analyzeFloor(floor, cores = []){
   const sideNode = (x, y) => {
     const z = zoneAt(x, y);
     if(z >= 0) return z;
-    const k = coreList.findIndex(({x0, y0}) => x >= x0 - 6 && x <= x0 + 62 && y >= y0 - 6 && y <= y0 + 62);
+    const m = 6 * U(), k = coreList.findIndex(({x0, y0, S}) => x >= x0 - m && x <= x0 + S + m && y >= y0 - m && y <= y0 + S + m);
     return k >= 0 ? zones + k : -1;
   };
 
@@ -220,13 +234,13 @@ function analyzeFloor(floor, cores = []){
     return null;
   };
   const checkpoints = doors.map(({i, d, horizontal}) => {
-    const off = 14;   // de part et d'autre de la coupure
+    const off = 14 * U();   // de part et d'autre de la coupure
     let [a, b] = horizontal ? [sideNode(d.x - off, d.y), sideNode(d.x + off, d.y)] : [sideNode(d.x, d.y - off), sideNode(d.x, d.y + off)];
     // porte dans le mur d'un noyau : elle relie le noyau au couloir qui est devant
-    const ck = coreList.findIndex(({x0, y0}) => coreFace(d, x0, y0) >= 0);
+    const ck = coreList.findIndex(({x0, y0, S}) => coreFace(d, x0, y0, S) >= 0);
     if(ck >= 0){
-      const {x0, y0} = coreList[ck], f = coreFace(d, x0, y0);
-      const out = [[d.x, y0 - 12], [d.x, y0 + 68], [x0 - 12, d.y], [x0 + 68, d.y]][f];
+      const {x0, y0, S} = coreList[ck], f = coreFace(d, x0, y0, S);
+      const e = 12 * U(), out = [[d.x, y0 - e], [d.x, y0 + S + e], [x0 - e, d.y], [x0 + S + e, d.y]][f];
       a = zones + ck; b = zoneAt(out[0], out[1]);
       if(b < 0) b = -1;
     }
@@ -263,10 +277,10 @@ function analyzeFloor(floor, cores = []){
     const d = k.d;
     for(const rr of rooms){
       const r = rr.room;
-      const onWall = (Math.abs(d.x - r.x) <= 6 || Math.abs(d.x - r.x - r.w) <= 6) && d.y >= r.y - 2 && d.y <= r.y + r.h + 2
-                  || (Math.abs(d.y - r.y) <= 6 || Math.abs(d.y - r.y - r.h) <= 6) && d.x >= r.x - 2 && d.x <= r.x + r.w + 2;
+      const onWall = (Math.abs(d.x - r.x) <= 6 * U() || Math.abs(d.x - r.x - r.w) <= 6 * U()) && d.y >= r.y - 2 && d.y <= r.y + r.h + 2
+                  || (Math.abs(d.y - r.y) <= 6 * U() || Math.abs(d.y - r.y - r.h) <= 6 * U()) && d.x >= r.x - 2 && d.x <= r.x + r.w + 2;
       if(!onWall) continue;
-      for(const e of rr.entrances) if(Math.hypot(e.x - d.x, e.y - d.y) <= 16) e.door = d;
+      for(const e of rr.entrances) if(Math.hypot(e.x - d.x, e.y - d.y) <= 16 * U()) e.door = d;
     }
   }
 

@@ -63,6 +63,38 @@ function drawInterior(r, floor){
   return (floor && drawDrawnInterior(r, floor)) || '';
 }
 
+// Dessin d'une porte vue de dessus, à sa vraie largeur, selon son modèle :
+// battante (arc d'ouverture vers l'intérieur), airlock (deux vantaux), grille / portail (barreaux)
+function doorGlyph(x, y, side, model, color, slide = false, width = 0){
+  const M = DOOR_MODELS[model] || DOOR_MODELS.POIGNEE, W = width || M.w, U = typeof MAP_SCALE === 'number' ? MAP_SCALE : 1;
+  const v = side === 'est' || side === 'ouest', inn = {nord: 1, sud: -1, ouest: 1, est: -1}[side] || 1;
+  const P = (a, b) => v ? `${(x + b).toFixed(2)},${(y + a).toFixed(2)}` : `${(x + a).toFixed(2)},${(y + b).toFixed(2)}`;
+  const R = (a, b, w, h) => { const [px, py] = (v ? [x + b, y + a] : [x + a, y + b]); return `x="${(v ? px : px).toFixed(2)}" y="${py.toFixed(2)}" width="${(v ? h : w).toFixed(2)}" height="${(v ? w : h).toFixed(2)}"`; };
+  const T = Math.max(2, 4 * U), h = W / 2;
+  let g = `<rect ${R(-h, -T / 2, W, T)} fill="#1f2729"/>`;                 // ouverture dans le mur
+  if(M.ouvert){                                                      // passage sans porte : l'ouverture et ses deux tableaux
+    const t = T * 1.3, sw = (0.5 + U * 0.4).toFixed(2);
+    for(const a of [-h, h]) g += `<line x1="${P(a, -t / 2).split(',')[0]}" y1="${P(a, -t / 2).split(',')[1]}" x2="${P(a, t / 2).split(',')[0]}" y2="${P(a, t / 2).split(',')[1]}" stroke="${color}" stroke-width="${sw}"/>`;
+  } else if(M.grille || model === 'GRILLE'){
+    const t = T * 1.4, step = Math.max(1, W / Math.max(4, Math.round(W / 2)));
+    g += `<rect ${R(-h, -t / 2, W, t)} fill="rgba(15,23,42,.7)" stroke="${color}" stroke-width="${(0.6 + U * 0.4).toFixed(2)}"/>`;
+    for(let a = -h + step; a < h - 0.3; a += step) g += `<line x1="${P(a, -t / 2).split(',')[0]}" y1="${P(a, -t / 2).split(',')[1]}" x2="${P(a, t / 2).split(',')[0]}" y2="${P(a, t / 2).split(',')[1]}" stroke="${color}" stroke-width="${(0.35 + U * 0.25).toFixed(2)}"/>`;
+    if(model === 'PORTAIL_ROUTE') g += `<line x1="${P(-h, t / 2 + 0.8).split(',')[0]}" y1="${P(-h, t / 2 + 0.8).split(',')[1]}" x2="${P(h + W * 0.6, t / 2 + 0.8).split(',')[0]}" y2="${P(h + W * 0.6, t / 2 + 0.8).split(',')[1]}" stroke="${color}" stroke-width="0.5" stroke-dasharray="1.5 1"/>`;   // rail de coulissement
+  } else if(model.startsWith('AIRLOCK')){
+    const t = T * 1.3, gap = Math.max(0.4, W * 0.02);
+    g += `<rect ${R(-h, -t / 2, h - gap, t)} rx="0.6" fill="#422006" stroke="#facc15" stroke-width="${(0.5 + U * 0.5).toFixed(2)}"/>`
+       + `<rect ${R(gap, -t / 2, h - gap, t)} rx="0.6" fill="#422006" stroke="#facc15" stroke-width="${(0.5 + U * 0.5).toFixed(2)}"/>`;
+  } else if(slide){                                                  // porte coulissante (sas, liaison) : un vantail plein
+    const t = T * 1.2;
+    g += `<rect ${R(-h, -t / 2, W, t)} rx="0.5" fill="#1e1b4b" stroke="${color}" stroke-width="${(0.5 + U * 0.5).toFixed(2)}"/>`;
+  } else {
+    const sw = model === 'RENFORCEE' ? 0.9 + U * 0.6 : 0.5 + U * 0.4, [hx, hy] = P(-h, 0).split(','), [lx, ly] = P(-h, inn * W).split(','), [ex, ey] = P(h, 0).split(',');
+    g += `<line x1="${hx}" y1="${hy}" x2="${lx}" y2="${ly}" stroke="${color}" stroke-width="${sw.toFixed(2)}" stroke-linecap="round"/>`
+       + `<path d="M${lx},${ly} A${W},${W} 0 0 ${(v ? inn < 0 : inn > 0) ? 0 : 1} ${ex},${ey}" fill="none" stroke="${color}" stroke-width="${(sw * 0.5).toFixed(2)}" stroke-dasharray="1 0.8" opacity=".8"/>`;
+  }
+  return g;
+}
+
 function renderSVG(floor){
   const W = floor.w, H = floor.h;
   let out = `<svg class="blueprint" id="svg-${floor.level}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
@@ -87,11 +119,12 @@ function renderSVG(floor){
     out += `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="10 5"/>`;
   }
 
+  const U = typeof MAP_SCALE !== 'undefined' ? MAP_SCALE : 1;   // échelle de la carte : textes et symboles suivent
   if(floor.yard){
     const y = floor.yard;
     out += `<rect x="${y.x}" y="${y.y}" width="${y.w}" height="${y.h}" rx="8" fill="#121819" stroke="#333d40" stroke-width="1.5" stroke-dasharray="6 4"/>
-            <text x="${y.x+16}" y="${y.y+18}" text-anchor="start" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1">COUR TACTIQUE CENTRALE</text>
-            <text x="${y.x+y.w-16}" y="${y.y+18}" text-anchor="end" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1">CONVOIS · BUNKER · COUVERTURES</text>`;
+            <text x="${y.x+16*U}" y="${y.y+18*U}" text-anchor="start" fill="#64748b" font-size="${10*U}" font-weight="700" letter-spacing="1">COUR TACTIQUE CENTRALE</text>
+            <text x="${y.x+y.w-16*U}" y="${y.y+18*U}" text-anchor="end" fill="#64748b" font-size="${10*U}" font-weight="700" letter-spacing="1">CONVOIS · BUNKER · COUVERTURES</text>`;
   }
 
   for(const c of floor.corridors){
@@ -133,14 +166,14 @@ function renderSVG(floor){
     for(const r of above ? above.rooms.filter(q => lowers(q, above.level).length) : []){
       const n = lowers(r, above.level).length;
       out += `<g class="reserved-below" pointer-events="none"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="rgba(216,179,90,0.06)" stroke="#d8b35a" stroke-width="1.4" stroke-dasharray="5 4"/>
-        <text x="${r.x + r.w / 2}" y="${r.y + r.h / 2}" text-anchor="middle" dominant-baseline="middle" fill="#d8b35a" font-size="9" opacity="0.85">Réservé : ${n > 1 ? n + ' sous-sols' : 'sous-sol'} de ${r.code || r.id}</text></g>`;
+        <text x="${r.x + r.w / 2}" y="${r.y + r.h / 2}" text-anchor="middle" dominant-baseline="middle" fill="#d8b35a" font-size="${9*U}" opacity="0.85">Réservé : ${n > 1 ? n + ' sous-sols' : 'sous-sol'} de ${r.code || r.id}</text></g>`;
     }
     for(const r of floor.rooms){
       if(r.cat==='hook' && !layers.hooks) continue;
       const pal = PALETTE[r.cat];
       const matchesFaction = factionFilter==='ALL' || r.factions.includes(factionFilter);
       const isSel = selectedRoomId === r.id;
-      const lines = r.name.split('\n');
+      const lines = r.sas ? [] : r.name.split('\n');
       let cx = r.x + r.w/2, cy = r.y + r.h/2;
       if(typeof isShaped === 'function' && isShaped(r) && !insideRoom(r, r.w/2, r.h/2)){
         const g = roomGrid(r); let best = 0;
@@ -148,7 +181,7 @@ function renderSVG(floor){
           const a = (g.xs[i+1] - g.xs[i]) * (g.zs[j+1] - g.zs[j]); if(a > best){ best = a; cx = r.x + (g.xs[i] + g.xs[i+1]) / 2; cy = r.y + (g.zs[j] + g.zs[j+1]) / 2; }
         }
       }
-      const fontSize = r.w < 75 ? 8.2 : (r.w < 98 ? 9 : 11);
+      const fontSize = (r.w < 75*U ? 8.2 : (r.w < 98*U ? 9 : 11)) * U;
       const dimmedClass = matchesFaction ? '' : 'dimmed';
       const selClass = isSel ? 'selected' : '';
       const dashAttr = pal.dashed ? 'stroke-dasharray="6 4"' : '';
@@ -156,17 +189,17 @@ function renderSVG(floor){
       out += `<g class="room-group ${dimmedClass} ${selClass}" data-room="${r.id}">
         ${roomBoxSvg(r, pal, dashAttr)}
         ${drawInterior(r, floor)}
-        <rect x="${r.x+4}" y="${r.y+4}" width="${Math.min(50, r.w-8)}" height="14" rx="3" fill="rgba(0,0,0,0.55)"/>
-        <text x="${r.x+8}" y="${r.y+13.5}" fill="${pal.stroke}" font-size="${r.w<70?7.2:8.2}" font-weight="700">${r.code}</text>
-        ${r.w >= 70 ? `<text x="${r.x+r.w-6}" y="${r.y+13.5}" text-anchor="end" fill="#e2e8f0" font-size="7.8" font-weight="700">${r.clr}</text>` : `<text x="${cx}" y="${r.y+r.h-5}" text-anchor="middle" fill="#e2e8f0" font-size="7.2" font-weight="700">${r.clr}</text>`}`;
+        ${r.sas ? `<text x="${cx}" y="${cy + 2.5*U}" text-anchor="middle" fill="${pal.stroke}" font-size="${6.5*U}" font-weight="700">SAS</text>` : `<rect x="${r.x+4*U}" y="${r.y+4*U}" width="${Math.min(50*U, r.w-8*U)}" height="${14*U}" rx="${3*U}" fill="rgba(0,0,0,0.55)"/>
+        <text x="${r.x+8*U}" y="${r.y+13.5*U}" fill="${pal.stroke}" font-size="${(r.w<70*U?7.2:8.2)*U}" font-weight="700">${r.code}</text>
+        ${r.w >= 70*U ? `<text x="${r.x+r.w-6*U}" y="${r.y+13.5*U}" text-anchor="end" fill="#e2e8f0" font-size="${7.8*U}" font-weight="700">${r.clr}</text>` : `<text x="${cx}" y="${r.y+r.h-5*U}" text-anchor="middle" fill="#e2e8f0" font-size="${7.2*U}" font-weight="700">${r.clr}</text>`}`}`;
 
-      const startY = cy - ((lines.length-1)*6.5) + 3;
+      const startY = cy - ((lines.length-1)*6.5*U) + 3*U;
       lines.forEach((ln, idx)=>{
-        out += `<text x="${cx}" y="${startY + idx*13}" text-anchor="middle" fill="${pal.text}" font-size="${fontSize}" font-weight="700" style="text-shadow:0 1px 3px rgba(0,0,0,0.85)">${ln}</text>`;
+        out += `<text x="${cx}" y="${startY + idx*13*U}" text-anchor="middle" fill="${pal.text}" font-size="${fontSize}" font-weight="700" style="text-shadow:0 1px 3px rgba(0,0,0,0.85)">${ln}</text>`;
       });
 
-      if(r.h >= 72){
-        out += `<text x="${cx}" y="${r.y+r.h-7}" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="7.8">${r.dim.split(' × ').slice(0,2).join('×')} st</text>`;
+      if(r.h >= 72*U && !r.sas){
+        out += `<text x="${cx}" y="${r.y+r.h-7*U}" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="${7.8*U}">${r.dim.split(' × ').slice(0,2).join('×')} st</text>`;
       }
       out += `</g>`;
     }
@@ -177,7 +210,8 @@ function renderSVG(floor){
     const doors = roomDoorsOf(floor);
     for(const r of floor.rooms) for(const d of doors[r.id] || []){
       if(r.cat==='hook' && !layers.hooks) continue;
-      const W = ROOM_DOOR.WIDTH, T = 5, dt = ROOM_DOOR_TYPES[roomDoorType(r)];
+      const mk = typeof doorModelAt === 'function' ? doorModelAt(r, d) : null, M = mk ? DOOR_MODELS[mk] : null;
+      const W = M ? M.w : ROOM_DOOR.WIDTH, T = Math.max(1.5, 5 * U), dt = ROOM_DOOR_TYPES[roomDoorType(r)];   // largeur réelle du modèle
       const vertical = d.side === 'est' || d.side === 'ouest';
       const rid = `rdoor:${floor.level}:${r.id}:${(doors[r.id] || []).indexOf(d)}`;
       // Petit seuil de sol entre le mur et le couloir quand ils ne se touchent pas
@@ -188,9 +222,23 @@ function renderSVG(floor){
       // battant de la couleur du type + trait central (fermeture), zone cliquable élargie
       out += `<g class="room-door-group ${selectedRoomId === rid ? 'selected' : ''}" data-rdoor="${rid}">
         <rect x="${vertical ? d.x - 7 : d.x - W/2 - 2}" y="${vertical ? d.y - W/2 - 2 : d.y - 7}" width="${vertical ? 14 : W + 4}" height="${vertical ? W + 4 : 14}" fill="transparent"/>
-        <rect class="room-door" x="${vertical ? d.x - T/2 : d.x - W/2}" y="${vertical ? d.y - W/2 : d.y - T/2}" width="${vertical ? T : W}" height="${vertical ? W : T}" rx="1.2" fill="${dt.bg}" stroke="${dt.color}" stroke-width="1.5"/>
-        <line x1="${vertical ? d.x : d.x - W/2 + 2}" y1="${vertical ? d.y - W/2 + 2 : d.y}" x2="${vertical ? d.x : d.x + W/2 - 2}" y2="${vertical ? d.y + W/2 - 2 : d.y}" stroke="${dt.color}" stroke-width="0.9" ${dt === ROOM_DOOR_TYPES.CELL ? 'stroke-dasharray="1.2 1.2"' : ''}/>
+        ${doorGlyph(d.x, d.y, d.side, mk || 'POIGNEE', dt.color)}
       </g>`;
+    }
+    // sas : un airlock (ou le modèle choisi) sur chaque mur que traverse le couloir
+    const segsAll = parseCorridorSegments(floor);
+    for(const r of floor.rooms) if(r.sas){
+      const M = DOOR_MODELS[DOOR_MODELS[r.porteModele] ? r.porteModele : 'AIRLOCK_S'], T = Math.max(1.5, 5 * U);
+      for(const o of passageOpenings(r, segsAll)){
+        const v = o.side === 'est' || o.side === 'ouest';
+        out += `<g><title>Passage ouvert du sas ${r.code || r.id} (les portes sont sur les cloisons intérieures)</title>${doorGlyph(o.x, o.y, o.side, 'OUVERTURE', '#c084fc', false, o.w)}</g>`;
+      }
+    }
+    // portes de liaison entre deux salles collées
+    for(const l of typeof roomLinks === 'function' ? roomLinks(floor) : []) if(!l.err){
+      const W = DOOR_MODELS[l.modele].w, T = Math.max(1.5, 5 * U), v = l.side === 'est' || l.side === 'ouest';
+      out += `<g class="room-door-group room-link" data-rlink="rlink:${floor.level}:${l.a.id}:${l.i}"><title>Porte de liaison ${l.a.code || l.a.id} ↔ ${l.b.code || l.b.id} · ${DOOR_MODELS[l.modele].label}</title>
+        ${doorGlyph(l.x, l.y, l.side, l.modele, '#c084fc', true)}</g>`;
     }
     out += `</g>`;
   }
@@ -245,7 +293,7 @@ function renderSVG(floor){
                  <rect x="4" y="-4.5" width="3" height="3" rx="0.6" fill="#e0f2fe" stroke="#090e14" stroke-width="0.6"/>`;
       }
 
-      out += `<g class="door-group ${isSel?'selected':''}" data-door="${doorId}" transform="translate(${d.x},${d.y})">
+      out += `<g class="door-group ${isSel?'selected':''}" data-door="${doorId}" transform="translate(${d.x},${d.y}) scale(${U})">
         <g transform="${rot}">${shape}</g>
         <rect class="door-badge" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${dt.bg}" stroke="${isSel?'#ffffff':dt.color}" stroke-width="${isSel?1.8:1}"/>
         <text x="${bx+bw/2}" y="${by+5.8}" text-anchor="middle" fill="${dt.color}" font-size="${d.compact?4.8:5.2}" font-weight="700">${dt.short} · ${d.clr}</text>
@@ -262,7 +310,7 @@ function renderSVG(floor){
       const cx = c.x + ox, cy = c.y + oy;
       const isSel = selectedRoomId === c.id;
       const stroke = isSel ? '#ffffff' : '#2dd4bf';
-      out += `<g class="core-group ${isSel?'selected':''}" data-core="${c.id}" transform="translate(${cx-28},${cy-28})">
+      out += `<g class="core-group ${isSel?'selected':''}" data-core="${c.id}" transform="translate(${cx-(c.size||56)/2},${cy-(c.size||56)/2}) scale(${(c.size||56)/56})">
         <rect class="core-box" width="56" height="56" rx="6" fill="#0f3d38" stroke="${stroke}" stroke-width="${isSel?3:2}"/>
         <path d="M7 28 H22 M7 33 H22 M7 38 H22 M7 43 H22 M7 48 H22" stroke="#5eead4" stroke-width="1.5"/>
         ${c.code!=='D'
@@ -281,48 +329,80 @@ function renderSVG(floor){
     out += `<g class="layer-tactical layer-cameras">`;
     {
       for(const cam of floor.cameras){
-        const r = 36, a1 = (cam.deg-16)*Math.PI/180, a2 = (cam.deg+16)*Math.PI/180;
+        const r = 36*U, a1 = (cam.deg-16)*Math.PI/180, a2 = (cam.deg+16)*Math.PI/180;
         const x1 = cam.x + r*Math.cos(a1), y1 = cam.y + r*Math.sin(a1);
         const x2 = cam.x + r*Math.cos(a2), y2 = cam.y + r*Math.sin(a2);
         out += `<path d="M${cam.x} ${cam.y} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.4)" stroke-width="0.8"/>`;
-        out += `<circle cx="${cam.x}" cy="${cam.y}" r="3.5" fill="#38bdf8" stroke="#082f49" stroke-width="1"/>`;
+        out += `<circle cx="${cam.x}" cy="${cam.y}" r="${3.5*U}" fill="#38bdf8" stroke="#082f49" stroke-width="${U}"/>`;
       }
     }
     out += `</g>`;
   }
 
-  out += `<g transform="translate(18,18)">
+  out += `<g transform="translate(${18*U},${18*U}) scale(${U})">
     <rect width="208" height="22" rx="4" fill="rgba(9,14,20,0.85)" stroke="#2a3235"/>
     <text x="8" y="14.5" fill="#94a3b8" font-size="9.5" font-weight="700">N ↑ · GRILLE 16/64 STUDS · ${W}×${H}</text>
   </g></svg>`;
   return out;
 }
 
+// Chiffres de la page « Infos en plus », calculés depuis la carte (ils suivent l'éditeur et l'échelle)
+function siteStats(){
+  const LV = computeLevels(), num = n => Math.round(n).toLocaleString('fr-FR');
+  const floors = [...FLOORS, MTF_FLOOR];
+  const per = floors.map(f => {
+    const rooms = f.rooms.filter(r => r.cat !== 'hook');
+    const segs = parseCorridorSegments(f);
+    const box = [];
+    for(const r of rooms) box.push([r.x, r.y, r.x + r.w, r.y + r.h]);
+    for(const s of segs) box.push([Math.min(s.x1, s.x2) - s.w / 2, Math.min(s.y1, s.y2) - s.w / 2, Math.max(s.x1, s.x2) + s.w / 2, Math.max(s.y1, s.y2) + s.w / 2]);
+    if(!f.hideCores && f.level !== 'mtf'){
+      const ox = f.coreOffset?.x || 0, oy = f.coreOffset?.y || 0;
+      for(const c of CORES_DATA){ const h = (c.size || 56) / 2; box.push([c.x + ox - h, c.y + oy - h, c.x + ox + h, c.y + oy + h]); }
+    }
+    const x0 = Math.min(...box.map(b => b[0])), y0 = Math.min(...box.map(b => b[1]));
+    const x1 = Math.max(...box.map(b => b[2])), y1 = Math.max(...box.map(b => b[3]));
+    const walk = f.corridors.filter(c => c.kind !== 'road' && c.kind !== 'tunnel').map(c => c.w);
+    const road = f.corridors.filter(c => c.kind === 'road').map(c => c.w);
+    const range = a => !a.length ? '—' : Math.min(...a) === Math.max(...a) ? `${Math.min(...a)}` : `${Math.min(...a)}–${Math.max(...a)}`;
+    return {f, lv: LV[String(f.level)], zones: f.rooms.length, w: Math.round(x1 - x0), h: Math.round(y1 - y0),
+            walk: range(walk), road: road.length ? range(road) : null, walkMin: walk.length ? Math.min(...walk) : 0};
+  });
+  const core = id => CORES_DATA.find(c => c.code === id);
+  const S = CORES_DATA[0]?.size || 56;
+  const allWalk = floors.flatMap(f => f.corridors.filter(c => c.kind !== 'road' && c.kind !== 'tunnel').map(c => c.w));
+  const allRoad = floors.flatMap(f => f.corridors.filter(c => c.kind === 'road').map(c => c.w));
+  const room = code => { for(const f of floors){ const r = f.rooms.find(q => q.code === code || q.id === code); if(r) return {r, f}; } return null; };
+  return {per, LV, num, S, AB: Math.abs(core('B').x - core('A').x), CD: Math.abs(core('D').y - core('C').y),
+          walkMin: Math.min(...allWalk), walkMax: Math.max(...allWalk), roadMin: allRoad.length ? Math.min(...allRoad) : 0, roadMax: allRoad.length ? Math.max(...allRoad) : 0, room};
+}
+
 function renderVerticalGuide(){
+  const T = siteStats(), {per, num, S} = T;
+  const P = lvl => per.find(p => String(p.f.level) === String(lvl));
+  const levelBox = (lvl, y, h, fill, stroke, tc, title, sub) => { const p = P(lvl); return `
+        <rect x="40" y="${y}" width="1020" height="${h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+        <text x="56" y="${y + 23}" fill="${tc}" font-size="12" font-weight="800">${title} (${p.w}×${p.h} st · sol Y = ${p.lv.floor} · ${p.lv.clear} st sous dalle)</text>
+        <text x="56" y="${y + 43}" fill="#94a3b8" font-size="11">${sub}</text>`; };
+  const key = (code, label, people) => {
+    const q = T.room(code); if(!q) return '';
+    const {r} = q, a = r.w * r.h;
+    return `<div class="metric-row"><span>${label} (<code>${r.code || r.id}</code>${people ? ', ' + people + ' joueurs' : ''})</span><strong>${r.w} × ${r.h} st (${num(a)} st²${people ? ' · ~' + num(a / +String(people).split('–').pop()) + ' st²/joueur' : ''})</strong></div>`;
+  };
+  const stair = Math.round(S * 0.36), cabW = Math.round(S * 0.25), cabD = Math.round(S * 0.3);
   return `
   <div class="floor-card">
     <div class="floor-head">
-      <h2>COUPE VERTICALE · SURFACE (1960×1200) · NIV. −1 (1760×1080) · NIV. −2/−3 (1560×960) & ALIGNEMENT NOYAUX</h2>
-      <span>Mêmes écarts entre noyaux (A↔B 680 · C↔D 390) sur les 4 étages</span>
+      <h2>COUPE VERTICALE · ${per.filter(p => p.f.level !== 'mtf').map(p => `${p.f.level === 0 ? 'SURFACE' : 'NIV. ' + String(p.f.level).replace('-', '−')} (${p.w}×${p.h})`).join(' · ')} & ALIGNEMENT NOYAUX</h2>
+      <span>Mêmes écarts entre noyaux (A↔B ${T.AB} · C↔D ${T.CD}) sur les 4 étages · dalles de ${SLAB} st</span>
     </div>
     <div class="svg-wrap">
       <svg class="blueprint" viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
         <rect width="1100" height="470" fill="#0b0f10"/>
-        <rect x="40" y="35" width="1020" height="78" rx="6" fill="#13202e" stroke="#38bdf8" stroke-width="1.5"/>
-        <text x="56" y="58" fill="#7dd3fc" font-size="12" font-weight="800">NIVEAU 0 · SURFACE FORTIFIÉE (1960×1200 st · Y = 0 · Centrée sur les 4 Noyaux)</text>
-        <text x="56" y="78" fill="#94a3b8" font-size="11">Barrage · Gate A/B · 4 Miradors · Garnison+Armurerie+Médical · Aire Convois · Double Héliport · Bunker Évac · Hooks IC/MS</text>
-
-        <rect x="40" y="138" width="1020" height="86" rx="6" fill="#15221d" stroke="#52b788" stroke-width="1.5"/>
-        <text x="56" y="162" fill="#6ee7b7" font-size="12" font-weight="800">NIVEAU −1 · SECTEUR PERSONNEL, ADMIN, SUPPORT & CDC (1760×1080 st · Y = −28)</text>
-        <text x="56" y="182" fill="#94a3b8" font-size="11">0 SCP libre ! Admin & O5 · Sécurité SD+MTF · Médical 3 salles · Grand Atrium & Labos · Logistique · Ingé · Grand CDC</text>
-
-        <rect x="40" y="246" width="1020" height="86" rx="6" fill="#423315" stroke="#fb923c" stroke-width="1.5"/>
-        <text x="56" y="270" fill="#fed7aa" font-size="12" font-weight="800">NIVEAU −2 · CONFINEMENT LÉGER & MOYEN (1560×960 st · Y = −58)</text>
-        <text x="56" y="290" fill="#cbd5e1" font-size="11">6 Chambres Sûres (L-01..06) + 6 Chambres Moyennes/Euclides (M-01..06 dont 173, 035, 3008) + 2 Salles Tests + Réception CD</text>
-
-        <rect x="40" y="354" width="1020" height="86" rx="6" fill="#23161b" stroke="#f87171" stroke-width="1.5"/>
-        <text x="56" y="378" fill="#fca5a5" font-size="12" font-weight="800">NIVEAU −3 · CONFINEMENT LOURD & CŒUR PROFOND (1560×960 st · Y = −90)</text>
-        <text x="56" y="398" fill="#cbd5e1" font-size="11">10 Chambres Keter dédiées (H-01..10 : 096, 049, 106, 682, 079, 939…) · Bastion MTF · Arène Cross-Test · Réacteur · Égouts [IC] · Ogive L5</text>
+        ${levelBox(0, 35, 78, '#13202e', '#38bdf8', '#7dd3fc', 'NIVEAU 0 · SURFACE FORTIFIÉE', 'Barrage · Gate A/B · 4 Miradors · Garnison+Armurerie+Médical · Aire Convois · Double Héliport · Bunker Évac · Hooks IC/MS')}
+        ${levelBox(-1, 138, 86, '#15221d', '#52b788', '#6ee7b7', 'NIVEAU −1 · PERSONNEL, ADMIN, SUPPORT & CDC', '0 SCP libre ! Admin & O5 · Sécurité SD+MTF · Médical 3 salles · Grand Atrium & Labos · Logistique · Ingé · Grand CDC')}
+        ${levelBox(-2, 246, 86, '#423315', '#fb923c', '#fed7aa', 'NIVEAU −2 · CONFINEMENT LÉGER & MOYEN', '6 Chambres Sûres (L-01..06) + 6 Chambres Moyennes/Euclides (M-01..06 dont 173, 035, 3008) + 2 Salles Tests + Réception CD')}
+        ${levelBox(-3, 354, 86, '#23161b', '#f87171', '#fca5a5', 'NIVEAU −3 · CONFINEMENT LOURD & CŒUR PROFOND', '10 Chambres Keter dédiées (H-01..10 : 096, 049, 106, 682, 079, 939…) · Bastion MTF · Arène Cross-Test · Réacteur · Égouts [IC] · Ogive L5')}
 
         ${[
           {x:260, name:'NOYAU A (Principal)', sub:'Escalier + 2 Asc.', c:'#2dd4bf'},
@@ -333,9 +413,7 @@ function renderVerticalGuide(){
           <rect x="${s.x-48}" y="25" width="96" height="425" rx="6" fill="rgba(9,14,20,0.85)" stroke="${s.c}" stroke-width="2" stroke-dasharray="${s.name.includes('D')?'6 3':'none'}"/>
           <text x="${s.x}" y="82" text-anchor="middle" fill="${s.c}" font-size="10" font-weight="800">${s.name}</text>
           <text x="${s.x}" y="97" text-anchor="middle" fill="#cbd5e1" font-size="9">${s.sub}</text>
-          <text x="${s.x}" y="205" text-anchor="middle" fill="${s.c}" font-size="10" font-weight="700">Niv. −1</text>
-          <text x="${s.x}" y="313" text-anchor="middle" fill="${s.c}" font-size="10" font-weight="700">Niv. −2</text>
-          <text x="${s.x}" y="421" text-anchor="middle" fill="${s.c}" font-size="10" font-weight="700">Niv. −3</text>
+          ${[[-1, 205], [-2, 313], [-3, 421]].map(([l, y]) => `<text x="${s.x}" y="${y}" text-anchor="middle" fill="${s.c}" font-size="10" font-weight="700">Niv. −${-l} · Y ${P(l).lv.floor}</text>`).join('')}
         `).join('')}
       </svg>
     </div>
@@ -343,24 +421,34 @@ function renderVerticalGuide(){
 
   <div class="guide-grid">
     <div class="floor-card">
-      <div class="floor-head"><h2>Cotes & Standards Roblox Studio (50 Joueurs)</h2><span>Optimisé R15/R6 & trafic simultané</span></div>
-      <div class="metric-row"><span>Axes principaux (Boucles & Ailes)</span><strong>18 – 22 studs large</strong></div>
-      <div class="metric-row"><span>Couloirs secondaires / Branches</span><strong>14 – 16 studs large</strong></div>
-      <div class="metric-row"><span>Hauteur sous plafond standard</span><strong>14 – 16 studs haut</strong></div>
-      <div class="metric-row"><span>Hauteur Confinement Lourd / Arènes / −3</span><strong>20 – 30 studs haut</strong></div>
+      <div class="floor-head"><h2>Cotes & Standards Roblox Studio (50 Joueurs)</h2><span>Calculés depuis la carte</span></div>
+      <div class="metric-row"><span>Couloirs à pied</span><strong>${T.walkMin} – ${T.walkMax} studs large</strong></div>
+      ${T.roadMax ? `<div class="metric-row"><span>Routes &amp; convois</span><strong>${T.roadMin} – ${T.roadMax} studs large</strong></div>` : ''}
+      <div class="metric-row"><span>Hauteur sous dalle (0 / −1 / −2 / −3)</span><strong>${per.filter(p => p.f.level !== 'mtf').map(p => p.lv.clear).join(' / ')} studs</strong></div>
       <div class="metric-row"><span>Épaisseur des murs</span><strong>2 – 3 studs</strong></div>
-      <div class="metric-row"><span>Portes standard / Portes blindées</span><strong>8 – 10 × 10 studs</strong></div>
+      <div class="metric-row"><span>Portes des salles</span><strong>6 – 8 × 9 – 10 studs</strong></div>
       <div class="metric-row"><span>Conduits d’aération (Vents)</span><strong>4 × 4,5 – 5 × 5 studs (accroupi / crouch)</strong></div>
     </div>
 
     <div class="floor-card">
-      <div class="floor-head"><h2>Capacité 50 Joueurs (Répartition idéale)</h2><span>109 zones (Complexe Principal) + 22 zones sur la page Complexe MTF &amp; O5</span></div>
+      <div class="floor-head"><h2>Capacité 50 Joueurs (Répartition idéale)</h2><span>${P(0) ? FLOORS.reduce((n, f) => n + f.rooms.length, 0) : 0} zones (Complexe Principal) + ${MTF_FLOOR.rooms.length} zones sur la page Complexe MTF &amp; O5</span></div>
       <ul class="detail-list">
-        <li><strong>15–20 Classe-D (−1) :</strong> Grande Cour / Espace de Vie CD (<code>325×170</code>) + Bloc Cellules 2 niveaux (<code>205×180</code>) + Mitard compact (<code>105×180</code>) + descente dédiée via Noyau D vers −2.</li>
+        <li><strong>15–20 Classe-D (−1) :</strong> Grande Cour / Espace de Vie CD + Bloc Cellules + Mitard compact + descente dédiée via Noyau D vers −2.</li>
         <li><strong>8–10 Scientifiques (−1 / −2 / −3) :</strong> Labos sûrs (−1), 2 Salles Tests + 12 chambres Sûr/Euclide (−2), 10 Keters + Arène (−3).</li>
         <li><strong>10–12 Sécurité / MTF / Alpha-1 :</strong> Sécurité SD à l’intérieur (0 / −1 / −2) + Base dédiée MTF & Commandement O5 à l’extérieur (FOB Est) + Bastion avancé <code>TAC-3</code> (−3).</li>
         <li><strong>8–10 Logistique / Conciergerie / Ingé / Médical :</strong> Bases principales en −1 (loin des SCPs), Conciergerie rattachée Logistique/Entretien, soutiens avancés en −2 et Cœur Réacteur/Égouts en −3.</li>
       </ul>
+    </div>
+  </div>
+
+  <div class="floor-card" style="margin-top:14px">
+    <div class="floor-head"><h2>Modèles de Portes Construits (Roblox Studio)</h2><span>Choisis-les dans l’éditeur : salle (portes de la carte), porte ou checkpoint, porte intérieure</span></div>
+    <div class="guide-grid">
+      ${Object.values(DOOR_MODELS).map(m => `
+        <div class="metric-row" style="flex-direction:column;gap:3px;align-items:flex-start">
+          <div><strong>${m.label}</strong> · ${m.w} × ${m.h} studs (L × H)${m.pw ? ` · passage ${m.pw} × ${m.ph}` : ''} · ${m.pw || m.w >= 8 ? Math.max(1, Math.floor((m.pw || m.w) / 4)) : 1} rig${(m.pw || m.w) >= 8 ? 's' : ''} de front</div>
+          <span style="font-size:12px;color:#d3d8d9">${m.note}</span>
+        </div>`).join('')}
     </div>
   </div>
 
@@ -377,16 +465,24 @@ function renderVerticalGuide(){
   </div>`;
 }
 
-
 function renderStudioSpecs(){
+  const T = siteStats(), {per, num, S} = T;
+  const P = lvl => per.find(p => String(p.f.level) === String(lvl));
+  const RIG_W = 4, rigs = w => Math.max(1, Math.floor(w / RIG_W));
+  const key = (code, label, people) => {
+    const q = T.room(code); if(!q) return '';
+    const {r} = q, a = r.w * r.h;
+    return `<div class="metric-row"><span>${label} (<code>${r.code || r.id}</code>${people ? ', ' + people + ' joueurs' : ''})</span><strong>${r.w} × ${r.h} st (${num(a)} st²${people ? ' · ~' + num(a / +String(people).split('–').pop()) + ' st²/joueur' : ''})</strong></div>`;
+  };
+  const stair = Math.round(S * 0.36), cabW = Math.round(S * 0.25), cabD = Math.round(S * 0.3);
   return `
   <div class="floor-card">
     <div class="floor-head">
       <h2>AUDIT DIMENSIONS ROBLOX STUDIO · RIG 4 × 5.187 × 1 STUDS &amp; SERVEUR 50 JOUEURS</h2>
-      <span>Validation gabarit personnage, flux simultanés, portes, vents (accroupi) &amp; capacité des salles</span>
+      <span>Chiffres calculés depuis la carte : ils suivent l’éditeur (salles, étages, couloirs)</span>
     </div>
     <p style="margin:4px 0 0;font-size:13px;color:#d3d8d9">
-      Base de calcul (valable pour le <strong>Complexe Principal</strong> et le <strong>Complexe MTF &amp; O5</strong>) : un Rig Roblox standard mesure <strong>4 studs de large × 5.187 studs de haut × 1 stud de profondeur</strong>. Toutes les cotes ci-dessous représentent les <strong>dimensions utiles intérieures</strong> recommandées pour éviter tout blocage à 50 joueurs.
+      Base de calcul (valable pour le <strong>Complexe Principal</strong> et le <strong>Complexe MTF &amp; O5</strong>) : un Rig Roblox standard mesure <strong>4 studs de large × 5.187 studs de haut × 1 stud de profondeur</strong>. Toutes les cotes ci-dessous sont des <strong>dimensions utiles intérieures</strong>. La hauteur de chaque niveau vient de sa salle la plus haute (étages compris) : ajouter un étage à une salle abaisse les niveaux du dessous.
     </p>
   </div>
 
@@ -394,25 +490,24 @@ function renderStudioSpecs(){
     <div class="floor-card">
       <div class="floor-head"><h2>Gabarit Rig (4 × 5.187 × 1) &amp; Couloirs</h2><span>Largeurs utiles hors épaisseur de murs</span></div>
       <div class="metric-row"><span>Rig Roblox de base (L × H × P)</span><strong>4 × 5.187 × 1 studs</strong></div>
-      <div class="metric-row"><span>Hauteur plafond min. (CDC-PC)</span><strong>12 studs (2,3× le rig)</strong></div>
-      <div class="metric-row"><span>Hauteur plafond standard</span><strong>14 – 18 studs (2,7× – 3,5× le rig)</strong></div>
-      <div class="metric-row"><span>Couloirs secondaires (14 – 16 st)</span><strong>2 – 3 rigs côte à côte</strong></div>
-      <div class="metric-row"><span>Axes principaux (18 – 22 / 24 – 26 st)</span><strong>4 – 5 rigs de front (anti-bouchon)</strong></div>
-      <div class="metric-row"><span>Routes &amp; Voie convois (24 – 30 st)</span><strong>1 – 2 blindés (10–14 st/véhicule)</strong></div>
-      <div class="metric-row"><span>Portes standard / blindées</span><strong>8 – 10 × 10 studs utiles (2 rigs)</strong></div>
+      <div class="metric-row"><span>Hauteur sous dalle des niveaux</span><strong>${per.filter(p => p.f.level !== 'mtf').map(p => p.lv.clear).join(' / ')} studs (0 / −1 / −2 / −3)</strong></div>
+      <div class="metric-row"><span>Couloirs à pied (${T.walkMin} – ${T.walkMax} st)</span><strong>${rigs(T.walkMin)} – ${rigs(T.walkMax)} rigs de front</strong></div>
+      ${T.roadMax ? `<div class="metric-row"><span>Routes &amp; voie convois (${T.roadMin} – ${T.roadMax} st)</span><strong>${T.roadMin >= 20 ? '2 véhicules se croisent' : '1 véhicule à la fois'} (8–10 st/véhicule)</strong></div>` : ''}
+      <div class="metric-row"><span>Portes des salles</span><strong>6 – 8 × 9 – 10 studs (6 st : 1 rig à la fois · 8 st : 2 rigs de front)</strong></div>
       <div class="metric-row"><span>Conduits d’aération (Vents)</span><strong>4 × 4,5 – 5 × 5 st (script crouch obligatoire)</strong></div>
     </div>
 
     <div class="floor-card">
-      <div class="floor-head"><h2>Capacité des Zones Clés (50 Joueurs)</h2><span>Surfaces utiles &amp; densité max</span></div>
-      <div class="metric-row"><span>Espace de Vie &amp; Cour CD (<code>CDC-VIE</code>, 15–20 CD)</span><strong>325 × 170 st (55 250 st² · ~2 760 st²/CD)</strong></div>
-      <div class="metric-row"><span>Bloc Cellules 2 niveaux (<code>CDC-1</code>, 15–20 lits)</span><strong>205 × 180 st (36 900 st²) + Mitard 105 × 180</strong></div>
-      <div class="metric-row"><span>Bunker Évacuation (<code>EVAC</code>, 50 joueurs)</span><strong>210 × 110 st (23 100 st² · 462 st²/joueur)</strong></div>
-      <div class="metric-row"><span>Grand Hall Accueil (<code>ACC-1</code>)</span><strong>200 × 105 st (21 000 st²)</strong></div>
-      <div class="metric-row"><span>Grand Atrium &amp; Cafétéria (<code>VIE-1</code>)</span><strong>200 × 86 st (17 200 st² · ~600 st²/joueur)</strong></div>
-      <div class="metric-row"><span>Salles de Tests (<code>TST-2A/2B</code> &amp; <code>TST-3</code>)</span><strong>150 × 190 st &amp; 330 × 100 st</strong></div>
-      <div class="metric-row"><span>Caserne MTF FOB (<code>MTF-CAS</code>)</span><strong>205 × 123 st (25 215 st²)</strong></div>
-      <div class="metric-row"><span>Postes compacts (<code>MIR</code> / <code>SAS-A2/B2</code>)</span><strong>60 × 60 st (1–3 gardes) · 75 × 75 st (4–8 joueurs)</strong></div>
+      <div class="floor-head"><h2>Capacité des Zones Clés (50 Joueurs)</h2><span>Surfaces utiles &amp; densité</span></div>
+      ${key('CDC-VIE', 'Espace de Vie &amp; Cour CD', '15–20')}
+      ${key('CDC-1', 'Bloc Cellules', '15–20')}
+      ${key('EVAC', 'Bunker Évacuation', '50')}
+      ${key('ACC-1', 'Grand Hall Accueil')}
+      ${key('VIE-1', 'Grand Atrium &amp; Cafétéria', '30')}
+      ${key('TST-2A', 'Salle de Tests')}
+      ${key('TST-3', 'Arène de Tests')}
+      ${key('MTF-CAS', 'Caserne MTF FOB')}
+      ${key('MIR-NO', 'Mirador', '1–3')}
     </div>
   </div>
 
@@ -420,20 +515,16 @@ function renderStudioSpecs(){
     <div class="floor-card">
       <div class="floor-head"><h2>Règles de Build Roblox Studio (À respecter)</h2><span>Éviter collisions caméra &amp; goulots</span></div>
       <ul class="detail-list">
-        <li><strong>Murs (2–3 studs) à l’extérieur :</strong> pose les murs à l’extérieur des largeurs de couloirs (<code>14–22</code> st libres) et des ouvertures de portes (<code>8–10</code> st libres) pour ne pas rétrécir les passages.</li>
+        <li><strong>Murs (2–3 studs) à l’extérieur :</strong> pose les murs à l’extérieur des largeurs de couloirs (<code>${T.walkMin}–${T.walkMax}</code> st libres) et des ouvertures de portes pour ne pas rétrécir les passages.</li>
         <li><strong>Vents en crouch (<code>4 × 4,5</code> à <code>5 × 5</code> st) :</strong> comme un rig debout mesure <code>5.187</code> st, les vents bloquent naturellement la marche debout et imposent un script accroupi réduisant la hitbox sous <code>4</code> st (avec angles propres pour éviter le blocage caméra).</li>
-        <li><strong>Noyaux Verticaux (<code>56 × 56</code> st) :</strong> garde des cloisons fines pour laisser <code>20–22</code> st libres sur l’escalier et ~<code>12–14 × 16–18</code> st utiles par cabine d’ascenseur (surtout sur <code>NOYAU A</code>).</li>
-        <li><strong>Virages convois Surface (<code>24–26</code> st) :</strong> prévois des angles chanfreinés ou arrondis (<code>y=655</code>, <code>y=495</code>, <code>PARC</code>) pour les châssis longs de camions/blindés.</li>
+        <li><strong>Noyaux Verticaux (<code>${S} × ${S}</code> st) :</strong> garde des cloisons fines pour laisser ~<code>${stair}</code> st libres sur l’escalier et ~<code>${cabW} × ${cabD}</code> st utiles par cabine d’ascenseur (surtout sur <code>NOYAU A</code>).</li>
+        ${T.roadMax ? `<li><strong>Virages convois Surface (<code>${T.roadMin}–${T.roadMax}</code> st) :</strong> prévois des angles chanfreinés ou arrondis pour les châssis longs de camions/blindés.</li>` : ''}
       </ul>
     </div>
 
     <div class="floor-card">
-      <div class="floor-head"><h2>Synthèse Dimensions par Étage</h2><span>Alignement noyaux A↔B 680 st · C↔D 390 st</span></div>
-      <div class="metric-row"><span>Niveau 0 · Surface Fortifiée</span><strong>1960 × 1200 st · 24 zones · couloirs 14–30 st</strong></div>
-      <div class="metric-row"><span>Niveau −1 · Personnel, Admin &amp; CDC</span><strong>1760 × 1080 st · 41 zones · couloirs 14–20 st</strong></div>
-      <div class="metric-row"><span>Niveau −2 · Léger &amp; Moyen</span><strong>1560 × 960 st · 24 zones · couloirs 18–22 st</strong></div>
-      <div class="metric-row"><span>Niveau −3 · Lourd &amp; Réacteur</span><strong>1560 × 960 st · 21 zones · couloirs 18–22 st</strong></div>
-      <div class="metric-row"><span>Complexe Externe MTF &amp; O5 (FOB)</span><strong>1560 × 960 st · 22 zones · couloirs 16–26 st</strong></div>
+      <div class="floor-head"><h2>Synthèse Dimensions par Étage</h2><span>Emprise construite (salles, couloirs, noyaux) · noyaux A↔B ${T.AB} st · C↔D ${T.CD} st</span></div>
+      ${per.map(p => `<div class="metric-row"><span>${p.f.level === 'mtf' ? 'Complexe Externe MTF &amp; O5 (FOB)' : p.lv.label}</span><strong>${p.w} × ${p.h} st · ${p.zones} zones · couloirs ${p.walk} st${p.road ? ' · routes ' + p.road + ' st' : ''} · sol Y = ${p.lv.floor}</strong></div>`).join('')}
     </div>
   </div>
   ${renderColorTable()}
@@ -481,7 +572,7 @@ function renderBriefLibrary(){
       `${CAT_LABEL[r.cat] || r.cat} · ${r.clr || 'libre'} · ${r.w}×${r.h} st`, (PALETTE[r.cat] || PALETTE.tech).stroke, roomBriefOf(fl, r))).join('');
     return `<div class="brief-group" data-brief-group><h3>${name} <span>${fl.rooms.length} salles</span></h3>${rooms}</div>`;
   });
-  const cores = CORES_DATA.map(c => item(`${c.id} noyau ${c.code} ${c.label}`, c.label, 'Cage 56×56 st · tous niveaux', '#2dd4bf',
+  const cores = CORES_DATA.map(c => item(`${c.id} noyau ${c.code} ${c.label}`, c.label, `Cage ${c.size||56}×${c.size||56} st · tous niveaux`, '#2dd4bf',
     buildCoreBrief(c, FLOORS, parseCorridorSegments))).join('');
   return `
   <div class="floor-card brief-library">
@@ -937,8 +1028,9 @@ function selectItem(id, kind){
         <ul class="detail-list">
           <li><strong>Emplacement :</strong> mur ${d.side}${Number(idxStr) === 0 ? ' (porte principale)' : ''}</li>
           <li><strong>Autres portes :</strong> ${others.length ? others.join(', ') : 'aucune, entrée unique'}</li>
-          <li><strong>Dimensions :</strong> ${dt.dim}</li>
+          <li><strong>Modèle :</strong> ${doorModelText(roomDoorModel(r)) || dt.dim}</li>
         </ul>
+        ${DOOR_MODELS[roomDoorModel(r)] ? `<p style="margin:4px 0 0;font-size:12px;color:#d3d8d9">${DOOR_MODELS[roomDoorModel(r)].note}</p>` : ''}
         <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Spécifications &amp; Mécaniques</h4>
         <p style="margin:0;font-size:12.5px;color:#d3d8d9">${dt.spec}</p>
         <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">Cliquer sur la salle pour sa fiche complète.</p>
@@ -960,7 +1052,7 @@ function selectItem(id, kind){
         </div>
         <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(189,152,58,0.09);border:1px solid rgba(210,177,94,0.25)">
           <h4 style="margin:0 0 4px;font-size:11.5px;color:#d8b35a;text-transform:uppercase;letter-spacing:0.4px">Type de porte recommandé (Roblox Studio)</h4>
-          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e7eaeb"><strong>${dt.label}</strong> (${dt.dim})</p>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e7eaeb"><strong>${dt.label}</strong>${checkpointModel(d) ? ` · modèle <strong>${doorModelText(checkpointModel(d))}</strong>` : ` (${dt.dim})`}</p>
         </div>
         <h4 style="margin:10px 0 4px;font-size:12px;color:#e3cd96;text-transform:uppercase">Rôle à cet emplacement</h4>
         <p style="margin:0 0 8px;font-size:12.5px;color:#d3d8d9">${d.note || 'Contrôle de passage sécurisé.'}</p>

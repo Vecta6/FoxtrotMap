@@ -610,6 +610,35 @@
     Ed.added.add(obj);
     push({type: 'add', obj, floor, arr, ...(chain && {chain: true})});
   }
+  // ---------------------------------------------------------------- Gabarits de salle
+  // Pose le contenu d'un gabarit (cloisons, portes, fenêtres, lumières, éléments) dans une salle, adapté à sa taille.
+  // Tout est enchaîné : un seul Ctrl+Z retire le gabarit entier.
+  function applyTemplate(floor, room, tpl, et = 0, chainFirst = false){
+    const fit = fitTemplate(tpl, room), PRE = {cloisons: 'm', ouvertures: 'p', fenetres: 'f', lumieres: 'l', elements: 'e'}, ids = new Map();
+    const used = new Set(TEMPLATE_KINDS.flatMap(k => (floor[k] || []).filter(o => o.salle === room.id).map(o => o.id)));
+    const fresh = k => { let id; do id = PRE[k] + Math.random().toString(36).slice(2, 5); while(used.has(id)); used.add(id); return id; };
+    let first = !chainFirst, n = 0;
+    for(const k of TEMPLATE_KINDS) for(const o of fit[k]){
+      const c = {...o, salle: room.id, id: fresh(k)};
+      if(o.id) ids.set(o.id, c.id);
+      if(c.mur && ids.has(c.mur)) c.mur = ids.get(c.mur);
+      if(et) c.et = et; else delete c.et;
+      addItem(floor, k, c, !first); first = false; n++;
+    }
+    roomDoorsCache.clear();
+    return n;
+  }
+  // Gabarits partagés : rangés avec la carte (liste « gabarits » du niveau Surface), enregistrés et versionnés comme le reste
+  const templateFloor = () => FLOORS[0];
+  const templates = () => templateFloor().gabarits || [];
+  function saveTemplate(floor, room, et, nom){
+    const strip = o => { const c = {...o}; delete c.salle; delete c.et; return c; };
+    const t = {id: 'g' + Date.now().toString(36), nom, w: room.w, h: room.h};
+    for(const k of TEMPLATE_KINDS) t[k] = (floor[k] || []).filter(o => o.salle === room.id && (o.et || 0) === et).map(strip);
+    addItem(templateFloor(), 'gabarits', t);
+    return t;
+  }
+  function removeTemplate(t){ removeItem(templateFloor(), 'gabarits', t); }
   function removeItem(floor, arr, obj, chain = false){
     const list = floor[arr], index = list.indexOf(obj); if(index < 0) return;
     list.splice(index, 1);
@@ -624,7 +653,7 @@
     // forme des salles, modifiée depuis l'éditeur de salle
     shape: {rawPoly: o => rawPoly(o), absPoly: o => absPoly(o), plus: (...a) => wallPlus(...a), drag: (...a) => wallDragMove(...a), finish(o){ finishContour(o); roomDoorsCache.clear(); touch(o); rerender(); refreshPanel(); },
       rect(o){ if(!o.contour) return; remember(o); delete o.contour; touch(o); roomDoorsCache.clear(); rerender(); refreshPanel(); },
-      moved(){ roomDoorsCache.clear(); }}, get interiors(){ return INTERIOR_LABELS; }, addItem, removeItem, co: () => Co,
+      moved(){ roomDoorsCache.clear(); }}, get interiors(){ return INTERIOR_LABELS; }, addItem, removeItem, applyTemplate, templates, saveTemplate, removeTemplate, co: () => Co,
     chainLast(){ const h = Ed.history[Ed.history.length - 1]; if(h) h.chain = true; }, rerender: () => rerender(), save: () => openSave(),
     refresh(){ refreshBar(); rerender(); if(selected()) showForm(); else emptyInspector(); }};
 
@@ -777,6 +806,8 @@
       if(!cam && !corr && other && other !== selectedRoomId && !on('[data-ed-handle],[data-ed-rot]')) return;
     }
     if(on('[data-ed-rot],[data-ed-cam],[data-ed-cover],[data-ed-covrs]')) return camPointerDown(e, svg);
+    if(on('[data-rdoor]') && !touch) return roomDoorPointerDown(e, svg, on('[data-rdoor]').getAttribute('data-rdoor'));
+    if(on('[data-ed-rlink]') && !touch) return roomLinkPointerDown(e, svg, on('[data-ed-rlink]').getAttribute('data-ed-rlink'));
     if(on('[data-ed-corr],[data-ed-seg],[data-ed-end],[data-ed-mid],[data-ed-pt]')) return corrPointerDown(e, svg);
     if(!on('[data-ed-handle],.room-group,.door-group,.core-group')) Ed.idle = {x: e.clientX, y: e.clientY};   // clic dans le vide
     const handle = e.target.closest('[data-ed-handle]');
@@ -804,6 +835,8 @@
     const svg = document.getElementById(d.svgId); if(!svg) return;
     if(d.type === 'corr') return corrDragMove(d, svgPoint(svg, e));
     if(d.type === 'cam') return camDragMove(d, svgPoint(svg, e));
+    if(d.type === 'rdoor') return roomDoorMove(d, svgPoint(svg, e));
+    if(d.type === 'rlink') return roomLinkMove(d, svgPoint(svg, e));
     if(d.type === 'newroom') return newRoomMove(d, svgPoint(svg, e));
     const p = svgPoint(svg, e), dx = p.x - d.start.x, dy = p.y - d.start.y;
     d.dx = dx; d.dy = dy;
@@ -1079,7 +1112,7 @@
   }
   // ---------------------------------------------------------------- Accès des salles
   // Bouts de couloir qui arrivent sur un mur de la salle (même tolérance que tools/access-graph.js).
-  const WALL_GAP = 8;
+  const WALL_GAP = 8 * mapScale();
   function wallEnd(r, pt, nb){
     const ax = pt.x === nb.x ? 'y' : pt.y === nb.y ? 'x' : null; if(!ax || pt[ax] === nb[ax]) return null;
     const al = ax === 'y' ? 'x' : 'y', size = {x: 'w', y: 'h'};
@@ -1145,7 +1178,7 @@
       const score = dist - (v === horiz ? 3 : 0);
       if(dist > max(c) || best && score >= best.score) continue;
       if(grid){ if(horiz) q.x = clamp(snap(q.x), a.x, b.x); else q.y = clamp(snap(q.y), a.y, b.y); }
-      best = {score, x: q.x, y: q.y, horiz};
+      best = {score, x: q.x, y: q.y, horiz, c};
     }
     return best;
   }
@@ -1480,7 +1513,7 @@
   }
   // Sécurité : deux murs parallèles qui se font face restent à MIN_PART studs au moins
   // (pas de bras de salle en fil de fer, pas d'encoche en fente).
-  const MIN_PART = 20;
+  const MIN_PART = 20 * mapScale();
   function tooThin(p){
     const n = p.length, E = p.map((q, i) => [q, p[(i + 1) % n]]);
     for(let i = 0; i < n; i++) for(let j = i + 1; j < n; j++){
@@ -1548,6 +1581,20 @@
     focusField('badge');
   }
 
+  // Gabarit de sas : une petite salle traversée par le couloir, un airlock sur chaque mur traversé
+  function createSas(floor, p){
+    const best = nearestOnCorridor(floor, p, {max: c => Math.max(c.w, 16)});
+    if(!best){ status('Clique sur un couloir : un sas se pose en travers d’un couloir.', 'warn'); return; }
+    const cw = widthOf(best.c || {}) || 0, mk = 'AIRLOCK_S', R = sasRect(best.x, best.y, best.horiz, mk, cw);
+    const id = freeId('SAS');
+    const obj = {id, code: id, name: 'Sas', ...R, cat: 'sec', clr: 'L2', dim: `${R.w} × ${R.h} × 14`, interior: 'none',
+      passage: true, sas: true, factions: [], rp: [], combat: []};
+    addItem(floor, 'rooms', obj);
+    applyTemplate(floor, obj, sasTemplate(obj, best.horiz, mk), 0, true);
+    refreshBar(); roomDoorsCache.clear(); selectItem(id, 'room'); rerender();
+    status(`Sas ${id} posé (${R.w} × ${R.h}) : passages ouverts aux deux bouts, deux cloisons avec un airlock chacune. Ouvre l’éditeur de salle pour le modifier.`, 'ok');
+  }
+
   function newRoomMove(d, p){
     const x = snap(p.x), y = snap(p.y);
     d.moved = true;
@@ -1584,7 +1631,7 @@
   // ---------------------------------------------------------------- Caméras
   // Même règle que tools/validate.js : un checkpoint est filmé par une caméra à moins de 130 studs,
   // tournée vers lui à ±20°.
-  const CAM_RANGE = 130, CAM_HALF = 20;
+  const CAM_RANGE = 130 * mapScale(), CAM_HALF = 20;
   const angleDiff = (a, b) => ((a - b) % 360 + 540) % 360 - 180;
   const films = (k, d) => Math.hypot(d.x - k.x, d.y - k.y) <= CAM_RANGE
     && Math.abs(angleDiff(Math.atan2(d.y - k.y, d.x - k.x) * 180 / Math.PI, k.deg)) <= CAM_HALF;
@@ -1612,6 +1659,63 @@
     if(!Ed.placingCam && !Ed.placingCov) return;
     Ed.placingCam = false; Ed.placingCov = false; document.body.classList.remove('ed-drawing');
   }
+  // Porte de salle posée par la carte : on la glisse le long de la partie du mur qui fait face au couloir (r.porteAt)
+  function roomDoorPointerDown(e, svg, id){
+    const [, lvl, roomId, idx] = id.split(':'), floor = floorOf(lvl), r = floor?.rooms.find(q => q.id === roomId);
+    const d = r && (roomDoorsOf(floor)[r.id] || [])[+idx];
+    if(!d) return;
+    e.stopPropagation();
+    selectItem(r.id, 'room');
+    // va à la ligne de cette porte dans « Porte par porte » et la fait clignoter
+    setTimeout(() => {
+      const sel = document.querySelector(`#inspector [data-ed-pmod="${doorKey(d)}"]`); if(!sel) return;
+      Ed.adv = true; sel.closest('details')?.setAttribute('open', '');
+      sel.scrollIntoView({block: 'center'}); sel.focus(); sel.classList.add('ed-flash'); setTimeout(() => sel.classList.remove('ed-flash'), 1200);
+    }, 60);
+    if(!d.slide){
+      // porte au bout d'une amorce : on fait glisser le segment du couloir qui arrive dessus, il emmène la porte
+      const hz = d.side === 'nord' || d.side === 'sud', ex = hz ? d.x : d.corr, ey = hz ? d.corr : d.y;
+      for(const c of floor.corridors){
+        const subs = parsePath(c.d);
+        for(let si = 0; si < subs.length; si++) for(let k = 0; k + 1 < subs[si].length; k++){
+          const a = subs[si][k], b = subs[si][k + 1];
+          if(!((Math.abs(a.x - ex) < 0.6 && Math.abs(a.y - ey) < 0.6) || (Math.abs(b.x - ex) < 0.6 && Math.abs(b.y - ey) < 0.6))) continue;
+          if(hz ? a.x !== b.x : a.y !== b.y) continue;   // le segment arrive perpendiculairement au mur
+          const sub = subs[si], par = (u, v) => hz ? u.x === v.x : u.y === v.y;
+          let kk = k;
+          if(kk + 2 < sub.length && par(sub[kk+1], sub[kk+2])) sub.splice(kk + 2, 0, {...sub[kk+1]});
+          if(kk > 0 && par(sub[kk-1], sub[kk])){ sub.splice(kk, 0, {...sub[kk]}); kk++; }
+          Ed.drag = {type: 'corr', kind: 'seg', svgId: svg.id, obj: c, floor, si, k: kk, subs, horiz: !hz, vert: hz, start: svgPoint(svg, e), moved: false};
+          status('Glisse : le bout du couloir et sa porte suivent le long du mur.');
+          return;
+        }
+      }
+      status('Cette porte est au bout d’un couloir : déplace le bout du couloir pour la déplacer.', 'warn'); return;
+    }
+    Ed.drag = {type: 'rdoor', svgId: svg.id, obj: r, floor, slide: d.slide, start: svgPoint(svg, e), orig: d[d.slide.axis], moved: false};
+  }
+  function roomLinkPointerDown(e, svg, id){
+    const [, lvl, roomId, i] = id.split(':'), floor = floorOf(lvl);
+    const l = floor && roomLinks(floor).find(x => x.a.id === roomId && x.i === +i && !x.err); if(!l) return;
+    e.stopPropagation(); selectItem(l.a.id, 'room');
+    Ed.drag = {type: 'rlink', svgId: svg.id, obj: l.a, L: l.L, slide: l.slide, start: svgPoint(svg, e), orig: l[l.slide.axis], moved: false};
+  }
+  function roomLinkMove(d, p){
+    const k = d.slide.axis, delta = p[k] - d.start[k];
+    if(!d.moved){ if(Math.abs(delta) < 2) return; d.moved = true; remember(d.obj); }
+    const v = Math.max(d.slide.lo, Math.min(d.slide.hi, snap(d.orig + delta)));
+    d.L.at = Math.round((v - d.obj[k]) * 10) / 10;
+    touch(d.obj); rerender();
+  }
+  function roomDoorMove(d, p){
+    const k = d.slide.axis, delta = p[k] - d.start[k];
+    if(!d.moved){ if(Math.abs(delta) < 2) return; d.moved = true; remember(d.obj); }
+    const v = Math.max(d.slide.lo, Math.min(d.slide.hi, snap(d.orig + delta)));
+    d.obj.porteAt = Math.round((v - d.obj[k]) * 10) / 10;
+    touch(d.obj); rerender(); syncForm();
+    status(`Porte à ${d.obj.porteAt} studs du coin ${k === 'x' ? 'ouest' : 'nord'} de la salle. Vide le champ « Position de la porte » pour la recentrer.`);
+  }
+
   function camPointerDown(e, svg){
     const floor = floorOf(svg.id.slice(4)), p = svgPoint(svg, e), t = e.target;
     if(Ed.placingCam){
@@ -1688,6 +1792,16 @@
         if(d.vehicule) continue;
         const ok = (floor.cameras || []).some(k => films(k, d));
         h += `<circle class="ed-cov ${ok ? 'ok' : 'ko'}" cx="${d.x}" cy="${d.y}" r="${Math.max(14, 11 * u)}"><title>${esc(d.badge)} : ${ok ? 'filmé' : 'non filmé'}</title></circle>`;
+      }
+      // portes des salles : poignée de glissement, au-dessus des bords de salle
+      const RD = roomDoorsOf(floor);
+      for(const r of floor.rooms) (RD[r.id] || []).forEach((d, i) => {
+        const M = DOOR_MODELS[doorModelAt(r, d)], W = Math.max(M ? M.w : ROOM_DOOR.WIDTH, 8 * u), T = 9 * u, v = d.side === 'est' || d.side === 'ouest';
+        h += `<rect class="ed-rdoor" data-rdoor="rdoor:${floor.level}:${r.id}:${i}" x="${d.x - (v ? T : W) / 2}" y="${d.y - (v ? W : T) / 2}" width="${v ? T : W}" height="${v ? W : T}"><title>Porte de ${esc(r.code || r.id)} : glisse-la le long du mur</title></rect>`;
+      });
+      for(const l of roomLinks(floor)) if(!l.err){
+        const W = DOOR_MODELS[l.modele].w, T = 9 * u, v = l.side === 'est' || l.side === 'ouest';
+        h += `<rect class="ed-rdoor" data-ed-rlink="rlink:${floor.level}:${l.a.id}:${l.i}" x="${l.x - (v ? T : W) / 2}" y="${l.y - (v ? W : T) / 2}" width="${v ? T : W}" height="${v ? W : T}"><title>Porte de liaison ${esc(l.a.code || l.a.id)} ↔ ${esc(l.b.code || l.b.id)} : glisse-la le long du mur</title></rect>`;
       }
       (floor.covers || []).forEach((c, i) => {
         const id = `cov:${floor.level}:${i}`, isSel = id === selectedRoomId;
@@ -1790,6 +1904,8 @@
 
   // ---------------------------------------------------------------- Formulaire de propriétés
   const SIDES = [['', 'Automatique'], ['nord', 'Nord'], ['sud', 'Sud'], ['est', 'Est'], ['ouest', 'Ouest']];
+  // modèles de portes (data/common.js) : vide = celui du type
+  const MODELS = def => [['', `Selon le type${def ? ' (' + DOOR_MODELS[def].label + ')' : ''}`], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])];
   const POS = [['top', 'Au-dessus'], ['bottom', 'En dessous'], ['left', 'À gauche'], ['right', 'À droite']];
   const CATS = {admin: 'Administration', cdc: 'Zone carcérale (CDC)', sec: 'Sécurité / MTF', log: 'Logistique', med: 'Médical', lab: 'Laboratoires',
     light: 'Confinement léger', medium: 'Confinement moyen', heavy: 'Confinement lourd', tech: 'Technique / Ingénierie', surf: 'Surface', hook: 'Futur (hooks)'};
@@ -1849,17 +1965,23 @@
         + field('Accès requis', 'clr', o.clr)
         + (o.contour ? '' : field('Largeur', 'w', o.w, 'number') + field('Profondeur', 'h', o.h, 'number'))
         + (high ? field('Hauteur', 'haut', high, 'number') : '')
-        + shapeBlock(o);
+        + shapeBlock(o)
+        + linkBlock(sel.floor, o);
       adv = (isNew ? '' : field('Code affiché', 'code', o.code))
         + field('Position X', 'x', o.x, 'number') + field('Position Y', 'y', o.y, 'number')
         + field('Mur de la porte', 'porte', o.porte || '', null, SIDES)
+        + field('Position de la porte (vide : centrée)', 'porteAt', o.porteAt ?? '', 'number')
+        + `<div class="ed-wide">${field('Modèle des portes', 'porteModele', o.porteModele || '', null, MODELS(ROOM_DOOR_MODEL[roomDoorType({...o, porteModele: undefined})]))}</div>`
+        + perDoorBlock(sel.floor, o, 'data-ed-pmod')
         + field('Nombre d’entrées max.', 'entrees', o.entrees ?? '', 'number')
         + (high ? '' : field('Dimensions (texte)', 'dim', o.dim))
-        + field('Un couloir traverse la salle', 'passage', o.passage, 'checkbox');
+        + field('Un couloir traverse la salle', 'passage', o.passage, 'checkbox')
+        + field('Sas : une porte asservie sur chaque mur traversé', 'sas', o.sas, 'checkbox');
       mem = memberFields(o, true);
     } else {
       main = field('Nom court', 'badge', o.badge) + field('Accès requis', 'clr', o.clr)
         + `<div class="ed-wide">${field('Type', 'type', o.type, null, Object.entries(DOOR_TYPES).map(([k, t]) => [k, t.label]))}</div>`
+        + `<div class="ed-wide">${field('Modèle', 'modele', o.modele || '', null, MODELS(CHECKPOINT_MODEL[o.type || 'KEYCARD']))}</div>`
         + field('Nom complet', 'name', o.name, 'textarea')
         + field('Note', 'note', o.note, 'textarea');
       adv = field('Position X', 'x', o.x, 'number') + field('Position Y', 'y', o.y, 'number')
@@ -1900,6 +2022,58 @@
       if(key){ const i = document.querySelector(`#inspector [data-ed-field="${key}"]`); i?.focus(); if(i?.tagName === 'INPUT') i.select(); }
     }, 0);
   }
+
+  // Modèle porte par porte (une par mur) : seulement quand la salle a plusieurs portes
+  function perDoorBlock(floor, o, attr){
+    const ds = roomDoorsOf(floor)[o.id] || []; if(ds.length < 2) return '';
+    const base = d => doorModelAt({...o, portesModeles: undefined}, d);
+    return `<div class="ed-wide ed-links"><b>Porte par porte</b><span class="ed-hint" style="grid-column:1/-1">Clique une porte sur la carte pour aller à sa ligne.</span>${ds.map((d, i) => {
+      const side = doorKey(d), cur = o.portesModeles?.[side] || '', name = doorName(o, ds, d, i);
+      const opts = [['', `Comme la salle (${DOOR_MODELS[base(d)].label})`], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])];
+      return `<label>${esc(name)}<select ${attr}="${side}">${opts.map(([k, t]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+    }).join('')}</div>`;
+  }
+  // Nom lisible d'une porte : « Mur sud · route », numéroté si deux portes se ressemblent
+  function doorName(o, ds, d, i){
+    const lab = x => `Mur ${x.side} · ${x.road ? 'route' : 'couloir'}`, same = ds.filter(x => lab(x) === lab(d));
+    return same.length > 1 ? `${lab(d)} ${same.indexOf(d) + 1}` : lab(d);
+  }
+  function setDoorModel(o, side, v){
+    remember(o);
+    if(v) (o.portesModeles ||= {})[side] = v;
+    else if(o.portesModeles){ delete o.portesModeles[side]; if(!Object.keys(o.portesModeles).length) delete o.portesModeles; }
+    touch(o); roomDoorsCache.clear(); rerender(); refreshPanel();
+    status(`Porte ${side.split(':')[0]} : ${v ? DOOR_MODELS[v].label : 'comme le reste de la salle'}.`, 'ok');
+  }
+  document.addEventListener('change', e => {
+    const inp = e.target.closest?.('[data-ed-pmod]'); if(!inp || !Ed.on) return;
+    const sel = selected(); if(sel?.kind === 'room') setDoorModel(sel.obj, inp.getAttribute('data-ed-pmod'), inp.value);
+  });
+  // Portes de liaison : une ligne par salle collée (mur commun), modèle ou « aucune »
+  function linkOf(floor, a, b){
+    const i = (a.liens || []).findIndex(l => l.vers === b.id); if(i >= 0) return {owner: a, i};
+    const j = (b.liens || []).findIndex(l => l.vers === a.id); return j >= 0 ? {owner: b, i: j} : null;
+  }
+  function linkBlock(floor, o){
+    const near = floor.rooms.filter(q => q !== o && q.cat !== 'hook' && sharedWall(o, q));
+    if(!near.length) return '';
+    const opts = [['', 'Aucune porte'], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])];
+    return `<div class="ed-wide ed-links"><b>Portes vers les salles collées</b>${near.map(q => {
+      const L = linkOf(floor, o, q), cur = L ? (L.owner.liens[L.i].modele || 'RENFORCEE') : '';
+      return `<label>${esc(q.code || q.id)}<select data-ed-link="${esc(q.id)}">${opts.map(([k, t]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+    }).join('')}<p class="ed-hint">La porte se glisse sur la carte le long du mur commun.</p></div>`;
+  }
+  document.addEventListener('change', e => {
+    const inp = e.target.closest?.('[data-ed-link]'); if(!inp || !Ed.on) return;
+    const sel = selected(); if(sel?.kind !== 'room') return;
+    const o = sel.obj, q = sel.floor.rooms.find(x => x.id === inp.dataset.edLink); if(!q) return;
+    const L = linkOf(sel.floor, o, q), v = inp.value;
+    const owner = L ? L.owner : o; remember(owner);
+    if(!v){ owner.liens.splice(L.i, 1); if(!owner.liens.length) delete owner.liens; status(`Porte vers ${q.code || q.id} retirée.`, 'ok'); }
+    else if(L) owner.liens[L.i].modele = v;
+    else { (o.liens ||= []).push({vers: q.id, modele: v}); status(`Porte de liaison posée entre ${o.code || o.id} et ${q.code || q.id}.`, 'ok'); }
+    touch(owner); rerender(); refreshPanel();
+  });
 
   // Délégation : marche aussi pour la copie du formulaire dans l'inspecteur plein écran.
   document.addEventListener('change', e => {
@@ -1984,6 +2158,7 @@
       const vent = selected().kind === 'vent';
       const pi = subs[si].findIndex((q, n) => n > 0 && n < subs[si].length - 1 && Math.hypot(q.x - p.x, q.y - p.y) < Math.max(reach, widthOf(obj) / 2));
       if(!vent) items.push(['Poser une porte ici', () => createDoor(floor, p)]);
+      if(!vent) items.push(['Poser un sas ici (petit airlock)', () => createSas(floor, p)]);
       if(pi > 0) items.push(['Supprimer ce coude', () => editCorr(obj, s => s[si].splice(pi, 1))]);
       items.push(['Ajouter un coude ici', () => {
         remember(obj);

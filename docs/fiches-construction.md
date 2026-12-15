@@ -99,7 +99,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 45 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur sud, centrée à 45 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -209,8 +209,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur nord, centrée à 45 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+- Porte principale mur est, centrée à 60 studs du coin nord : modèle « Portail grillagé (route) 20 × 12 studs » (STD), donne sur le couloir
+- Porte mur nord, centrée à 45 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
 - Contrôle « Portail Blindé Gate A » dans un mur de la salle : badge L1 (GATE)
 
 RÈGLES DE PROPRETÉ
@@ -264,9 +264,9 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 165 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur sud, centrée à 132 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur ouest, centrée à 70 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
+- Porte principale mur sud, centrée à 165 studs du coin ouest : modèle « Portail grillagé (route) 20 × 12 studs » (STD), donne sur le couloir
+- Porte mur sud, centrée à 132 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Porte mur ouest, centrée à 70 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -316,10 +316,10 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur est, centrée à 50 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur nord, centrée à 57 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur sud, centrée à 57 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+- Porte principale mur ouest, centrée à 50 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Porte mur est, centrée à 50 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Porte mur nord, centrée à 57 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Porte mur sud, centrée à 57 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -373,8 +373,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
-- Porte mur ouest, centrée à 53 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur nord, centrée à 82 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
+- Porte mur ouest, centrée à 53 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -428,7 +428,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 30 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur sud, centrée à 30 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -482,7 +482,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 75 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur sud, centrée à 75 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -536,8 +536,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 95 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
-- Porte mur sud, centrée à 25 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur sud, centrée à 95 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
+- Porte mur sud, centrée à 25 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -591,7 +591,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 75 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
+- Porte principale mur sud, centrée à 75 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (MED), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -645,7 +645,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 50 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur sud, centrée à 50 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -699,9 +699,9 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 65 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur est, centrée à 65 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur ouest, centrée à 65 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur est, centrée à 65 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur sud, centrée à 82 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -755,8 +755,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur nord, centrée à 82 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur sud, centrée à 82 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -813,7 +813,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur nord, centrée à 97 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -866,8 +866,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 15 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
-- Porte mur sud, centrée à 15 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur nord, centrée à 15 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
+- Porte mur sud, centrée à 15 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 - Contrôle « Portail Lourd Gate B » dans un mur de la salle : badge L1 (GATE)
 
 RÈGLES DE PROPRETÉ
@@ -922,7 +922,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 130 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur nord, centrée à 130 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -972,8 +972,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 30 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
-- Porte mur est, centrée à 30 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur nord, centrée à 30 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
+- Porte mur est, centrée à 30 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1027,7 +1027,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur sud, centrée à 87 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1081,8 +1081,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 105 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
-- Contrôle « Porte Anti-Souffle Bunker Évacuation » dans un mur de la salle : badge L1 (BLAST)
+- Porte principale mur nord, centrée à 105 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Contrôle « Porte Anti-Souffle Bunker Évacuation » dans un mur de la salle : badge L1 (BLAST), modèle « Airlock (petit) 20.4 × 10.8 studs »
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1136,7 +1136,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 72 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur sud, centrée à 72 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1190,8 +1190,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 50 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
-- Porte mur ouest, centrée à 30 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur nord, centrée à 50 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
+- Porte mur ouest, centrée à 30 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1355,7 +1355,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 200 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 200 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1411,7 +1411,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur est, centrée à 50 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1467,7 +1467,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 77 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1523,8 +1523,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
-- Porte mur ouest, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur nord, centrée à 77 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
+- Porte mur ouest, centrée à 50 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1580,7 +1580,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 52 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur est, centrée à 52 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1636,7 +1636,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 50 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur est, centrée à 50 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1692,7 +1692,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 40 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur est, centrée à 40 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1748,8 +1748,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 52 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+- Porte principale mur ouest, centrée à 52 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Porte mur sud, centrée à 82 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1805,9 +1805,9 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 50 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (STD), donne sur le couloir
+- Porte principale mur est, centrée à 50 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Porte mur nord, centrée à 82 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Porte mur ouest, centrée à 50 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1863,8 +1863,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 67 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur sud, centrée à 105 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur est, centrée à 67 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur sud, centrée à 105 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1920,8 +1920,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 67 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur sud, centrée à 102 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur est, centrée à 67 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur sud, centrée à 102 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -1977,8 +1977,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur nord, centrée à 105 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur est, centrée à 60 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur nord, centrée à 105 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2034,8 +2034,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur nord, centrée à 102 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur est, centrée à 60 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur nord, centrée à 102 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2091,8 +2091,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 67 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur est, centrée à 67 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur sud, centrée à 87 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2148,8 +2148,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 60 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur nord, centrée à 87 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur est, centrée à 60 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur nord, centrée à 87 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2205,7 +2205,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 107 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur sud, centrée à 107 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2261,7 +2261,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 83 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur sud, centrée à 83 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2317,7 +2317,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 82 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 82 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2373,7 +2373,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 75 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 75 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2429,7 +2429,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 72 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur nord, centrée à 72 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2485,7 +2485,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 77 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur nord, centrée à 77 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2541,8 +2541,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 82 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
-- Porte mur est, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
+- Porte principale mur sud, centrée à 82 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (MED), donne sur le couloir
+- Porte mur est, centrée à 57 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (MED), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2598,8 +2598,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
-- Porte mur est, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
+- Porte principale mur ouest, centrée à 57 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (MED), donne sur le couloir
+- Porte mur est, centrée à 57 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (MED), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2655,7 +2655,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 57 studs du coin nord : 8 × 9 studs (MED), donne sur le couloir
+- Porte principale mur ouest, centrée à 57 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (MED), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2711,8 +2711,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 100 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur sud, centrée à 100 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+- Porte principale mur nord, centrée à 100 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Porte mur sud, centrée à 100 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2768,8 +2768,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 77 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur sud, centrée à 77 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+- Porte principale mur nord, centrée à 77 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Porte mur sud, centrée à 77 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2825,7 +2825,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 77 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 77 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2881,8 +2881,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 82 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
-- Porte mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur sud, centrée à 82 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
+- Porte mur nord, centrée à 82 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2938,8 +2938,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 87 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
-- Porte mur nord, centrée à 87 studs du coin ouest : 6 × 9 studs (STD), donne sur le couloir
+- Porte principale mur sud, centrée à 87 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
+- Porte mur nord, centrée à 87 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (STD), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -2995,8 +2995,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 85 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
-- Porte mur nord, centrée à 85 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur sud, centrée à 85 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
+- Porte mur nord, centrée à 85 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -3051,8 +3051,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 155 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur est, centrée à 87 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur ouest, centrée à 155 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur est, centrée à 87 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -3108,7 +3108,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 87 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur ouest, centrée à 87 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -3164,8 +3164,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
-- Porte mur est, centrée à 50 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur ouest, centrée à 50 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
+- Porte mur est, centrée à 50 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -3221,7 +3221,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 50 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur ouest, centrée à 50 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -3277,7 +3277,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 82 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur nord, centrée à 82 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -3333,10 +3333,10 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 65 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
-- Porte mur sud, centrée à 65 studs du coin ouest : 6 × 9 studs (BADGE), donne sur la salle CDC-VIE
-- Porte mur est, centrée à 45 studs du coin nord : 6 × 9 studs (BADGE), donne sur la salle CDC-PC
-- Contrôle « Sas Blindé Transfert Classe-D » dans un mur de la salle : badge L2 (AIRLOCK)
+- Porte principale mur nord, centrée à 65 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
+- Porte mur sud, centrée à 65 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur la salle CDC-VIE
+- Porte mur est, centrée à 45 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur la salle CDC-PC
+- Contrôle « Sas Blindé Transfert Classe-D » dans un mur de la salle : badge L2 (AIRLOCK), modèle « Airlock (petit) 20.4 × 10.8 studs »
 
 MURS MITOYENS
 - Collée à : CDC-PC (Passerelle & Contrôle CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD)
@@ -3395,8 +3395,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 45 studs du coin nord : 6 × 9 studs (BADGE), donne sur la salle SAS-D
-- Porte mur est, centrée à 45 studs du coin nord : 6 × 9 studs (BADGE), donne sur la salle CDC-GD
+- Porte principale mur ouest, centrée à 45 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur la salle SAS-D
+- Porte mur est, centrée à 45 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur la salle CDC-GD
 
 MURS MITOYENS
 - Collée à : SAS-D (Sas Transfert Escorte CD), CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD)
@@ -3455,9 +3455,9 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 45 studs du coin nord : 6 × 9 studs (BADGE), donne sur la salle CDC-PC
-- Porte mur sud, centrée à 120 studs du coin ouest : 6 × 9 studs (BADGE), donne sur la salle CDC-1
-- Contrôle « Porte Anti-Émeute Bloc Cellules » dans un mur de la salle : badge L2 (BLAST)
+- Porte principale mur ouest, centrée à 45 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur la salle CDC-PC
+- Porte mur sud, centrée à 120 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur la salle CDC-1
+- Contrôle « Porte Anti-Émeute Bloc Cellules » dans un mur de la salle : badge L2 (BLAST), modèle « Airlock (petit) 20.4 × 10.8 studs »
 
 MURS MITOYENS
 - Collée à : CDC-PC (Passerelle & Contrôle CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD), CDC-1 (Bloc Cellules CD (2 Niveaux))
@@ -3516,10 +3516,10 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 80 studs du coin ouest : 6 × 9 studs (CELL), donne sur la salle SAS-D
-- Porte mur ouest, centrée à 122 studs du coin nord : 6 × 9 studs (CELL), donne sur le couloir
-- Porte mur est, centrée à 85 studs du coin nord : 6 × 9 studs (CELL), donne sur la salle CDC-1
-- Contrôle « Sas Blindé Transfert Classe-D » dans un mur de la salle : badge L2 (AIRLOCK)
+- Porte principale mur nord, centrée à 80 studs du coin ouest : modèle « Grille de cellule 16 × 12.6 studs (passage 5.4 × 12) » (CELL), donne sur la salle SAS-D
+- Porte mur ouest, centrée à 122 studs du coin nord : modèle « Grille de cellule 16 × 12.6 studs (passage 5.4 × 12) » (CELL), donne sur le couloir
+- Porte mur est, centrée à 85 studs du coin nord : modèle « Grille de cellule 16 × 12.6 studs (passage 5.4 × 12) » (CELL), donne sur la salle CDC-1
+- Contrôle « Sas Blindé Transfert Classe-D » dans un mur de la salle : badge L2 (AIRLOCK), modèle « Airlock (petit) 20.4 × 10.8 studs »
 
 MURS MITOYENS
 - Collée à : SAS-D (Sas Transfert Escorte CD), CDC-PC (Passerelle & Contrôle CDC), CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-1 (Bloc Cellules CD (2 Niveaux))
@@ -3577,10 +3577,10 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 90 studs du coin ouest : 6 × 9 studs (CELL), donne sur la salle CDC-GD
-- Porte mur ouest, centrée à 85 studs du coin nord : 6 × 9 studs (CELL), donne sur la salle CDC-VIE
-- Porte mur est, centrée à 85 studs du coin nord : 6 × 9 studs (CELL), donne sur la salle CDC-ISO
-- Contrôle « Porte Anti-Émeute Bloc Cellules » dans un mur de la salle : badge L2 (BLAST)
+- Porte principale mur nord, centrée à 90 studs du coin ouest : modèle « Grille de cellule 16 × 12.6 studs (passage 5.4 × 12) » (CELL), donne sur la salle CDC-GD
+- Porte mur ouest, centrée à 85 studs du coin nord : modèle « Grille de cellule 16 × 12.6 studs (passage 5.4 × 12) » (CELL), donne sur la salle CDC-VIE
+- Porte mur est, centrée à 85 studs du coin nord : modèle « Grille de cellule 16 × 12.6 studs (passage 5.4 × 12) » (CELL), donne sur la salle CDC-ISO
+- Contrôle « Porte Anti-Émeute Bloc Cellules » dans un mur de la salle : badge L2 (BLAST), modèle « Airlock (petit) 20.4 × 10.8 studs »
 
 MURS MITOYENS
 - Collée à : CDC-GD (Poste Garde & Anti-Émeute CDC), CDC-VIE (Grande Cour, Cantine, Douches & Atelier CD), CDC-ISO (Mitard & Isolement)
@@ -3639,7 +3639,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 85 studs du coin nord : 6 × 9 studs (CELL), donne sur la salle CDC-1
+- Porte principale mur ouest, centrée à 85 studs du coin nord : modèle « Grille de cellule 16 × 12.6 studs (passage 5.4 × 12) » (CELL), donne sur la salle CDC-1
 
 MURS MITOYENS
 - Collée à : CDC-1 (Bloc Cellules CD (2 Niveaux))
@@ -3700,7 +3700,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 90 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
+- Porte principale mur sud, centrée à 90 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (MED), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -3756,7 +3756,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 100 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 100 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -3812,7 +3812,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 65 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
+- Porte principale mur sud, centrée à 65 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (MED), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -3924,7 +3924,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 95 studs du coin nord : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur est, centrée à 95 studs du coin nord : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -3980,7 +3980,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 95 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur ouest, centrée à 95 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4036,7 +4036,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 90 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur nord, centrée à 90 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4148,7 +4148,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 67 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4204,7 +4204,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 72 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4260,7 +4260,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 72 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4316,7 +4316,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 72 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4372,7 +4372,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur ouest, centrée à 67 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4428,7 +4428,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur ouest, centrée à 72 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4483,7 +4483,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 67 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4538,7 +4538,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur ouest, centrée à 67 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4593,7 +4593,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur ouest, centrée à 70 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4648,7 +4648,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur ouest, centrée à 70 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4703,7 +4703,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 72 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4758,7 +4758,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur ouest, centrée à 72 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4814,7 +4814,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 112 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur nord, centrée à 112 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4870,7 +4870,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur nord, centrée à 97 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4926,7 +4926,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur nord, centrée à 97 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -4982,7 +4982,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 107 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur nord, centrée à 107 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5033,14 +5033,14 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (525, 165), coin sud-est en (680, 260)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -70
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -66
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 18 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 14 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 35 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
+- Porte principale mur sud, centrée à 35 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (MED), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5089,14 +5089,14 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (700, 120), coin sud-est en (900, 220)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -68
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -64
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 16 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 12 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 100 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 100 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5145,14 +5145,14 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (920, 165), coin sud-est en (1075, 260)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -70
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -66
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 18 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 14 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 115 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 115 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5201,14 +5201,14 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (635, 345), coin sud-est en (965, 445)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -60
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -56
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 165 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur nord, centrée à 165 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5257,14 +5257,14 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (505, 490), coin sud-est en (620, 610)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -69
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -65
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 17 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 13 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 55 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur nord, centrée à 55 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5313,14 +5313,13 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (635, 485), coin sud-est en (965, 620)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -56
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -52
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 165 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur sud, centrée à 165 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5369,14 +5368,14 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (980, 490), coin sud-est en (1095, 610)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -68
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -64
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 16 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 12 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 55 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur nord, centrée à 55 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5425,14 +5424,13 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (45, 75), coin sud-est en (220, 210)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -56
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -52
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 67 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5481,14 +5479,13 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (45, 225), coin sud-est en (220, 370)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -56
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -52
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 72 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5537,14 +5534,13 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (45, 385), coin sud-est en (220, 530)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -56
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -52
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 72 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5593,14 +5589,13 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (45, 545), coin sud-est en (220, 690)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -56
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -52
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 72 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5649,14 +5644,13 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (260, 545), coin sud-est en (425, 690)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -56
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -52
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 72 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur ouest, centrée à 72 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5705,14 +5699,13 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (1155, 75), coin sud-est en (1305, 210)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -56
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -52
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur est, centrée à 67 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5761,14 +5754,13 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (1345, 75), coin sud-est en (1515, 220)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -56
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -52
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 67 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur ouest, centrée à 67 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5817,14 +5809,13 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (1345, 235), coin sud-est en (1515, 375)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -56
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -52
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur ouest, centrée à 70 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5873,14 +5864,13 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (1345, 390), coin sud-est en (1515, 530)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -56
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -52
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 4 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 70 studs du coin nord : 8 × 10 studs (CONT), donne sur le couloir
+- Porte principale mur ouest, centrée à 70 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (CONT), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -5928,10 +5918,10 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (1345, 545), coin sud-est en (1515, 690)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -62
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -58
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 10 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 6 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
@@ -5984,14 +5974,14 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (265, 745), coin sud-est en (490, 890)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -64
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -60
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 12 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 8 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 112 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur nord, centrée à 112 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6040,14 +6030,14 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (525, 745), coin sud-est en (720, 890)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -66
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -62
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 14 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 10 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 97 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur nord, centrée à 97 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6096,14 +6086,14 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (880, 745), coin sud-est en (1075, 890)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -68
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -64
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 16 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 12 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 97 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur nord, centrée à 97 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6152,14 +6142,14 @@ DIMENSIONS (intérieures, en studs)
 - Position sur le plan : coin nord-ouest en (1105, 745), coin sud-est en (1320, 890)
 
 ALTITUDES (axe Y de Roblox, en studs)
-- Sol fini de la salle : Y = -84 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
-- Plafond de la salle : Y = -66
+- Sol fini de la salle : Y = -80 (même altitude pour toutes les salles et couloirs de ce niveau, pour que les portes tombent de plain-pied)
+- Plafond de la salle : Y = -62
 - Dessous de la dalle du niveau supérieur : Y = -52 ; dalle de 2 studs jusqu’à Y = -50
-- Vide technique de 14 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
+- Vide technique de 10 studs entre le plafond de la salle et la dalle : le fermer par le plafond de la salle, ne jamais monter les murs plus haut que la dalle
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 107 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur nord, centrée à 107 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6215,7 +6205,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 72 studs du coin ouest : 6 × 9 studs (BADGE), donne sur le couloir
+- Porte principale mur sud, centrée à 72 studs du coin ouest : modèle « Porte à poignée 5 × 7.5 studs » (BADGE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6269,7 +6259,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 29 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 29 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6323,7 +6313,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 29 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur nord, centrée à 29 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6382,7 +6372,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
 - Contrôle « Portail Blindé & Herse FOB » dans un mur de la salle : badge L3 (GATE)
-- Contrôle « Checkpoint Militaire Entrée FOB » dans un mur de la salle : badge L3 (CHK)
+- Contrôle « Checkpoint Militaire Entrée FOB » dans un mur de la salle : badge L3 (CHK), modèle « Porte renforcée 6 × 8.2 studs »
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6486,7 +6476,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 145 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 145 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6543,7 +6533,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 135 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur sud, centrée à 135 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6593,7 +6583,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 92 studs du coin ouest : 8 × 9 studs (MED), donne sur le couloir
+- Porte principale mur nord, centrée à 92 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (MED), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6647,7 +6637,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 105 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur nord, centrée à 105 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6701,7 +6691,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 103 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 103 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6755,7 +6745,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur sud, centrée à 98 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur sud, centrée à 98 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6809,7 +6799,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 103 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur nord, centrée à 103 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6863,7 +6853,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 98 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur nord, centrée à 98 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6917,7 +6907,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 72 studs du coin ouest : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur nord, centrée à 72 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -6974,7 +6964,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 135 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur nord, centrée à 135 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -7024,7 +7014,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 87 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur nord, centrée à 87 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -7079,7 +7069,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 
 OUVERTURES
 - Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.
-- Contrôle « Sas Blindé Biométrique O5 (L5) » dans un mur de la salle : badge L5 (BLAST)
+- Contrôle « Sas Blindé Biométrique O5 (L5) » dans un mur de la salle : badge L5 (BLAST), modèle « Airlock (petit) 20.4 × 10.8 studs »
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -7133,7 +7123,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 77 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur est, centrée à 77 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -7187,7 +7177,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur est, centrée à 58 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur est, centrée à 58 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -7241,7 +7231,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 77 studs du coin nord : 7 × 10 studs (SECURE), donne sur le couloir
+- Porte principale mur ouest, centrée à 77 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -7295,7 +7285,7 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur ouest, centrée à 58 studs du coin nord : 6 × 9 studs (TECH), donne sur le couloir
+- Porte principale mur ouest, centrée à 58 studs du coin nord : modèle « Porte renforcée 6 × 8.2 studs » (TECH), donne sur le couloir
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -7351,8 +7341,8 @@ ALTITUDES (axe Y de Roblox, en studs)
 - La salle ne doit jamais dépasser dans le niveau du dessus ni descendre sous son sol fini.
 
 OUVERTURES
-- Porte principale mur nord, centrée à 190 studs du coin ouest : 7 × 10 studs (SECURE), donne sur le couloir
-- Contrôle « Porte Blindée Escorte VIP O5 » dans un mur de la salle : badge L5 (KEYCARD)
+- Porte principale mur nord, centrée à 190 studs du coin ouest : modèle « Porte renforcée 6 × 8.2 studs » (SECURE), donne sur le couloir
+- Contrôle « Porte Blindée Escorte VIP O5 » dans un mur de la salle : badge L5 (KEYCARD), modèle « Porte renforcée 6 × 8.2 studs »
 
 RÈGLES DE PROPRETÉ
 - Tout aligner sur la grille : positions et tailles en multiples de 0.5 stud, rotations à 0° ou 90° uniquement.
@@ -7377,12 +7367,12 @@ Double escalier large (deux volées de 10 studs côte à côte) sur la moitié s
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
-- Cage continue de Y = -84 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
+- Cage continue de Y = -80 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
 - Paliers (sol fini, même altitude que les couloirs du niveau) :
   - Surface : Y = 0
   - Niveau −1 : Y = -24 (24 studs sous le palier du dessus : 24 marches de 1 stud, en 2 volées de 12 avec un demi-palier à Y = -12)
   - Niveau −2 : Y = -50 (26 studs sous le palier du dessus : 26 marches de 1 stud, en 2 volées de 13 avec un demi-palier à Y = -37)
-  - Niveau −3 : Y = -84 (34 studs sous le palier du dessus : 34 marches de 1 stud, en 2 volées de 17 avec un demi-palier à Y = -67)
+  - Niveau −3 : Y = -80 (30 studs sous le palier du dessus : 30 marches de 1 stud, en 2 volées de 15 avec un demi-palier à Y = -65)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
@@ -7430,12 +7420,12 @@ Escalier large (volée de 10 studs) sur un côté, grande gaine de monte-charge 
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
-- Cage continue de Y = -84 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
+- Cage continue de Y = -80 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
 - Paliers (sol fini, même altitude que les couloirs du niveau) :
   - Surface : Y = 0
   - Niveau −1 : Y = -24 (24 studs sous le palier du dessus : 24 marches de 1 stud, en 2 volées de 12 avec un demi-palier à Y = -12)
   - Niveau −2 : Y = -50 (26 studs sous le palier du dessus : 26 marches de 1 stud, en 2 volées de 13 avec un demi-palier à Y = -37)
-  - Niveau −3 : Y = -84 (34 studs sous le palier du dessus : 34 marches de 1 stud, en 2 volées de 17 avec un demi-palier à Y = -67)
+  - Niveau −3 : Y = -80 (30 studs sous le palier du dessus : 30 marches de 1 stud, en 2 volées de 15 avec un demi-palier à Y = -65)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
@@ -7485,12 +7475,12 @@ Escalier tactique (volée de 8 studs, paliers dégagés pour une escouade) et un
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
-- Cage continue de Y = -84 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
+- Cage continue de Y = -80 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
 - Paliers (sol fini, même altitude que les couloirs du niveau) :
   - Surface : Y = 0
   - Niveau −1 : Y = -24 (24 studs sous le palier du dessus : 24 marches de 1 stud, en 2 volées de 12 avec un demi-palier à Y = -12)
   - Niveau −2 : Y = -50 (26 studs sous le palier du dessus : 26 marches de 1 stud, en 2 volées de 13 avec un demi-palier à Y = -37)
-  - Niveau −3 : Y = -84 (34 studs sous le palier du dessus : 34 marches de 1 stud, en 2 volées de 17 avec un demi-palier à Y = -67)
+  - Niveau −3 : Y = -80 (30 studs sous le palier du dessus : 30 marches de 1 stud, en 2 volées de 15 avec un demi-palier à Y = -65)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)
@@ -7540,12 +7530,12 @@ Escalier d’évacuation (volée de 8 studs) et gaine technique verticale de 8 �
 
 DIMENSIONS (intérieures, en studs)
 - Emprise : 56 × 56 à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface
-- Cage continue de Y = -84 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
+- Cage continue de Y = -80 (sol du −3) à Y = 18 (toit au-dessus du palier Surface)
 - Paliers (sol fini, même altitude que les couloirs du niveau) :
   - Surface : Y = 0
   - Niveau −1 : Y = -24 (24 studs sous le palier du dessus : 24 marches de 1 stud, en 2 volées de 12 avec un demi-palier à Y = -12)
   - Niveau −2 : Y = -50 (26 studs sous le palier du dessus : 26 marches de 1 stud, en 2 volées de 13 avec un demi-palier à Y = -37)
-  - Niveau −3 : Y = -84 (34 studs sous le palier du dessus : 34 marches de 1 stud, en 2 volées de 17 avec un demi-palier à Y = -67)
+  - Niveau −3 : Y = -80 (30 studs sous le palier du dessus : 30 marches de 1 stud, en 2 volées de 15 avec un demi-palier à Y = -65)
 - Murs : 3 studs, béton plein (cage coupe-feu) ; trémies d’escalier et gaines ouvertes sur toute la hauteur
 
 FINITIONS DÉTAILLÉES (paramètres Roblox)

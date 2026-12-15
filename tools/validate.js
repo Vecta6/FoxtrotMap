@@ -12,8 +12,9 @@ const files = ['common.js', 'principal.js', 'mtf.js', 'purposes.js'];
 const ctx = {};
 vm.createContext(ctx);
 const src = files.map(f => fs.readFileSync(path.join(dataDir, f), 'utf8')).join('\n')
-  + '\n;({PALETTE, DOOR_TYPES, CORES_DATA, SCENARIOS, FLOORS, MTF_FLOOR, ROOM_PURPOSES})';
+  + "\n;({PALETTE, DOOR_TYPES, roomDoorType, CORES_DATA, SCENARIOS, FLOORS, MTF_FLOOR, ROOM_PURPOSES, MAP_SCALE: typeof MAP_SCALE !== 'undefined' ? MAP_SCALE : 1})";
 const D = vm.runInContext(src, ctx);
+const U = globalThis.MAP_SCALE = D.MAP_SCALE;   // échelle de la carte : les tolérances la suivent (room-doors.js, access-graph.js)
 
 const errors = [];
 const warnings = [];
@@ -73,10 +74,10 @@ const distToSeg = (p, s) => {
   const t = L ? Math.max(0, Math.min(1, ((p.x - s.x1) * dx + (p.y - s.y1) * dy) / L)) : 0;
   return Math.hypot(p.x - s.x1 - t * dx, p.y - s.y1 - t * dy);
 };
-const DOOR_TOL = 6;    // une porte peut déborder de 6 px du bord du couloir
-const ROOM_TOL = 8;    // une salle doit être à moins de 8 px d'un couloir (ou avoir une porte à < 20 px)
-const CROSS_INSET = 4; // l'axe d'un couloir ne doit pas entrer à plus de 4 px dans une salle
-const STUB_IN = 8;     // … sauf un bout de couloir qui s'arrête à la porte : jusqu'à 8 px (STUB_GAP de access-graph.js)
+const DOOR_TOL = 6 * U;    // une porte peut déborder de 6 px du bord du couloir
+const ROOM_TOL = 8 * U;    // une salle doit être à moins de 8 px d'un couloir (ou avoir une porte à < 20 px)
+const CROSS_INSET = 4 * U; // l'axe d'un couloir ne doit pas entrer à plus de 4 px dans une salle
+const STUB_IN = 8 * U;     // … sauf un bout de couloir qui s'arrête à la porte : jusqu'à 8 px (STUB_GAP de access-graph.js)
 // Le segment vient buter dans un mur de la salle : un bout dehors, l'autre à moins de STUB_IN px derrière le mur.
 const isStub = (s, r) => [[s.x1, s.y1, s.x2, s.y2], [s.x2, s.y2, s.x1, s.y1]].some(([ex, ey, ox, oy]) =>
   s.x1 === s.x2 ? (oy <= r.y && ey - r.y <= STUB_IN) || (oy >= r.y + r.h && r.y + r.h - ey <= STUB_IN)
@@ -102,12 +103,12 @@ for (const fl of floors) {
   for (const r of fl.rooms) {
     if (r.cat !== 'hook') {   // les emplacements d'extension (hook) sont volontairement hors réseau
       const gap = Math.min(...segs.map(s => rectGap(r, segBox(s, s.w / 2))));
-      const door = (fl.doors || []).some(d => rectGap(r, { x: d.x, y: d.y, w: 0, h: 0 }) <= 20);
+      const door = (fl.doors || []).some(d => rectGap(r, { x: d.x, y: d.y, w: 0, h: 0 }) <= 20 * U);
       if (gap > ROOM_TOL && !door) err(`${L} : ${r.id} n'est reliée à aucun couloir ni porte (à ${Math.round(gap)} px)`, { lvl: fl.level, rooms: [r.id] });
     }
     if (r.passage) continue;   // checkpoints, portails, sas : le couloir les traverse volontairement
     // poste de garde dont la porte est dans ses murs : le couloir le traverse, la porte le ferme
-    if ((fl.doors || []).some(d => d.x >= r.x - 6 && d.x <= r.x + r.w + 6 && d.y >= r.y - 6 && d.y <= r.y + r.h + 6)) continue;
+    if ((fl.doors || []).some(d => d.x >= r.x - 6 * U && d.x <= r.x + r.w + 6 * U && d.y >= r.y - 6 * U && d.y <= r.y + r.h + 6 * U)) continue;
     const inner = { x: r.x + CROSS_INSET, y: r.y + CROSS_INSET, w: r.w - 2 * CROSS_INSET, h: r.h - 2 * CROSS_INSET };
     const crossing = segs.find(s => {
       if (shaped(r)) return samples(s).some(([x, y]) => depth(r, x, y) > STUB_IN);   // vrai contour : seule une amorce peut mordre sur le mur
@@ -125,7 +126,7 @@ for (const fl of floors) {
 for (const fl of floors) for (const d of fl.doors || []) {
   if (d.vehicule) continue;
   const seen = (fl.cameras || []).some(k => {
-    if (Math.hypot(d.x - k.x, d.y - k.y) > 130) return false;
+    if (Math.hypot(d.x - k.x, d.y - k.y) > 130 * U) return false;
     const diff = ((Math.atan2(d.y - k.y, d.x - k.x) * 180 / Math.PI - k.deg) % 360 + 540) % 360 - 180;
     return Math.abs(diff) <= 20;
   });
@@ -133,15 +134,38 @@ for (const fl of floors) for (const d of fl.doors || []) {
 }
 
 // ── Portes des salles (calculées par room-doors.js, comme sur le site) ───
-const { computeRoomDoors } = require(path.join(root, 'room-doors.js'));
+const { computeRoomDoors, DOOR_MODELS, roomDoorModel, checkpointModel, roomLinks } = require(path.join(root, 'room-doors.js'));
+for (const fl of floors) for (const l of roomLinks(fl)) if (l.err) err(`Niv. ${fl.level} : porte de liaison de ${l.a.id} : ${l.err}`, { lvl: fl.level, rooms: [l.a.id] });
 for (const fl of floors) {
   const doors = computeRoomDoors(fl);
   for (const r of fl.rooms) {
     if (r.porte && !['nord', 'sud', 'est', 'ouest'].includes(r.porte))
       err(`Niv. ${fl.level} : ${r.id} a porte:'${r.porte}' (attendu nord, sud, est ou ouest)`, { lvl: fl.level, rooms: [r.id] });
-    if (!r.passage && r.cat !== 'hook' && !doors[r.id].length)
+    const linked = fl.rooms.some(q => (q.liens || []).some(l => l.vers === r.id)) || (r.liens || []).length > 0;
+    if (!r.passage && r.cat !== 'hook' && !doors[r.id].length && !linked)
       err(`Niv. ${fl.level} : impossible de placer la porte de ${r.id}${r.porte ? ` côté ${r.porte}` : ''} (aucun couloir ne longe ni n'arrive sur ses murs)`, { lvl: fl.level, rooms: [r.id] });
+    // modèle de porte plus large que le mur qui le reçoit
+    for (const d of doors[r.id] || []) {
+      const M = DOOR_MODELS[require(path.join(root, 'room-doors.js')).doorModelAt(r, d, D.roomDoorType)];
+      const len = d.side === 'nord' || d.side === 'sud' ? r.w : r.h;
+      if (M && M.w > len - 2) warn(`Niv. ${fl.level} : ${r.id} : le modèle « ${M.label} » (${M.w} studs de large) ne tient pas dans son mur ${d.side} (${len} studs)`, { lvl: fl.level, rooms: [r.id] });
+    }
   }
+  // sas : son modèle de porte doit tenir dans les murs que traverse le couloir
+  const { passageOpenings } = require(path.join(root, 'room-doors.js'));
+  for (const r of fl.rooms) if (r.sas) {
+    const ops = passageOpenings(r, corridorSegments(fl));
+    if (ops.length < 2) warn(`Niv. ${fl.level} : le sas ${r.id} n'est pas traversé de part en part par un couloir (${ops.length} ouverture)`, { lvl: fl.level, rooms: [r.id] });
+    if (!(fl.ouvertures || []).some(o => o.salle === r.id)) warn(`Niv. ${fl.level} : le sas ${r.id} n'a aucune porte intérieure : ouvre l'éditeur de salle et applique le gabarit « Sas »`, { lvl: fl.level, rooms: [r.id] });
+  }
+  // checkpoint : le modèle doit tenir dans la largeur du couloir (encadrement compris, 2 studs de marge par côté pour les murs)
+  const segs = corridorSegments(fl);
+  (fl.doors || []).forEach((d, i) => {
+    const M = DOOR_MODELS[checkpointModel(d)]; if (!M) return;
+    if (fl.rooms.some(r => r.sas && d.x >= r.x && d.x <= r.x + r.w && d.y >= r.y && d.y <= r.y + r.h)) return;   // dans un sas : ce sont ses portes qui comptent
+    const s = segs.map(s => ({ s, m: distToSeg(d, s) })).sort((a, b) => a.m - b.m)[0]?.s;
+    if (s && M.w > s.w + 4) warn(`Niv. ${fl.level} : « ${d.name || d.badge} » : le modèle « ${M.label} » (${M.w} studs) est plus large que son couloir (${s.w} studs) : élargis le couloir ou choisis un autre modèle`, { lvl: fl.level, doors: [i] });
+  });
 }
 
 // ── Accès : checkpoints non contournables, zones sensibles à entrée unique ─
@@ -150,8 +174,8 @@ const { analyzeSite, isSensitive } = require(path.join(__dirname, 'access-graph.
 // Complexe principal (4 niveaux reliés par les noyaux) et complexe MTF (sans noyaux) analysés séparément
 // Points d'entrée : les deux routes du site (Gate A à l'Ouest, Gate B à l'Est) et la route du FOB
 const sites = [
-  ...analyzeSite(D.FLOORS, D.CORES_DATA, [{ floor: D.FLOORS[0], x: 15, y: 580 }, { floor: D.FLOORS[0], x: 1940, y: 580 }]),
-  ...analyzeSite([D.MTF_FLOOR], [], [{ floor: D.MTF_FLOOR, x: 20, y: 460 }]),
+  ...analyzeSite(D.FLOORS, D.CORES_DATA, [{ floor: D.FLOORS[0], x: 15 * U, y: 580 * U }, { floor: D.FLOORS[0], x: 1940 * U, y: 580 * U }]),
+  ...analyzeSite([D.MTF_FLOOR], [], [{ floor: D.MTF_FLOOR, x: 20 * U, y: 460 * U }]),
 ];
 const roomLevel = clr => { const m = String(clr || '').match(/L(\d)/g); return m ? Math.max(...m.map(x => +x[1])) : null; };
 floors.forEach((fl, fi) => {
@@ -205,7 +229,7 @@ floors.forEach((fl, fi) => {
 // Les salles d'un même secteur doivent former un seul bloc : deux salles sont voisines
 // si au plus un couloir les sépare (écart ≤ SECTOR_GAP px, soit la largeur du couloir le plus large + ses murs). Sans champ secteur
 // (tours, portails, parkings, extensions…), une salle n'est pas concernée.
-const SECTOR_GAP = 60;
+const SECTOR_GAP = 60 * U;
 for (const fl of floors) {
   const bySector = new Map();
   for (const r of fl.rooms) if (r.secteur) {

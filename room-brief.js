@@ -316,7 +316,8 @@ function drawnStorey(floor, r, et, suffix){
   for(const d of a.portes || []){
     const w = wall(d.mur); if(!w) continue;
     const c = {x: n(w.x1 + w.ux * d.pos), z: n(w.z1 + w.uz * d.pos)};
-    L.push(`- Porte ${d.id} : dans ${WALL_NAME[d.mur] || 'la cloison ' + d.mur}, centrée en (${c.x}, ${c.z}), ${d.l} de large × ${d.h} de haut, ${d.type}${d.acces ? `, accès ${d.acces}` : ''}`);
+    const ml = d.modele && modelLine(d.modele);
+    L.push(`- Porte ${d.id} : dans ${WALL_NAME[d.mur] || 'la cloison ' + d.mur}, centrée en (${c.x}, ${c.z}), ${ml ? 'modèle « ' + ml + ' »' : `${d.l} de large × ${d.h} de haut`}, ${d.type}${d.acces ? `, accès ${d.acces}` : ''}`);
   }
   for(const f of a.fenetres){
     const w = wall(f.mur); if(!w) continue;
@@ -398,18 +399,46 @@ const CAT_LABEL = {admin:'Administration / Personnel', cdc:'Classe-D', heavy:'Co
   light:'Confinement léger (Safe)', log:'Logistique', med:'Médical', medium:'Confinement moyen (Euclide)', sec:'Sécurité', surf:'Surface', tech:'Technique'};
 const DEFAULT_HEIGHT = {heavy: 24, medium: 18, light: 16, tech: 18, surf: 18};
 const DOOR_W = {STD:6, BADGE:6, SECURE:7, MED:8, CONT:8, CELL:6, TECH:6};
+// Modèles de portes (data/common.js) : globaux du navigateur, ou fournis par les outils Node
+const doorModels = () => typeof DOOR_MODELS !== 'undefined' ? DOOR_MODELS : globalThis.FOX_DOOR_MODELS || {};
+const roomModelOf = r => typeof roomDoorModel === 'function' ? roomDoorModel(r) : globalThis.FOX_ROOM_DOOR_MODEL ? globalThis.FOX_ROOM_DOOR_MODEL(r) : null;
+const cpModelOf = d => typeof checkpointModel === 'function' ? checkpointModel(d) : globalThis.FOX_CHECKPOINT_MODEL ? globalThis.FOX_CHECKPOINT_MODEL(d) : null;
+const OPP_SIDE = {nord: 'sud', sud: 'nord', est: 'ouest', ouest: 'est'};
+const modelLine = k => { const m = doorModels()[k]; return m ? `${m.label} ${m.w} × ${m.h} studs${m.pw ? ` (passage ${m.pw} × ${m.ph})` : ''}` : null; };
 
-// Altitudes des niveaux (Y du sol fini, en studs) et hauteur libre sous dalle.
-// Chaque niveau souterrain est assez haut pour sa salle la plus haute : aucune salle
-// ne dépasse dans le niveau du dessus. Dalle entre deux niveaux : 2 studs.
+// Altitudes des niveaux (Y du sol fini, en studs) et hauteur libre sous dalle, calculées depuis les salles :
+// chaque niveau est aussi haut que sa salle la plus haute (étages compris) et que les sous-sols qui y
+// descendent depuis le niveau du dessus. Ajouter un étage à une salle du −2 abaisse donc le −2 et le −3.
+// Dalle entre deux niveaux : 2 studs.
 const SLAB = 2;
-const LEVELS = {
-  '0':   {floor: 0,   clear: 30, label: 'Surface'},
-  '-1':  {floor: -24, clear: 22, label: 'Niveau −1'},
-  '-2':  {floor: -50, clear: 24, label: 'Niveau −2'},
-  '-3':  {floor: -84, clear: 32, label: 'Niveau −3'},
-  'mtf': {floor: 0,   clear: 30, label: 'Complexe MTF (surface)'},
-};
+const MIN_CLEAR = 16;   // hauteur sous dalle minimale d'un niveau (couloirs)
+const LEVEL_LABEL = {'0': 'Surface', '-1': 'Niveau −1', '-2': 'Niveau −2', '-3': 'Niveau −3', 'mtf': 'Complexe MTF (surface)'};
+// Les étages de la carte : globaux du navigateur, ou fournis par les outils Node (globalThis.FOX_FLOORS)
+function levelFloors(){
+  if(globalThis.FOX_FLOORS) return globalThis.FOX_FLOORS;
+  const out = [];
+  if(typeof FLOORS !== 'undefined') out.push(...FLOORS);
+  if(typeof MTF_FLOOR !== 'undefined') out.push(MTF_FLOOR);
+  return out;
+}
+function computeLevels(floors = levelFloors()){
+  const by = new Map(floors.map(f => [String(f.level), f]));
+  const tallest = f => Math.max(0, ...(f ? f.rooms : []).filter(r => r.cat !== 'hook').map(r => briefHeight(r, f.level)));
+  const deepest = f => Math.max(0, ...(f ? f.rooms : []).map(r => lowers(r, f.level).reduce((a, b) => a + b, 0)));
+  const out = {};
+  let floorY = 0, above = null;
+  for(const k of ['0', '-1', '-2', '-3']){
+    const f = by.get(k);
+    const clear = Math.max(MIN_CLEAR, tallest(f), above ? deepest(above) - SLAB : 0);
+    if(above) floorY -= SLAB + clear;
+    out[k] = {floor: floorY, clear, label: LEVEL_LABEL[k]};
+    above = f;
+  }
+  out.mtf = {floor: 0, clear: Math.max(MIN_CLEAR, tallest(by.get('mtf'))), label: LEVEL_LABEL.mtf};
+  return out;
+}
+const LEVELS = new Proxy({}, {get: (_, k) => computeLevels()[k], ownKeys: () => Reflect.ownKeys(computeLevels()),
+  getOwnPropertyDescriptor: (_, k) => ({enumerable: true, configurable: true, value: computeLevels()[k]})});
 // Hauteur minimale des chambres de confinement (elles doivent rester imposantes)
 const MIN_HEIGHT = {light: 20, medium: 24, heavy: 28};
 
@@ -427,9 +456,9 @@ function storeys(r, level){
 function lowers(r, level){ return isSky(r, level) || !Array.isArray(r.sous) ? [] : r.sous; }
 const LEVEL_BELOW = {'0': '-1', '-1': '-2', '-2': '-3'};
 // Profondeur possible : jusqu'au sol du niveau du dessous (au −3 et au complexe MTF, rien en dessous)
+// (avec un niveau dessous, il s'abaisse pour les laisser passer ; sinon 40 studs au plus)
 function maxDepth(level){
-  const b = LEVEL_BELOW[String(level)], L = LEVELS[String(level)];
-  return b && L ? L.floor - LEVELS[b].floor : 40;
+  return LEVEL_BELOW[String(level)] ? Infinity : 40;
 }
 // Ce qui se trouve sur le plan du dessous, sous l'emprise de la salle
 function blockersBelow(r, below){
@@ -460,9 +489,7 @@ function briefHeight(r, level){ return storeys(r, level).reduce((a, b) => a + b,
 function baseHeight(r, level){
   const m = String(r.dim || '').match(/(\d+)\s*×\s*(\d+)\s*×\s*(\d+)/);
   let h = m ? +m[3] : (DEFAULT_HEIGHT[r.cat] || 15);
-  h = Math.max(h, MIN_HEIGHT[r.cat] || 0);
-  const L = LEVELS[String(level)];
-  return L ? Math.min(h, L.clear) : h;
+  return Math.max(h, MIN_HEIGHT[r.cat] || 0);
 }
 
 // Texte de la fiche. purpose : texte « à quoi sert » ; doors : portes de la salle (room-doors.js) ;
@@ -544,20 +571,38 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   }
   L.push('');
   L.push('OUVERTURES');
-  if(r.passage) L.push('- Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.');
+  if(r.passage && r.sas){
+    const segsOf = typeof parseCorridorSegments === 'function' ? parseCorridorSegments : globalThis.FOX_SEGS, openOf = typeof passageOpenings === 'function' ? passageOpenings : globalThis.FOX_PASSAGE;
+    const ops = segsOf && openOf ? openOf(r, segsOf(floor)) : [];
+    const sm = typeof sasModel === 'function' ? sasModel : globalThis.FOX_SAS_MODEL;
+    const ml = modelLine(sm ? sm(r, Math.min(...ops.map(o => o.w), Infinity)) : 'AIRLOCK_S');
+    L.push(`- SAS : le couloir traverse la salle ; un passage ouvert (sans porte) sur chaque mur où il arrive, de la largeur du couloir`);
+    for(const o of ops) L.push(`  - mur ${o.side}, passage de ${o.w} studs centré ${o.side === 'nord' || o.side === 'sud' ? `à ${Math.round(o.x - r.x)} studs du coin ouest` : `à ${Math.round(o.y - r.y)} studs du coin nord`}`);
+    L.push('- Les portes du sas sont sur les cloisons intérieures (voir le plan dessiné) : une seule ouverte à la fois, lecteur de badge et bouton d’ouverture près de chaque porte');
+  } else if(r.passage) L.push('- Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.');
   const t = typeOf ? typeOf(r) : 'STD';
   doors.forEach((d, i) => {
     const along = isShaped(r) ? `en (${Math.round(d.x - r.x)}, ${Math.round(d.y - r.y)})` : d.side === 'nord' || d.side === 'sud' ? `à ${Math.round(d.x - r.x)} studs du coin ouest` : `à ${Math.round(d.y - r.y)} studs du coin nord`;
     // de l'autre côté : une salle collée, sinon le couloir (la porte est sur le vrai mur, même en retrait)
     const o = {nord:[d.x, d.y - 4], sud:[d.x, d.y + 4], ouest:[d.x - 4, d.y], est:[d.x + 4, d.y]}[d.side];
     const other = floor.rooms.find(q => q !== r && o[0] >= q.x && o[0] <= q.x + q.w && o[1] >= q.y && o[1] <= q.y + q.h);
-    L.push(`- ${i === 0 ? 'Porte principale' : 'Porte'} mur ${d.side}, centrée ${along} : ${DOOR_W[t] || 6} × ${t === 'CONT' || t === 'SECURE' ? 10 : 9} studs (${t}), donne sur ${other ? 'la salle ' + (other.code || other.id) : 'le couloir'}`);
+    const atOf = typeof doorModelAt === 'function' ? doorModelAt : globalThis.FOX_DOOR_MODEL_AT;
+    const ml = modelLine(atOf ? atOf(r, d, typeOf) : roomModelOf(r));
+    L.push(`- ${i === 0 ? 'Porte principale' : 'Porte'} mur ${d.side}, centrée ${along} : ${ml ? 'modèle « ' + ml + ' »' : `${DOOR_W[t] || 6} × ${t === 'CONT' || t === 'SECURE' ? 10 : 9} studs`} (${t}), donne sur ${other ? 'la salle ' + (other.code || other.id) : 'le couloir'}`);
   });
   for(const c of checkpoints){
     const onWall = c.x >= r.x - 6 && c.x <= r.x + r.w + 6 && c.y >= r.y - 6 && c.y <= r.y + r.h + 6;
-    if(onWall) L.push(`- Contrôle « ${c.name || c.badge} » dans un mur de la salle : badge ${c.clr} (${c.type})`);
+    if(onWall){ const ml = modelLine(cpModelOf(c)); L.push(`- Contrôle « ${c.name || c.badge} » dans un mur de la salle : badge ${c.clr} (${c.type})${ml ? ', modèle « ' + ml + ' »' : ''}`); }
   }
-  if(!doors.length && !r.passage) L.push('- Aucune porte calculée (emplacement réservé).');
+  // portes de liaison vers une salle collée (sans couloir)
+  const linksOf = typeof roomLinks === 'function' ? roomLinks : globalThis.FOX_ROOM_LINKS;
+  const LK = linksOf ? linksOf(floor).filter(l => !l.err && (l.a === r || l.b === r)) : [];
+  for(const l of LK){
+    const o = l.a === r ? l.b : l.a, side = l.a === r ? l.side : OPP_SIDE[l.side];
+    const along = side === 'nord' || side === 'sud' ? `à ${Math.round(l.x - r.x)} studs du coin ouest` : `à ${Math.round(l.y - r.y)} studs du coin nord`;
+    L.push(`- Porte de liaison mur ${side}, centrée ${along} : modèle « ${modelLine(l.modele)} », donne directement dans la salle ${o.code || o.id} (sans couloir)`);
+  }
+  if(!doors.length && !LK.length && !r.passage) L.push('- Aucune porte calculée (emplacement réservé).');
   for(const x of drawnLines(floor, r)) L.push(x);
   // salles collées : murs mitoyens
   const near = floor.rooms.filter(o => o !== r && o.x <= r.x + r.w + 2 && o.x + o.w >= r.x - 2 && o.y <= r.y + r.h + 2 && o.y + o.h >= r.y - 2)
@@ -575,7 +620,8 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
 }
 
 // ── Noyaux verticaux (escaliers / ascenseurs alignés sur tous les niveaux) ──
-const CORE_SIZE = 56;
+const CORE_SIZE = 56;   // taille par défaut ; chaque noyau peut avoir sa propre « size »
+const coreSize = c => c?.size || CORE_SIZE;
 const CORE_LAYOUT = {
   A: 'Double escalier large (deux volées de 10 studs côte à côte) sur la moitié sud de la cage, deux gaines d’ascenseur de 10 × 10 studs côte à côte au nord, palier commun de 12 studs de profondeur devant les ouvertures.',
   B: 'Escalier large (volée de 10 studs) sur un côté, grande gaine de monte-charge de 20 × 20 studs de l’autre côté pour palettes et matériel lourd, palier renforcé devant le monte-charge.',
@@ -586,7 +632,7 @@ const CORE_LAYOUT = {
 // Ouvertures d'un noyau sur un étage : couloirs qui arrivent sur ses faces + contrôles posés dessus
 function coreOpenings(floor, core, segs){
   const ox = floor.coreOffset ? floor.coreOffset.x : 0, oy = floor.coreOffset ? floor.coreOffset.y : 0;
-  const x0 = core.x + ox - CORE_SIZE / 2, y0 = core.y + oy - CORE_SIZE / 2, x1 = x0 + CORE_SIZE, y1 = y0 + CORE_SIZE;
+  const S = coreSize(core), x0 = core.x + ox - S / 2, y0 = core.y + oy - S / 2, x1 = x0 + S, y1 = y0 + S;
   const out = [];
   const faces = [['nord', x0, y0 - 4, x1, y0 + 2], ['sud', x0, y1 - 2, x1, y1 + 4], ['ouest', x0 - 4, y0, x0 + 2, y1], ['est', x1 - 2, y0, x1 + 4, y1]];
   for(const s of segs){
@@ -616,7 +662,7 @@ function buildCoreBrief(core, floors, parseSegs){
   L.push(CORE_LAYOUT[core.code] || 'Escalier et gaine verticale.');
   L.push('');
   L.push('DIMENSIONS (intérieures, en studs)');
-  L.push(`- Emprise : ${CORE_SIZE} × ${CORE_SIZE} à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface`);
+  L.push(`- Emprise : ${coreSize(core)} × ${coreSize(core)} à chaque niveau, cage continue du niveau le plus bas jusqu’à la surface`);
   L.push(`- Cage continue de Y = ${LEVELS['-3'].floor} (sol du −3) à Y = ${LEVELS['0'].floor + 18} (toit au-dessus du palier Surface)`);
   L.push('- Paliers (sol fini, même altitude que les couloirs du niveau) :');
   const order = ['0', '-1', '-2', '-3'];
@@ -649,7 +695,7 @@ function buildCoreBrief(core, floors, parseSegs){
     if(!out.length) L.push('  - aucune ouverture (cage fermée à ce niveau, escalier de passage uniquement)');
     for(const o of out){
       const ref = o.side === 'nord' || o.side === 'sud' ? 'du coin ouest' : 'du coin nord';
-      const S = CORE_SIZE, face = {nord: [x0 + o.at, y0], sud: [x0 + o.at, y0 + S], ouest: [x0, y0 + o.at], est: [x0 + S, y0 + o.at]}[o.side];
+      const S = coreSize(core), face = {nord: [x0 + o.at, y0], sud: [x0 + o.at, y0 + S], ouest: [x0, y0 + o.at], est: [x0 + S, y0 + o.at]}[o.side];
       const cp = cps.find(d => Math.hypot(d.x - face[0], d.y - face[1]) < 16);
       L.push(`  - face ${o.side}, centrée à ${o.at} studs ${ref}, largeur ${Math.min(o.w, 12)} studs${cp ? ` — contrôle « ${cp.name || cp.badge} » (badge ${cp.clr}, ${cp.type})` : ' — passage libre'}`);
     }
@@ -660,4 +706,4 @@ function buildCoreBrief(core, floors, parseSegs){
   return L.join('\n');
 }
 
-if(typeof module !== 'undefined') module.exports = {parkingGeom, buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight, LEVELS, MATERIALS, ambianceDefaults, roomOutline, roomPoly, polyOk, cleanPoly, insideRoom, isShaped, shapeName};
+if(typeof module !== 'undefined') module.exports = {computeLevels, parkingGeom, buildRoomBrief, buildCoreBrief, INTERIOR_ZONES, briefHeight, LEVELS, MATERIALS, ambianceDefaults, roomOutline, roomPoly, polyOk, cleanPoly, insideRoom, isShaped, shapeName};

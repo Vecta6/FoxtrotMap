@@ -48,7 +48,7 @@ function dessine(){
     ${f.cour ? `<rect class="cour" x="${f.cour.x}" y="${f.cour.y}" width="${f.cour.w}" height="${f.cour.h}"/><text class="lieu" x="${f.cour.x + 16}" y="${f.cour.y + 22}">COUR CENTRALE</text>` : ''}
     <g class="couloirs">${trait(4, () => '#3c474b')}${trait(0, k => k.route ? '#191f21' : '#1f2729')}</g>
     ${f.salles.flatMap(s => s.portes.map(seuil)).join('')}${f.salles.map(salle).join('')}${f.salles.flatMap(s => s.portes.map(entree)).join('')}
-    ${f.noyaux.map((n, i) => `<g class="n${c === n ? ' sel' : ''}" data-n="${i}" transform="translate(${n.x} ${n.y})"><rect x="-28" y="-28" width="56" height="56" rx="3"/><path d="M-19 14h8V6h8v-8h8v-8h8"/><text y="-14" text-anchor="middle">NOYAU ${esc(n.code)}</text></g>`).join('')}
+    ${f.noyaux.map((n, i) => `<g class="n${c === n ? ' sel' : ''}" data-n="${i}" transform="translate(${n.x} ${n.y}) scale(${(n.s || 56) / 56})"><rect x="-28" y="-28" width="56" height="56" rx="3"/><path d="M-19 14h8V6h8v-8h8v-8h8"/><text y="-14" text-anchor="middle">NOYAU ${esc(n.code)}</text></g>`).join('')}
     ${f.portes.map((p, i) => { const t = p.classe ? '███' : p.code, w = t.length * 5.4 + 8, [ex, ey] = {bottom: [0, 20], left: [-w / 2 - 12, 0], right: [w / 2 + 12, 0]}[p.cote] ?? [0, -20]; return `<g class="p${c === p ? ' sel' : ''}" data-p="${i}" transform="translate(${p.x} ${p.y})"><rect class="bat" x="${p.v ? -3 : -11}" y="${p.v ? -11 : -3}" width="${p.v ? 6 : 22}" height="${p.v ? 22 : 6}"/><rect class="eti" x="${ex - w / 2}" y="${ey - 7}" width="${w}" height="14" rx="2"/><text x="${ex}" y="${ey + 3}" text-anchor="middle">${esc(t)}</text></g>`; }).join('')}`;
   $('#titre').innerHTML = `<b>${esc(f.titre)}</b><small>${esc(f.sous)}</small>`;
   cadre();
