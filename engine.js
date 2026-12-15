@@ -95,6 +95,15 @@ function doorGlyph(x, y, side, model, color, slide = false, width = 0){
   return g;
 }
 
+// Checkpoint plus large que son couloir : on l'encadre de murs de chaque côté (place pour le lecteur de badge)
+function frameText(d, floor){
+  const k = typeof checkpointModel === 'function' ? checkpointModel(d) : null, M = k && DOOR_MODELS[k]; if(!M || !floor) return '';
+  const near = parseCorridorSegments(floor).map(s => ({s, m: s.y1 === s.y2 ? Math.abs(d.y - s.y1) + Math.max(0, Math.min(s.x1, s.x2) - d.x, d.x - Math.max(s.x1, s.x2)) : Math.abs(d.x - s.x1) + Math.max(0, Math.min(s.y1, s.y2) - d.y, d.y - Math.max(s.y1, s.y2))})).sort((a, b) => a.m - b.m)[0]?.s;
+  if(!near || M.w + 2 <= near.w) return '';
+  const side = Math.ceil((M.w + 4 - near.w) / 2);
+  return `<p style="margin:4px 0 0;font-size:12px;color:#d3d8d9"><strong>Encadrement :</strong> la porte (${M.w} st) est plus large que le couloir (${near.w} st). Le couloir s’élargit à ${near.w + 2 * side} studs sur la profondeur de la porte : un pan de mur de ${side} studs de chaque côté, qui porte le lecteur de badge / scanner.</p>`;
+}
+
 function renderSVG(floor){
   const W = floor.w, H = floor.h;
   let out = `<svg class="blueprint" id="svg-${floor.level}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
@@ -1052,7 +1061,7 @@ function selectItem(id, kind){
         </div>
         <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(189,152,58,0.09);border:1px solid rgba(210,177,94,0.25)">
           <h4 style="margin:0 0 4px;font-size:11.5px;color:#d8b35a;text-transform:uppercase;letter-spacing:0.4px">Type de porte recommandé (Roblox Studio)</h4>
-          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e7eaeb"><strong>${dt.label}</strong>${checkpointModel(d) ? ` · modèle <strong>${doorModelText(checkpointModel(d))}</strong>` : ` (${dt.dim})`}</p>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:#e7eaeb"><strong>${dt.label}</strong>${checkpointModel(d) ? ` · modèle <strong>${doorModelText(checkpointModel(d))}</strong>` : ` (${dt.dim})`}</p>${frameText(d, fl)}
         </div>
         <h4 style="margin:10px 0 4px;font-size:12px;color:#e3cd96;text-transform:uppercase">Rôle à cet emplacement</h4>
         <p style="margin:0 0 8px;font-size:12.5px;color:#d3d8d9">${d.note || 'Contrôle de passage sécurisé.'}</p>

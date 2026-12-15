@@ -158,14 +158,7 @@ for (const fl of floors) {
     if (ops.length < 2) warn(`Niv. ${fl.level} : le sas ${r.id} n'est pas traversé de part en part par un couloir (${ops.length} ouverture)`, { lvl: fl.level, rooms: [r.id] });
     if (!(fl.ouvertures || []).some(o => o.salle === r.id)) warn(`Niv. ${fl.level} : le sas ${r.id} n'a aucune porte intérieure : ouvre l'éditeur de salle et applique le gabarit « Sas »`, { lvl: fl.level, rooms: [r.id] });
   }
-  // checkpoint : le modèle doit tenir dans la largeur du couloir (encadrement compris, 2 studs de marge par côté pour les murs)
-  const segs = corridorSegments(fl);
-  (fl.doors || []).forEach((d, i) => {
-    const M = DOOR_MODELS[checkpointModel(d)]; if (!M) return;
-    if (fl.rooms.some(r => r.sas && d.x >= r.x && d.x <= r.x + r.w && d.y >= r.y && d.y <= r.y + r.h)) return;   // dans un sas : ce sont ses portes qui comptent
-    const s = segs.map(s => ({ s, m: distToSeg(d, s) })).sort((a, b) => a.m - b.m)[0]?.s;
-    if (s && M.w > s.w + 4) warn(`Niv. ${fl.level} : « ${d.name || d.badge} » : le modèle « ${M.label} » (${M.w} studs) est plus large que son couloir (${s.w} studs) : élargis le couloir ou choisis un autre modèle`, { lvl: fl.level, doors: [i] });
-  });
+  // checkpoint plus large que son couloir : pas une erreur, on l'encadre de murs (voir la fiche du checkpoint)
 }
 
 // ── Accès : checkpoints non contournables, zones sensibles à entrée unique ─
