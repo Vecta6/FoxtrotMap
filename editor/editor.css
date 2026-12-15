@@ -411,3 +411,8 @@ body.re-open{overflow:hidden}
 .ed-cover.sel{stroke:#38bdf8;stroke-width:2;stroke-dasharray:5 3}
 .ed-flash{outline:2px solid #facc15;outline-offset:2px}
 .re-door.auto.passage{fill:#111827;stroke:#c084fc;stroke-dasharray:1 .6}
+.ed-scale{margin:8px 12px;padding:8px 10px;border:1px solid rgba(250,204,21,.35);border-radius:8px}
+.ed-scale summary{cursor:pointer;font-weight:700;color:#facc15}
+.ed-scale label{display:block;margin:6px 0}
+.ed-scale input{width:100%}
+.ed-scale-errs{margin:4px 0 0 16px;font-size:12px;color:#fca5a5}

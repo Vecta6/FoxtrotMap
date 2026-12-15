@@ -1840,7 +1840,7 @@
     if(box){ box.remove(); return; }
     box = document.createElement('aside');
     box.className = 'ed-history';
-    box.innerHTML = `<header><strong>Historique de la carte</strong><button class="ed-x" data-ed-hclose title="Fermer">✕</button></header><div class="ed-hlist"><p class="ed-hint">Chargement…</p></div>`;
+    box.innerHTML = `<header><strong>Historique de la carte</strong><button class="ed-x" data-ed-hclose title="Fermer">✕</button></header>${scaleBox()}<div class="ed-hlist"><p class="ed-hint">Chargement…</p></div>`;
     document.body.append(box);
     const r = await fetch(`${BASE}api/versions`, {cache: 'no-store'});
     const list = r.ok ? await r.json() : [];
@@ -1880,8 +1880,51 @@
     else document.querySelector('.ed-preview-bar .ed-status')?.replaceChildren(msg);
   }
 
+  // ---------------------------------------------------------------- Changer l'échelle de toute la carte (admins)
+  // Part de la carte enregistrée sur le serveur, met tout à l'échelle (editor/scale.js), la fait vérifier,
+  // et n'enregistre qu'après confirmation : une nouvelle version, qu'on peut annuler depuis l'historique.
+  const scaleBox = () => Ed.on && Ed.me?.canRestore && window.FoxScale ? `<details class="ed-scale"><summary>Changer l’échelle de toute la carte</summary>
+      <p class="ed-hint">Salles, couloirs, portes, caméras, couvertures, noyaux et textes, d’un coup, en nombres entiers. Les hauteurs et l’intérieur dessiné des salles gardent leur taille.</p>
+      <label>Facteur (ex. 0,8 = 20 % plus petit, 1,25 = 25 % plus grand)<input type="number" step="0.05" min="0.2" max="5" value="1" data-ed-scale-k></label>
+      <div class="ed-actions"><button class="ed-btn" data-ed-scale="check">Vérifier</button></div>
+      <div class="ed-scale-out"></div></details>` : '';
+  async function scaleCheck(box){
+    const k = Number(String(box.querySelector('[data-ed-scale-k]').value).replace(',', '.')), out = box.querySelector('.ed-scale-out');
+    Ed.scalePending = null;
+    if(!(k >= 0.2 && k <= 5) || k === 1){ out.innerHTML = '<p class="ed-hint">Choisis un facteur entre 0,2 et 5 (autre que 1).</p>'; return; }
+    const me = await (await fetch(`${BASE}api/me`, {cache: 'no-store'})).json().catch(() => ({}));
+    if(Ed.history.length || Ed.touched.size || Ed.added.size || Ed.removed.size || me.draft){
+      out.innerHTML = `<p class="ed-hint">✖ Il y a des modifications pas encore enregistrées${me.draft ? ` (${me.draft} dans le brouillon partagé)` : ''}. Enregistre-les ou abandonne-les d’abord : l’échelle part de la carte enregistrée.</p>`; return;
+    }
+    out.innerHTML = '<p class="ed-hint">Calcul et vérification…</p>';
+    const cur = await (await fetch(`${BASE}api/map`, {cache: 'no-store'})).json();
+    const r = FoxScale.scaleMapFiles(cur.files, k, FoxLiteral), files = {...cur.files, ...r.files};
+    const {status: st, data} = await post('api/validate', {files}, 30000);
+    const iss = data.issues || [], errs = iss.filter(i => i.kind === 'err'), warns = iss.filter(i => i.kind === 'warn').length;
+    const before = Number(/const MAP_SCALE = ([\d.]+);/.exec(cur.files['common.js'])?.[1] || 1), after = +(before * k).toFixed(4);
+    const total = Object.values(r.counts).reduce((a, b) => a + b, 0);
+    if(st !== 200 || data.ok === false || errs.length){
+      out.innerHTML = `<p class="ed-hint">✖ Refusé : ${errs.length} erreur(s) à cette échelle. Rien n’est changé.</p><ul class="ed-scale-errs">${errs.slice(0, 8).map(i => `<li>${esc(i.text)}</li>`).join('')}</ul>`; return;
+    }
+    Ed.scalePending = {base: cur.version, files, k};
+    out.innerHTML = `<p class="ed-hint">✔ ${total} valeurs recalculées · échelle ${before} → ${after} · aucune erreur${warns ? `, ${warns} avertissement(s)` : ''}.</p>
+      <div class="ed-actions"><button class="ed-btn ed-primary" data-ed-scale="save">Enregistrer à l’échelle ×${k}</button></div>
+      <p class="ed-hint">Crée une nouvelle version (v${cur.version + 1}). Pour revenir en arrière : « Restaurer » sur la v${cur.version}.</p>`;
+  }
+  async function scaleSave(box, btn){
+    const P = Ed.scalePending, out = box.querySelector('.ed-scale-out'); if(!P) return;
+    btn.disabled = true; btn.textContent = 'Enregistrement…';
+    await Co.flush?.();
+    const {status: st, data} = await post('api/map', {base: P.base, seq: Co.seq(), message: `Mise à l’échelle ×${P.k} de la carte`, files: P.files, uids: Co.layout()}, 30000);
+    if(st === 200){ out.innerHTML = `<p class="ed-hint">✔ Enregistré : version ${data.version}. Rechargement…</p>`; setTimeout(() => location.reload(), 800); return; }
+    Ed.scalePending = null;
+    out.innerHTML = `<p class="ed-hint">✖ ${st === 409 ? 'La carte a changé entre-temps : refais « Vérifier ».' : esc(data.error || `Erreur ${st}`)}</p>`;
+  }
+
   document.addEventListener('click', e => {
     if(e.target.closest?.('[data-ed-hclose]')) return document.querySelector('.ed-history')?.remove();
+    const sb = e.target.closest?.('[data-ed-scale]');
+    if(sb){ const box = sb.closest('.ed-scale'); return sb.dataset.edScale === 'check' ? scaleCheck(box) : scaleSave(box, sb); }
     const rb = e.target.closest?.('[data-ed-restore]');
     if(rb) restore(rb.dataset.edRestore, rb);
   });
