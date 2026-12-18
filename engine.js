@@ -54,7 +54,7 @@ function drawDrawnInterior(r, floor){
     const [cx, cy] = pt(w, f.pos), horiz = w.uy === 0, t = w.ep + 1.5;
     g += `<rect x="${cx - (horiz ? f.l / 2 : t / 2)}" y="${cy - (horiz ? t / 2 : f.l / 2)}" width="${horiz ? f.l : t}" height="${horiz ? t : f.l}" fill="#7dd3fc" opacity="0.85"/>`;
   }
-  for(const l of lums) g += `<circle cx="${r.x + l.x}" cy="${r.y + l.z}" r="1.6" fill="${l.coul || '#fff5e6'}" opacity="0.9"/>`;
+  for(const l of lums) g += lightShape(l, `fill="${escapeHtml(l.coul || lightOf(l).coul)}" opacity="0.9"`, r.x, r.y);
   return g + '</g>';
 }
 

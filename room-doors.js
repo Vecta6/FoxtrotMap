@@ -182,6 +182,35 @@ function passageOpenings(r, segs){
   }
   return out;
 }
+// ---------- Modèles de lampes (éditeur de salle, carte et fiche) ----------
+// long × larg : taille de la lampe en studs (rond : long = diamètre) ; rot : 0 = longueur est-ouest, 90 = nord-sud ;
+// pose : plafond | suspendu | mur | sol ; haut : hauteur depuis le sol (hors plafond) ; etat : oui | alerte | clignote
+const LIGHT_MODELS = {
+  reglette:   {label: 'Réglette encastrée', long: 5,   larg: 1,   pose: 'plafond',  coul: '#fff5e6'},
+  neon:       {label: 'Bandeau néon',       long: 12,  larg: 0.5, pose: 'plafond',  coul: '#f2f8ff', bande: true},
+  dalle:      {label: 'Dalle lumineuse',    long: 4,   larg: 4,   pose: 'plafond',  coul: '#f8fbff'},
+  rond:       {label: 'Plafonnier rond',    long: 3,   larg: 3,   pose: 'plafond',  coul: '#fff5e6', rond: true},
+  spot:       {label: 'Spot',               long: 1.5, larg: 1.5, pose: 'plafond',  coul: '#fff1d6', rond: true},
+  suspension: {label: 'Suspension',         long: 2.5, larg: 2.5, pose: 'suspendu', coul: '#ffe2b8', rond: true},
+  applique:   {label: 'Applique murale',    long: 2,   larg: 0.8, pose: 'mur',      coul: '#ffe9cc'},
+  projecteur: {label: 'Projecteur',         long: 2,   larg: 1.5, pose: 'plafond',  coul: '#ffffff'},
+  alerte:     {label: 'Néon d’alerte',      long: 4,   larg: 0.6, pose: 'plafond',  coul: '#ff3b30', etat: 'alerte'},
+};
+const LIGHT_POSES = {plafond: 'Encastrée au plafond', suspendu: 'Suspendue au plafond', mur: 'Fixée au mur', sol: 'Au sol'};
+const LIGHT_STATES = {oui: 'Toujours allumée', alerte: 'Seulement en alerte', clignote: 'Clignote (défaillante)'};
+// Réglages complets d'une lampe : ce qui n'est pas enregistré vient de son modèle (lampes posées avant les tailles)
+function lightOf(l, H = 16){
+  const M = LIGHT_MODELS[l.type] || LIGHT_MODELS.reglette, long = l.long || M.long, pose = l.pose || M.pose;
+  return {M, long, larg: M.rond ? long : (l.larg || M.larg), rot: M.rond ? 0 : (Number(l.rot) || 0), rond: !!M.rond, pose, etat: l.etat || M.etat || 'oui',
+    coul: l.coul || M.coul, haut: pose === 'plafond' ? H : l.haut ?? (pose === 'sol' ? 0 : pose === 'mur' ? Math.min(8, H) : Math.max(0, H - 4))};
+}
+// Forme vue de dessus, à l'échelle ; grow : marge tout autour (zone cliquable, portée)
+function lightShape(l, attrs = '', ox = 0, oz = 0, grow = 0, rx = 0.15){
+  const a = lightOf(l), x = ox + l.x, z = oz + l.z, w = a.long + 2 * grow, h = a.larg + 2 * grow;
+  return a.rond ? `<circle ${attrs} cx="${x}" cy="${z}" r="${w / 2}"/>`
+    : `<rect ${attrs} x="${x - w / 2}" y="${z - h / 2}" width="${w}" height="${h}" rx="${Math.max(rx, grow)}"${a.rot ? ` transform="rotate(${a.rot} ${x} ${z})"` : ''}/>`;
+}
+
 // Gabarit de sas autour d'un point d'un couloir : salle de SAS_LONG studs dans le sens du couloir, ouverte aux deux bouts
 // (passages sans porte), avec deux cloisons intérieures qui portent chacune une porte : la chambre est entre les deux.
 const SAS_LONG = 24;
@@ -255,4 +284,4 @@ function computeRoomDoors(floor){
   return out;
 }
 
-if(typeof module !== 'undefined') module.exports = {DOOR_MODELS, ROOM_DOOR_MODEL, CHECKPOINT_MODEL, roomDoorModel, checkpointModel, doorModelText, ROOM_DOOR, parseCorridorSegments, computeRoomDoor, computeRoomDoors, roomWalls, roomLinks, sharedWall, doorModelAt, doorKey, sasModel, passageOpenings, sasRect, sasTemplate, fitTemplate, TEMPLATE_KINDS};
+if(typeof module !== 'undefined') module.exports = {LIGHT_MODELS, lightOf, DOOR_MODELS, ROOM_DOOR_MODEL, CHECKPOINT_MODEL, roomDoorModel, checkpointModel, doorModelText, ROOM_DOOR, parseCorridorSegments, computeRoomDoor, computeRoomDoors, roomWalls, roomLinks, sharedWall, doorModelAt, doorKey, sasModel, passageOpenings, sasRect, sasTemplate, fitTemplate, TEMPLATE_KINDS};

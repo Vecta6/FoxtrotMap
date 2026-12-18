@@ -5,7 +5,7 @@
 //   floor.cloisons   : {salle, id, x1, z1, x2, z2, ep, h?, mat?, coul?}   (toujours horizontale ou verticale)
 //   floor.ouvertures : {salle, id, mur, pos, l, h, type, acces?}          (portes)
 //   floor.fenetres   : {salle, id, mur, pos, l, h, alt, type}             (alt : hauteur de l'allège)
-//   floor.lumieres   : {salle, id, x, z, type, coul, int, portee}
+//   floor.lumieres   : {salle, id, x, z, type, coul, int, portee, long?, larg?, rot?, pose?, haut?, etat?}   (x, z : centre ; voir LIGHT_MODELS)
 //   floor.elements   : {salle, id, x, z, w, d, h, type, nom?, dir?}      (rectangle ; dir : sens de montée d'un escalier)
 // Coordonnées depuis le coin nord-ouest de la salle (x vers l'est, z vers le sud). mur : id d'une cloison ou
 // 'N' | 'S' | 'E' | 'O' ; pos = distance entre le début du mur (extrémité 1, ou coin ouest / nord) et le milieu.
@@ -22,8 +22,8 @@
   const MATS = ['Concrete', 'Brick', 'Metal', 'DiamondPlate', 'SmoothPlastic', 'Wood', 'Glass'];
   const DOOR_TYPES = {STD: 'Porte simple', BADGE: 'Porte à badge', SECURE: 'Porte sécurisée', MED: 'Porte médicale', CONT: 'Porte de confinement', CELL: 'Porte de cellule', TECH: 'Porte technique'};
   const WIN_TYPES = {vitre: 'Vitre simple', blindee: 'Vitre blindée', observation: 'Baie d’observation', meurtriere: 'Meurtrière'};
-  const LIGHT_TYPES = {reglette: 'Réglette encastrée', spot: 'Spot', projecteur: 'Projecteur', alerte: 'Néon d’alerte'};
-  const LIGHT_COLORS = {reglette: '#fff5e6', spot: '#fff1d6', projecteur: '#ffffff', alerte: '#ff3b30'};
+  const LIGHT_TYPES = Object.entries(LIGHT_MODELS).map(([k, m]) => [k, m.label]);
+  const ROTS = [[0, 'Est-ouest'], [90, 'Nord-sud'], [45, 'Diagonale ↘'], [135, 'Diagonale ↙']];
   const EL_TYPES = {objet: 'Objet / mobilier', escalier: 'Escalier', plateforme: 'Plateforme / estrade', comptoir: 'Comptoir', pilier: 'Pilier', parking: 'Places de parking'};
   const EL_HEIGHT = {objet: 3, escalier: 10, plateforme: 1, comptoir: 3.5, pilier: 0, parking: 0.1};
   const SIDE = {nord: 'N', sud: 'S', est: 'E', ouest: 'O'};
@@ -73,7 +73,27 @@
       // un coin rentrant de la salle à l'intérieur de l'élément : il déborde dans la partie retirée
       return !roomPoly(S.room).some(([x, z]) => x > o.x + 0.01 && x < o.x + o.w - 0.01 && z > o.z + 0.01 && z < o.z + o.d - 0.01);
     }
+    if(kindOf(o) === 'lumiere' || LIGHT_MODELS[o.type]) return [[o.x, o.z], ...lightEnds(o)].every(([x, z]) => inPt(x, z));
     return o.x === undefined || inPt(o.x, o.z);
+  }
+  // Lampes : axe de la longueur, les deux bouts, et maintien entre les murs
+  const lightAxis = o => { const t = lightOf(o).rot * Math.PI / 180; return [round(Math.cos(t) * 1e4) / 1e4, round(Math.sin(t) * 1e4) / 1e4]; };
+  const lightEnds = o => { const [ux, uz] = lightAxis(o), h = lightOf(o).long / 2; return [[o.x - ux * h, o.z - uz * h], [o.x + ux * h, o.z + uz * h]]; };
+  function lightIn(o){
+    const r = S.room, half = () => { const a = lightOf(o), [ux, uz] = lightAxis(o).map(Math.abs); return a.rond ? [a.long / 2, a.long / 2] : [(a.long * ux + a.larg * uz) / 2, (a.long * uz + a.larg * ux) / 2]; };
+    let [hx, hz] = half(); const k = Math.min(1, r.w / 2 / hx, r.h / 2 / hz);
+    if(k < 1){ o.long = Math.max(0.5, Math.floor(lightOf(o).long * k * 2) / 2); [hx, hz] = half(); }   // plus longue que la salle : raccourcie
+    o.x = round(Math.max(hx, Math.min(r.w - hx, o.x))); o.z = round(Math.max(hz, Math.min(r.h - hz, o.z)));
+    return o;
+  }
+  // Réglages de la prochaine lampe posée
+  const nextLight = () => S.light ||= lightDefaults(sky() ? 'projecteur' : 'reglette');
+  const lightDefaults = t => { const m = LIGHT_MODELS[t]; return {type: t, long: m.long, larg: m.larg, rot: 0, coul: m.coul}; };
+  // Les lampes que donne un tracé : un bandeau néon s'étire d'un bout à l'autre, les autres font une rangée
+  function lightsFrom(s, e){
+    const L = nextLight(), len = Math.hypot(e.x - s.x, e.z - s.z);
+    const pts = LIGHT_MODELS[L.type].bande && len >= 1 ? [{x: (s.x + e.x) / 2, z: (s.z + e.z) / 2, long: round(len), rot: s.x === e.x ? 90 : 0}] : lightRow(s, e);
+    return pts.map(p => { const o = {...L, ...p}; if(LIGHT_MODELS[o.type].rond){ delete o.larg; delete o.rot; } if(!o.rot) delete o.rot; return lightIn(o); });
   }
   // annule un geste qui ferait sortir l'objet de la salle (un objet déjà dehors peut toujours y revenir)
   function keepIn(o, prev){ if(fits(o) || !fits({...o, ...prev})) return true; Object.assign(o, prev); return false; }
@@ -230,6 +250,7 @@
       if(k === 'tpl-apply') applyTpl();
       if(k === 'tpl-save') saveTpl();
       if(k === 'tpl-del') delTpl();
+      if(k === 'light-copy') copyLight();
       if(k.startsWith('align-')) align(k.slice(6));
       if(k === 'amb-reset') resetAmb();
       if(k === 'addst') addStorey();
@@ -249,19 +270,19 @@
     new ResizeObserver(() => { if(S.open) render(); }).observe(svg);
   }
 
-  function setTool(t){ S.tool = t; S.drag = null; S.hover = null; render(); }
+  function setTool(t){ if(t === 'lumiere') S.sel = null; S.tool = t; S.drag = null; S.hover = null; render(); }
 
   function hint(){
     const k = (key, what) => `<span><kbd>${key}</kbd> ${what}</span>`, esc_ = k('Échap', 'sélection');
     if(S.tool === 'mur') return '<b>Clique-glisse pour tracer une cloison</b> (droite, alignée sur la grille)' + esc_;
     if(S.tool === 'porte') return '<b>Clique sur un mur pour y poser une porte</b>' + esc_;
     if(S.tool === 'fenetre') return '<b>Clique sur un mur pour y poser une fenêtre</b>' + esc_;
-    if(S.tool === 'lumiere') return `<b>Clique pour poser une lumière, ou glisse pour une rangée</b> (une tous les ${S.lightGap} studs, réglable à droite)` + esc_;
+    if(S.tool === 'lumiere') return (LIGHT_MODELS[nextLight().type].bande ? '<b>Glisse pour tracer un bandeau néon de la longueur voulue</b> (simple clic : longueur réglée à droite)' : `<b>Clique pour poser une lampe, ou glisse pour une rangée</b> (une tous les ${S.lightGap} studs)`) + '<span>Modèle et taille : à droite</span>' + k('R', 'tourner') + esc_;
     if(S.tool === 'element') return '<b>Clique-glisse un rectangle pour poser un élément</b> (escalier, plateforme, comptoir, objet…)' + esc_;
     const kind = S.sel?.kind, sup = k('Flèches', 'déplacer (Maj : ×5)') + k('Suppr', 'supprimer');
     if(kind === 'mur') return '<b>Glisse la cloison pour la déplacer, ses bouts pour l’allonger</b>' + sup;
     if(kind === 'porte' || kind === 'fenetre') return '<b>Glisse-la le long de son mur</b>' + sup;
-    if(kind === 'lumiere') return '<b>Glisse la lumière pour la déplacer</b>' + sup;
+    if(kind === 'lumiere') return '<b>Glisse la lampe pour la déplacer, ses bouts pour changer sa taille</b>' + k('R', 'tourner') + sup;
     if(kind === 'element') return '<b>Glisse pour déplacer, tire un coin pour redimensionner</b>' + sup;
     return '<b>Clique un élément pour le régler</b>' + TOOLS.slice(1).map(([, key, label]) => k(key, label.toLowerCase())).join('') + k('Molette', 'zoom');
   }
@@ -292,7 +313,7 @@
   }
 
   // ---------------------------------------------------------------- Souris
-  const HIT = '[data-re-obj],[data-re-end],[data-re-corner],[data-re-swall],[data-re-splus],[data-re-auto]';
+  const HIT = '[data-re-obj],[data-re-end],[data-re-corner],[data-re-swall],[data-re-splus],[data-re-auto],[data-re-lend]';
   const objAt = el => { const [arr, id] = el.dataset.reObj.split(':'); return (S.floor[arr] || []).find(o => o.salle === S.room.id && o.id === id); };
   function onDown(e){
     const svg = e.currentTarget;
@@ -325,6 +346,8 @@
     const end = e.target.closest('[data-re-end]'), corner = e.target.closest('[data-re-corner]'), hit = e.target.closest('[data-re-obj]');
     if(end && S.sel?.kind === 'mur'){ S.drag = {type: 'end', obj: S.sel.obj, n: +end.dataset.reEnd, p, moved: false}; return; }
     if(corner && S.sel?.kind === 'element'){ S.drag = {type: 'corner', obj: S.sel.obj, c: corner.dataset.reCorner, p, orig: {...S.sel.obj}, moved: false}; return; }
+    const lend = e.target.closest('[data-re-lend]');
+    if(lend && S.sel?.kind === 'lumiere'){ S.drag = {type: 'lend', obj: S.sel.obj, n: +lend.dataset.reLend, p, orig: {...S.sel.obj}, moved: false}; return; }
     if(!hit) return;
     const o = objAt(hit); if(!o) return;
     const kind = kindOf(o);
@@ -385,6 +408,7 @@
       } else {
         const w = g.w || 0, dd = g.d || 0;
         o.x = Math.max(0, Math.min(r.w - w, g.x + dx)); o.z = Math.max(0, Math.min(r.h - dd, g.z + dz));
+        if(S.sel.kind === 'lumiere') lightIn(o);
       }
       if(!keepIn(o, prev)) say('Hors de la salle : l’objet reste à l’intérieur des murs.', 'warn');
       changed(o); return;
@@ -395,6 +419,20 @@
       const w = wallOf(o.id);
       for(const x of d.ops) x.pos = Math.max(x.l / 2 + 0.5, Math.min(w.len - x.l / 2 - 0.5, x.pos));
       changed(o, ...d.ops); return;
+    }
+    if(d.type === 'lend'){                                   // bout d'une lampe : l'autre bout ne bouge pas (rond : diamètre)
+      const a = lightOf(g), [ux, uz] = lightAxis(g), s = d.n ? 1 : -1, grid = v => Math.max(0.5, Math.round(v / Math.min(S.grid, 1)) * Math.min(S.grid, 1)), was = {x: o.x, z: o.z, long: lightOf(o).long};
+      const pull = ((p.x - d.p.x) * ux + (p.z - d.p.z) * uz) * s;   // distance tirée vers l'extérieur
+      if(a.rond) o.long = Math.min(S.room.w, S.room.h, grid(a.long + 2 * pull));
+      else {
+        const F = lightEnds(g)[d.n ? 0 : 1], hit = (c, f, max) => Math.abs(c) < 1e-6 ? Infinity : ((c > 0 ? max : 0) - f) / c;
+        const room = Math.min(hit(ux * s, F[0], r.w), hit(uz * s, F[1], r.h));
+        o.long = round(Math.max(0.5, Math.min(room, grid(a.long + pull))));
+        o.x = round(F[0] + ux * s * o.long / 2); o.z = round(F[1] + uz * s * o.long / 2);
+      }
+      if(a.rond) lightIn(o);
+      if(!keepIn(o, was)) say('Hors de la salle : la lampe s’arrête au mur.', 'warn');
+      changed(o); return;
     }
     if(d.type === 'corner'){
       const W = d.c.includes('w') ? Math.min(q.x, g.x + g.w - 1) : g.x, E = d.c.includes('e') ? Math.max(q.x, g.x + 1) : g.x + g.w;
@@ -426,11 +464,10 @@
       changed(); api().refresh(); say(`Cloison ${m.id} : ${round(len)} studs.`, 'ok'); return;
     }
     if(d.type === 'newlights'){
-      const pts = lightRow(d.s, d.e).filter(pt => inPt(pt.x, pt.z)), made = [];
+      const pts = lightsFrom(d.s, d.e).filter(fits), made = [];
       if(!pts.length){ render(); say('Lumière hors de la salle : pose-la entre les murs.', 'warn'); return; }
       pts.forEach((pt, i) => {
-        const t = sky() ? 'projecteur' : 'reglette';
-        const l = stamp({salle: S.room.id, id: newId('lumiere'), x: round(pt.x), z: round(pt.z), type: t, coul: LIGHT_COLORS[t], int: 1.5, portee: Math.max(14, height() + 4)});
+        const l = stamp({salle: S.room.id, id: newId('lumiere'), ...pt, int: 1.5, portee: Math.max(14, height() + 4)});
         add('lumiere', l, i > 0); made.push(l);
       });
       S.sel = {kind: 'lumiere', obj: made[made.length - 1]}; S.tool = 'select';
@@ -544,7 +581,7 @@
       const prev = {x: o.x, z: o.z, x1: o.x1, z1: o.z1, x2: o.x2, z2: o.z2};
       for(const k in prev) if(prev[k] === undefined) delete prev[k];
       if('x1' in o){ o.x1 = round(o.x1 + dx * step); o.x2 = round(o.x2 + dx * step); o.z1 = round(o.z1 + dz * step); o.z2 = round(o.z2 + dz * step); }
-      else { o.x = round(o.x + dx * step); o.z = round(o.z + dz * step); }
+      else { o.x = round(o.x + dx * step); o.z = round(o.z + dz * step); if(kind === 'lumiere') lightIn(o); }
       if(!keepIn(o, prev)){ say('Hors de la salle : l’objet reste à l’intérieur des murs.', 'warn'); return; }
     }
     changed(o); api().refresh(); render();
@@ -568,6 +605,22 @@
       if(how === 'x') o.x = (r.w - (o.w || 0)) / 2; else o.z = (r.h - (o.d || 0)) / 2;
     }
     changed(o); api().refresh(); render(); say(how === 'wall' ? 'Centré sur son mur.' : `Centré ${how === 'x' ? 'est-ouest' : 'nord-sud'} dans la salle.`, 'ok');
+  }
+  // Lampes : quart de tour (touche R), et copie des réglages sur les lampes du même modèle
+  function rotateLight(){
+    const o = S.sel?.obj;
+    if(S.tool === 'lumiere'){ const L = nextLight(); L.rot = L.rot === 90 ? 0 : 90; render(); say(`Prochaines lampes : ${L.rot ? 'nord-sud' : 'est-ouest'}.`, 'ok'); return; }
+    if(S.sel?.kind !== 'lumiere' || !alive(o)) return;
+    if(lightOf(o).rond){ say('Une lampe ronde n’a pas de sens.', 'warn'); return; }
+    edit(o); const v = (lightOf(o).rot + 90) % 180; if(v) o.rot = v; else delete o.rot;
+    lightIn(o); changed(o); api().refresh(); render();
+  }
+  const sameLights = o => list('lumiere').filter(x => x !== o && x.type === o.type);
+  function copyLight(){
+    const o = S.sel?.obj; if(S.sel?.kind !== 'lumiere' || !alive(o)) return;
+    const L = sameLights(o);
+    L.forEach((x, i) => { edit(x, i > 0); for(const k of ['long', 'larg', 'rot', 'pose', 'haut', 'etat', 'coul', 'int', 'portee']) if(o[k] === undefined) delete x[k]; else x[k] = o[k]; lightIn(x); });
+    changed(...L); api().refresh(); say(`${L.length} lampe(s) réglée(s) pareil (une seule annulation).`, 'ok');
   }
   const alignBtns = kind => kind === 'porte' || kind === 'fenetre'
     ? '<div class="ed-actions"><button class="ed-btn" data-re="align-wall">⇹ Centrer sur le mur</button></div>'
@@ -674,11 +727,19 @@
   }
 
   // ---------------------------------------------------------------- Réglages
-  const NUM_MIN = {pl: 4, num: 1, a0: -720, a1: -720, ep: 0.2, h: 0, l: 0.5, pos: 0, alt: 0, int: 0, portee: 1, w: 0.5, d: 0.5, x: 0, z: 0};
+  const NUM_MIN = {pl: 4, num: 1, a0: -720, a1: -720, ep: 0.2, h: 0, l: 0.5, pos: 0, alt: 0, int: 0, portee: 1, w: 0.5, d: 0.5, x: 0, z: 0, long: 0.5, larg: 0.2, haut: 0};
   function onField(e){
     const inp = e.target.closest('[data-re-f]'); if(!inp) return;
     const k = inp.dataset.reF;
     if(k === 'gap'){ S.lightGap = Math.max(2, +inp.value || 12); render(); return; }
+    if(k.startsWith('nl.')){                                // réglages de la prochaine lampe
+      const f = k.slice(3), L = nextLight();
+      if(f === 'type') S.light = lightDefaults(inp.value);
+      else if(f === 'coul') L.coul = inp.value;
+      else if(f === 'rot') L.rot = +inp.value;
+      else L[f] = Math.max(f === 'long' ? 0.5 : 0.2, +inp.value || LIGHT_MODELS[L.type][f]);
+      inp.blur(); render(); return;
+    }
     if(k === 'tpl'){ S.tpl = inp.value; render(); return; }
     if(k === 'tplname'){ S.tplName = inp.value; return; }
     if(k === 'doorModel'){ S.doorModel = inp.value; say(`Nouvelles portes : ${DOOR_MODELS[inp.value].label} (${DOOR_MODELS[inp.value].w} × ${DOOR_MODELS[inp.value].h}).`, 'ok'); return; }
@@ -711,7 +772,16 @@
     else if(typeof v === 'number') o[k] = Math.max(NUM_MIN[k] ?? 0, v);
     else o[k] = v;
     // nouveau type : réglages par défaut qui vont avec, tant qu'on n'y a pas touché
-    if(kind === 'lumiere' && k === 'type' && Object.values(LIGHT_COLORS).includes(inp.dataset.was)) o.coul = LIGHT_COLORS[v];
+    if(kind === 'lumiere'){
+      if(k === 'type'){
+        const m = LIGHT_MODELS[v]; if(Object.values(LIGHT_MODELS).some(x => x.coul === inp.dataset.was)) o.coul = m.coul;
+        o.long = m.long; if(m.rond){ delete o.larg; delete o.rot; } else o.larg = m.larg;
+        delete o.pose; delete o.haut; delete o.etat;
+      }
+      if(k === 'rot'){ if(+v) o.rot = +v; else delete o.rot; }
+      if(k === 'pose') delete o.haut;
+      lightIn(o);
+    }
     if(kind === 'element' && k === 'type' && v === 'escalier') delete o.forme;
     if(kind === 'element' && k === 'forme'){ if(v === 'rect') delete o.forme; if(v === 'arc'){ o.a0 ??= -90; o.a1 ??= 90; } else { delete o.a0; delete o.a1; delete o.ep; } }
     if(kind === 'element' && k === 'type'){ o.h = v === 'escalier' ? height() : (EL_HEIGHT[v] || o.h); if(v === 'escalier' && !o.dir) o.dir = 'N'; if(v !== 'escalier') delete o.dir; }
@@ -729,6 +799,13 @@
     : el.forme === 'rond'
     ? `<ellipse class="${cls}" ${extra} cx="${el.x + el.w / 2}" cy="${el.z + el.d / 2}" rx="${el.w / 2}" ry="${el.d / 2}"/>`
     : `<rect class="${cls}" ${extra} x="${el.x}" y="${el.z}" width="${el.w}" height="${el.d}"/>`;
+  function lightBox(){
+    const L = nextLight(), m = LIGHT_MODELS[L.type];
+    return `<div class="re-lightbox"><b>Lampe à poser</b><div class="ed-grid2">${field('Modèle', 'nl.type', L.type, null, LIGHT_TYPES)}
+      <label>Couleur<input type="color" data-re-f="nl.coul" value="${esc(L.coul)}"></label>
+      ${m.rond ? field('Diamètre (studs)', 'nl.long', L.long) : field('Longueur (studs)', 'nl.long', L.long) + field('Largeur (studs)', 'nl.larg', L.larg) + field('Sens (R pour tourner)', 'nl.rot', L.rot, null, ROTS)}
+      ${m.bande ? '<span></span>' : field('Écart d’une rangée (studs)', 'gap', S.lightGap)}</div></div>`;
+  }
   function panel(){
     const r = S.room, H = height(), o = S.sel?.obj, kind = S.sel?.kind;
     if(kind === 'mur'){
@@ -756,12 +833,17 @@
         <p class="ed-hint">La vitre va de ${o.alt} à ${round(o.alt + o.h)} studs du sol${o.alt + o.h > H ? ` : <b>plus haut que le plafond (${H})</b>` : ''}.</p>${delBtn('la fenêtre')}`;
     }
     if(kind === 'lumiere'){
+      const a = lightOf(o, H), same = sameLights(o).length;
       return `<h3>Lumière ${esc(o.id)}</h3>
-        <div class="ed-grid2">${field('Type', 'type', o.type, null, Object.entries(LIGHT_TYPES), `data-was="${esc(o.coul)}"`)}
-        <label>Couleur<input type="color" data-re-f="coul" value="${esc(o.coul || '#fff5e6')}"></label>
+        <div class="ed-grid2">${field('Type', 'type', o.type, null, LIGHT_TYPES, `data-was="${esc(a.coul)}"`)}
+        <label>Couleur<input type="color" data-re-f="coul" value="${esc(a.coul)}"></label>
+        ${a.rond ? `${field('Diamètre (studs)', 'long', a.long)}<span></span>` : `${field('Longueur (studs)', 'long', a.long)}${field('Largeur (studs)', 'larg', a.larg)}<div class="ed-wide">${field('Sens (R pour tourner)', 'rot', a.rot, null, ROTS)}</div>`}
+        ${field('Pose', 'pose', a.pose, null, Object.entries(LIGHT_POSES))}${a.pose === 'plafond' ? `<label>Hauteur<input value="plafond (${H})" disabled></label>` : field('Hauteur depuis le sol', 'haut', a.haut)}
+        <div class="ed-wide">${field('Allumage', 'etat', a.etat, null, Object.entries(LIGHT_STATES))}</div>
         ${field('Intensité', 'int', o.int)}${field('Portée (studs)', 'portee', o.portee)}
         ${field('X', 'x', o.x)}${field('Z', 'z', o.z)}</div>
-        <p class="ed-hint">Le cercle pâle montre la portée.</p>${delBtn('la lumière')}`;
+        <p class="ed-hint">La zone pâle montre la portée.${a.haut > H ? ` <b>Plus haut que le plafond (${H}).</b>` : ''}</p>
+        ${same ? `<div class="ed-actions"><button class="ed-btn" data-re="light-copy" title="Copie taille, sens, pose, couleur et réglages sur les lampes du même modèle de cet étage">Régler pareil les ${same} autres</button></div>` : ''}${delBtn('la lumière')}`;
     }
     if(kind === 'element'){
       return `<h3>Élément ${esc(o.id)}</h3>
@@ -801,12 +883,11 @@
         <div class="re-chks">${chk('pil', 'Pilastres')}${chk('soub', 'Soubassement')}${chk('corn', 'Corniche')}${chk('pout', 'Poutres au plafond')}</div>
         <p class="ed-hint">${r.amb ? 'Réglé par l’équipe : la fiche suit ces choix.' : 'Réglages de la catégorie de la salle. Modifie ce que tu veux : la fiche suit.'}${A.sol ? '' : ` Sol par défaut : ${esc(D.floorText)}.`}</p>
         ${r.amb ? '<div class="ed-actions"><button class="ed-btn" data-re="amb-reset">Revenir aux réglages de la catégorie</button></div>' : ''}</details>`;
-    return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${roomBox}${tplBox()}${texts}${amb}
+    return `<h3>${esc(r.code || r.id)}</h3><p class="ed-hint">${esc(r.name.replace(/\n/g, ' '))}</p>${S.tool === 'lumiere' ? lightBox() : ''}${roomBox}${tplBox()}${texts}${amb}
       <ul class="re-facts"><li>${LV.length > 1 || LO.length ? `<b>${STNAME(S.et)}</b> : ` : ''}emprise <b>${r.w} × ${r.h}</b> studs · hauteur <b>${H}</b></li><li>Forme : <b>${esc(shapeName(r))}</b> <span class="ed-hint">(${S.et ? 'se modifie au rez-de-chaussée' : '<b>+</b> sur un mur pour le couper, puis tire un morceau de mur'})</span>${isShaped(r) ? ' <button class="ed-btn" data-re="rect">Redevenir un rectangle</button>' : ''}</li>${outside().length ? `<li class="re-warn">⚠ <b>${outside().length}</b> objet(s) hors de la salle (en rouge) : déplace-les ou supprime-les.</li>` : ''}
       <li>Cloisons : <b>${n('mur')}</b> · portes : <b>${n('porte')}</b> · fenêtres : <b>${n('fenetre')}</b></li>
       <li>Lumières : <b>${n('lumiere')}</b> · éléments : <b>${n('element')}</b></li>
       ${S.et ? '' : `<li>Portes de la carte : <b>${autoDoors().length}</b> <span class="ed-hint">(en gris, là où un couloir arrive ; glisse-les le long du mur)</span></li>`}</ul>
-      ${S.tool === 'lumiere' ? `<div class="ed-grid2">${field('Écart d’une rangée (studs)', 'gap', S.lightGap)}</div>` : ''}
       <p class="ed-hint">Ce que tu dessines ici est ajouté à la fiche de construction de la salle, avec les coordonnées exactes.</p>`;
   }
 
@@ -990,9 +1071,10 @@
     // lumières
     for(const l of list('lumiere')){
       const peer = others.get(l), isSel = sel === l;
-      if(isSel) h += `<circle class="re-range" cx="${l.x}" cy="${l.z}" r="${l.portee}" style="--c:${esc(l.coul)}"/>`;
+      const col = `style="--c:${esc(lightOf(l).coul)}"`;
+      if(isSel) h += lightShape(l, `class="re-range" ${col}`, 0, 0, l.portee);
       if(peer) h += `<circle class="re-peer" cx="${l.x}" cy="${l.z}" r="${Math.max(2, 9 * u)}" fill="${peer.color}"/>` + tag(l.x + 6 * u, l.z, peer);
-      h += `<circle class="re-light ${l.type} ${isSel ? 'sel' : ''}" ${ref(l)} cx="${l.x}" cy="${l.z}" r="${Math.max(0.8, 5 * u)}" style="--c:${esc(l.coul)}"/>`;
+      h += lightShape(l, `class="re-light ${lightOf(l).etat} ${isSel ? 'sel' : ''}" ${col}`) + lightShape(l, `class="re-light-hit" ${ref(l)}`, 0, 0, 5 * u);
     }
 
     // objets restés hors de la salle après un changement de forme
@@ -1004,6 +1086,11 @@
     h += plusH;
     // poignées de l'élément sélectionné
     if(S.sel?.kind === 'mur') for(const n of [1, 2]) h += `<circle class="re-end" data-re-end="${n}" cx="${sel['x' + n]}" cy="${sel['z' + n]}" r="${6 * u}"/>`;
+    if(S.sel?.kind === 'lumiere'){
+      const E = lightEnds(sel), [ux, uz] = lightAxis(sel), off = 7 * u;   // un peu après le bout, pour ne pas cacher une petite lampe
+      E.forEach(([x, z], n) => { const s = n ? off : -off; h += `<circle class="re-end" data-re-lend="${n}" cx="${x + ux * s}" cy="${z + uz * s}" r="${5 * u}"/>`; });
+      const a = lightOf(sel); h += `<text class="re-dim on" x="${sel.x}" y="${sel.z - (a.rot ? a.long / 2 : a.larg / 2) - 14 * u}" font-size="${11 * u}">${a.rond ? `⌀ ${a.long}` : `${a.long} × ${a.larg}`}</text>`;
+    }
     if(S.sel?.kind === 'element') for(const [c, x, z] of [['nw', sel.x, sel.z], ['ne', sel.x + sel.w, sel.z], ['sw', sel.x, sel.z + sel.d], ['se', sel.x + sel.w, sel.z + sel.d]])
       h += `<rect class="re-corner" data-re-corner="${c}" x="${x - 4 * u}" y="${z - 4 * u}" width="${8 * u}" height="${8 * u}" style="cursor:${c === 'nw' || c === 'se' ? 'nwse' : 'nesw'}-resize"/>`;
 
@@ -1014,9 +1101,9 @@
       h += `<text class="re-dim on" x="${(d.s.x + d.e.x) / 2}" y="${(d.s.z + d.e.z) / 2 - 8 * u}" font-size="${12 * u}">${round(Math.hypot(d.e.x - d.s.x, d.e.z - d.s.z))}</text>`;
     }
     if(d?.type === 'newlights'){
-      const pts = lightRow(d.s, d.e);
-      h += `<line class="re-preview" x1="${d.s.x}" y1="${d.s.z}" x2="${d.e.x}" y2="${d.e.z}" stroke-width="${u}"/>` + pts.map(p => `<circle class="re-light ghost" cx="${p.x}" cy="${p.z}" r="${Math.max(0.8, 5 * u)}"/>`).join('');
-      h += `<text class="re-dim on" x="${(d.s.x + d.e.x) / 2}" y="${(d.s.z + d.e.z) / 2 - 10 * u}" font-size="${12 * u}">${pts.length} lumière${pts.length > 1 ? 's' : ''}</text>`;
+      const pts = lightsFrom(d.s, d.e), strip = pts.length === 1 && LIGHT_MODELS[pts[0].type].bande;
+      h += `<line class="re-preview" x1="${d.s.x}" y1="${d.s.z}" x2="${d.e.x}" y2="${d.e.z}" stroke-width="${u}"/>` + pts.map(p => lightShape(p, 'class="re-light ghost"')).join('');
+      h += `<text class="re-dim on" x="${(d.s.x + d.e.x) / 2}" y="${(d.s.z + d.e.z) / 2 - 10 * u}" font-size="${12 * u}">${strip ? `${pts[0].long} studs` : `${pts.length} lampe${pts.length > 1 ? 's' : ''}`}</text>`;
     }
     if(d?.type === 'newel'){
       const x = Math.min(d.s.x, d.e.x), z = Math.min(d.s.z, d.e.z), w = Math.abs(d.e.x - d.s.x), dd = Math.abs(d.e.z - d.s.z);
@@ -1060,6 +1147,7 @@
     if(e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); removeSel(); return; }
     const arrow = {arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1]}[key];
     if(arrow && S.sel){ e.preventDefault(); nudge(arrow[0], arrow[1], e.shiftKey, e.repeat); return; }
+    if(!ctrl && key === 'r'){ rotateLight(); return; }
     const tool = !ctrl && TOOLS.find(t => t[1].toLowerCase() === key);
     if(tool){ setTool(tool[0]); return; }
     if(!ctrl && key === '0'){ fit(); render(); }

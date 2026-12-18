@@ -7,7 +7,7 @@ for (const f of ['data/common.js', 'data/principal.js', 'data/mtf.js', 'data/pur
   vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
 globalThis.MAP_SCALE = ctx.MAP_SCALE || 1;   // tolérances des portes à l'échelle de la carte
 { const R = require(path.join(root, 'room-doors.js'));   // modèles de portes
-  globalThis.FOX_DOOR_MODELS = R.DOOR_MODELS; globalThis.FOX_ROOM_DOOR_MODEL = r => R.roomDoorModel(r, ctx.roomDoorType); globalThis.FOX_CHECKPOINT_MODEL = R.checkpointModel; globalThis.FOX_ROOM_LINKS = R.roomLinks; globalThis.FOX_SEGS = R.parseCorridorSegments; globalThis.FOX_PASSAGE = R.passageOpenings; globalThis.FOX_SAS_MODEL = R.sasModel; globalThis.FOX_DOOR_MODEL_AT = (r, d) => R.doorModelAt(r, d, ctx.roomDoorType); }   // modèles de portes
+  globalThis.FOX_LIGHT_OF = R.lightOf; globalThis.FOX_DOOR_MODELS = R.DOOR_MODELS; globalThis.FOX_ROOM_DOOR_MODEL = r => R.roomDoorModel(r, ctx.roomDoorType); globalThis.FOX_CHECKPOINT_MODEL = R.checkpointModel; globalThis.FOX_ROOM_LINKS = R.roomLinks; globalThis.FOX_SEGS = R.parseCorridorSegments; globalThis.FOX_PASSAGE = R.passageOpenings; globalThis.FOX_SAS_MODEL = R.sasModel; globalThis.FOX_DOOR_MODEL_AT = (r, d) => R.doorModelAt(r, d, ctx.roomDoorType); }   // modèles de portes
 globalThis.FOX_FLOORS = [...ctx.FLOORS, ctx.MTF_FLOOR];   // altitudes des niveaux (room-brief.js, computeLevels)
 const { computeRoomDoors } = require(path.join(root, 'room-doors.js'));
 const { buildRoomBrief, buildCoreBrief } = require(path.join(root, 'room-brief.js'));

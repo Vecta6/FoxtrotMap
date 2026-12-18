@@ -195,9 +195,16 @@ function parkingGeom(e){
 // Cloisons et portes dessinées dans l'éditeur de salle (r.amenag), coordonnées depuis le coin nord-ouest.
 const WALL_NAME = {N: 'mur nord', S: 'mur sud', E: 'mur est', O: 'mur ouest'};
 const WIN_NAME = {vitre: 'vitre simple', blindee: 'vitre blindée', observation: 'baie d’observation', meurtriere: 'meurtrière'};
-const LIGHT_NAME = {reglette: 'réglette encastrée', spot: 'spot', projecteur: 'projecteur', alerte: 'néon d’alerte'};
 const EL_NAME = {objet: 'Objet', escalier: 'Escalier', plateforme: 'Plateforme', comptoir: 'Comptoir', pilier: 'Pilier', parking: 'Places de parking'};
 const DIR_NAME = {N: 'nord', S: 'sud', E: 'est', O: 'ouest'};
+// Une lampe dessinée : taille, sens, pose, couleur et réglages de lumière
+function lightLine(l, H){
+  const n = v => Math.round(v * 100) / 100, a = (typeof lightOf === 'function' ? lightOf : globalThis.FOX_LIGHT_OF)(l, H), rot = ((a.rot % 180) + 180) % 180;
+  const size = a.rond ? `ronde, diamètre ${n(a.long)}` : `${n(a.long)} × ${n(a.larg)} studs` + (a.long === a.larg && rot % 90 === 0 ? '' : `, longueur ${rot === 0 ? 'est-ouest' : rot === 90 ? 'nord-sud' : `tournée de ${n(rot)}° (sens horaire depuis l’axe est-ouest)`}`);
+  const pose = {plafond: 'encastrée au plafond', suspendu: `suspendue au plafond par un câble ou une tige fine, à ${n(a.haut)} studs du sol`, mur: `fixée au mur le plus proche, à ${n(a.haut)} studs du sol`, sol: `posée au sol${a.haut ? ` ou sur un support, à ${n(a.haut)} studs` : ''}`}[a.pose];
+  const etat = {alerte: ' — éteinte par défaut, s’allume en alerte', clignote: ' — défaillante : clignote de façon irrégulière'}[a.etat] || '';
+  return `- Lumière ${l.id} (${a.M.label.toLowerCase()}) centrée en (${n(l.x)}, ${n(l.z)}) : ${size}, ${pose}, Material Neon, couleur ${a.coul}, Brightness ${l.int}, Range ${l.portee}${etat}`;
+}
 // Ce qui est dessiné dans l'éditeur de salle, tous étages confondus
 function drawnCount(floor, r){
   const c = {};
@@ -325,8 +332,9 @@ function drawnStorey(floor, r, et, suffix){
     L.push(`- Fenêtre ${f.id} (${WIN_NAME[f.type] || f.type}) : dans ${WALL_NAME[f.mur] || 'la cloison ' + f.mur}, centrée en (${c.x}, ${c.z}), ${f.l} de large × ${f.h} de haut, bas de la vitre à ${f.alt} du sol${f.type === 'blindee' || f.type === 'observation' ? ', vitre épaisse (Glass, Transparency 0.3) avec cadre métal' : ''}`);
   }
   if(a.lumieres.length){
-    L.push('', `ÉCLAIRAGE DESSINÉ${suffix} (chaque lumière est une source à cet endroit, au plafond sauf projecteurs : remplace l’éclairage générique)`);
-    for(const l of a.lumieres) L.push(`- Lumière ${l.id} (${LIGHT_NAME[l.type] || l.type}) en (${n(l.x)}, ${n(l.z)}) : couleur ${l.coul}, Brightness ${l.int}, Range ${l.portee}${l.type === 'alerte' ? ' — éteinte par défaut, s’allume en alerte' : ''}`);
+    L.push('', `ÉCLAIRAGE DESSINÉ${suffix} (chaque lampe à cet endroit, à ces dimensions vues de dessus : remplace l’éclairage générique)`);
+    const H = et < 0 ? lowers(r, floor.level)[-et - 1] : storeys(r, floor.level)[et];
+    for(const l of a.lumieres) L.push(lightLine(l, H));
   }
   if(a.elements.length){
     L.push('', `ÉLÉMENTS DESSINÉS${suffix} (rectangle : coin nord-ouest et taille ; rond et arc : centre et rayon ; posé au sol)`);
@@ -360,7 +368,7 @@ const CLEAN_RULES = [
   'Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).',
   'Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.',
   'Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.',
-  'Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.',
+  'Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).',
   'Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.',
   'Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.',
 ];
@@ -532,7 +540,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   L.push(`- Signalétique : code « ${r.code || r.id} » et accès « ${r.clr || 'libre'} » en lettres peintes (SurfaceGui ou Decal) à droite de chaque porte, à 6 studs du sol, dans la couleur du secteur`);
   L.push('');
   for(const x of sky && OPEN_AIR.has(r.interior) ? openAirLines(r) : sky ? skyLines(r) : finishLines(r, ST.length + lowers(r, floor.level).length > 1 ? ST[0] : H)){
-    if(DC.lumieres && /^- Éclairage/.test(x)){ L.push('- Éclairage : uniquement les lumières dessinées (section « ÉCLAIRAGE DESSINÉ »), en réglettes encastrées sauf autre type indiqué'); continue; }
+    if(DC.lumieres && /^- Éclairage/.test(x)){ L.push('- Éclairage : uniquement les lumières dessinées (section « ÉCLAIRAGE DESSINÉ »), modèle, taille et pose indiqués pour chacune'); continue; }
     L.push(x);
   }
   if(!open && ST.length + lowers(r, floor.level).length > 1) L.push('- Étages et sous-sols : mêmes finitions à chacun, mesures ci-dessus données pour le rez-de-chaussée ; corniche et réglettes sous chaque plafond, à la hauteur de l’étage');

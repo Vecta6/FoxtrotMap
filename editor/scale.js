@@ -33,6 +33,8 @@ function scaleMapFiles(files, k, L){
       out[b] = Math.max(1, num(val[a] + val[b]) - num(val[a]));
     // couloir : largeur paire, pour que ses bords tombent sur des studs entiers de part et d'autre de l'axe
     if (key === 'corridors' && 'w' in val) out.w = Math.max(val.kind === undefined && /kind:'road'/.test(src.slice(node.start, node.end)) ? MIN_ROAD : MIN_CORR, 2 * Math.round(val.w * k / 2));
+    // bandeau néon : il suit la taille de la salle ; les autres lampes gardent la leur
+    if (key === 'lumieres' && 'long' in val && /type:\s*['"]neon['"]/.test(src.slice(node.start, node.end))) out.long = Math.max(1, num(val.long));
     for (const key of Object.keys(out)) edits.push({ start: at[key].start, end: at[key].end, text: String(out[key]) });
     for (const p of node.props) {
       const v = p.value, raw = src.slice(v.start, v.end);

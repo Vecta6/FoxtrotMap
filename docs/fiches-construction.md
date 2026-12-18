@@ -106,7 +106,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -326,7 +326,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -381,7 +381,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -435,7 +435,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -489,7 +489,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -544,7 +544,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -598,7 +598,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -652,7 +652,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -708,7 +708,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -763,7 +763,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -980,7 +980,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1034,7 +1034,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1089,7 +1089,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1143,7 +1143,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1198,7 +1198,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1251,7 +1251,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1304,7 +1304,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1362,7 +1362,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1418,7 +1418,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1474,7 +1474,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1531,7 +1531,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1587,7 +1587,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1643,7 +1643,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1699,7 +1699,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1756,7 +1756,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1814,7 +1814,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1871,7 +1871,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1928,7 +1928,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -1985,7 +1985,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2042,7 +2042,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2099,7 +2099,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2156,7 +2156,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2212,7 +2212,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2268,7 +2268,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2324,7 +2324,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2380,7 +2380,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2436,7 +2436,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2492,7 +2492,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2549,7 +2549,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2606,7 +2606,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2662,7 +2662,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2719,7 +2719,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2776,7 +2776,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2832,7 +2832,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2889,7 +2889,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -2946,7 +2946,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3003,7 +3003,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3059,7 +3059,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3115,7 +3115,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3172,7 +3172,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3228,7 +3228,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3284,7 +3284,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3346,7 +3346,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3406,7 +3406,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3467,7 +3467,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3529,7 +3529,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3590,7 +3590,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3649,7 +3649,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3707,7 +3707,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3763,7 +3763,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3819,7 +3819,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3875,7 +3875,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3931,7 +3931,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -3987,7 +3987,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4043,7 +4043,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4099,7 +4099,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4155,7 +4155,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4211,7 +4211,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4267,7 +4267,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4323,7 +4323,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4379,7 +4379,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4435,7 +4435,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4490,7 +4490,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4545,7 +4545,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4600,7 +4600,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4655,7 +4655,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4710,7 +4710,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4765,7 +4765,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4821,7 +4821,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4877,7 +4877,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4933,7 +4933,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -4989,7 +4989,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5047,7 +5047,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5103,7 +5103,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5159,7 +5159,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5215,7 +5215,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5271,7 +5271,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5326,7 +5326,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5382,7 +5382,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5437,7 +5437,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5492,7 +5492,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5547,7 +5547,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5602,7 +5602,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5657,7 +5657,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5712,7 +5712,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5767,7 +5767,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5822,7 +5822,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5877,7 +5877,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5932,7 +5932,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -5988,7 +5988,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6044,7 +6044,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6100,7 +6100,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6156,7 +6156,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6212,7 +6212,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6266,7 +6266,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6320,7 +6320,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6429,7 +6429,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6483,7 +6483,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6590,7 +6590,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6644,7 +6644,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6698,7 +6698,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6752,7 +6752,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6806,7 +6806,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6860,7 +6860,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -6914,7 +6914,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -7021,7 +7021,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -7076,7 +7076,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -7130,7 +7130,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -7184,7 +7184,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -7238,7 +7238,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -7292,7 +7292,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -7389,7 +7389,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -7442,7 +7442,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -7497,7 +7497,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
@@ -7552,7 +7552,7 @@ RÈGLES DE PROPRETÉ
 - Aucun élément flottant : chaque pièce touche le sol, un mur ou le plafond ; pas de vide visible entre deux pièces, pas de chevauchement qui scintille (z-fighting).
 - Les murs vont du sol jusqu’au plafond, sans trou entre le haut du mur et la dalle.
 - Les bandes, filets et plinthes sont continus d’un pilastre à l’autre et s’arrêtent proprement contre les encadrements de portes.
-- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond.
+- Luminaires fins et encastrés (0.3 stud de saillie maximum) : pas de gros blocs lumineux qui pendent du plafond (sauf les lampes dessinées comme suspendues).
 - Contraste : sol clair, murs moyens, plafond sombre ; jamais un sol noir.
 - Tout ancrer (Anchored), CanCollide sur murs, sols et escaliers ; regrouper la salle dans un Model nommé avec son code.
 
