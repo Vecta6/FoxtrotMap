@@ -1037,9 +1037,9 @@ function selectItem(id, kind){
         <ul class="detail-list">
           <li><strong>Emplacement :</strong> mur ${d.side}${Number(idxStr) === 0 ? ' (porte principale)' : ''}</li>
           <li><strong>Autres portes :</strong> ${others.length ? others.join(', ') : 'aucune, entrée unique'}</li>
-          <li><strong>Modèle :</strong> ${doorModelText(roomDoorModel(r)) || dt.dim}</li>
+          <li><strong>Modèle :</strong> ${doorModelText(doorModelAt(r, d)) || dt.dim}</li>
         </ul>
-        ${DOOR_MODELS[roomDoorModel(r)] ? `<p style="margin:4px 0 0;font-size:12px;color:#d3d8d9">${DOOR_MODELS[roomDoorModel(r)].note}</p>` : ''}
+        ${DOOR_MODELS[doorModelAt(r, d)] ? `<p style="margin:4px 0 0;font-size:12px;color:#d3d8d9">${DOOR_MODELS[doorModelAt(r, d)].note}</p>` : ''}
         <h4 style="margin:10px 0 4px;font-size:12px;color:#fca5a5;text-transform:uppercase">Spécifications &amp; Mécaniques</h4>
         <p style="margin:0;font-size:12.5px;color:#d3d8d9">${dt.spec}</p>
         <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">Cliquer sur la salle pour sa fiche complète.</p>

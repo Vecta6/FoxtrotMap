@@ -2014,7 +2014,7 @@
         + field('Position X', 'x', o.x, 'number') + field('Position Y', 'y', o.y, 'number')
         + field('Mur de la porte', 'porte', o.porte || '', null, SIDES)
         + field('Position de la porte (vide : centrée)', 'porteAt', o.porteAt ?? '', 'number')
-        + `<div class="ed-wide">${field('Modèle des portes', 'porteModele', o.porteModele || '', null, MODELS(ROOM_DOOR_MODEL[roomDoorType({...o, porteModele: undefined})]))}</div>`
+        + `<div class="ed-wide">${field('Modèle des portes', 'porteModele', o.porteModele || '', null, o.passage && !o.sas ? [['', 'Aucune porte (passages ouverts)'], ...MODELS('POIGNEE').slice(1)] : MODELS(ROOM_DOOR_MODEL[roomDoorType({...o, porteModele: undefined})]))}</div>`
         + perDoorBlock(sel.floor, o, 'data-ed-pmod')
         + field('Nombre d’entrées max.', 'entrees', o.entrees ?? '', 'number')
         + (high ? '' : field('Dimensions (texte)', 'dim', o.dim))
@@ -2068,11 +2068,11 @@
 
   // Modèle porte par porte (une par mur) : seulement quand la salle a plusieurs portes
   function perDoorBlock(floor, o, attr){
-    const ds = roomDoorsOf(floor)[o.id] || []; if(ds.length < 2) return '';
+    const ds = doorSlots(floor, o, roomDoorsOf(floor)[o.id] || []), open = o.passage && !o.sas; if(ds.length < (open ? 1 : 2)) return '';
     const base = d => doorModelAt({...o, portesModeles: undefined}, d);
     return `<div class="ed-wide ed-links"><b>Porte par porte</b><span class="ed-hint" style="grid-column:1/-1">Clique une porte sur la carte pour aller à sa ligne.</span>${ds.map((d, i) => {
       const side = doorKey(d), cur = o.portesModeles?.[side] || '', name = doorName(o, ds, d, i);
-      const opts = [['', `Comme la salle (${DOOR_MODELS[base(d)].label})`], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])];
+      const opts = [['', d.opt ? (open ? 'Aucune porte (passage ouvert)' : 'Aucune porte') : `Comme la salle (${DOOR_MODELS[base(d)].label})`], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])];
       return `<label>${esc(name)}<select ${attr}="${side}">${opts.map(([k, t]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
     }).join('')}</div>`;
   }
@@ -2086,7 +2086,7 @@
     if(v) (o.portesModeles ||= {})[side] = v;
     else if(o.portesModeles){ delete o.portesModeles[side]; if(!Object.keys(o.portesModeles).length) delete o.portesModeles; }
     touch(o); roomDoorsCache.clear(); rerender(); refreshPanel();
-    status(`Porte ${side.split(':')[0]} : ${v ? DOOR_MODELS[v].label : 'comme le reste de la salle'}.`, 'ok');
+    status(`Porte ${side.split(':')[0]} : ${v ? DOOR_MODELS[v].label : doorSlots(selected().floor, o, []).some(d => d.opt && doorKey(d) === side) ? 'aucune' : 'comme le reste de la salle'}.`, 'ok');
   }
   document.addEventListener('change', e => {
     const inp = e.target.closest?.('[data-ed-pmod]'); if(!inp || !Ed.on) return;

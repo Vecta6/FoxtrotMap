@@ -111,8 +111,19 @@ function slide(r, c){
   return out;
 }
 
-function computeRoomDoor(room, segs, all = false){
-  if(room.passage || room.cat === 'hook') return all ? [] : null;
+// Bout libre d'un couloir : aucun autre tronçon ne passe par ce point (ce n'est ni un virage ni un carrefour)
+function freeEnd(s, x, y, segs){
+  return !segs.some(t => t !== s && x >= Math.min(t.x1, t.x2) - 0.5 && x <= Math.max(t.x1, t.x2) + 0.5 && y >= Math.min(t.y1, t.y2) - 0.5 && y <= Math.max(t.y1, t.y2) + 0.5);
+}
+// Amorce acceptée : son bout est près du mur, ou bien c'est un bout libre que la carte dessine contre le mur
+// (bout carré : le couloir dépasse de sa demi-largeur) ou qui s'arrête dans la salle.
+const stubNear = c => c.gap >= ROOM_DOOR.MIN_GAP && c.gap <= ROOM_DOOR.STUB_GAP;
+const stubFree = c => !!c.free && !stubNear(c) && c.gap <= c.w / 2 + 2;
+
+function computeRoomDoor(room, segs, all = false, slots = false){
+  if(room.cat === 'hook') return all ? [] : null;
+  // salle traversée : passages ouverts, sauf là où l'équipe a choisi une porte
+  if(room.passage) return all ? (room.sas ? [] : passageSlots(room, segs).filter(d => DOOR_MODELS[room.portesModeles?.[doorKey(d)]] || DOOR_MODELS[room.porteModele])) : null;
   const r = room, cands = [], walls = roomWalls(r);
   for(const s of segs){
     const half = s.w / 2;
@@ -141,28 +152,33 @@ function computeRoomDoor(room, segs, all = false){
   // Couloirs perpendiculaires qui arrivent sur un mur (amorce dessinée jusqu'à la salle) :
   // c'est l'accès voulu par le dessin, il passe avant un couloir qui ne fait que longer la salle.
   for(const s of segs){
-    for(const [ex, ey] of [[s.x1, s.y1], [s.x2, s.y2]]){
+    for(const [ex, ey, fx, fy] of [[s.x1, s.y1, s.x2, s.y2], [s.x2, s.y2, s.x1, s.y1]]){
+      const end = freeEnd(s, ex, ey, segs), from = w => ({nord: w.y1 - fy, sud: fy - w.y1, ouest: w.x1 - fx, est: fx - w.x1})[w.side];   // l'autre bout est dehors
       for(const w of walls){
         if(s.x1 === s.x2 && (w.side === 'nord' || w.side === 'sud') && ex > w.x1 + 4 && ex < w.x2 - 4)          // amorce verticale
-          cands.push({side: w.side, gap: w.side === 'nord' ? w.y1 - ey : ey - w.y1, face: Infinity, x: ex, y: w.y1, road: s.kind === 'road', ci: s.ci, corr: ey, stub: true});
+          cands.push({side: w.side, gap: w.side === 'nord' ? w.y1 - ey : ey - w.y1, face: Infinity, x: ex, y: w.y1, road: s.kind === 'road', ci: s.ci, corr: ey, stub: true, w: s.w, free: end && from(w) > s.w / 2});
         else if(s.y1 === s.y2 && (w.side === 'est' || w.side === 'ouest') && ey > w.y1 + 4 && ey < w.y2 - 4)   // amorce horizontale
-          cands.push({side: w.side, gap: w.side === 'ouest' ? w.x1 - ex : ex - w.x1, face: Infinity, x: w.x1, y: ey, road: s.kind === 'road', ci: s.ci, corr: ex, stub: true});
+          cands.push({side: w.side, gap: w.side === 'ouest' ? w.x1 - ex : ex - w.x1, face: Infinity, x: w.x1, y: ey, road: s.kind === 'road', ci: s.ci, corr: ex, stub: true, w: s.w, free: end && from(w) > s.w / 2});
       }
     }
   }
-  const ok = cands.filter(c => c.gap >= ROOM_DOOR.MIN_GAP
-                            && c.gap <= (c.stub ? ROOM_DOOR.STUB_GAP : ROOM_DOOR.MAX_GAP)
+  const fits = near => cands.filter(c => (c.stub ? near(c) : c.gap >= ROOM_DOOR.MIN_GAP && c.gap <= ROOM_DOOR.MAX_GAP)
                             && (!room.porte || all && c.stub || c.side === room.porte));
+  // Un couloir qui s'arrête un peu avant (ou dans) la salle donne une porte si la salle n'en a pas d'autre ;
+  // sinon c'est un emplacement en plus (opt), sans porte tant que l'équipe n'en choisit pas une.
+  let ok = fits(stubNear), extra = cands.filter(stubFree);
+  if(!ok.length){ ok = extra.filter(c => !room.porte || all || c.side === room.porte); extra = []; }
+  extra = all ? extra.filter(c => slots || DOOR_MODELS[room.portesModeles?.[doorKey(c)]]).map(c => ({...c, opt: true})) : [];
   if(!ok.length) return all ? [] : null;
   ok.sort((p, q) => (q.stub ? 1 : 0) - (p.stub ? 1 : 0)
                  || Math.max(p.gap, 0) - Math.max(q.gap, 0) || q.face - p.face);
   if(!all) return slide(r, ok[0]);
   // Toutes les portes : chaque amorce qui arrive sur un mur en est une ; sans amorce, la porte principale
   const stubs = ok.filter(c => c.stub);
-  if(!stubs.length) return [slide(r, ok[0])];
+  if(!stubs.length) return [slide(r, ok[0]), ...extra];
   if(room.porte) stubs.sort((p, q) => (q.side === room.porte) - (p.side === room.porte));   // porte forcée = principale
   const list = [];
-  for(const c of stubs) if(!list.some(p => p.side === c.side && Math.hypot(p.x - c.x, p.y - c.y) < ROOM_DOOR.WIDTH)) list.push(c);
+  for(const c of [...stubs, ...extra]) if(!list.some(p => p.side === c.side && Math.hypot(p.x - c.x, p.y - c.y) < ROOM_DOOR.WIDTH)) list.push(c);
   return list;
 }
 
@@ -172,16 +188,25 @@ function passageOpenings(r, segs){
   for(const s of segs){
     if(s.y1 === s.y2 && s.y1 > r.y && s.y1 < r.y + r.h){            // horizontal : murs ouest et est
       const a = Math.min(s.x1, s.x2), b = Math.max(s.x1, s.x2);
-      if(a < r.x && b > r.x) add({side: 'ouest', x: r.x, y: s.y1, w: s.w});
-      if(a < r.x + r.w && b > r.x + r.w) add({side: 'est', x: r.x + r.w, y: s.y1, w: s.w});
+      if(a < r.x && b > r.x) add({side: 'ouest', x: r.x, y: s.y1, w: s.w, ci: s.ci, road: s.kind === 'road'});
+      if(a < r.x + r.w && b > r.x + r.w) add({side: 'est', x: r.x + r.w, y: s.y1, w: s.w, ci: s.ci, road: s.kind === 'road'});
     } else if(s.x1 === s.x2 && s.x1 > r.x && s.x1 < r.x + r.w){     // vertical : murs nord et sud
       const a = Math.min(s.y1, s.y2), b = Math.max(s.y1, s.y2);
-      if(a < r.y && b > r.y) add({side: 'nord', x: s.x1, y: r.y, w: s.w});
-      if(a < r.y + r.h && b > r.y + r.h) add({side: 'sud', x: s.x1, y: r.y + r.h, w: s.w});
+      if(a < r.y && b > r.y) add({side: 'nord', x: s.x1, y: r.y, w: s.w, ci: s.ci, road: s.kind === 'road'});
+      if(a < r.y + r.h && b > r.y + r.h) add({side: 'sud', x: s.x1, y: r.y + r.h, w: s.w, ci: s.ci, road: s.kind === 'road'});
     }
   }
   return out;
 }
+// Emplacements de porte d'une salle traversée : chaque ouverture, plus chaque couloir ou route qui s'arrête contre un mur
+function passageSlots(r, segs){
+  const out = passageOpenings(r, segs).map(o => ({...o, gap: 0, corr: o.side === 'est' || o.side === 'ouest' ? o.x : o.y, stub: true}));
+  for(const c of computeRoomDoor({...r, passage: false, sas: false, porte: undefined}, segs, true, true))
+    if(c.stub && !out.some(o => o.side === c.side && Math.hypot(o.x - c.x, o.y - c.y) < ROOM_DOOR.WIDTH)) out.push(c);
+  return out;
+}
+// Portes réglables une par une : celles de la salle, plus les emplacements libres (opt : pas de porte par défaut)
+function doorSlots(floor, r, doors){ const segs = parseCorridorSegments(floor); return r.sas ? doors : r.passage ? passageSlots(r, segs).map(d => ({...d, opt: !DOOR_MODELS[r.porteModele]})) : computeRoomDoor(r, segs, true, true); }
 // ---------- Modèles de lampes (éditeur de salle, carte et fiche) ----------
 // long × larg : taille de la lampe en studs (rond : long = diamètre) ; rot : 0 = longueur est-ouest, 90 = nord-sud ;
 // pose : plafond | suspendu | mur | sol ; haut : hauteur depuis le sol (hors plafond) ; etat : oui | alerte | clignote
@@ -284,4 +309,4 @@ function computeRoomDoors(floor){
   return out;
 }
 
-if(typeof module !== 'undefined') module.exports = {LIGHT_MODELS, lightOf, DOOR_MODELS, ROOM_DOOR_MODEL, CHECKPOINT_MODEL, roomDoorModel, checkpointModel, doorModelText, ROOM_DOOR, parseCorridorSegments, computeRoomDoor, computeRoomDoors, roomWalls, roomLinks, sharedWall, doorModelAt, doorKey, sasModel, passageOpenings, sasRect, sasTemplate, fitTemplate, TEMPLATE_KINDS};
+if(typeof module !== 'undefined') module.exports = {passageSlots, doorSlots, LIGHT_MODELS, lightOf, DOOR_MODELS, ROOM_DOOR_MODEL, CHECKPOINT_MODEL, roomDoorModel, checkpointModel, doorModelText, ROOM_DOOR, parseCorridorSegments, computeRoomDoor, computeRoomDoors, roomWalls, roomLinks, sharedWall, doorModelAt, doorKey, sasModel, passageOpenings, sasRect, sasTemplate, fitTemplate, TEMPLATE_KINDS};

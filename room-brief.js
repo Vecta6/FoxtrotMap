@@ -587,7 +587,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
     L.push(`- SAS : le couloir traverse la salle ; un passage ouvert (sans porte) sur chaque mur où il arrive, de la largeur du couloir`);
     for(const o of ops) L.push(`  - mur ${o.side}, passage de ${o.w} studs centré ${o.side === 'nord' || o.side === 'sud' ? `à ${Math.round(o.x - r.x)} studs du coin ouest` : `à ${Math.round(o.y - r.y)} studs du coin nord`}`);
     L.push('- Les portes du sas sont sur les cloisons intérieures (voir le plan dessiné) : une seule ouverte à la fois, lecteur de badge et bouton d’ouverture près de chaque porte');
-  } else if(r.passage) L.push('- Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir.');
+  } else if(r.passage) L.push(`- Salle traversée par le couloir : une ouverture sur chaque mur où arrive le couloir${doors.length ? ', fermée par une porte aux endroits ci-dessous' : ''}.`);
   const t = typeOf ? typeOf(r) : 'STD';
   doors.forEach((d, i) => {
     const along = isShaped(r) ? `en (${Math.round(d.x - r.x)}, ${Math.round(d.y - r.y)})` : d.side === 'nord' || d.side === 'sud' ? `à ${Math.round(d.x - r.x)} studs du coin ouest` : `à ${Math.round(d.y - r.y)} studs du coin nord`;

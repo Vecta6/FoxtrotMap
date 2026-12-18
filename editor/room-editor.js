@@ -140,7 +140,8 @@
   // Salle traversée par un couloir (sas…) : les passages ouverts là où le couloir entre et sort
   function passageDoors(){
     const r = S.room; if(!r.passage || typeof passageOpenings !== 'function') return [];
-    return passageOpenings(r, parseCorridorSegments(S.floor)).map(o => {
+    const doors = roomDoorsOf(S.floor)[r.id] || [];   // passage fermé par une porte : elle est déjà dessinée
+    return passageOpenings(r, parseCorridorSegments(S.floor)).filter(o => !doors.some(d => doorKey(d) === doorKey(o))).map(o => {
       const ref = SIDE[o.side], hz = ref === 'N' || ref === 'S';
       return {ref, wall: null, pos: hz ? o.x - r.x : o.y - r.y, l: o.w, type: 'passage', hz, passage: true};
     });
@@ -630,17 +631,17 @@
   function autoModelField(){
     const r = S.room, def = ROOM_DOOR_MODEL[roomDoorType({...r, porteModele: undefined})];
     return `<div class="ed-grid2"><div class="ed-wide">${field('Modèle des portes de la carte', 'porteModele', r.porteModele || '', null,
-      [['', `Selon le type (${DOOR_MODELS[def]?.label || '—'})`], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])])}</div></div>`
+      [['', r.passage && !r.sas ? 'Aucune porte (passages ouverts)' : `Selon le type (${DOOR_MODELS[def]?.label || '—'})`], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])])}</div></div>`
       + perDoorField();
   }
   // Une porte par mur : modèle propre à cette porte (salles à plusieurs portes)
   function perDoorField(){
-    const r = S.room, ds = roomDoorsOf(S.floor)[r.id] || []; if(ds.length < 2) return '';
+    const r = S.room, ds = doorSlots(S.floor, r, roomDoorsOf(S.floor)[r.id] || []), open = r.passage && !r.sas; if(ds.length < (open ? 1 : 2)) return '';
     const lab = x => `Mur ${x.side} · ${x.road ? 'route' : 'couloir'}`;
     return `<div class="ed-links"><b>Porte par porte</b>${ds.map(d => {
       const side = doorKey(d), same = ds.filter(x => lab(x) === lab(d)), name = same.length > 1 ? `${lab(d)} ${same.indexOf(d) + 1}` : lab(d);
       const cur = r.portesModeles?.[side] || '', base = doorModelAt({...r, portesModeles: undefined}, d);
-      const opts = [['', `Comme la salle (${DOOR_MODELS[base].label})`], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])];
+      const opts = [['', d.opt ? (open ? 'Aucune porte (passage ouvert)' : 'Aucune porte') : `Comme la salle (${DOOR_MODELS[base].label})`], ...Object.entries(DOOR_MODELS).map(([k, m]) => [k, `${m.label} · ${m.w} × ${m.h}`])];
       return `<label>${name}<select data-re-pmod="${side}">${opts.map(([k, t]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
     }).join('')}</div>`;
   }

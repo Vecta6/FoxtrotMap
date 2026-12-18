@@ -138,6 +138,12 @@ function analyzeFloor(floor, cores = []){
         if(!entrances.some(e => e.side === side && Math.hypot(e.x - ex, e.y - ey) < 12 * U())) entrances.push({x: ex, y: ey, side, zone});
       }
     }
+    // Couloir dessiné contre le mur mais dont le tracé s'arrête un peu avant : même règle que les portes de la carte
+    if(!r.passage) for(const d of computeRoomDoor(r, segs, true)) if(d.free && !entrances.some(e => e.side === d.side && Math.hypot(e.x - d.x, e.y - d.y) < 12 * U())){
+      const o = 2 + Math.max(d.gap, 0);
+      const out = {nord:[d.x, d.y - o], sud:[d.x, d.y + o], ouest:[d.x - o, d.y], est:[d.x + o, d.y]}[d.side];
+      entrances.push({x: d.x, y: d.y, side: d.side, zone: zoneAt(out[0], out[1])});
+    }
     // Sans amorce, l'entrée est la porte calculée face au couloir qui longe la salle (room-doors.js)
     if(!entrances.length){
       const d = computeRoomDoor(r, segs);
