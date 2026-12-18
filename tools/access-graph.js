@@ -7,7 +7,7 @@
 // « en passant par une salle ».
 //
 // Utilisé par tools/validate.js et tools/access-report.js.
-const { parseCorridorSegments, computeRoomDoor, roomLinks } = require('../room-doors.js');
+const { parseCorridorSegments, computeRoomDoor, roomLinks, toLocal, toWorld } = require('../room-doors.js');
 
 const U = () => globalThis.MAP_SCALE || 1;   // échelle de la carte (fixée par validate.js)
 const CELL = 2;          // résolution de la grille (px)
@@ -81,7 +81,7 @@ function analyzeFloor(floor, cores = []){
     const P = floor.perimeter, inside = new Uint8Array(zones), outside = new Uint8Array(zones), covered = new Uint8Array(zones).fill(1);
     const ox = floor.coreOffset ? floor.coreOffset.x : 0, oy = floor.coreOffset ? floor.coreOffset.y : 0;
     const boxes = [...floor.rooms, ...(floor.hideCores ? [] : cores.map(c => { const S = c.size || 56; return {x: c.x + ox - S / 2, y: c.y + oy - S / 2, w: S, h: S}; }))];
-    const inBuilding = (x, y) => boxes.some(b => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h);
+    const inBuilding = (x, y) => boxes.some(b => { const [u, v] = toLocal(b, x, y); return u > b.x && u < b.x + b.w && v > b.y && v < b.y + b.h; });
     for(let i = 0; i < grid.length; i++){
       const z = grid[i]; if(z < 0) continue;
       // un bout de couloir qui mord sur un bâtiment n'est pas du terrain ouvert
@@ -116,8 +116,8 @@ function analyzeFloor(floor, cores = []){
 
   // 3. Entrées des salles : extrémités d'amorces de couloir posées sur un mur
   const rooms = floor.rooms.map(r => {
-    const entrances = [];
-    for(const s of segs){
+    const entrances = [], W2 = p => toWorld(r, p[0], p[1]);   // portes données dans le repère de la salle
+    if(!r.angle) for(const s of segs){
       for(const [ex, ey] of [[s.x1, s.y1], [s.x2, s.y2]]){
         let side = null;
         if(s.x1 === s.x2 && ex > r.x + 2 && ex < r.x + r.w - 2){
@@ -139,10 +139,10 @@ function analyzeFloor(floor, cores = []){
       }
     }
     // Couloir dessiné contre le mur mais dont le tracé s'arrête un peu avant : même règle que les portes de la carte
-    if(!r.passage) for(const d of computeRoomDoor(r, segs, true)) if(d.free && !entrances.some(e => e.side === d.side && Math.hypot(e.x - d.x, e.y - d.y) < 12 * U())){
+    if(!r.passage) for(const d of computeRoomDoor(r, segs, true)) if((d.free || r.angle) && !entrances.some(e => e.side === d.side && Math.hypot(e.x - d.x, e.y - d.y) < 12 * U())){
       const o = 2 + Math.max(d.gap, 0);
-      const out = {nord:[d.x, d.y - o], sud:[d.x, d.y + o], ouest:[d.x - o, d.y], est:[d.x + o, d.y]}[d.side];
-      entrances.push({x: d.x, y: d.y, side: d.side, zone: zoneAt(out[0], out[1])});
+      const out = {nord:[d.x, d.y - o], sud:[d.x, d.y + o], ouest:[d.x - o, d.y], est:[d.x + o, d.y]}[d.side], at = W2([d.x, d.y]);
+      entrances.push({x: Math.round(at[0]), y: Math.round(at[1]), side: d.side, zone: zoneAt(...W2(out))});
     }
     // Sans amorce, l'entrée est la porte calculée face au couloir qui longe la salle (room-doors.js)
     if(!entrances.length){
@@ -156,7 +156,7 @@ function analyzeFloor(floor, cores = []){
     // Salle-passage (portail, sas, barrage) : le couloir qui la traverse compte aussi comme accès
     if(r.passage){
       for(let y = r.y + 2; y < r.y + r.h - 1; y += 4) for(let x = r.x + 2; x < r.x + r.w - 1; x += 4){
-        const gx = Math.round(x / CELL), gy = Math.round(y / CELL), z = grid[gy * W + gx];
+        const [X, Y] = W2([x, y]), gx = Math.round(X / CELL), gy = Math.round(Y / CELL), z = grid[gy * W + gx];
         if(z >= 0 && !entrances.some(e => e.zone === z)) entrances.push({x, y, side: 'traversée', zone: z});
       }
     }
@@ -282,9 +282,9 @@ function analyzeFloor(floor, cores = []){
   for(const k of checkpoints){
     const d = k.d;
     for(const rr of rooms){
-      const r = rr.room;
-      const onWall = (Math.abs(d.x - r.x) <= 6 * U() || Math.abs(d.x - r.x - r.w) <= 6 * U()) && d.y >= r.y - 2 && d.y <= r.y + r.h + 2
-                  || (Math.abs(d.y - r.y) <= 6 * U() || Math.abs(d.y - r.y - r.h) <= 6 * U()) && d.x >= r.x - 2 && d.x <= r.x + r.w + 2;
+      const r = rr.room, [X, Y] = toLocal(r, d.x, d.y);
+      const onWall = (Math.abs(X - r.x) <= 6 * U() || Math.abs(X - r.x - r.w) <= 6 * U()) && Y >= r.y - 2 && Y <= r.y + r.h + 2
+                  || (Math.abs(Y - r.y) <= 6 * U() || Math.abs(Y - r.y - r.h) <= 6 * U()) && X >= r.x - 2 && X <= r.x + r.w + 2;
       if(!onWall) continue;
       for(const e of rr.entrances) if(Math.hypot(e.x - d.x, e.y - d.y) <= 16 * U()) e.door = d;
     }

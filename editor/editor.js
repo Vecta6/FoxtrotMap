@@ -360,8 +360,8 @@
       if(!svg) continue;
       const u = unit(svg), tag = (x, y) => `<g transform="translate(${x} ${y}) scale(${u})"><rect x="0" y="-17" width="${p.name.length * 6.6 + 12}" height="16" rx="3" fill="${p.color}"/><text x="6" y="-5" font-size="11">${esc(p.name)}</text></g>`;
       let h = '';
-      if(INSIDE.includes(m.arr)){ const r = m.floor.rooms.find(q => q.id === o.salle); if(!r) continue; h = `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4"/>${tag(r.x, r.y)}`; }
-      else if(m.arr === 'rooms') h = `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="4"/>${tag(o.x, o.y)}`;
+      if(INSIDE.includes(m.arr)){ const r = m.floor.rooms.find(q => q.id === o.salle); if(!r) continue; h = `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4"${rotAttr(r)}/>${tag(...toWorld(r, r.x, r.y))}`; }
+      else if(m.arr === 'rooms') h = `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="4"${rotAttr(o)}/>${tag(...toWorld(o, o.x, o.y))}`;
       else if(m.arr === 'corridors' || m.arr === 'vents'){ const s = parsePath(o.d)[0]?.[0]; h = `<path class="wide" d="${esc(o.d)}" stroke-width="${+o.w || 10}"/>${s ? tag(s.x, s.y) : ''}`; }
       else { const r = Math.max(13, 11 * u); h = `<circle cx="${o.x}" cy="${o.y}" r="${r}"/>${tag(o.x + r, o.y - r / 2)}`; }
       layer(svg, 'ed-peer-sel', h).style.setProperty('--c', p.color);
@@ -437,7 +437,7 @@
     box.innerHTML = `<header><strong>Gestes et raccourcis</strong><button class="ed-x" data-ed-hlpclose title="Fermer">✕</button></header><div>
       <h5>Outils</h5><dl>${TOOLS.map(t => row(t[1], t[2])).join('')}${row('Échap', 'Revenir à la sélection, puis tout désélectionner')}</dl>
       <h5>Se déplacer</h5><dl>${row('Molette', 'Zoomer sous la souris')}${row('Espace', '+ glisser : déplacer la vue, même sur une salle')}${row('+ ou -', 'Zoomer, dézoomer')}${row('0', 'Voir tout l’étage')}${row('/', 'Chercher une salle')}</dl>
-      <h5>Modifier</h5><dl>${row('Flèches', 'Déplacer d’un pas de grille (Maj : 4 pas)')}${row('Double-clic', 'Renommer l’élément')}${row('Alt', 'En glissant une salle : sans alignement')}${row('Ctrl+D', 'Dupliquer')}${row('Suppr', 'Supprimer')}${row('Ctrl+Z', 'Annuler')}${row('Ctrl+Maj+Z', 'Rétablir')}${row('Ctrl+S', 'Enregistrer')}</dl>
+      <h5>Modifier</h5><dl>${row('Flèches', 'Déplacer d’un pas de grille (Maj : 4 pas)')}${row('R', 'Tourner la salle d’un quart de tour (Maj+R : l’autre sens)')}${row('Double-clic', 'Renommer l’élément')}${row('Alt', 'En glissant une salle : sans alignement')}${row('Ctrl+D', 'Dupliquer')}${row('Suppr', 'Supprimer')}${row('Ctrl+Z', 'Annuler')}${row('Ctrl+Maj+Z', 'Rétablir')}${row('Ctrl+S', 'Enregistrer')}</dl>
       <h5>Couloirs</h5><dl>${row('Clic-droit', 'Poser une porte, ajouter un coude, retirer un côté')}${row('Alt+clic', 'sur un coude : le supprimer')}${row('Maj+clic', 'sur un côté : le retirer')}</dl></div>`;
     document.body.append(box);
   }
@@ -497,7 +497,7 @@
         const txt = `${r.w} × ${r.h}`, w = (txt.length * 7 + 14) * u, cx = r.x + r.w / 2, y = r.y + r.h + 8 * u;
         h += `<rect class="ed-size-bg" x="${cx - w / 2}" y="${y}" width="${w}" height="${20 * u}" rx="${4 * u}"/><text class="ed-size" x="${cx}" y="${y + 14 * u}" font-size="${12 * u}" text-anchor="middle">${txt}</text>`;
       }
-      layer(svg, 'ed-handles', h); return;
+      layer(svg, 'ed-handles', `<g${rotAttr(r)}>${h}</g>`); return;
     }
     const corners = {nw: [r.x, r.y], ne: [r.x + r.w, r.y], sw: [r.x, r.y + r.h], se: [r.x + r.w, r.y + r.h]};
     const edges = {n: [r.x, r.y - b / 2, r.w, b], s: [r.x, r.y + r.h - b / 2, r.w, b], w: [r.x - b / 2, r.y, b, r.h], e: [r.x + r.w - b / 2, r.y, b, r.h]};
@@ -511,7 +511,7 @@
       h += `<rect class="ed-size-bg" x="${cx - w / 2}" y="${y}" width="${w}" height="${20 * u}" rx="${4 * u}"/>
         <text class="ed-size" x="${cx}" y="${y + 14 * u}" font-size="${12 * u}" text-anchor="middle">${txt}</text>`;
     }
-    layer(svg, 'ed-handles', h + wallsH);
+    layer(svg, 'ed-handles', `<g${rotAttr(r)}>${h + wallsH}</g>`);
   }
   // Nombre de studs pour un pixel écran.
   const unit = svg => 1 / (svg.getScreenCTM()?.a || 1);
@@ -651,7 +651,7 @@
   // Pour l'éditeur de salle (editor/room-editor.js) : mêmes modifications, même annulation, même enregistrement.
   Ed.api = {remember, touch, undo, redo, status, isHere,
     // forme des salles, modifiée depuis l'éditeur de salle
-    shape: {rawPoly: o => rawPoly(o), absPoly: o => absPoly(o), plus: (...a) => wallPlus(...a), drag: (...a) => wallDragMove(...a), finish(o){ finishContour(o); roomDoorsCache.clear(); touch(o); rerender(); refreshPanel(); },
+    shape: {rawPoly: o => rawPoly(o), absPoly: o => absPoly(o), plus: (...a) => wallPlus(...a), drag: (...a) => wallDragMove(...a), finish(o, cx, cy){ finishContour(o); if(cx !== undefined) rebaseRoom(o, cx, cy); roomDoorsCache.clear(); touch(o); rerender(); refreshPanel(); },
       rect(o){ if(!o.contour) return; remember(o); delete o.contour; touch(o); roomDoorsCache.clear(); rerender(); refreshPanel(); },
       moved(){ roomDoorsCache.clear(); }}, get interiors(){ return INTERIOR_LABELS; }, addItem, removeItem, applyTemplate, templates, saveTemplate, removeTemplate, co: () => Co,
     chainLast(){ const h = Ed.history[Ed.history.length - 1]; if(h) h.chain = true; }, rerender: () => rerender(), save: () => openSave(),
@@ -689,6 +689,7 @@
       else zoomAtCenter(activeView, zoomState[activeView].s * (key === '-' ? 1 / 1.3 : 1.3));
       rerender(); return;
     }
+    if(key === 'r' && selected()){ e.preventDefault(); rotateSelected(e.shiftKey ? -90 : 90); return; }
     if((e.key === 'Delete' || e.key === 'Backspace') && selected()){ e.preventDefault(); removeSelected(); return; }
     const arrows = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
     if(!typing && arrows[e.key] && selected()){
@@ -847,6 +848,15 @@
     const o = d.orig, r = d.obj, MIN = 10;
     if(d.door) putDoor(d.floor, r, {x: o.x + dx, y: o.y + dy});
     else if(d.mode === 'move'){ r.x = snap(o.x + dx); r.y = snap(o.y + dy); align(d, e, svg); }
+    else if(r.angle && d.room){                                 // salle tournée : on tire dans son repère, le côté opposé reste en place
+      const [cx, cy] = [o.x + o.w / 2, o.y + o.h / 2], a = -r.angle * Math.PI / 180, lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+      r.x = o.x; r.y = o.y;
+      if(d.mode.includes('w')){ r.w = Math.max(MIN, snap(o.w - lx)); r.x = o.x + o.w - r.w; }
+      if(d.mode.includes('e')) r.w = Math.max(MIN, snap(o.w + lx));
+      if(d.mode.includes('n')){ r.h = Math.max(MIN, snap(o.h - ly)); r.y = o.y + o.h - r.h; }
+      if(d.mode.includes('s')) r.h = Math.max(MIN, snap(o.h + ly));
+      rebaseRoom(r, cx, cy); syncDim(r);
+    }
     else if(d.mode.startsWith('wall:')){ if(!wallDragMove(d, dx, dy)) return; roomDoorsCache.clear(); }
     else {
       if(d.mode.includes('w')){ const x = Math.min(snap(o.x + dx), o.x + o.w - MIN); r.w = o.x + o.w - x; r.x = x; }
@@ -897,7 +907,7 @@
   // Alignement : le bord (ou le coin) déplacé se cale sur les bords des autres salles, à 7 px près.
   function align(d, e, svg){
     Ed.guides = null;
-    if(e.altKey) return;
+    if(e.altKey || d.obj.angle) return;
     const r = d.obj, tol = 7 * unit(svg), out = [], MIN = 10;
     for(const [p, l, q, m] of [['x', 'w', 'y', 'h'], ['y', 'h', 'x', 'w']]){
       const low = p === 'x' ? 'w' : 'n', high = p === 'x' ? 'e' : 's', move = d.mode === 'move';
@@ -906,7 +916,7 @@
       else if(d.mode.includes(low)) mine.push([raw, 0]);
       else if(d.mode.includes(high)) mine.push([raw + d.orig[l], 1]);
       let best = null;
-      for(const [v, off] of mine) for(const o of d.floor.rooms){ if(o === r) continue;
+      for(const [v, off] of mine) for(const o of d.floor.rooms){ if(o === r || o.angle) continue;
         for(const at of [o[p], o[p] + o[l]]){
           const gap = Math.abs(at - v), far = Math.hypot(o.x + o.w / 2 - r.x - r.w / 2, o.y + o.h / 2 - r.y - r.h / 2);
           if(gap <= tol && far < 600 && (!best || gap < best.gap - .01 || (gap < best.gap + .01 && far < best.far))) best = {gap, far, at, off, o};
@@ -1137,7 +1147,7 @@
 
   function linkRoom(floor, room){
     const before = {x: room.x, y: room.y, w: room.w, h: room.h, contour: room.contour}, links = [];
-    for(const c of floor.corridors || []){
+    if(!room.angle) for(const c of floor.corridors || []){   // salle de biais : les couloirs ne s'étirent pas avec elle
       const base = parsePath(c.d).filter(sub => sub.length >= 2), ends = [];
       base.forEach((sub, si) => { for(const first of [true, false]){
         const last = sub.length - 1, hit = wallEnd(before, sub[first ? 0 : last], sub[first ? 1 : last - 1]);
@@ -1477,6 +1487,42 @@
       <span class="ed-hint">Dans l’<b>éditeur de salle</b> : <b>+</b> au milieu d’un mur pour le couper en deux, puis tire chaque morceau de mur pour former un L, un U, un décrochement…</span>
       ${shaped ? '<button class="ed-btn" data-ed-act="rect" title="Revenir au rectangle de l’emprise">Redevenir un rectangle</button>' : ''}</div>`;
   }
+  // ---------------------------------------------------------------- Rotation
+  const normAngle = v => { const a = Math.round((((Number(v) || 0) % 360 + 540) % 360 - 180) * 100) / 100; return a === -180 ? 180 : a; };
+  const quarter = (floor, o) => turnRoom(o, insideOf(floor, o.id));
+  function rotateSelected(deg){
+    const sel = selected(); if(!sel) return;
+    const o = sel.obj;
+    if(sel.kind === 'room') return setAngle(sel.floor, o, (o.angle || 0) + deg);
+    if(sel.kind === 'cover'){ remember(o); [o.x, o.y, o.w, o.h] = [o.x + (o.w - o.h) / 2, o.y + (o.h - o.w) / 2, o.h, o.w]; touch(o); rerender(); refreshPanel(); return; }
+    status('R tourne une salle ou une couverture.', 'warn');
+  }
+  // Angle voulu sur la carte : un quart de tour est appliqué aux données (la salle reste droite), le reste est gardé dans o.angle
+  function setAngle(floor, o, want){
+    const a = normAngle(want), old = o.angle || 0; if(a === old) return;
+    const had = (roomDoorsOf(floor)[o.id] || []).length, links = roomLinks(floor).filter(l => !l.err && (l.a === o || l.b === o)).length;
+    remember(o);
+    if(a % 90 === 0){
+      for(const it of insideOf(floor, o.id)){ remember(it.obj); Ed.history[Ed.history.length - 1].chain = true; }
+      for(let i = (a / 90 + 4) % 4; i > 0; i--) quarter(floor, o);
+      for(const it of insideOf(floor, o.id)) touch(it.obj);
+      delete o.angle;
+    } else o.angle = a;
+    touch(o); roomDoorsCache.clear(); rerender(); refreshPanel();
+    const lost = links && roomLinks(floor).some(l => l.err && (l.a === o || l.b === o));
+    if(lost) status('Salle tournée, mais elle ne touche plus sa voisine : retire ou replace la porte de liaison avant d’enregistrer.', 'warn');
+    else if(had && !o.passage && !(roomDoorsOf(floor)[o.id] || []).length) status('Salle tournée, mais aucun couloir n’arrive plus sur ses murs : rapproche-la ou prolonge un couloir.', 'warn');
+    else status(o.angle ? `Salle tournée à ${o.angle}°. Son intérieur se dessine toujours droit dans l’éditeur de salle.` : 'Salle tournée, avec tout ce qui est dessiné dedans.', 'ok');
+  }
+  const angleBlock = o => `<div class="ed-wide ed-shape"><label>Angle exact (°, sens horaire)<input type="number" step="any" min="-180" max="180" data-ed-angle value="${o.angle || 0}"></label>
+      <div class="ed-actions"><button class="ed-btn" data-ed-act="turn-l" title="Maj+R">↺ 90°</button><button class="ed-btn" data-ed-act="turn-r" title="R">↻ 90°</button></div>
+      <span class="ed-hint">${o.angle ? 'Salle de biais : l’intérieur et les cotes se règlent bâtiment droit. Mets 0 pour la redresser.' : 'R : quart de tour. Après un quart de tour, la salle est de nouveau droite : l’angle revient à 0.'}</span></div>`;
+  document.addEventListener('change', e => {
+    const inp = e.target.closest?.('[data-ed-angle]'); if(!inp || !Ed.on) return;
+    const sel = selected(); if(sel?.kind !== 'room') return;
+    if(inp.value === '' || !Number.isFinite(+inp.value)){ inp.value = sel.obj.angle || 0; return; }
+    setAngle(sel.floor, sel.obj, +inp.value);
+  });
   const rawPoly = o => Array.isArray(o.contour) && o.contour.length >= 4 ? o.contour : roomPoly(o);   // avec les points superposés d'un mur coupé
   const absPoly = (o, pts = rawPoly(o)) => pts.map(([x, z]) => [o.x + x, o.y + z]);
   // Applique un contour donné en coordonnées du plan : l'emprise suit, et l'intérieur dessiné reste à sa place
@@ -1672,6 +1718,7 @@
       Ed.adv = true; sel.closest('details')?.setAttribute('open', '');
       sel.scrollIntoView({block: 'center'}); sel.focus(); sel.classList.add('ed-flash'); setTimeout(() => sel.classList.remove('ed-flash'), 1200);
     }, 60);
+    if(!d.slide && r.angle){ status('Porte au bout d’un couloir : déplace le couloir ou la salle pour la déplacer.', 'warn'); return; }
     if(!d.slide){
       // porte au bout d'une amorce : on fait glisser le segment du couloir qui arrive dessus, il emmène la porte
       const hz = d.side === 'nord' || d.side === 'sud', ex = hz ? d.x : d.corr, ey = hz ? d.corr : d.y;
@@ -1708,7 +1755,8 @@
     touch(d.obj); rerender();
   }
   function roomDoorMove(d, p){
-    const k = d.slide.axis, delta = p[k] - d.start[k];
+    const loc = q => { const [x, y] = toLocal(d.obj, q.x, q.y); return {x, y}; };
+    const k = d.slide.axis, delta = loc(p)[k] - loc(d.start)[k];
     if(!d.moved){ if(Math.abs(delta) < 2) return; d.moved = true; remember(d.obj); }
     const v = Math.max(d.slide.lo, Math.min(d.slide.hi, snap(d.orig + delta)));
     d.obj.porteAt = Math.round((v - d.obj[k]) * 10) / 10;
@@ -1797,7 +1845,7 @@
       const RD = roomDoorsOf(floor);
       for(const r of floor.rooms) (RD[r.id] || []).forEach((d, i) => {
         const M = DOOR_MODELS[doorModelAt(r, d)], W = Math.max(M ? M.w : ROOM_DOOR.WIDTH, 8 * u), T = 9 * u, v = d.side === 'est' || d.side === 'ouest';
-        h += `<rect class="ed-rdoor" data-rdoor="rdoor:${floor.level}:${r.id}:${i}" x="${d.x - (v ? T : W) / 2}" y="${d.y - (v ? W : T) / 2}" width="${v ? T : W}" height="${v ? W : T}"><title>Porte de ${esc(r.code || r.id)} : glisse-la le long du mur</title></rect>`;
+        h += `<rect class="ed-rdoor" data-rdoor="rdoor:${floor.level}:${r.id}:${i}" x="${d.x - (v ? T : W) / 2}" y="${d.y - (v ? W : T) / 2}" width="${v ? T : W}" height="${v ? W : T}"${rotAttr(r)}><title>Porte de ${esc(r.code || r.id)} : glisse-la le long du mur</title></rect>`;
       });
       for(const l of roomLinks(floor)) if(!l.err){
         const W = DOOR_MODELS[l.modele].w, T = 9 * u, v = l.side === 'est' || l.side === 'ouest';
@@ -2008,6 +2056,7 @@
         + field('Accès requis', 'clr', o.clr)
         + (o.contour ? '' : field('Largeur', 'w', o.w, 'number') + field('Profondeur', 'h', o.h, 'number'))
         + (high ? field('Hauteur', 'haut', high, 'number') : '')
+        + angleBlock(o)
         + shapeBlock(o)
         + linkBlock(sel.floor, o);
       adv = (isNew ? '' : field('Code affiché', 'code', o.code))
@@ -2178,6 +2227,8 @@
     const b = e.target.closest?.('[data-ed-act]'); if(!b || !Ed.on) return;
     if(b.dataset.edAct === 'room-ed'){ const sel = selected(); if(sel?.kind === 'room') window.FoxRoomEditor?.open(sel.floor, sel.obj); }
     if(b.dataset.edAct === 'rect'){ const sel = selected(); if(sel?.kind === 'room' && sel.obj.contour){ remember(sel.obj); delete sel.obj.contour; touch(sel.obj); roomDoorsCache.clear(); rerender(); refreshPanel(); status('La salle est redevenue un rectangle.', 'ok'); } }
+    if(b.dataset.edAct === 'turn-l') rotateSelected(-90);
+    if(b.dataset.edAct === 'turn-r') rotateSelected(90);
     if(b.dataset.edAct === 'dup') duplicateSelected();
     if(b.dataset.edAct === 'del') removeSelected();
   });
@@ -2398,8 +2449,8 @@
         for(const [x1, y1, x2, y2] of it.at.segs || []) h += `<line class="ed-iss ${it.kind}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
         for(const id of it.at.rooms || []){
           const r = floor.rooms.find(r => r.id === id); if(!r) continue;
-          h += `<rect class="ed-iss ${it.kind}" x="${r.x - 2}" y="${r.y - 2}" width="${r.w + 4}" height="${r.h + 4}" rx="5"/>`;
-          badge(r.x + r.w, r.y, it);
+          h += `<rect class="ed-iss ${it.kind}" x="${r.x - 2}" y="${r.y - 2}" width="${r.w + 4}" height="${r.h + 4}" rx="5"${rotAttr(r)}/>`;
+          badge(...toWorld(r, r.x + r.w, r.y), it);
         }
         for(const n of it.at.doors || []){
           const d = floor.doors?.[n]; if(!d) continue;

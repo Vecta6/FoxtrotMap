@@ -468,11 +468,14 @@ const LEVEL_BELOW = {'0': '-1', '-1': '-2', '-2': '-3'};
 function maxDepth(level){
   return LEVEL_BELOW[String(level)] ? Infinity : 40;
 }
+// Salles tournées (room-doors.js) : global dans le navigateur, module dans les outils Node
+const geo = () => typeof toLocal === 'function' ? {toLocal, toWorld, roomBox} : require('./room-doors.js');
 // Ce qui se trouve sur le plan du dessous, sous l'emprise de la salle
-function blockersBelow(r, below){
+function blockersBelow(room, below){
   if(!below) return [];
+  const {roomBox} = geo(), r = roomBox(room);
   const hit = (x1, y1, x2, y2) => x1 < r.x + r.w && x2 > r.x && y1 < r.y + r.h && y2 > r.y;
-  const out = below.rooms.filter(q => hit(q.x, q.y, q.x + q.w, q.y + q.h)).map(q => 'la salle ' + (q.code || q.id));
+  const out = below.rooms.filter(q => { const b = roomBox(q); return hit(b.x, b.y, b.x + b.w, b.y + b.h); }).map(q => 'la salle ' + (q.code || q.id));
   for(const c of below.corridors || []){
     const pts = [], re = /([MLHVZmlhvz])([^MLHVZmlhvz]*)/g; let m, x = 0, y = 0, sx = 0, sy = 0;
     const segs = [];
@@ -525,6 +528,12 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
     L.push(`Pièces à cloisonner : ${innerRooms(r)}.`);
   }
   L.push('');
+  if(r.angle){
+    L.push(`ORIENTATION : bâtiment tourné de ${r.angle}° (sens horaire vu de dessus) autour du centre de son emprise`);
+    L.push('- Toutes les cotes et tous les murs de cette fiche (nord, sud, est, ouest) sont donnés bâtiment droit, avant rotation.');
+    L.push(`- Construire droit, regrouper dans un Model, puis le tourner autour de son centre : Orientation Y = ${-r.angle} (Z vers le sud, X vers l’est). Centre sur le plan : (${Math.round((r.x + r.w / 2) * 10) / 10}, ${Math.round((r.y + r.h / 2) * 10) / 10}).`);
+    L.push('');
+  }
   if(isShaped(r)){
     const O = roomOutline(r), nm = {N: 'nord', S: 'sud', E: 'est', O: 'ouest'};
     L.push(`FORME DE LA SALLE : ${shapeName(r)} (pas un simple rectangle)`);
@@ -593,13 +602,14 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
     const along = isShaped(r) ? `en (${Math.round(d.x - r.x)}, ${Math.round(d.y - r.y)})` : d.side === 'nord' || d.side === 'sud' ? `à ${Math.round(d.x - r.x)} studs du coin ouest` : `à ${Math.round(d.y - r.y)} studs du coin nord`;
     // de l'autre côté : une salle collée, sinon le couloir (la porte est sur le vrai mur, même en retrait)
     const o = {nord:[d.x, d.y - 4], sud:[d.x, d.y + 4], ouest:[d.x - 4, d.y], est:[d.x + 4, d.y]}[d.side];
-    const other = floor.rooms.find(q => q !== r && o[0] >= q.x && o[0] <= q.x + q.w && o[1] >= q.y && o[1] <= q.y + q.h);
+    const world = geo().toWorld(r, o[0], o[1]);
+    const other = floor.rooms.find(q => { if(q === r) return false; const [x, y] = geo().toLocal(q, ...world); return x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h; });
     const atOf = typeof doorModelAt === 'function' ? doorModelAt : globalThis.FOX_DOOR_MODEL_AT;
     const ml = modelLine(atOf ? atOf(r, d, typeOf) : roomModelOf(r));
     L.push(`- ${i === 0 ? 'Porte principale' : 'Porte'} mur ${d.side}, centrée ${along} : ${ml ? 'modèle « ' + ml + ' »' : `${DOOR_W[t] || 6} × ${t === 'CONT' || t === 'SECURE' ? 10 : 9} studs`} (${t}), donne sur ${other ? 'la salle ' + (other.code || other.id) : 'le couloir'}`);
   });
   for(const c of checkpoints){
-    const onWall = c.x >= r.x - 6 && c.x <= r.x + r.w + 6 && c.y >= r.y - 6 && c.y <= r.y + r.h + 6;
+    const [px, py] = geo().toLocal(r, c.x, c.y), onWall = px >= r.x - 6 && px <= r.x + r.w + 6 && py >= r.y - 6 && py <= r.y + r.h + 6;
     if(onWall){ const ml = modelLine(cpModelOf(c)); L.push(`- Contrôle « ${c.name || c.badge} » dans un mur de la salle : badge ${c.clr} (${c.type})${ml ? ', modèle « ' + ml + ' »' : ''}`); }
   }
   // portes de liaison vers une salle collée (sans couloir)
@@ -613,7 +623,7 @@ function buildRoomBrief(floor, r, {purpose, doors = [], typeOf, checkpoints = []
   if(!doors.length && !LK.length && !r.passage) L.push('- Aucune porte calculée (emplacement réservé).');
   for(const x of drawnLines(floor, r)) L.push(x);
   // salles collées : murs mitoyens
-  const near = floor.rooms.filter(o => o !== r && o.x <= r.x + r.w + 2 && o.x + o.w >= r.x - 2 && o.y <= r.y + r.h + 2 && o.y + o.h >= r.y - 2)
+  const near = r.angle ? [] : floor.rooms.filter(o => o !== r && !o.angle && o.x <= r.x + r.w + 2 && o.x + o.w >= r.x - 2 && o.y <= r.y + r.h + 2 && o.y + o.h >= r.y - 2)
     .map(o => `${o.code || o.id} (${o.name.replace(/\n/g, ' ')})`);
   if(near.length){ L.push(''); L.push('MURS MITOYENS'); L.push('- Collée à : ' + near.join(', ')); }
   L.push('');

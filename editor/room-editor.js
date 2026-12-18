@@ -453,7 +453,7 @@
     const d = S.drag; S.drag = null;
     if(!d) return;
     if(d.type === 'pan'){ if(!d.moved) S.sel = null; render(); return; }
-    if(d.type === 'shape'){ if(d.moved) api().shape.finish(S.room); render(); return; }
+    if(d.type === 'shape'){ if(d.moved){ const X = d.origAbs.map(q => q[0]), Y = d.origAbs.map(q => q[1]); api().shape.finish(S.room, (Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2); } render(); return; }
     if(d.type === 'auto'){ if(d.moved) say(d.d.link ? 'Porte de liaison déplacée le long du mur commun.' : `Porte de la carte à ${S.room.porteAt} studs du coin. Elle reste face au couloir.`, 'ok'); render(); return; }
     if(d.type === 'newwall'){
       const len = Math.hypot(d.e.x - d.s.x, d.e.z - d.s.z);
@@ -913,7 +913,7 @@
   // Ceux qui sont dans cette salle (éditeur de salle) ou dont le curseur la survole sur la carte.
   function peersHere(){
     const r = S.room, lvl = String(S.floor.level);
-    return api().co().peers().filter(p => p.p && (p.p.r === r.id || (!p.p.r && p.p.l === lvl && p.p.on && p.p.x >= r.x && p.p.x <= r.x + r.w && p.p.y >= r.y && p.p.y <= r.y + r.h)));
+    return api().co().peers().filter(p => p.p && (p.p.r === r.id || (!p.p.r && p.p.l === lvl && p.p.on && (([x, y]) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)(toLocal(r, p.p.x, p.p.y)))));
   }
   function peerSel(){
     const out = new Map();
@@ -925,7 +925,7 @@
   }
   function goToPeer(c){
     const p = api().co().peers().find(q => q.c === c); if(!p?.p) return;
-    const x = p.p.x - S.room.x, z = p.p.y - S.room.y;
+    const [px, py] = toLocal(S.room, p.p.x, p.p.y), x = px - S.room.x, z = py - S.room.y;
     S.view = {...S.view, x: x - S.view.w / 2, y: z - viewBox(svgEl()).h / 2};
     render();
   }
@@ -937,7 +937,7 @@
     const layer = S.root.querySelector('.re-cursors'), v = viewBox(svgEl()), live = new Set();
     for(const p of peersHere()){
       if(!p.p.on) continue;
-      const tx = p.p.x - S.room.x, tz = p.p.y - S.room.y;
+      const [px, py] = toLocal(S.room, p.p.x, p.p.y), tx = px - S.room.x, tz = py - S.room.y;
       p.re ||= {x: tx, z: tz};
       p.re.x += (tx - p.re.x) * .35; p.re.z += (tz - p.re.z) * .35;
       const X = (p.re.x - v.x) / v.unit, Y = (p.re.z - v.y) / v.unit;
@@ -1114,7 +1114,7 @@
 
     h += `<text class="re-dim big" x="${r.w / 2}" y="${-OUTER_EP - 8 * u}" font-size="${12 * u}">${r.w} studs</text>`;
     h += `<text class="re-dim big" x="${-OUTER_EP - 8 * u}" y="${r.h / 2}" font-size="${12 * u}" transform="rotate(-90 ${-OUTER_EP - 8 * u} ${r.h / 2})">${r.h} studs</text>`;
-    h += `<text class="re-compass" x="${r.w / 2}" y="${r.h + OUTER_EP + 16 * u}" font-size="${10 * u}">↑ nord en haut</text>`;
+    h += `<text class="re-compass" x="${r.w / 2}" y="${r.h + OUTER_EP + 16 * u}" font-size="${10 * u}">${r.angle ? `salle dessinée droite · tournée de ${r.angle}° sur la carte` : '↑ nord en haut'}</text>`;
     svg.innerHTML = h;
     svg.dataset.tool = S.tool;
 
@@ -1160,7 +1160,8 @@
     // ce que les autres voient de nous : notre curseur en coordonnées de la carte et l'élément sélectionné
     presence(){
       if(!S.open) return null;
-      return {l: String(S.floor.level), r: S.room.id, x: Math.round(S.room.x + S.pointer.x), y: Math.round(S.room.y + S.pointer.z), on: S.pointer.on, obj: S.sel?.obj || null};
+      const [wx, wy] = toWorld(S.room, S.room.x + S.pointer.x, S.room.y + S.pointer.z);
+      return {l: String(S.floor.level), r: S.room.id, x: Math.round(wx), y: Math.round(wy), on: S.pointer.on, obj: S.sel?.obj || null};
     },
     // appelé à chaque nouveau rendu de la carte (annulation, changement reçu d'un autre éditeur…)
     changed(){ if(S.open && !S.drag) render(); },

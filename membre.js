@@ -26,6 +26,7 @@ const choisi = () => S.sel && S.f[S.sel.t][S.sel.i];
 const lien = () => { const c = choisi(); return '#' + S.f.id + (c?.code ? '/' + encodeURIComponent(c.code) : ''); };
 
 // ---------- Plan ----------
+const tourne = s => s.angle ? ` transform="rotate(${s.angle} ${s.x + s.w / 2} ${s.y + s.h / 2})"` : '';   // salle tournée autour de son centre
 function dessine(){
   const f = S.f, P = S.d.porte, c = choisi();
   const trait = (extra, color) => f.couloirs.map(k => `<path d="${esc(k.d)}" stroke="${color(k)}" stroke-width="${k.w + extra}"/>`).join('');
@@ -34,9 +35,9 @@ function dessine(){
     // la plus longue ligne doit tenir dans la salle
     const t = Math.max(6, Math.min(12, (s.w - 8) / (Math.max(...l.map(x => x.length)) * .63))), dedans = f.portes.some(p => p.x > s.x && p.x < s.x + s.w && p.y > s.y + 12 && p.y < s.y + s.h - 12);
     const y = mid[1] + (dedans ? Math.min(s.h / 4, 22) : 0) - (l.length - 1) * t * .6 + t * .35 + (s.classe ? 0 : 4);
-    return `<g class="s${c === s ? ' sel' : ''}${S.sect && S.sect !== k ? ' gris' : ''}" data-s="${i}" style="--c:${SECTEURS[k][1]}"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="2"/>
+    return `<g class="s${c === s ? ' sel' : ''}${S.sect && S.sect !== k ? ' gris' : ''}" data-s="${i}" style="--c:${SECTEURS[k][1]}"${tourne(s)}><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="2"/>
       ${s.classe ? `<rect class="hach" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}"/>` : `<text class="code" x="${s.x + 6}" y="${s.y + 12}">${esc(s.code)}</text>`}
-      <text x="${mid[0]}" y="${y}" text-anchor="middle" font-size="${t.toFixed(1)}">${l.map((x, n) => `<tspan x="${mid[0]}" dy="${n ? t * 1.2 : 0}">${esc(x)}</tspan>`).join('')}</text></g>`;
+      <text${Math.abs(s.angle || 0) > 90 ? ` transform="rotate(180 ${mid.join(' ')})"` : ''} x="${mid[0]}" y="${y}" text-anchor="middle" font-size="${t.toFixed(1)}">${l.map((x, n) => `<tspan x="${mid[0]}" dy="${n ? t * 1.2 : 0}">${esc(x)}</tspan>`).join('')}</text></g>`;
   };
   const seuil = ([x, y, v, corr]) => corr === null ? '' : `<rect class="seuil" x="${v ? Math.min(x, corr) : x - P / 2}" y="${v ? y - P / 2 : Math.min(y, corr)}" width="${v ? Math.abs(corr - x) : P}" height="${v ? P : Math.abs(corr - y)}"/>`;
   const entree = ([x, y, v]) => `<rect class="entree" x="${v ? x - 2 : x - P / 2}" y="${v ? y - P / 2 : y - 2}" width="${v ? 4 : P}" height="${v ? P : 4}"/>`;
@@ -47,7 +48,7 @@ function dessine(){
     ${f.enceinte ? `<rect class="enceinte" x="${f.enceinte.x}" y="${f.enceinte.y}" width="${f.enceinte.w}" height="${f.enceinte.h}"/>` : ''}
     ${f.cour ? `<rect class="cour" x="${f.cour.x}" y="${f.cour.y}" width="${f.cour.w}" height="${f.cour.h}"/><text class="lieu" x="${f.cour.x + 16}" y="${f.cour.y + 22}">COUR CENTRALE</text>` : ''}
     <g class="couloirs">${trait(4, () => '#3c474b')}${trait(0, k => k.route ? '#191f21' : '#1f2729')}</g>
-    ${f.salles.flatMap(s => s.portes.map(seuil)).join('')}${f.salles.map(salle).join('')}${f.salles.flatMap(s => s.portes.map(entree)).join('')}
+    ${f.salles.map(s => `<g${tourne(s)}>${s.portes.map(seuil).join('')}</g>`).join('')}${f.salles.map(salle).join('')}${f.salles.map(s => `<g${tourne(s)}>${s.portes.map(entree).join('')}</g>`).join('')}
     ${f.noyaux.map((n, i) => `<g class="n${c === n ? ' sel' : ''}" data-n="${i}" transform="translate(${n.x} ${n.y}) scale(${(n.s || 56) / 56})"><rect x="-28" y="-28" width="56" height="56" rx="3"/><path d="M-19 14h8V6h8v-8h8v-8h8"/><text y="-14" text-anchor="middle">NOYAU ${esc(n.code)}</text></g>`).join('')}
     ${f.portes.map((p, i) => { const t = p.classe ? '███' : p.code, w = t.length * 5.4 + 8, [ex, ey] = {bottom: [0, 20], left: [-w / 2 - 12, 0], right: [w / 2 + 12, 0]}[p.cote] ?? [0, -20]; return `<g class="p${c === p ? ' sel' : ''}" data-p="${i}" transform="translate(${p.x} ${p.y})"><rect class="bat" x="${p.v ? -3 : -11}" y="${p.v ? -11 : -3}" width="${p.v ? 6 : 22}" height="${p.v ? 22 : 6}"/><rect class="eti" x="${ex - w / 2}" y="${ey - 7}" width="${w}" height="14" rx="2"/><text x="${ex}" y="${ey + 3}" text-anchor="middle">${esc(t)}</text></g>`; }).join('')}`;
   $('#titre').innerHTML = `<b>${esc(f.titre)}</b><small>${esc(f.sous)}</small>`;

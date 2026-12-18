@@ -84,13 +84,13 @@ const isStub = (s, r) => [[s.x1, s.y1, s.x2, s.y2], [s.x2, s.y2, s.x1, s.y1]].so
     : s.y1 === s.y2 && ((ox <= r.x && ex - r.x <= STUB_IN) || (ox >= r.x + r.w && r.x + r.w - ex <= STUB_IN)));
 
 // Salles découpées (L, U…) : le vrai contour, pas le rectangle de l'emprise
-const { roomWalls } = require(path.join(root, 'room-doors.js'));
+const { roomWalls, toLocal, roomBox } = require(path.join(root, 'room-doors.js'));
 const shaped = r => Array.isArray(r.contour) && r.contour.length > 4;
-const inPoly = (r, x, y) => { const p = r.contour.map(([a, b]) => [r.x + a, r.y + b]); let k = false;
+const inPoly = (r, x, y) => { const p = (r.contour || [[0, 0], [r.w, 0], [r.w, r.h], [0, r.h]]).map(([a, b]) => [r.x + a, r.y + b]); let k = false;
   for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) k = !k; } return k; };
 const wallDist = (r, x, y) => Math.min(...roomWalls(r).map(w => distToSeg({ x, y }, w)));
 // profondeur d'un point dans la salle (0 dehors)
-const depth = (r, x, y) => inPoly(r, x, y) ? wallDist(r, x, y) : 0;
+const depth = (r, X, Y) => { const [x, y] = toLocal(r, X, Y); return inPoly(r, x, y) ? wallDist(r, x, y) : 0; };   // salle tournée : dans son repère
 const samples = s => { const n = Math.max(1, Math.ceil(Math.hypot(s.x2 - s.x1, s.y2 - s.y1) / 2)); return Array.from({ length: n + 1 }, (_, i) => [s.x1 + (s.x2 - s.x1) * i / n, s.y1 + (s.y2 - s.y1) * i / n]); };
 
 for (const fl of floors) {
@@ -102,16 +102,16 @@ for (const fl of floors) {
   });
   for (const r of fl.rooms) {
     if (r.cat !== 'hook') {   // les emplacements d'extension (hook) sont volontairement hors réseau
-      const gap = Math.min(...segs.map(s => rectGap(r, segBox(s, s.w / 2))));
-      const door = (fl.doors || []).some(d => rectGap(r, { x: d.x, y: d.y, w: 0, h: 0 }) <= 20 * U);
+      const gap = Math.min(...segs.map(s => rectGap(roomBox(r), segBox(s, s.w / 2))));
+      const door = (fl.doors || []).some(d => rectGap(roomBox(r), { x: d.x, y: d.y, w: 0, h: 0 }) <= 20 * U);
       if (gap > ROOM_TOL && !door) err(`${L} : ${r.id} n'est reliée à aucun couloir ni porte (à ${Math.round(gap)} px)`, { lvl: fl.level, rooms: [r.id] });
     }
     if (r.passage) continue;   // checkpoints, portails, sas : le couloir les traverse volontairement
     // poste de garde dont la porte est dans ses murs : le couloir le traverse, la porte le ferme
-    if ((fl.doors || []).some(d => d.x >= r.x - 6 * U && d.x <= r.x + r.w + 6 * U && d.y >= r.y - 6 * U && d.y <= r.y + r.h + 6 * U)) continue;
+    if ((fl.doors || []).some(d => { const [x, y] = toLocal(r, d.x, d.y); return x >= r.x - 6 * U && x <= r.x + r.w + 6 * U && y >= r.y - 6 * U && y <= r.y + r.h + 6 * U; })) continue;
     const inner = { x: r.x + CROSS_INSET, y: r.y + CROSS_INSET, w: r.w - 2 * CROSS_INSET, h: r.h - 2 * CROSS_INSET };
     const crossing = segs.find(s => {
-      if (shaped(r)) return samples(s).some(([x, y]) => depth(r, x, y) > STUB_IN);   // vrai contour : seule une amorce peut mordre sur le mur
+      if (shaped(r) || r.angle) return samples(s).some(([x, y]) => depth(r, x, y) > STUB_IN);   // vrai contour : seule une amorce peut mordre sur le mur
       if (isStub(s, r)) return false;
       const b = segBox(s, 0);
       return Math.min(b.x + b.w, inner.x + inner.w) >= Math.max(b.x, inner.x)

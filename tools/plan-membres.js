@@ -35,7 +35,7 @@ const etages = [...D.FLOORS, D.MTF_FLOOR].map(f => {
     enceinte: f.perimeter && pick(f.perimeter, ['x', 'y', 'w', 'h']), cour: f.yard && pick(f.yard, ['x', 'y', 'w', 'h']),
     couloirs: f.corridors.map(c => ({d: c.d, w: c.w, ...(c.kind === 'road' && {route: 1})})),
     salles: salles.map(r => {
-      const pos = {...pick(r, ['x', 'y', 'w', 'h']), portes: (portes[r.id] || []).map(d => [d.x, d.y, d.side === 'est' || d.side === 'ouest' ? 1 : 0, d.gap > 0 ? d.corr : null])};
+      const pos = {...pick(r, ['x', 'y', 'w', 'h', 'angle']), portes: (portes[r.id] || []).map(d => [d.x, d.y, d.side === 'est' || d.side === 'ouest' ? 1 : 0, d.gap > 0 ? d.corr : null])};
       if(visibiliteMembres(r) === 'classe') return {...pos, classe: 1};
       return {...pos, code: r.code || r.id, nom: nom(r.name, r.code), cat: r.cat, acces: r.clr || '', texte: censure(String(r.public || TEXTES_MEMBRES[r.id] || ''))};
     }),

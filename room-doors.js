@@ -78,6 +78,56 @@ function parseCorridorSegments(floor){
   return segs;
 }
 
+// ---------- Salles tournées ----------
+// r.angle : degrés, sens horaire, autour du centre de l'emprise. x, y, w, h, contour et intérieur restent ceux de la
+// salle « droite » (repère de la salle) ; la carte tourne le tout. Un quart de tour est appliqué aux données (turnRoom).
+const roomCenter = r => [r.x + (r.w || 0) / 2, r.y + (r.h || 0) / 2];
+function spin(x, y, cx, cy, deg){
+  const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = x - cx, dy = y - cy;
+  return [cx + dx * c - dy * s, cy + dx * s + dy * c];
+}
+const toWorld = (r, x, y) => r.angle ? spin(x, y, ...roomCenter(r), r.angle) : [x, y];    // repère de la salle → plan
+const toLocal = (r, x, y) => r.angle ? spin(x, y, ...roomCenter(r), -r.angle) : [x, y];   // plan → repère de la salle
+const rotAttr = r => r.angle ? ` transform="rotate(${r.angle} ${roomCenter(r).join(' ')})"` : '';
+// Emprise sur le plan (droite) d'une salle, tournée ou non
+function roomBox(r){
+  if(!r.angle) return {x: r.x, y: r.y, w: r.w, h: r.h};
+  const p = [[r.x, r.y], [r.x + r.w, r.y], [r.x, r.y + r.h], [r.x + r.w, r.y + r.h]].map(q => toWorld(r, ...q)), X = p.map(q => q[0]), Y = p.map(q => q[1]);
+  return {x: Math.min(...X), y: Math.min(...Y), w: Math.max(...X) - Math.min(...X), h: Math.max(...Y) - Math.min(...Y)};
+}
+// La taille d'une salle tournée a changé autour de l'ancien centre : on la replace pour que les murs non touchés ne bougent pas
+function rebaseRoom(r, cx0, cy0){
+  if(!r.angle) return;
+  const [cx, cy] = roomCenter(r), [x, y] = spin(cx, cy, cx0, cy0, r.angle), q = v => Math.round(v * 100) / 100;
+  r.x = q(r.x + x - cx); r.y = q(r.y + y - cy);
+}
+// Quart de tour (sens horaire) de la salle et de tout ce qui y est dessiné ; items = [{arr, obj}]
+const TURN_WALL = {N: 'E', E: 'S', S: 'O', O: 'N'};
+function turnRoom(r, items){
+  const W = r.w, H = r.h, [cx, cy] = roomCenter(r), q = v => Math.round(v * 100) / 100;
+  for(const {arr, obj: o} of items){
+    if(arr === 'cloisons'){
+      const a = [q(H - o.z1), o.x1], b = [q(H - o.z2), o.x2], swap = a[0] + a[1] > b[0] + b[1], [s, e] = swap ? [b, a] : [a, b];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);          // début toujours à l'ouest ou au nord : ses ouvertures suivent
+      if(swap) for(const k of items) if((k.arr === 'ouvertures' || k.arr === 'fenetres') && k.obj.mur === o.id && (k.obj.et || 0) === (o.et || 0)) k.obj.pos = q(len - k.obj.pos);
+      [o.x1, o.z1] = s; [o.x2, o.z2] = e;
+    } else if(arr === 'ouvertures' || arr === 'fenetres'){
+      if(TURN_WALL[o.mur]){ if(o.mur === 'E' || o.mur === 'O') o.pos = q(H - o.pos); o.mur = TURN_WALL[o.mur]; }
+    } else if(arr === 'lumieres'){
+      [o.x, o.z] = [q(H - o.z), o.x];
+      const M = LIGHT_MODELS[o.type] || LIGHT_MODELS.reglette; if(!M.rond){ const v = ((Number(o.rot) || 0) + 90) % 180; if(v) o.rot = v; else delete o.rot; }
+    } else if(arr === 'elements'){
+      if(o.type === 'parking' && String(o.rang) !== '2') o.ent = TURN_WALL[o.ent ?? (o.w >= o.d ? 'S' : 'E')];
+      [o.x, o.z, o.w, o.d] = [q(H - o.z - o.d), o.x, o.d, o.w];
+      if(o.dir) o.dir = TURN_WALL[o.dir];
+      if(o.forme === 'arc'){ o.a0 = (o.a0 ?? -90) + 90; o.a1 = (o.a1 ?? 90) + 90; if(o.a0 >= 360 && o.a1 >= 360){ o.a0 -= 360; o.a1 -= 360; } }
+    }
+  }
+  if(Array.isArray(r.contour)) r.contour = r.contour.map(([x, z]) => [q(H - z), x]);
+  r.w = H; r.h = W; r.x = cx - H / 2; r.y = cy - W / 2;
+  if(typeof r.dim === 'string') r.dim = r.dim.replace(/^\s*[\d.]+\s*×\s*[\d.]+/, `${r.w} × ${r.h}`);
+}
+
 // Murs extérieurs d'une salle, en coordonnées du plan : ses 4 côtés, ou les pans de son contour (salle en L, U…).
 // side : vers où le mur regarde (nord, sud, est, ouest).
 function roomWalls(r){
@@ -120,10 +170,59 @@ function freeEnd(s, x, y, segs){
 const stubNear = c => c.gap >= ROOM_DOOR.MIN_GAP && c.gap <= ROOM_DOOR.STUB_GAP;
 const stubFree = c => !!c.free && !stubNear(c) && c.gap <= c.w / 2 + 2;
 
+// Portes d'une salle tournée, dans le repère de la salle : couloirs qui arrivent sur un mur (même de biais), sinon le mur le plus proche d'un couloir
+const WALL_OUT = {nord: [0, -1], sud: [0, 1], ouest: [-1, 0], est: [1, 0]};
+function angledDoors(r, segs, all){
+  const walls = roomWalls(r), half = (DOOR_MODELS[roomDoorModel(r)]?.w || ROOM_DOOR.WIDTH) / 2, list = [];
+  const L = segs.map(s => { const a = toLocal(r, s.x1, s.y1), b = toLocal(r, s.x2, s.y2); return {...s, x1: a[0], y1: a[1], x2: b[0], y2: b[1]}; });
+  const make = (w, at, gap, s, more) => { const hz = w.y1 === w.y2, [nx, ny] = WALL_OUT[w.side], x = hz ? at : w.x1, y = hz ? w.y1 : at;
+    return {side: w.side, gap, x, y, road: s.kind === 'road', ci: s.ci, corr: hz ? y + ny * gap : x + nx * gap, ...more}; };
+  L.forEach((s, i) => { for(const [ex, ey, fx, fy, gx, gy] of [[s.x1, s.y1, s.x2, s.y2, segs[i].x1, segs[i].y1], [s.x2, s.y2, s.x1, s.y1, segs[i].x2, segs[i].y2]]){
+    const len = Math.hypot(ex - fx, ey - fy); if(!len) continue;
+    const ux = (ex - fx) / len, uy = (ey - fy) / len, free = freeEnd(segs[i], gx, gy, segs); let best = null;
+    for(const w of walls){
+      const [nx, ny] = WALL_OUT[w.side], k = -(ux * nx + uy * ny); if(k < 0.3) continue;      // il doit aller vers le mur
+      const hz = w.y1 === w.y2, t = hz ? (w.y1 - ey) / uy : (w.x1 - ex) / ux, at = hz ? ex + ux * t : ey + uy * t;
+      const lo = hz ? w.x1 : w.y1, hi = hz ? w.x2 : w.y2;
+      if(at < lo + 1 || at > hi - 1 || t <= -len || t > s.w / 2 * (1 + Math.sqrt(1 - Math.min(1, k * k)) / k) + ROOM_DOOR.STUB_GAP) continue;
+      if(!free && Math.abs(t) > ROOM_DOOR.STUB_GAP) continue;
+      const m = Math.min(half, (hi - lo) / 2), c = make(w, Math.max(lo + m, Math.min(hi - m, at)), t * k, s, {stub: true, w: s.w, free});
+      if(!best || Math.abs(t) < best.t) best = {t: Math.abs(t), c};
+    }
+    if(best) list.push(best.c);
+  } });
+  if(list.length){
+    list.sort((p, q) => (q.side === r.porte) - (p.side === r.porte) || Math.max(p.gap, 0) - Math.max(q.gap, 0));
+    const out = []; for(const c of list) if(!out.some(p => p.side === c.side && Math.hypot(p.x - c.x, p.y - c.y) < ROOM_DOOR.WIDTH)) out.push(c);
+    return all ? out : out[0];
+  }
+  let best = null;
+  for(const w of walls){
+    if(r.porte && w.side !== r.porte) continue;
+    const hz = w.y1 === w.y2, [nx, ny] = WALL_OUT[w.side], lo = (hz ? w.x1 : w.y1) + half, hi = (hz ? w.x2 : w.y2) - half; if(hi < lo) continue;
+    const near = []; for(let i = 0, n = Math.max(1, Math.ceil(hi - lo)); i <= n; i++){
+      const at = lo + (hi - lo) * i / n, px = hz ? at : w.x1, py = hz ? w.y1 : at;
+      for(const s of L){
+        const dx = s.x2 - s.x1, dy = s.y2 - s.y1, q = dx * dx + dy * dy, t = q ? Math.max(0, Math.min(1, ((px - s.x1) * dx + (py - s.y1) * dy) / q)) : 0;
+        const vx = s.x1 + t * dx - px, vy = s.y1 + t * dy - py, gap = Math.hypot(vx, vy) - s.w / 2;
+        if(vx * nx + vy * ny > 0 && gap <= ROOM_DOOR.MAX_GAP) near.push({at, gap, s});
+      }
+    }
+    if(!near.length) continue;
+    const A = near.map(q => q.at), range = {axis: hz ? 'x' : 'y', lo: Math.min(...A), hi: Math.max(...A)};
+    let c = near.reduce((p, q) => q.gap < p.gap - 0.01 ? q : p);
+    const score = c.gap;
+    if(typeof r.porteAt === 'number'){ const want = (hz ? r.x : r.y) + r.porteAt; c = near.reduce((p, q) => Math.abs(q.at - want) < Math.abs(p.at - want) - 0.01 ? q : p); }
+    if(!best || score < best.score) best = {score, d: make(w, c.at, Math.max(0, c.gap), c.s, {slide: range})};
+  }
+  return all ? (best ? [best.d] : []) : best && best.d;
+}
+
 function computeRoomDoor(room, segs, all = false, slots = false){
   if(room.cat === 'hook') return all ? [] : null;
   // salle traversée : passages ouverts, sauf là où l'équipe a choisi une porte
   if(room.passage) return all ? (room.sas ? [] : passageSlots(room, segs).filter(d => DOOR_MODELS[room.portesModeles?.[doorKey(d)]] || DOOR_MODELS[room.porteModele])) : null;
+  if(room.angle) return angledDoors(room, segs, all);
   const r = room, cands = [], walls = roomWalls(r);
   for(const s of segs){
     const half = s.w / 2;
@@ -185,6 +284,18 @@ function computeRoomDoor(room, segs, all = false, slots = false){
 // ---------- Salle traversée par un couloir (passage, sas) : ouvertures là où l'axe du couloir coupe un mur ----------
 function passageOpenings(r, segs){
   const out = [], add = o => { if(!out.some(p => p.side === o.side && Math.hypot(p.x - o.x, p.y - o.y) < 2)) out.push(o); };
+  if(r.angle){
+    for(const s of segs){
+      const a = toLocal(r, s.x1, s.y1), b = toLocal(r, s.x2, s.y2), dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy); if(!len) continue;
+      for(const w of roomWalls(r)){
+        const hz = w.y1 === w.y2, d = hz ? dy : dx; if(Math.abs(d) / len < 0.3) continue;
+        const t = hz ? (w.y1 - a[1]) / d : (w.x1 - a[0]) / d; if(t <= 0 || t >= 1) continue;
+        const x = a[0] + dx * t, y = a[1] + dy * t, at = hz ? x : y;
+        if(at > (hz ? w.x1 : w.y1) && at < (hz ? w.x2 : w.y2)) add({side: w.side, x: hz ? x : w.x1, y: hz ? w.y1 : y, w: Math.round(s.w * len / Math.abs(d) * 10) / 10, ci: s.ci, road: s.kind === 'road'});
+      }
+    }
+    return out;
+  }
   for(const s of segs){
     if(s.y1 === s.y2 && s.y1 > r.y && s.y1 < r.y + r.h){            // horizontal : murs ouest et est
       const a = Math.min(s.x1, s.x2), b = Math.max(s.x1, s.x2);
@@ -274,6 +385,7 @@ function fitTemplate(t, r){
 const LINK_GAP = 4;   // deux murs à moins de 4 studs l'un de l'autre : un mur commun
 const OPP = {nord: 'sud', sud: 'nord', est: 'ouest', ouest: 'est'};
 function sharedWall(a, b){
+  if(a.angle || b.angle) return null;       // une salle de biais n'a pas de mur commun
   let best = null;
   for(const wa of roomWalls(a)) for(const wb of roomWalls(b)){
     if(OPP[wa.side] !== wb.side) continue;
@@ -309,4 +421,4 @@ function computeRoomDoors(floor){
   return out;
 }
 
-if(typeof module !== 'undefined') module.exports = {passageSlots, doorSlots, LIGHT_MODELS, lightOf, DOOR_MODELS, ROOM_DOOR_MODEL, CHECKPOINT_MODEL, roomDoorModel, checkpointModel, doorModelText, ROOM_DOOR, parseCorridorSegments, computeRoomDoor, computeRoomDoors, roomWalls, roomLinks, sharedWall, doorModelAt, doorKey, sasModel, passageOpenings, sasRect, sasTemplate, fitTemplate, TEMPLATE_KINDS};
+if(typeof module !== 'undefined') module.exports = {roomCenter, toWorld, toLocal, rotAttr, roomBox, rebaseRoom, turnRoom, passageSlots, doorSlots, LIGHT_MODELS, lightOf, DOOR_MODELS, ROOM_DOOR_MODEL, CHECKPOINT_MODEL, roomDoorModel, checkpointModel, doorModelText, ROOM_DOOR, parseCorridorSegments, computeRoomDoor, computeRoomDoors, roomWalls, roomLinks, sharedWall, doorModelAt, doorKey, sasModel, passageOpenings, sasRect, sasTemplate, fitTemplate, TEMPLATE_KINDS};

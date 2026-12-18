@@ -174,7 +174,7 @@ function renderSVG(floor){
     const above = ALL_FLOORS.find(f => typeof LEVEL_BELOW !== 'undefined' && LEVEL_BELOW[String(f.level)] === String(floor.level));
     for(const r of above ? above.rooms.filter(q => lowers(q, above.level).length) : []){
       const n = lowers(r, above.level).length;
-      out += `<g class="reserved-below" pointer-events="none"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="rgba(216,179,90,0.06)" stroke="#d8b35a" stroke-width="1.4" stroke-dasharray="5 4"/>
+      out += `<g class="reserved-below" pointer-events="none"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" ${rotAttr(r)} rx="4" fill="rgba(216,179,90,0.06)" stroke="#d8b35a" stroke-width="1.4" stroke-dasharray="5 4"/>
         <text x="${r.x + r.w / 2}" y="${r.y + r.h / 2}" text-anchor="middle" dominant-baseline="middle" fill="#d8b35a" font-size="${9*U}" opacity="0.85">Réservé : ${n > 1 ? n + ' sous-sols' : 'sous-sol'} de ${r.code || r.id}</text></g>`;
     }
     for(const r of floor.rooms){
@@ -190,14 +190,17 @@ function renderSVG(floor){
           const a = (g.xs[i+1] - g.xs[i]) * (g.zs[j+1] - g.zs[j]); if(a > best){ best = a; cx = r.x + (g.xs[i] + g.xs[i+1]) / 2; cy = r.y + (g.zs[j] + g.zs[j+1]) / 2; }
         }
       }
+      // textes lisibles : au-delà d'un quart de tour, ils sont écrits dans l'autre sens
+      const flip = Math.abs(r.angle || 0) > 90, textAngle = flip ? r.angle - Math.sign(r.angle) * 180 : r.angle;
+      if(flip){ cx = 2 * (r.x + r.w/2) - cx; cy = 2 * (r.y + r.h/2) - cy; }
       const fontSize = (r.w < 75*U ? 8.2 : (r.w < 98*U ? 9 : 11)) * U;
       const dimmedClass = matchesFaction ? '' : 'dimmed';
       const selClass = isSel ? 'selected' : '';
       const dashAttr = pal.dashed ? 'stroke-dasharray="6 4"' : '';
 
       out += `<g class="room-group ${dimmedClass} ${selClass}" data-room="${r.id}">
-        ${roomBoxSvg(r, pal, dashAttr)}
-        ${drawInterior(r, floor)}
+        <g${rotAttr(r)}>${roomBoxSvg(r, pal, dashAttr)}
+        ${drawInterior(r, floor)}</g><g${rotAttr({...r, angle: textAngle})}>
         ${r.sas ? `<text x="${cx}" y="${cy + 2.5*U}" text-anchor="middle" fill="${pal.stroke}" font-size="${6.5*U}" font-weight="700">SAS</text>` : `<rect x="${r.x+4*U}" y="${r.y+4*U}" width="${Math.min(50*U, r.w-8*U)}" height="${14*U}" rx="${3*U}" fill="rgba(0,0,0,0.55)"/>
         <text x="${r.x+8*U}" y="${r.y+13.5*U}" fill="${pal.stroke}" font-size="${(r.w<70*U?7.2:8.2)*U}" font-weight="700">${r.code}</text>
         ${r.w >= 70*U ? `<text x="${r.x+r.w-6*U}" y="${r.y+13.5*U}" text-anchor="end" fill="#e2e8f0" font-size="${7.8*U}" font-weight="700">${r.clr}</text>` : `<text x="${cx}" y="${r.y+r.h-5*U}" text-anchor="middle" fill="#e2e8f0" font-size="${7.2*U}" font-weight="700">${r.clr}</text>`}`}`;
@@ -210,7 +213,7 @@ function renderSVG(floor){
       if(r.h >= 72*U && !r.sas){
         out += `<text x="${cx}" y="${r.y+r.h-7*U}" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="${7.8*U}">${r.dim.split(' × ').slice(0,2).join('×')} st</text>`;
       }
-      out += `</g>`;
+      out += `</g></g>`;
     }
   }
 
@@ -224,6 +227,7 @@ function renderSVG(floor){
       const vertical = d.side === 'est' || d.side === 'ouest';
       const rid = `rdoor:${floor.level}:${r.id}:${(doors[r.id] || []).indexOf(d)}`;
       // Petit seuil de sol entre le mur et le couloir quand ils ne se touchent pas
+      out += `<g${rotAttr(r)}>`;
       if(d.gap > 0){
         const x = vertical ? Math.min(d.x, d.corr) : d.x - W/2, y = vertical ? d.y - W/2 : Math.min(d.y, d.corr);
         out += `<rect x="${x}" y="${y}" width="${vertical ? Math.abs(d.corr - d.x) : W}" height="${vertical ? W : Math.abs(d.corr - d.y)}" fill="#1f2729"/>`;
@@ -232,7 +236,7 @@ function renderSVG(floor){
       out += `<g class="room-door-group ${selectedRoomId === rid ? 'selected' : ''}" data-rdoor="${rid}">
         <rect x="${vertical ? d.x - 7 : d.x - W/2 - 2}" y="${vertical ? d.y - W/2 - 2 : d.y - 7}" width="${vertical ? 14 : W + 4}" height="${vertical ? W + 4 : 14}" fill="transparent"/>
         ${doorGlyph(d.x, d.y, d.side, mk || 'POIGNEE', dt.color)}
-      </g>`;
+      </g></g>`;
     }
     // sas : un airlock (ou le modèle choisi) sur chaque mur que traverse le couloir
     const segsAll = parseCorridorSegments(floor);
@@ -240,7 +244,7 @@ function renderSVG(floor){
       const M = DOOR_MODELS[DOOR_MODELS[r.porteModele] ? r.porteModele : 'AIRLOCK_S'], T = Math.max(1.5, 5 * U);
       for(const o of passageOpenings(r, segsAll)){
         const v = o.side === 'est' || o.side === 'ouest';
-        out += `<g><title>Passage ouvert du sas ${r.code || r.id} (les portes sont sur les cloisons intérieures)</title>${doorGlyph(o.x, o.y, o.side, 'OUVERTURE', '#c084fc', false, o.w)}</g>`;
+        out += `<g${rotAttr(r)}><title>Passage ouvert du sas ${r.code || r.id} (les portes sont sur les cloisons intérieures)</title>${doorGlyph(o.x, o.y, o.side, 'OUVERTURE', '#c084fc', false, o.w)}</g>`;
       }
     }
     // portes de liaison entre deux salles collées
